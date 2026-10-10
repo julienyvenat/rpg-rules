@@ -11,6 +11,8 @@ ROW_GAP = 13.8
 OUTDENT = 4.0
 BULLET = re.compile(r"^[•●▪]\s*")
 NUMBERED = re.compile(r"^(\d+)[:.]\s+")
+CAPTION_SPLIT_GAP = 30.0
+CAPTION_SPLIT_TOLERANCE = 15.0
 
 
 def line_kind(line: Line) -> str:
@@ -169,6 +171,7 @@ class _Table:
         self.signature = " ".join(l.text for l in header_lines)
         self.rows: list[list[str]] = []
         self.last: Line | None = None
+        self.split: list[tuple[float, str]] | None = None
 
     def add(self, line: Line) -> None:
         cells = [_cell_text(c) for c in _cells(line.spans, self.starts)]
@@ -191,9 +194,43 @@ class _Table:
         def fmt(cells: list[str]) -> str:
             return "| " + " | ".join(_escape(c) for c in cells) + " |"
 
-        out = [fmt(self.header), "| " + " | ".join("---" for _ in self.header) + " |"]
-        out.extend(fmt(r) for r in self.rows)
-        return "\n".join(out)
+        def render(cols: list[int]) -> str:
+            header = [self.header[i] for i in cols]
+            out = [fmt(header), "| " + " | ".join("---" for _ in header) + " |"]
+            for r in self.rows:
+                cells = [r[i] for i in cols]
+                if any(cells):
+                    out.append(fmt(cells))
+            return "\n".join(out)
+
+        if not self.split:
+            return render(list(range(len(self.header))))
+        # Légendes côte à côte (« Temperature » / « Wind ») : un tableau par légende.
+        groups: list[list[int]] = [[] for _ in self.split]
+        for i, x in enumerate(self.starts):
+            g = max([0] + [n for n, (gx, _) in enumerate(self.split) if x >= gx - CAPTION_SPLIT_TOLERANCE])
+            groups[g].append(i)
+        parts = []
+        for (_, caption), cols in zip(self.split, groups):
+            parts.append("**" + _escape(caption) + "**")
+            if cols:
+                parts.append(render(cols))
+        return "\n\n".join(parts)
+
+
+def caption_groups(line: Line) -> list[tuple[float, str]]:
+    """Découpe une ligne de légende en légendes côte à côte (écart horizontal important)."""
+    groups: list[list] = []
+    prev: Span | None = None
+    for sp in line.spans:
+        if not sp.text.strip():
+            continue
+        if prev is None or sp.bbox[0] - prev.bbox[2] > CAPTION_SPLIT_GAP:
+            groups.append([sp.bbox[0], sp.text])
+        else:
+            groups[-1][1] = groups[-1][1] + (" " if sp.bbox[0] - prev.bbox[2] > SPAN_GAP else "") + sp.text
+        prev = sp
+    return [(x, normalize_space(t)) for x, t in groups]
 
 
 def _continues(prev: Line, line: Line, across_gap: bool = False) -> bool:
@@ -227,7 +264,7 @@ def defer_sidebars(lines: list[Line]) -> list[Line]:
     return out
 
 
-def lines_to_markdown(lines: list[Line]) -> str:
+def _plain_markdown(lines: list[Line]) -> str:
     lines = defer_sidebars(lines)
     blocks: list[str] = []
     para: Runs | None = None
@@ -236,6 +273,7 @@ def lines_to_markdown(lines: list[Line]) -> str:
     para_first: Line | None = None
     para_last: Line | None = None
     table: _Table | None = None
+    pending_split: list[tuple[float, str]] | None = None
     header_buf: list[Line] = []
     heading_buf: list[Line] = []
 
@@ -288,6 +326,9 @@ def lines_to_markdown(lines: list[Line]) -> str:
 
     for line in lines:
         kind = line_kind(line)
+        if pending_split and kind != "table_header" and not header_buf:
+            blocks.append("**" + _escape(" ".join(t for _, t in pending_split)) + "**")
+            pending_split = None
         if kind == "table_header" and _is_kv_line(line) and not header_buf:
             flush_para()
             flush_table()
@@ -316,6 +357,7 @@ def lines_to_markdown(lines: list[Line]) -> str:
             else:
                 flush_table()
                 table = _Table(header_buf)
+                table.split, pending_split = pending_split, None
             header_buf = []
         if kind == "heading":
             flush_para()
@@ -340,7 +382,11 @@ def lines_to_markdown(lines: list[Line]) -> str:
             flush_table()
         if kind == "table_caption":
             flush_para()
-            blocks.append("**" + _escape(line.text) + "**")
+            groups = caption_groups(line)
+            if len(groups) > 1:
+                pending_split = groups
+            else:
+                blocks.append("**" + _escape(line.text) + "**")
             continue
         if kind == "sidebar_title":
             flush_para()
@@ -384,3 +430,26 @@ def lines_to_markdown(lines: list[Line]) -> str:
         blocks.append(_Table(header_buf).markdown())
     md = "\n\n".join(b for b in blocks if b.strip())
     return re.sub(r"(?m)^(> .*)\n\n(?=> )", r"\1\n>\n", md)
+
+
+def lines_to_markdown(lines: list[Line]) -> str:
+    """Rendu Markdown ; les stat blocks sont rendus par statblock.render_markdown."""
+    from .statblock import is_statblock_title, parse_statblock, render_markdown
+
+    parts: list[str] = []
+    buf: list[Line] = []
+    i = 0
+    while i < len(lines):
+        if is_statblock_title(lines, i):
+            if buf:
+                parts.append(_plain_markdown(buf))
+                buf = []
+            sb = parse_statblock(lines, i, len(lines))
+            parts.append(render_markdown(sb, heading="###"))
+            i = sb.end
+            continue
+        buf.append(lines[i])
+        i += 1
+    if buf:
+        parts.append(_plain_markdown(buf))
+    return "\n\n".join(p for p in parts if p.strip())

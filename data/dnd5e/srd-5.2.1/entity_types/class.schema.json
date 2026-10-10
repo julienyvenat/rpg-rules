@@ -1,0 +1,198 @@
+{
+  "$id": "rpg-rules:dnd5e-srd-5.2.1:class",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "armor_training": {
+      "items": {
+        "enum": [
+          "light",
+          "medium",
+          "heavy",
+          "shield"
+        ]
+      },
+      "type": "array"
+    },
+    "features": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "level",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "hit_die": {
+      "enum": [
+        6,
+        8,
+        10,
+        12
+      ]
+    },
+    "primary_abilities": {
+      "items": {
+        "enum": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ]
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "progression": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "columns": {
+            "additionalProperties": {
+              "type": [
+                "integer",
+                "string",
+                "null"
+              ]
+            },
+            "type": "object"
+          },
+          "features": {
+            "items": {
+              "minLength": 1,
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "level": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "proficiency_bonus": {
+            "maximum": 6,
+            "minimum": 2,
+            "type": "integer"
+          },
+          "spell_slots": {
+            "items": {
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "level",
+          "proficiency_bonus",
+          "features",
+          "columns",
+          "spell_slots"
+        ],
+        "type": "object"
+      },
+      "maxItems": 20,
+      "minItems": 20,
+      "type": "array"
+    },
+    "saving_throws": {
+      "items": {
+        "enum": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ]
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "skill_proficiencies": {
+      "additionalProperties": false,
+      "properties": {
+        "choose": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "options": {
+          "items": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "type": [
+            "array",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "choose",
+        "options"
+      ],
+      "type": "object"
+    },
+    "subclasses": {
+      "items": {
+        "pattern": "^subclass/",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "weapon_proficiencies": {
+      "items": {
+        "enum": [
+          "simple",
+          "martial"
+        ]
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "hit_die",
+    "primary_abilities",
+    "saving_throws",
+    "skill_proficiencies",
+    "weapon_proficiencies",
+    "armor_training",
+    "progression",
+    "features",
+    "subclasses"
+  ],
+  "title": "class",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "primary_abilities",
+      "name": "primary_ability",
+      "op": "contains",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Class",
+    "fr": "Classe"
+  }
+}

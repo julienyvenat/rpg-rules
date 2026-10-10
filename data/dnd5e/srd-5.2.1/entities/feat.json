@@ -1,0 +1,510 @@
+[
+  {
+    "data": {
+      "category": "general",
+      "has_prerequisite": true,
+      "prerequisite_level": 4,
+      "repeatable": true
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/ability-score-improvement",
+    "localized": {
+      "en": {
+        "category_line": "General Feat (Prerequisite: Level 4+)",
+        "prerequisite": "Level 4+"
+      }
+    },
+    "name": {
+      "en": "Ability Score Improvement"
+    },
+    "page": {
+      "en": 87
+    },
+    "refs": [],
+    "section_id": "feats/feat-descriptions/general-feats",
+    "text_md": {
+      "en": "Increase one ability score of your choice by 2, or increase two ability scores of your choice by 1. This feat can’t increase an ability score above 20.\n\n***Repeatable.*** You can take this feat more than once."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "origin",
+      "has_prerequisite": false,
+      "prerequisite_level": null,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/alert",
+    "localized": {
+      "en": {
+        "category_line": "Origin Feat",
+        "prerequisite": null
+      }
+    },
+    "name": {
+      "en": "Alert"
+    },
+    "page": {
+      "en": 87
+    },
+    "refs": [
+      "condition/incapacitated",
+      "glossary_term/initiative"
+    ],
+    "section_id": "feats/feat-descriptions/origin-feats",
+    "text_md": {
+      "en": "You gain the following benefits.\n\n***Initiative Proficiency.*** When you roll Initiative, you can add your Proficiency Bonus to the roll.\n\n***Initiative Swap.*** Immediately after you roll Initiative, you can swap your Initiative with the Initiative of one willing ally in the same combat. You can’t make this swap if you or the ally has the Incapacitated condition."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "fighting_style",
+      "has_prerequisite": true,
+      "prerequisite_level": null,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/archery",
+    "localized": {
+      "en": {
+        "category_line": "Fighting Style Feat (Prerequisite: Fighting Style Feature)",
+        "prerequisite": "Fighting Style Feature"
+      }
+    },
+    "name": {
+      "en": "Archery"
+    },
+    "page": {
+      "en": 87
+    },
+    "refs": [],
+    "section_id": "feats/feat-descriptions/fighting-style-feats",
+    "text_md": {
+      "en": "You gain a +2 bonus to attack rolls you make with Ranged weapons."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "epic_boon",
+      "has_prerequisite": true,
+      "prerequisite_level": 19,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/boon-of-combat-prowess",
+    "localized": {
+      "en": {
+        "category_line": "Epic Boon Feat (Prerequisite: Level 19+)",
+        "prerequisite": "Level 19+"
+      }
+    },
+    "name": {
+      "en": "Boon of Combat Prowess"
+    },
+    "page": {
+      "en": 88
+    },
+    "refs": [],
+    "section_id": "feats/feat-descriptions/epic-boon-feats",
+    "text_md": {
+      "en": "You gain the following benefits.\n\n***Ability Score Increase.*** Increase one ability score of your choice by 1, to a maximum of 30.\n\n***Peerless Aim.*** When you miss with an attack roll, you can hit instead. Once you use this benefit, you can’t use it again until the start of your next turn."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "epic_boon",
+      "has_prerequisite": true,
+      "prerequisite_level": 19,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/boon-of-dimensional-travel",
+    "localized": {
+      "en": {
+        "category_line": "Epic Boon Feat (Prerequisite: Level 19+)",
+        "prerequisite": "Level 19+"
+      }
+    },
+    "name": {
+      "en": "Boon of Dimensional Travel"
+    },
+    "page": {
+      "en": 88
+    },
+    "refs": [
+      "glossary_term/attack",
+      "glossary_term/magic"
+    ],
+    "section_id": "feats/feat-descriptions/epic-boon-feats",
+    "text_md": {
+      "en": "You gain the following benefits.\n\n***Ability Score Increase.*** Increase one ability score of your choice by 1, to a maximum of 30.\n\n***Blink Steps.*** Immediately after you take the Attack action or the Magic action, you can teleport up to 30 feet to an unoccupied space you can see."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "epic_boon",
+      "has_prerequisite": true,
+      "prerequisite_level": 19,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/boon-of-fate",
+    "localized": {
+      "en": {
+        "category_line": "Epic Boon Feat (Prerequisite: Level 19+)",
+        "prerequisite": "Level 19+"
+      }
+    },
+    "name": {
+      "en": "Boon of Fate"
+    },
+    "page": {
+      "en": 88
+    },
+    "refs": [
+      "glossary_term/d20-test",
+      "glossary_term/initiative",
+      "glossary_term/long-rest"
+    ],
+    "section_id": "feats/feat-descriptions/epic-boon-feats",
+    "text_md": {
+      "en": "You gain the following benefits.\n\n***Ability Score Increase.*** Increase one ability score of your choice by 1, to a maximum of 30.\n\n***Improve Fate.*** When you or another creature within 60 feet of you succeeds on or fails a D20 Test, you can roll 2d4 and apply the total rolled as a bonus or penalty to the d20 roll. Once you use this benefit, you can’t use it again until you roll Initiative or finish a Short or Long Rest."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "epic_boon",
+      "has_prerequisite": true,
+      "prerequisite_level": 19,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/boon-of-irresistible-offense",
+    "localized": {
+      "en": {
+        "category_line": "Epic Boon Feat (Prerequisite: Level 19+)",
+        "prerequisite": "Level 19+"
+      }
+    },
+    "name": {
+      "en": "Boon of Irresistible Offense"
+    },
+    "page": {
+      "en": 88
+    },
+    "refs": [
+      "glossary_term/resistance"
+    ],
+    "section_id": "feats/feat-descriptions/epic-boon-feats",
+    "text_md": {
+      "en": "You gain the following benefits.\n\n***Ability Score Increase.*** Increase your Strength or Dexterity score by 1, to a maximum of 30.\n\n***Overcome Defenses.*** The Bludgeoning, Piercing, and Slashing damage you deal always ignores Resistance.\n\n***Overwhelming Strike.*** When you roll a 20 on the d20 for an attack roll, you can deal extra damage to the target equal to the ability score increased by this feat. The extra damage’s type is the same as the attack’s type."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "epic_boon",
+      "has_prerequisite": true,
+      "prerequisite_level": 19,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/boon-of-spell-recall",
+    "localized": {
+      "en": {
+        "category_line": "Epic Boon Feat (Prerequisite: Level 19+, Spellcasting Feature)",
+        "prerequisite": "Level 19+, Spellcasting Feature"
+      }
+    },
+    "name": {
+      "en": "Boon of Spell Recall"
+    },
+    "page": {
+      "en": 88
+    },
+    "refs": [],
+    "section_id": "feats/feat-descriptions/epic-boon-feats",
+    "text_md": {
+      "en": "You gain the following benefits.\n\n***Ability Score Increase.*** Increase your Intelligence, Wisdom, or Charisma score by 1, to a maximum of 30.\n\n***Free Casting.*** Whenever you cast a spell with a level 1–4 spell slot, roll 1d4. If the number you roll is the same as the slot’s level, the slot isn’t expended."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "epic_boon",
+      "has_prerequisite": true,
+      "prerequisite_level": 19,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/boon-of-the-night-spirit",
+    "localized": {
+      "en": {
+        "category_line": "Epic Boon Feat (Prerequisite: Level 19+)",
+        "prerequisite": "Level 19+"
+      }
+    },
+    "name": {
+      "en": "Boon of the Night Spirit"
+    },
+    "page": {
+      "en": 88
+    },
+    "refs": [
+      "condition/invisible",
+      "glossary_term/bonus-action",
+      "glossary_term/darkness",
+      "glossary_term/dim-light",
+      "glossary_term/reaction",
+      "glossary_term/resistance"
+    ],
+    "section_id": "feats/feat-descriptions/epic-boon-feats",
+    "text_md": {
+      "en": "You gain the following benefits.\n\n***Ability Score Increase.*** Increase one ability score of your choice by 1, to a maximum of 30.\n\n***Merge with Shadows.*** While within Dim Light or Darkness, you can give yourself the Invisible condition as a Bonus Action. The condition ends on you immediately after you take an action, a Bonus Action, or a Reaction.\n\n***Shadowy Form.*** While within Dim Light or Darkness, you have Resistance to all damage except Psychic and Radiant."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "epic_boon",
+      "has_prerequisite": true,
+      "prerequisite_level": 19,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/boon-of-truesight",
+    "localized": {
+      "en": {
+        "category_line": "Epic Boon Feat (Prerequisite: Level 19+)",
+        "prerequisite": "Level 19+"
+      }
+    },
+    "name": {
+      "en": "Boon of Truesight"
+    },
+    "page": {
+      "en": 88
+    },
+    "refs": [
+      "glossary_term/truesight"
+    ],
+    "section_id": "feats/feat-descriptions/epic-boon-feats",
+    "text_md": {
+      "en": "You gain the following benefits.\n\n***Ability Score Increase.*** Increase one ability score of your choice by 1, to a maximum of 30.\n\n***Truesight.*** You have Truesight with a range of 60 feet."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "fighting_style",
+      "has_prerequisite": true,
+      "prerequisite_level": null,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/defense",
+    "localized": {
+      "en": {
+        "category_line": "Fighting Style Feat (Prerequisite: Fighting Style Feature)",
+        "prerequisite": "Fighting Style Feature"
+      }
+    },
+    "name": {
+      "en": "Defense"
+    },
+    "page": {
+      "en": 88
+    },
+    "refs": [
+      "glossary_term/armor-class"
+    ],
+    "section_id": "feats/feat-descriptions/fighting-style-feats",
+    "text_md": {
+      "en": "While you’re wearing Light, Medium, or Heavy armor, you gain a +1 bonus to Armor Class."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "general",
+      "has_prerequisite": true,
+      "prerequisite_level": 4,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/grappler",
+    "localized": {
+      "en": {
+        "category_line": "General Feat (Prerequisite: Level 4+, Strength or Dexterity 13+)",
+        "prerequisite": "Level 4+, Strength or Dexterity 13+"
+      }
+    },
+    "name": {
+      "en": "Grappler"
+    },
+    "page": {
+      "en": 87
+    },
+    "refs": [
+      "condition/grappled",
+      "glossary_term/advantage",
+      "glossary_term/attack",
+      "glossary_term/damage",
+      "glossary_term/unarmed-strike"
+    ],
+    "section_id": "feats/feat-descriptions/general-feats",
+    "text_md": {
+      "en": "You gain the following benefits.\n\n***Ability Score Increase.*** Increase your Strength or Dexterity score by 1, to a maximum of 20.\n\n***Punch and Grab.*** When you hit a creature with an Unarmed Strike as part of the Attack action on your turn, you can use both the Damage and the Grapple option. You can use this benefit only once per turn.\n\n***Attack Advantage.*** You have Advantage on attack rolls against a creature Grappled by you.\n\n***Fast Wrestler.*** You don’t have to spend extra movement to move a creature Grappled by you if the creature is your size or smaller."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "fighting_style",
+      "has_prerequisite": true,
+      "prerequisite_level": null,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/great-weapon-fighting",
+    "localized": {
+      "en": {
+        "category_line": "Fighting Style Feat (Prerequisite: Fighting Style Feature)",
+        "prerequisite": "Fighting Style Feature"
+      }
+    },
+    "name": {
+      "en": "Great Weapon Fighting"
+    },
+    "page": {
+      "en": 88
+    },
+    "refs": [],
+    "section_id": "feats/feat-descriptions/fighting-style-feats",
+    "text_md": {
+      "en": "When you roll damage for an attack you make with a Melee weapon that you are holding with two hands, you can treat any 1 or 2 on a damage die as a\n\n3. The weapon must have the Two-Handed or Versatile property to gain this benefit."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "origin",
+      "has_prerequisite": false,
+      "prerequisite_level": null,
+      "repeatable": true
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/magic-initiate",
+    "localized": {
+      "en": {
+        "category_line": "Origin Feat",
+        "prerequisite": null
+      }
+    },
+    "name": {
+      "en": "Magic Initiate"
+    },
+    "page": {
+      "en": 87
+    },
+    "refs": [
+      "glossary_term/long-rest",
+      "glossary_term/spell"
+    ],
+    "section_id": "feats/feat-descriptions/origin-feats",
+    "text_md": {
+      "en": "You gain the following benefits.\n\n***Two Cantrips.*** You learn two cantrips of your choice from the Cleric, Druid, or Wizard spell list. Intelligence, Wisdom, or Charisma is your spellcasting ability for this feat’s spells (choose when you select this feat).\n\n***Level 1 Spell.*** Choose a level 1 spell from the same list you selected for this feat’s cantrips. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have.\n\n***Spell Change.*** Whenever you gain a new level, you can replace one of the spells you chose for this feat with a different spell of the same level from the chosen spell list.\n\n***Repeatable.*** You can take this feat more than once, but you must choose a different spell list each time."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "origin",
+      "has_prerequisite": false,
+      "prerequisite_level": null,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/savage-attacker",
+    "localized": {
+      "en": {
+        "category_line": "Origin Feat",
+        "prerequisite": null
+      }
+    },
+    "name": {
+      "en": "Savage Attacker"
+    },
+    "page": {
+      "en": 87
+    },
+    "refs": [],
+    "section_id": "feats/feat-descriptions/origin-feats",
+    "text_md": {
+      "en": "You’ve trained to deal particularly damaging strikes. Once per turn when you hit a target with a weapon, you can roll the weapon’s damage dice twice and use either roll against the target."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "origin",
+      "has_prerequisite": false,
+      "prerequisite_level": null,
+      "repeatable": true
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/skilled",
+    "localized": {
+      "en": {
+        "category_line": "Origin Feat",
+        "prerequisite": null
+      }
+    },
+    "name": {
+      "en": "Skilled"
+    },
+    "page": {
+      "en": 87
+    },
+    "refs": [],
+    "section_id": "feats/feat-descriptions/origin-feats",
+    "text_md": {
+      "en": "You gain proficiency in any combination of three skills or tools of your choice.\n\n***Repeatable.*** You can take this feat more than once."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "fighting_style",
+      "has_prerequisite": true,
+      "prerequisite_level": null,
+      "repeatable": false
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "feat/two-weapon-fighting",
+    "localized": {
+      "en": {
+        "category_line": "Fighting Style Feat (Prerequisite: Fighting Style Feature)",
+        "prerequisite": "Fighting Style Feature"
+      }
+    },
+    "name": {
+      "en": "Two-Weapon Fighting"
+    },
+    "page": {
+      "en": 88
+    },
+    "refs": [],
+    "section_id": "feats/feat-descriptions/fighting-style-feats",
+    "text_md": {
+      "en": "When you make an extra attack as a result of using a weapon that has the Light property, you can add your ability modifier to the damage of that attack if you aren’t already adding it to the damage."
+    },
+    "type": "feat"
+  }
+]

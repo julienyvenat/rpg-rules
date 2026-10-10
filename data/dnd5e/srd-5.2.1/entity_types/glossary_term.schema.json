@@ -1,0 +1,36 @@
+{
+  "$id": "rpg-rules:dnd5e-srd-5.2.1:glossary_term",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "tags": {
+      "items": {
+        "enum": [
+          "action",
+          "area_of_effect",
+          "attitude",
+          "condition",
+          "hazard"
+        ]
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "tags"
+  ],
+  "title": "glossary_term",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "tags",
+      "name": "tag",
+      "op": "contains",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Glossary Term",
+    "fr": "Terme du glossaire"
+  }
+}

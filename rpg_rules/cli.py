@@ -19,9 +19,9 @@ def _ingest(args: argparse.Namespace) -> int:
     except IngestError as e:
         print(str(e), file=sys.stderr)
         return 1
-    spell = report["en"]["spell"]
     print(f"sections : {report['en']['sections']} (sommaire : {report['en']['toc_entries']} entrées)")
-    print(f"sorts : {spell['count']} (attendu : {spell['expected']})")
+    for key, t in report["en"]["types"].items():
+        print(f"{key} : {t['count']} (référence : {t['expected']})")
     return 0
 
 

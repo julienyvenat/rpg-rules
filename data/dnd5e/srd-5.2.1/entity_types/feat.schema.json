@@ -1,0 +1,53 @@
+{
+  "$id": "rpg-rules:dnd5e-srd-5.2.1:feat",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "enum": [
+        "origin",
+        "general",
+        "fighting_style",
+        "epic_boon"
+      ]
+    },
+    "has_prerequisite": {
+      "type": "boolean"
+    },
+    "prerequisite_level": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "repeatable": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "category",
+    "prerequisite_level",
+    "has_prerequisite",
+    "repeatable"
+  ],
+  "title": "feat",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "category",
+      "name": "category",
+      "op": "eq",
+      "type": "string"
+    },
+    {
+      "field": "repeatable",
+      "name": "repeatable",
+      "op": "eq",
+      "type": "boolean"
+    }
+  ],
+  "x-label": {
+    "en": "Feat",
+    "fr": "Don"
+  }
+}

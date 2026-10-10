@@ -1,0 +1,102 @@
+{
+  "$id": "rpg-rules:dnd5e-srd-5.2.1:magic_item",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "attunement": {
+      "type": "boolean"
+    },
+    "attunement_classes": {
+      "items": {
+        "enum": [
+          "barbarian",
+          "bard",
+          "cleric",
+          "druid",
+          "fighter",
+          "monk",
+          "paladin",
+          "ranger",
+          "rogue",
+          "sorcerer",
+          "warlock",
+          "wizard"
+        ]
+      },
+      "type": [
+        "array",
+        "null"
+      ]
+    },
+    "item_type": {
+      "enum": [
+        "armor",
+        "potion",
+        "ring",
+        "rod",
+        "scroll",
+        "staff",
+        "wand",
+        "weapon",
+        "wondrous_item"
+      ]
+    },
+    "rarities": {
+      "items": {
+        "enum": [
+          "common",
+          "uncommon",
+          "rare",
+          "very_rare",
+          "legendary",
+          "artifact"
+        ]
+      },
+      "type": "array"
+    },
+    "rarity": {
+      "enum": [
+        "common",
+        "uncommon",
+        "rare",
+        "very_rare",
+        "legendary",
+        "artifact",
+        "varies"
+      ]
+    }
+  },
+  "required": [
+    "item_type",
+    "rarity",
+    "rarities",
+    "attunement",
+    "attunement_classes"
+  ],
+  "title": "magic_item",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "rarity",
+      "name": "rarity",
+      "op": "eq",
+      "type": "string"
+    },
+    {
+      "field": "attunement",
+      "name": "attunement",
+      "op": "eq",
+      "type": "boolean"
+    },
+    {
+      "field": "item_type",
+      "name": "item_type",
+      "op": "eq",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Magic Item",
+    "fr": "Objet magique"
+  }
+}

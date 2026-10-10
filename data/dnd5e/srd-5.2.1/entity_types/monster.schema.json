@@ -1,0 +1,570 @@
+{
+  "$id": "rpg-rules:dnd5e-srd-5.2.1:monster",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "abilities": {
+      "additionalProperties": false,
+      "properties": {
+        "cha": {
+          "additionalProperties": false,
+          "properties": {
+            "mod": {
+              "type": "integer"
+            },
+            "save": {
+              "type": "integer"
+            },
+            "score": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "score",
+            "mod",
+            "save"
+          ],
+          "type": "object"
+        },
+        "con": {
+          "additionalProperties": false,
+          "properties": {
+            "mod": {
+              "type": "integer"
+            },
+            "save": {
+              "type": "integer"
+            },
+            "score": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "score",
+            "mod",
+            "save"
+          ],
+          "type": "object"
+        },
+        "dex": {
+          "additionalProperties": false,
+          "properties": {
+            "mod": {
+              "type": "integer"
+            },
+            "save": {
+              "type": "integer"
+            },
+            "score": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "score",
+            "mod",
+            "save"
+          ],
+          "type": "object"
+        },
+        "int": {
+          "additionalProperties": false,
+          "properties": {
+            "mod": {
+              "type": "integer"
+            },
+            "save": {
+              "type": "integer"
+            },
+            "score": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "score",
+            "mod",
+            "save"
+          ],
+          "type": "object"
+        },
+        "str": {
+          "additionalProperties": false,
+          "properties": {
+            "mod": {
+              "type": "integer"
+            },
+            "save": {
+              "type": "integer"
+            },
+            "score": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "score",
+            "mod",
+            "save"
+          ],
+          "type": "object"
+        },
+        "wis": {
+          "additionalProperties": false,
+          "properties": {
+            "mod": {
+              "type": "integer"
+            },
+            "save": {
+              "type": "integer"
+            },
+            "score": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "score",
+            "mod",
+            "save"
+          ],
+          "type": "object"
+        }
+      },
+      "required": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "type": "object"
+    },
+    "ac": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "action_counts": {
+      "additionalProperties": false,
+      "properties": {
+        "actions": {
+          "type": "integer"
+        },
+        "bonus_actions": {
+          "type": "integer"
+        },
+        "legendary_actions": {
+          "type": "integer"
+        },
+        "reactions": {
+          "type": "integer"
+        },
+        "traits": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "traits",
+        "actions",
+        "bonus_actions",
+        "reactions",
+        "legendary_actions"
+      ],
+      "type": "object"
+    },
+    "alignment": {
+      "enum": [
+        "lawful good",
+        "neutral good",
+        "chaotic good",
+        "lawful neutral",
+        "neutral",
+        "chaotic neutral",
+        "lawful evil",
+        "neutral evil",
+        "chaotic evil",
+        "unaligned"
+      ]
+    },
+    "condition_immunities": {
+      "items": {
+        "enum": [
+          "blinded",
+          "charmed",
+          "deafened",
+          "exhaustion",
+          "frightened",
+          "grappled",
+          "incapacitated",
+          "invisible",
+          "paralyzed",
+          "petrified",
+          "poisoned",
+          "prone",
+          "restrained",
+          "stunned",
+          "unconscious"
+        ]
+      },
+      "type": "array"
+    },
+    "cr": {
+      "pattern": "^\\d+(/\\d+)?$",
+      "type": "string"
+    },
+    "cr_value": {
+      "minimum": 0,
+      "type": "number"
+    },
+    "creature_type": {
+      "enum": [
+        "aberration",
+        "beast",
+        "celestial",
+        "construct",
+        "dragon",
+        "elemental",
+        "fey",
+        "fiend",
+        "giant",
+        "humanoid",
+        "monstrosity",
+        "ooze",
+        "plant",
+        "undead"
+      ]
+    },
+    "creature_types": {
+      "items": {
+        "enum": [
+          "aberration",
+          "beast",
+          "celestial",
+          "construct",
+          "dragon",
+          "elemental",
+          "fey",
+          "fiend",
+          "giant",
+          "humanoid",
+          "monstrosity",
+          "ooze",
+          "plant",
+          "undead"
+        ]
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "damage_immunities": {
+      "items": {
+        "enum": [
+          "acid",
+          "bludgeoning",
+          "cold",
+          "fire",
+          "force",
+          "lightning",
+          "necrotic",
+          "piercing",
+          "poison",
+          "psychic",
+          "radiant",
+          "slashing",
+          "thunder"
+        ]
+      },
+      "type": "array"
+    },
+    "damage_resistances": {
+      "items": {
+        "enum": [
+          "acid",
+          "bludgeoning",
+          "cold",
+          "fire",
+          "force",
+          "lightning",
+          "necrotic",
+          "piercing",
+          "poison",
+          "psychic",
+          "radiant",
+          "slashing",
+          "thunder"
+        ]
+      },
+      "type": "array"
+    },
+    "damage_vulnerabilities": {
+      "items": {
+        "enum": [
+          "acid",
+          "bludgeoning",
+          "cold",
+          "fire",
+          "force",
+          "lightning",
+          "necrotic",
+          "piercing",
+          "poison",
+          "psychic",
+          "radiant",
+          "slashing",
+          "thunder"
+        ]
+      },
+      "type": "array"
+    },
+    "hp": {
+      "additionalProperties": false,
+      "properties": {
+        "average": {
+          "minimum": 1,
+          "type": "integer"
+        },
+        "formula": {
+          "pattern": "^\\d+d\\d+( [+-] \\d+)?$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "average",
+        "formula"
+      ],
+      "type": "object"
+    },
+    "initiative": {
+      "additionalProperties": false,
+      "properties": {
+        "mod": {
+          "type": "integer"
+        },
+        "score": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "mod",
+        "score"
+      ],
+      "type": "object"
+    },
+    "legendary_actions": {
+      "additionalProperties": false,
+      "properties": {
+        "uses": {
+          "type": "integer"
+        },
+        "uses_in_lair": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "uses",
+        "uses_in_lair"
+      ],
+      "type": [
+        "object",
+        "null"
+      ]
+    },
+    "proficiency_bonus": {
+      "minimum": 2,
+      "type": "integer"
+    },
+    "senses": {
+      "additionalProperties": false,
+      "properties": {
+        "blindsight": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "darkvision": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "passive_perception": {
+          "type": "integer"
+        },
+        "tremorsense": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "truesight": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "blindsight",
+        "darkvision",
+        "tremorsense",
+        "truesight",
+        "passive_perception"
+      ],
+      "type": "object"
+    },
+    "size": {
+      "items": {
+        "enum": [
+          "tiny",
+          "small",
+          "medium",
+          "large",
+          "huge",
+          "gargantuan"
+        ]
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "skills": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "speed": {
+      "additionalProperties": false,
+      "properties": {
+        "burrow": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "climb": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fly": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "hover": {
+          "type": "boolean"
+        },
+        "swim": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "walk": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "walk",
+        "burrow",
+        "climb",
+        "fly",
+        "swim",
+        "hover"
+      ],
+      "type": "object"
+    },
+    "swarm_of_size": {
+      "enum": [
+        "tiny",
+        "small",
+        "medium",
+        "large",
+        "huge",
+        "gargantuan",
+        null
+      ]
+    },
+    "type_tags": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "xp": {
+      "minimum": 0,
+      "type": "integer"
+    },
+    "xp_in_lair": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "size",
+    "creature_type",
+    "creature_types",
+    "type_tags",
+    "swarm_of_size",
+    "alignment",
+    "ac",
+    "initiative",
+    "hp",
+    "speed",
+    "abilities",
+    "skills",
+    "damage_resistances",
+    "damage_vulnerabilities",
+    "damage_immunities",
+    "condition_immunities",
+    "senses",
+    "cr",
+    "cr_value",
+    "xp",
+    "xp_in_lair",
+    "proficiency_bonus",
+    "legendary_actions",
+    "action_counts"
+  ],
+  "title": "monster",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "cr_value",
+      "name": "cr_min",
+      "op": "gte",
+      "type": "number"
+    },
+    {
+      "field": "cr_value",
+      "name": "cr_max",
+      "op": "lte",
+      "type": "number"
+    },
+    {
+      "field": "size",
+      "name": "size",
+      "op": "contains",
+      "type": "string"
+    },
+    {
+      "field": "creature_type",
+      "name": "creature_type",
+      "op": "eq",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Monster",
+    "fr": "Monstre"
+  }
+}

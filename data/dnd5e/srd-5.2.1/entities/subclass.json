@@ -1,0 +1,1009 @@
+[
+  {
+    "data": {
+      "class_id": "class/fighter",
+      "features": [
+        {
+          "level": 3,
+          "name": "Improved Critical"
+        },
+        {
+          "level": 3,
+          "name": "Remarkable Athlete"
+        },
+        {
+          "level": 7,
+          "name": "Additional Fighting Style"
+        },
+        {
+          "level": 10,
+          "name": "Heroic Warrior"
+        },
+        {
+          "level": 15,
+          "name": "Superior Critical"
+        },
+        {
+          "level": 18,
+          "name": "Survivor"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/champion",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Improved Critical",
+            "text_md": "Your attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20."
+          },
+          {
+            "level": 3,
+            "name": "Remarkable Athlete",
+            "text_md": "Thanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.\n\nIn addition, immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks."
+          },
+          {
+            "level": 7,
+            "name": "Additional Fighting Style",
+            "text_md": "You gain another Fighting Style feat of your choice."
+          },
+          {
+            "level": 10,
+            "name": "Heroic Warrior",
+            "text_md": "The thrill of battle drives you toward victory. During combat, you can give yourself Heroic Inspiration whenever you start your turn without it."
+          },
+          {
+            "level": 15,
+            "name": "Superior Critical",
+            "text_md": "Your attack rolls with weapons and Unarmed Strikes can now score a Critical Hit on a roll of 18–20 on the d20."
+          },
+          {
+            "level": 18,
+            "name": "Survivor",
+            "text_md": "You attain the pinnacle of resilience in battle, giving you these benefits.\n\n***Defy Death.*** You have Advantage on Death Saving Throws. Moreover, when you roll 18–20 on a Death Saving Throw, you gain the benefit of rolling a 20 on it.\n\n***Heroic Rally.*** At the start of each of your turns, you regain Hit Points equal to 5 plus your Constitution modifier if you are Bloodied and have at least 1 Hit Point."
+          }
+        ],
+        "intro": "*Pursue Physical Excellence in Combat*\n\nA Champion focuses on the development of martial prowess in a relentless pursuit of victory. Champions combine rigorous training with physical excellence to deal devastating blows, withstand peril, and garner glory. Whether in athletic contests or bloody battle, Champions strive for the crown of the victor.",
+        "title": "Fighter Subclass: Champion"
+      }
+    },
+    "name": {
+      "en": "Champion"
+    },
+    "page": {
+      "en": 49
+    },
+    "refs": [
+      "glossary_term/advantage",
+      "glossary_term/bloodied",
+      "glossary_term/critical-hit",
+      "glossary_term/death-saving-throw",
+      "glossary_term/heroic-inspiration",
+      "glossary_term/hit-points",
+      "glossary_term/initiative",
+      "glossary_term/opportunity-attacks",
+      "glossary_term/speed"
+    ],
+    "section_id": "classes/fighter/fighter-subclass-champion",
+    "text_md": {
+      "en": "*Pursue Physical Excellence in Combat*\n\nA Champion focuses on the development of martial prowess in a relentless pursuit of victory. Champions combine rigorous training with physical excellence to deal devastating blows, withstand peril, and garner glory. Whether in athletic contests or bloody battle, Champions strive for the crown of the victor.\n\n#### Level 3: Improved Critical\n\nYour attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20.\n\n#### Level 3: Remarkable Athlete\n\nThanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.\n\nIn addition, immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks.\n\n#### Level 7: Additional Fighting Style\n\nYou gain another Fighting Style feat of your choice.\n\n#### Level 10: Heroic Warrior\n\nThe thrill of battle drives you toward victory. During combat, you can give yourself Heroic Inspiration whenever you start your turn without it.\n\n#### Level 15: Superior Critical\n\nYour attack rolls with weapons and Unarmed Strikes can now score a Critical Hit on a roll of 18–20 on the d20.\n\n#### Level 18: Survivor\n\nYou attain the pinnacle of resilience in battle, giving you these benefits.\n\n***Defy Death.*** You have Advantage on Death Saving Throws. Moreover, when you roll 18–20 on a Death Saving Throw, you gain the benefit of rolling a 20 on it.\n\n***Heroic Rally.*** At the start of each of your turns, you regain Hit Points equal to 5 plus your Constitution modifier if you are Bloodied and have at least 1 Hit Point."
+    },
+    "type": "subclass"
+  },
+  {
+    "data": {
+      "class_id": "class/druid",
+      "features": [
+        {
+          "level": 3,
+          "name": "Circle of the Land Spells"
+        },
+        {
+          "level": 3,
+          "name": "Land’s Aid"
+        },
+        {
+          "level": 6,
+          "name": "Natural Recovery"
+        },
+        {
+          "level": 10,
+          "name": "Nature’s Ward"
+        },
+        {
+          "level": 14,
+          "name": "Nature’s Sanctuary"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/circle-of-the-land",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Circle of the Land Spells",
+            "text_md": "Whenever you finish a Long Rest, choose one type of land: arid, polar, temperate, or tropical. Consult the table below that corresponds to the chosen type; you have the spells listed for your Druid level and lower prepared.\n\n**Arid Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | Blur, Burning Hands, Fire Bolt |\n| 5 | Fireball |\n| 7 | Blight |\n| 9 | Wall of Stone |\n\n**Polar Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | Fog Cloud, Hold Person, Ray of Frost |\n| 5 | Sleet Storm |\n| 7 | Ice Storm |\n| 9 | Cone of Cold |\n\n**Temperate Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | Misty Step, Shocking Grasp, Sleep |\n| 5 | Lightning Bolt |\n| 7 | Freedom of Movement |\n| 9 | Tree Stride |\n\n**Tropical Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | Acid Splash, Ray of Sickness, Web |\n| 5 | Stinking Cloud |\n| 7 | Polymorph |\n| 9 | Insect Plague |"
+          },
+          {
+            "level": 3,
+            "name": "Land’s Aid",
+            "text_md": "As a Magic action, you can expend a use of your Wild Shape and choose a point within 60 feet of yourself. Vitality-giving flowers and life-draining thorns appear for a moment in a 10-foot-radius Sphere centered on that point. Each creature of your choice in the Sphere must make a Constitution saving throw against your spell save DC, taking 2d6 Necrotic damage on a failed save or half as much damage on a successful one. One creature of your choice in that area regains 2d6 Hit Points.\n\nThe damage and healing increase by 1d6 when you reach Druid levels 10 (3d6) and 14 (4d6)."
+          },
+          {
+            "level": 6,
+            "name": "Natural Recovery",
+            "text_md": "You can cast one of the level 1+ spells that you have prepared from your Circle Spells feature without expending a spell slot, and you must finish a Long Rest before you do so again.\n\nIn addition, when you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your Druid level (round up), and none of them can be level 6+. For example, if you’re a level 6 Druid, you can recover up to three levels’ worth of spell slots. You can recover a level 3 spell slot, a level 2 and a level 1 spell slot, or three level 1 spell slots. Once you recover spell slots with this feature, you can’t do so again until you finish a Long Rest."
+          },
+          {
+            "level": 10,
+            "name": "Nature’s Ward",
+            "text_md": "You are immune to the Poisoned condition, and you have Resistance to a damage type associated with your current land choice in the Circle Spells feature, as shown in the Nature’s Ward table.\n\n**Nature’s Ward**\n\n| Land Type | Resistance | Land Type | Resistance |\n| --- | --- | --- | --- |\n| Arid | Fire | Temperate | Lightning |\n| Polar | Cold | Tropical | Poison |"
+          },
+          {
+            "level": 14,
+            "name": "Nature’s Sanctuary",
+            "text_md": "As a Magic action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the Incapacitated condition or die. You and your allies have Half Cover while in that area, and your allies gain the current Resistance of your Nature’s Ward while there.\n\nAs a Bonus Action, you can move the Cube up to 60 feet to ground within 120 feet of yourself."
+          }
+        ],
+        "intro": "*Celebrate Connection to the Natural World*\n\nThe Circle of the Land comprises mystics and sages who safeguard ancient knowledge and rites. These Druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle’s wisest members preside as the chief priests of their communities.",
+        "title": "Druid Subclass: Circle of the Land"
+      }
+    },
+    "name": {
+      "en": "Circle of the Land"
+    },
+    "page": {
+      "en": 46
+    },
+    "refs": [
+      "condition/incapacitated",
+      "condition/poisoned",
+      "glossary_term/bonus-action",
+      "glossary_term/cube",
+      "glossary_term/hit-points",
+      "glossary_term/long-rest",
+      "glossary_term/magic",
+      "glossary_term/resistance",
+      "glossary_term/short-rest",
+      "glossary_term/sphere",
+      "spell/acid-splash",
+      "spell/burning-hands",
+      "spell/cone-of-cold",
+      "spell/fire-bolt",
+      "spell/fog-cloud",
+      "spell/freedom-of-movement",
+      "spell/hold-person",
+      "spell/ice-storm",
+      "spell/insect-plague",
+      "spell/lightning-bolt",
+      "spell/misty-step",
+      "spell/ray-of-frost",
+      "spell/ray-of-sickness",
+      "spell/shocking-grasp",
+      "spell/sleet-storm",
+      "spell/stinking-cloud",
+      "spell/tree-stride",
+      "spell/wall-of-stone"
+    ],
+    "section_id": "classes/druid/druid-subclass-circle-of-the-land",
+    "text_md": {
+      "en": "*Celebrate Connection to the Natural World*\n\nThe Circle of the Land comprises mystics and sages who safeguard ancient knowledge and rites. These Druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle’s wisest members preside as the chief priests of their communities.\n\n#### Level 3: Circle of the Land Spells\n\nWhenever you finish a Long Rest, choose one type of land: arid, polar, temperate, or tropical. Consult the table below that corresponds to the chosen type; you have the spells listed for your Druid level and lower prepared.\n\n**Arid Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | Blur, Burning Hands, Fire Bolt |\n| 5 | Fireball |\n| 7 | Blight |\n| 9 | Wall of Stone |\n\n**Polar Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | Fog Cloud, Hold Person, Ray of Frost |\n| 5 | Sleet Storm |\n| 7 | Ice Storm |\n| 9 | Cone of Cold |\n\n**Temperate Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | Misty Step, Shocking Grasp, Sleep |\n| 5 | Lightning Bolt |\n| 7 | Freedom of Movement |\n| 9 | Tree Stride |\n\n**Tropical Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | Acid Splash, Ray of Sickness, Web |\n| 5 | Stinking Cloud |\n| 7 | Polymorph |\n| 9 | Insect Plague |\n\n#### Level 3: Land’s Aid\n\nAs a Magic action, you can expend a use of your Wild Shape and choose a point within 60 feet of yourself. Vitality-giving flowers and life-draining thorns appear for a moment in a 10-foot-radius Sphere centered on that point. Each creature of your choice in the Sphere must make a Constitution saving throw against your spell save DC, taking 2d6 Necrotic damage on a failed save or half as much damage on a successful one. One creature of your choice in that area regains 2d6 Hit Points.\n\nThe damage and healing increase by 1d6 when you reach Druid levels 10 (3d6) and 14 (4d6).\n\n#### Level 6: Natural Recovery\n\nYou can cast one of the level 1+ spells that you have prepared from your Circle Spells feature without expending a spell slot, and you must finish a Long Rest before you do so again.\n\nIn addition, when you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your Druid level (round up), and none of them can be level 6+. For example, if you’re a level 6 Druid, you can recover up to three levels’ worth of spell slots. You can recover a level 3 spell slot, a level 2 and a level 1 spell slot, or three level 1 spell slots. Once you recover spell slots with this feature, you can’t do so again until you finish a Long Rest.\n\n#### Level 10: Nature’s Ward\n\nYou are immune to the Poisoned condition, and you have Resistance to a damage type associated with your current land choice in the Circle Spells feature, as shown in the Nature’s Ward table.\n\n**Nature’s Ward**\n\n| Land Type | Resistance | Land Type | Resistance |\n| --- | --- | --- | --- |\n| Arid | Fire | Temperate | Lightning |\n| Polar | Cold | Tropical | Poison |\n\n#### Level 14: Nature’s Sanctuary\n\nAs a Magic action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the Incapacitated condition or die. You and your allies have Half Cover while in that area, and your allies gain the current Resistance of your Nature’s Ward while there.\n\nAs a Bonus Action, you can move the Cube up to 60 feet to ground within 120 feet of yourself."
+    },
+    "type": "subclass"
+  },
+  {
+    "data": {
+      "class_id": "class/bard",
+      "features": [
+        {
+          "level": 3,
+          "name": "Bonus Proficiencies"
+        },
+        {
+          "level": 3,
+          "name": "Cutting Words"
+        },
+        {
+          "level": 6,
+          "name": "Magical Discoveries"
+        },
+        {
+          "level": 14,
+          "name": "Peerless Skill"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/college-of-lore",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Bonus Proficiencies",
+            "text_md": "You gain proficiency with three skills of your choice."
+          },
+          {
+            "level": 3,
+            "name": "Cutting Words",
+            "text_md": "You learn to use your wit to supernaturally distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 60 feet of yourself makes a damage roll or succeeds on an ability check or attack roll, you can take a Reaction to expend one use of your Bardic Inspiration; roll your Bardic Inspiration die, and subtract the number rolled from the creature’s roll, reducing the damage or potentially turning the success into a failure."
+          },
+          {
+            "level": 6,
+            "name": "Magical Discoveries",
+            "text_md": "You learn two spells of your choice. These spells can come from the Cleric, Druid, or Wizard spell list or any combination thereof (see a class’s section for its spell list). A spell you choose must be a cantrip or a spell for which you have spell slots, as shown in the Bard Features table.\n\nYou always have the chosen spells prepared, and whenever you gain a Bard level, you can replace one of the spells with another spell that meets these requirements."
+          },
+          {
+            "level": 14,
+            "name": "Peerless Skill",
+            "text_md": "When you make an ability check or attack roll and fail, you can expend one use of Bardic Inspiration; roll the Bardic Inspiration die, and add the number rolled to the d20, potentially turning a failure into a success. On a failure, the Bardic Inspiration isn’t expended."
+          }
+        ],
+        "intro": "*Plumb the Depths of Magical Knowledge*\n\nBards of the College of Lore collect spells and secrets from diverse sources, such as scholarly tomes, mystical rites, and peasant tales. The college’s members gather in libraries and universities to share their lore with one another. They also meet at festivals or affairs of state, where they can expose corruption, unravel lies, and poke fun at self-important figures of authority.",
+        "title": "Bard Subclass: College of Lore"
+      }
+    },
+    "name": {
+      "en": "College of Lore"
+    },
+    "page": {
+      "en": 35
+    },
+    "refs": [
+      "glossary_term/reaction"
+    ],
+    "section_id": "classes/bard/bard-subclass-college-of-lore",
+    "text_md": {
+      "en": "*Plumb the Depths of Magical Knowledge*\n\nBards of the College of Lore collect spells and secrets from diverse sources, such as scholarly tomes, mystical rites, and peasant tales. The college’s members gather in libraries and universities to share their lore with one another. They also meet at festivals or affairs of state, where they can expose corruption, unravel lies, and poke fun at self-important figures of authority.\n\n#### Level 3: Bonus Proficiencies\n\nYou gain proficiency with three skills of your choice.\n\n#### Level 3: Cutting Words\n\nYou learn to use your wit to supernaturally distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 60 feet of yourself makes a damage roll or succeeds on an ability check or attack roll, you can take a Reaction to expend one use of your Bardic Inspiration; roll your Bardic Inspiration die, and subtract the number rolled from the creature’s roll, reducing the damage or potentially turning the success into a failure.\n\n#### Level 6: Magical Discoveries\n\nYou learn two spells of your choice. These spells can come from the Cleric, Druid, or Wizard spell list or any combination thereof (see a class’s section for its spell list). A spell you choose must be a cantrip or a spell for which you have spell slots, as shown in the Bard Features table.\n\nYou always have the chosen spells prepared, and whenever you gain a Bard level, you can replace one of the spells with another spell that meets these requirements.\n\n#### Level 14: Peerless Skill\n\nWhen you make an ability check or attack roll and fail, you can expend one use of Bardic Inspiration; roll the Bardic Inspiration die, and add the number rolled to the d20, potentially turning a failure into a success. On a failure, the Bardic Inspiration isn’t expended."
+    },
+    "type": "subclass"
+  },
+  {
+    "data": {
+      "class_id": "class/sorcerer",
+      "features": [
+        {
+          "level": 3,
+          "name": "Draconic Resilience"
+        },
+        {
+          "level": 3,
+          "name": "Draconic Spells"
+        },
+        {
+          "level": 6,
+          "name": "Elemental Affinity"
+        },
+        {
+          "level": 14,
+          "name": "Dragon Wings"
+        },
+        {
+          "level": 18,
+          "name": "Dragon Companion"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/draconic-sorcery",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Draconic Resilience",
+            "text_md": "The magic in your body manifests physical traits of your draconic gift. Your Hit Point maximum increases by 3, and it increases by 1 whenever you gain another Sorcerer level.\n\nParts of you are also covered by dragon-like scales. While you aren’t wearing armor, your base Armor Class equals 10 plus your Dexterity and Charisma modifiers."
+          },
+          {
+            "level": 3,
+            "name": "Draconic Spells",
+            "text_md": "When you reach a Sorcerer level specified in the Draconic Spells table, you thereafter always have the listed spells prepared.\n\n**Draconic Spells**\n\n| Sorcerer Level | Spells |\n| --- | --- |\n| 3 | Alter Self, Chromatic Orb, Command, Dragon’s Breath |\n| 5 | Fear, Fly |\n| 7 | Arcane Eye, Charm Monster |\n| 9 | Legend Lore, Summon Dragon |"
+          },
+          {
+            "level": 6,
+            "name": "Elemental Affinity",
+            "text_md": "Your draconic magic has an affinity with a damage type associated with dragons. Choose one of those types: Acid, Cold, Fire, Lightning, or Poison.\n\nYou have Resistance to that damage type, and when you cast a spell that deals damage of that type, you can add your Charisma modifier to one damage roll of that spell."
+          },
+          {
+            "level": 14,
+            "name": "Dragon Wings",
+            "text_md": "As a Bonus Action, you can cause draconic wings to appear on your back. The wings last for 1 hour or until you dismiss them (no action required). For the duration, you have a Fly Speed of 60 feet.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you spend 3 Sorcery Points (no action required) to restore your use of it."
+          },
+          {
+            "level": 18,
+            "name": "Dragon Companion",
+            "text_md": "You can cast *Summon Dragon* without a Material component. You can also cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest.\n\nWhenever you start casting the spell, you can modify it so that it doesn’t require Concentration. If you do so, the spell’s duration becomes 1 minute for that casting."
+          }
+        ],
+        "intro": "*Breathe the Magic of Dragons*\n\nYour innate magic comes from the gift of a dragon. Perhaps an ancient dragon facing death bequeathed some of its magical power to you or your ancestor. You might have absorbed magic from a site infused with dragons’ power. Or perhaps you handled a treasure taken from a dragon’s hoard that was steeped in draconic power. Or you might have a dragon for an ancestor.",
+        "title": "Sorcerer Subclass: Draconic Sorcery"
+      }
+    },
+    "name": {
+      "en": "Draconic Sorcery"
+    },
+    "page": {
+      "en": 69
+    },
+    "refs": [
+      "glossary_term/armor-class",
+      "glossary_term/bonus-action",
+      "glossary_term/concentration",
+      "glossary_term/fly-speed",
+      "glossary_term/long-rest",
+      "glossary_term/magic",
+      "glossary_term/resistance",
+      "spell/alter-self",
+      "spell/arcane-eye",
+      "spell/charm-monster",
+      "spell/chromatic-orb",
+      "spell/dragons-breath",
+      "spell/legend-lore",
+      "spell/summon-dragon"
+    ],
+    "section_id": "classes/sorcerer/sorcerer-subclass-draconic-sorcery",
+    "text_md": {
+      "en": "*Breathe the Magic of Dragons*\n\nYour innate magic comes from the gift of a dragon. Perhaps an ancient dragon facing death bequeathed some of its magical power to you or your ancestor. You might have absorbed magic from a site infused with dragons’ power. Or perhaps you handled a treasure taken from a dragon’s hoard that was steeped in draconic power. Or you might have a dragon for an ancestor.\n\n#### Level 3: Draconic Resilience\n\nThe magic in your body manifests physical traits of your draconic gift. Your Hit Point maximum increases by 3, and it increases by 1 whenever you gain another Sorcerer level.\n\nParts of you are also covered by dragon-like scales. While you aren’t wearing armor, your base Armor Class equals 10 plus your Dexterity and Charisma modifiers.\n\n#### Level 3: Draconic Spells\n\nWhen you reach a Sorcerer level specified in the Draconic Spells table, you thereafter always have the listed spells prepared.\n\n**Draconic Spells**\n\n| Sorcerer Level | Spells |\n| --- | --- |\n| 3 | Alter Self, Chromatic Orb, Command, Dragon’s Breath |\n| 5 | Fear, Fly |\n| 7 | Arcane Eye, Charm Monster |\n| 9 | Legend Lore, Summon Dragon |\n\n#### Level 6: Elemental Affinity\n\nYour draconic magic has an affinity with a damage type associated with dragons. Choose one of those types: Acid, Cold, Fire, Lightning, or Poison.\n\nYou have Resistance to that damage type, and when you cast a spell that deals damage of that type, you can add your Charisma modifier to one damage roll of that spell.\n\n#### Level 14: Dragon Wings\n\nAs a Bonus Action, you can cause draconic wings to appear on your back. The wings last for 1 hour or until you dismiss them (no action required). For the duration, you have a Fly Speed of 60 feet.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you spend 3 Sorcery Points (no action required) to restore your use of it.\n\n#### Level 18: Dragon Companion\n\nYou can cast *Summon Dragon* without a Material component. You can also cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest.\n\nWhenever you start casting the spell, you can modify it so that it doesn’t require Concentration. If you do so, the spell’s duration becomes 1 minute for that casting."
+    },
+    "type": "subclass"
+  },
+  {
+    "data": {
+      "class_id": "class/wizard",
+      "features": [
+        {
+          "level": 3,
+          "name": "Evocation Savant"
+        },
+        {
+          "level": 3,
+          "name": "Potent Cantrip"
+        },
+        {
+          "level": 6,
+          "name": "Sculpt Spells"
+        },
+        {
+          "level": 10,
+          "name": "Empowered Evocation"
+        },
+        {
+          "level": 14,
+          "name": "Overchannel"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/evoker",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Evocation Savant",
+            "text_md": "Choose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.\n\nIn addition, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Evocation school to your spellbook for free. The chosen spell must be of a level for which you have spell slots."
+          },
+          {
+            "level": 3,
+            "name": "Potent Cantrip",
+            "text_md": "Your damaging cantrips affect even creatures that avoid the brunt of the effect. When you cast a cantrip at a creature and you miss with the attack roll or the target succeeds on a saving throw against the cantrip, the target takes half the cantrip’s damage (if any) but suffers no additional effect from the cantrip."
+          },
+          {
+            "level": 6,
+            "name": "Sculpt Spells",
+            "text_md": "You can create pockets of relative safety within the effects of your evocations. When you cast an Evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 plus the spell’s level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save."
+          },
+          {
+            "level": 10,
+            "name": "Empowered Evocation",
+            "text_md": "Whenever you cast a Wizard spell from the Evocation school, you can add your Intelligence modifier to one damage roll of that spell."
+          },
+          {
+            "level": 14,
+            "name": "Overchannel",
+            "text_md": "You can increase the power of your spells. When you cast a Wizard spell with a spell slot of levels 1–5 that deals damage, you can deal maximum damage with that spell on the turn you cast it.\n\nThe first time you do so, you suffer no adverse effect. If you use this feature again before you finish a Long Rest, you take 2d12 Necrotic damage for each level of the spell slot immediately after you cast it. This damage ignores Resistance and Immunity.\n\nEach time you use this feature again before finishing a Long Rest, the Necrotic damage per spell level increases by 1d12."
+          }
+        ],
+        "intro": "*Create Explosive Elemental Effects*\n\nYour studies focus on magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid. Some Evokers find employment in military forces, serving as artillery to blast armies from afar. Others use their power to protect others, while some seek their own gain.",
+        "title": "Wizard Subclass: Evoker"
+      }
+    },
+    "name": {
+      "en": "Evoker"
+    },
+    "page": {
+      "en": 82
+    },
+    "refs": [
+      "glossary_term/immunity",
+      "glossary_term/long-rest",
+      "glossary_term/resistance"
+    ],
+    "section_id": "classes/wizard/wizard-subclass-evoker",
+    "text_md": {
+      "en": "*Create Explosive Elemental Effects*\n\nYour studies focus on magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid. Some Evokers find employment in military forces, serving as artillery to blast armies from afar. Others use their power to protect others, while some seek their own gain.\n\n#### Level 3: Evocation Savant\n\nChoose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.\n\nIn addition, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Evocation school to your spellbook for free. The chosen spell must be of a level for which you have spell slots.\n\n#### Level 3: Potent Cantrip\n\nYour damaging cantrips affect even creatures that avoid the brunt of the effect. When you cast a cantrip at a creature and you miss with the attack roll or the target succeeds on a saving throw against the cantrip, the target takes half the cantrip’s damage (if any) but suffers no additional effect from the cantrip.\n\n#### Level 6: Sculpt Spells\n\nYou can create pockets of relative safety within the effects of your evocations. When you cast an Evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 plus the spell’s level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.\n\n#### Level 10: Empowered Evocation\n\nWhenever you cast a Wizard spell from the Evocation school, you can add your Intelligence modifier to one damage roll of that spell.\n\n#### Level 14: Overchannel\n\nYou can increase the power of your spells. When you cast a Wizard spell with a spell slot of levels 1–5 that deals damage, you can deal maximum damage with that spell on the turn you cast it.\n\nThe first time you do so, you suffer no adverse effect. If you use this feature again before you finish a Long Rest, you take 2d12 Necrotic damage for each level of the spell slot immediately after you cast it. This damage ignores Resistance and Immunity.\n\nEach time you use this feature again before finishing a Long Rest, the Necrotic damage per spell level increases by 1d12."
+    },
+    "type": "subclass"
+  },
+  {
+    "data": {
+      "class_id": "class/warlock",
+      "features": [
+        {
+          "level": 3,
+          "name": "Dark One’s Blessing"
+        },
+        {
+          "level": 3,
+          "name": "Fiend Spells"
+        },
+        {
+          "level": 6,
+          "name": "Dark One’s Own Luck"
+        },
+        {
+          "level": 10,
+          "name": "Fiendish Resilience"
+        },
+        {
+          "level": 14,
+          "name": "Hurl Through Hell"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/fiend-patron",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Dark One’s Blessing",
+            "text_md": "When you reduce an enemy to 0 Hit Points, you gain Temporary Hit Points equal to your Charisma modifier plus your Warlock level (minimum of 1 Temporary Hit Point). You also gain this benefit if someone else reduces an enemy within 10 feet of you to 0 Hit Points."
+          },
+          {
+            "level": 3,
+            "name": "Fiend Spells",
+            "text_md": "The magic of your patron ensures you always have certain spells ready; when you reach a Warlock level specified in the Fiend Spells table, you thereafter always have the listed spells prepared.\n\n**Fiend Spells**\n\n| Warlock Level | Spells |\n| --- | --- |\n| 3 | Burning Hands, Command, Scorching Ray, Suggestion |\n| 5 | Fireball, Stinking Cloud |\n| 7 | Fire Shield, Wall of Fire |\n| 9 | Geas, Insect Plague |"
+          },
+          {
+            "level": 6,
+            "name": "Dark One’s Own Luck",
+            "text_md": "You can call on your fiendish patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the roll but before any of the roll’s effects occur.\n\nYou can use this feature a number of times equal to your Charisma modifier (minimum of once), but you can use it no more than once per roll. You regain all expended uses when you finish a Long Rest."
+          },
+          {
+            "level": 10,
+            "name": "Fiendish Resilience",
+            "text_md": "Choose one damage type, other than Force, whenever you finish a Short or Long Rest. You have Resistance to that damage type until you choose a different one with this feature."
+          },
+          {
+            "level": 14,
+            "name": "Hurl Through Hell",
+            "text_md": "Once per turn when you hit a creature with an attack roll, you can try to instantly transport the target through the Lower Planes. The target must succeed on a Charisma saving throw against your spell save DC, or the target disappears and hurtles through a nightmare landscape. The target takes 8d10 Psychic damage if it isn’t a Fiend, and it has the Incapacitated condition until the end of your next turn, when it returns to the space it previously occupied or the nearest unoccupied space.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a Pact Magic spell slot (no action required) to restore your use of it."
+          }
+        ],
+        "intro": "*Make a Deal with the Lower Planes*\n\nYour pact draws on the Lower Planes, the realms of perdition. You might forge a bargain with a demon lord, an archdevil, or another fiend that is especially mighty. That patron’s aims are evil—the corruption or destruction of all things, ultimately including you—and your path is defined by the extent to which you strive against those aims.",
+        "title": "Warlock Subclass: Fiend Patron"
+      }
+    },
+    "name": {
+      "en": "Fiend Patron"
+    },
+    "page": {
+      "en": 76
+    },
+    "refs": [
+      "condition/incapacitated",
+      "glossary_term/hit-points",
+      "glossary_term/long-rest",
+      "glossary_term/resistance",
+      "glossary_term/temporary-hit-points",
+      "spell/burning-hands",
+      "spell/fire-shield",
+      "spell/insect-plague",
+      "spell/scorching-ray",
+      "spell/stinking-cloud",
+      "spell/wall-of-fire"
+    ],
+    "section_id": "classes/warlock/warlock-subclass-fiend-patron",
+    "text_md": {
+      "en": "*Make a Deal with the Lower Planes*\n\nYour pact draws on the Lower Planes, the realms of perdition. You might forge a bargain with a demon lord, an archdevil, or another fiend that is especially mighty. That patron’s aims are evil—the corruption or destruction of all things, ultimately including you—and your path is defined by the extent to which you strive against those aims.\n\n#### Level 3: Dark One’s Blessing\n\nWhen you reduce an enemy to 0 Hit Points, you gain Temporary Hit Points equal to your Charisma modifier plus your Warlock level (minimum of 1 Temporary Hit Point). You also gain this benefit if someone else reduces an enemy within 10 feet of you to 0 Hit Points.\n\n#### Level 3: Fiend Spells\n\nThe magic of your patron ensures you always have certain spells ready; when you reach a Warlock level specified in the Fiend Spells table, you thereafter always have the listed spells prepared.\n\n**Fiend Spells**\n\n| Warlock Level | Spells |\n| --- | --- |\n| 3 | Burning Hands, Command, Scorching Ray, Suggestion |\n| 5 | Fireball, Stinking Cloud |\n| 7 | Fire Shield, Wall of Fire |\n| 9 | Geas, Insect Plague |\n\n#### Level 6: Dark One’s Own Luck\n\nYou can call on your fiendish patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the roll but before any of the roll’s effects occur.\n\nYou can use this feature a number of times equal to your Charisma modifier (minimum of once), but you can use it no more than once per roll. You regain all expended uses when you finish a Long Rest.\n\n#### Level 10: Fiendish Resilience\n\nChoose one damage type, other than Force, whenever you finish a Short or Long Rest. You have Resistance to that damage type until you choose a different one with this feature.\n\n#### Level 14: Hurl Through Hell\n\nOnce per turn when you hit a creature with an attack roll, you can try to instantly transport the target through the Lower Planes. The target must succeed on a Charisma saving throw against your spell save DC, or the target disappears and hurtles through a nightmare landscape. The target takes 8d10 Psychic damage if it isn’t a Fiend, and it has the Incapacitated condition until the end of your next turn, when it returns to the space it previously occupied or the nearest unoccupied space.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a Pact Magic spell slot (no action required) to restore your use of it."
+    },
+    "type": "subclass"
+  },
+  {
+    "data": {
+      "class_id": "class/ranger",
+      "features": [
+        {
+          "level": 3,
+          "name": "Hunter’s Lore"
+        },
+        {
+          "level": 3,
+          "name": "Hunter’s Prey"
+        },
+        {
+          "level": 7,
+          "name": "Defensive Tactics"
+        },
+        {
+          "level": 11,
+          "name": "Superior Hunter’s Prey"
+        },
+        {
+          "level": 15,
+          "name": "Superior Hunter’s Defense"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/hunter",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Hunter’s Lore",
+            "text_md": "You can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your *Hunter’s Mark*, you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are."
+          },
+          {
+            "level": 3,
+            "name": "Hunter’s Prey",
+            "text_md": "You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n***Colossus Slayer.*** Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it’s missing any of its Hit Points. You can deal this extra damage only once per turn.\n\n***Horde Breaker.*** Once on each of your turns when you make an attack with a weapon, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target, that is within the weapon’s range, and that you haven’t attacked this turn."
+          },
+          {
+            "level": 7,
+            "name": "Defensive Tactics",
+            "text_md": "You gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n***Escape the Horde.*** Opportunity Attacks have Disadvantage against you.\n\n***Multiattack Defense.*** When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn."
+          },
+          {
+            "level": 11,
+            "name": "Superior Hunter’s Prey",
+            "text_md": "Once per turn when you deal damage to a creature marked by your *Hunter’s Mark*, you can also deal that spell’s extra damage to a different creature that you can see within 30 feet of the first creature."
+          },
+          {
+            "level": 15,
+            "name": "Superior Hunter’s Defense",
+            "text_md": "When you take damage, you can take a Reaction to give yourself Resistance to that damage and any other damage of the same type until the end of the current turn."
+          }
+        ],
+        "intro": "*Protect Nature and People from Destruction*\n\nYou stalk prey in the wilds and elsewhere, using your abilities as a Hunter to protect nature and people everywhere from forces that would destroy them.",
+        "title": "Ranger Subclass: Hunter"
+      }
+    },
+    "name": {
+      "en": "Hunter"
+    },
+    "page": {
+      "en": 61
+    },
+    "refs": [
+      "glossary_term/disadvantage",
+      "glossary_term/hit-points",
+      "glossary_term/long-rest",
+      "glossary_term/opportunity-attacks",
+      "glossary_term/reaction",
+      "glossary_term/resistance",
+      "spell/hunters-mark"
+    ],
+    "section_id": "classes/ranger/ranger-subclass-hunter",
+    "text_md": {
+      "en": "*Protect Nature and People from Destruction*\n\nYou stalk prey in the wilds and elsewhere, using your abilities as a Hunter to protect nature and people everywhere from forces that would destroy them.\n\n#### Level 3: Hunter’s Lore\n\nYou can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your *Hunter’s Mark*, you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are.\n\n#### Level 3: Hunter’s Prey\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n***Colossus Slayer.*** Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it’s missing any of its Hit Points. You can deal this extra damage only once per turn.\n\n***Horde Breaker.*** Once on each of your turns when you make an attack with a weapon, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target, that is within the weapon’s range, and that you haven’t attacked this turn.\n\n#### Level 7: Defensive Tactics\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n***Escape the Horde.*** Opportunity Attacks have Disadvantage against you.\n\n***Multiattack Defense.*** When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn.\n\n#### Level 11: Superior Hunter’s Prey\n\nOnce per turn when you deal damage to a creature marked by your *Hunter’s Mark*, you can also deal that spell’s extra damage to a different creature that you can see within 30 feet of the first creature.\n\n#### Level 15: Superior Hunter’s Defense\n\nWhen you take damage, you can take a Reaction to give yourself Resistance to that damage and any other damage of the same type until the end of the current turn."
+    },
+    "type": "subclass"
+  },
+  {
+    "data": {
+      "class_id": "class/cleric",
+      "features": [
+        {
+          "level": 3,
+          "name": "Disciple of Life"
+        },
+        {
+          "level": 3,
+          "name": "Life Domain Spells"
+        },
+        {
+          "level": 3,
+          "name": "Preserve Life"
+        },
+        {
+          "level": 6,
+          "name": "Blessed Healer"
+        },
+        {
+          "level": 17,
+          "name": "Supreme Healing"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/life-domain",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Disciple of Life",
+            "text_md": "When a spell you cast with a spell slot restores Hit Points to a creature, that creature regains additional Hit Points on the turn you cast the spell. The additional Hit Points equal 2 plus the spell slot’s level."
+          },
+          {
+            "level": 3,
+            "name": "Life Domain Spells",
+            "text_md": "Your connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Life Domain Spells table, you thereafter always have the listed spells prepared.\n\n**Life Domain Spells**\n\n| Cleric Level | Prepared Spells |\n| --- | --- |\n| 3 | Aid, Bless, Cure Wounds, Lesser Restoration |\n| 5 | Mass Healing Word, Revivify |\n| 7 | Aura of Life, Death Ward |\n| 9 | Greater Restoration, Mass Cure Wounds |"
+          },
+          {
+            "level": 3,
+            "name": "Preserve Life",
+            "text_md": "As a Magic action, you present your Holy Symbol and expend a use of your Channel Divinity to evoke healing energy that can restore a number of Hit Points equal to five times your Cleric level. Choose Bloodied creatures within 30 feet of yourself (which can include you), and divide those Hit Points among them. This feature can restore a creature to no more than half its Hit Point maximum."
+          },
+          {
+            "level": 6,
+            "name": "Blessed Healer",
+            "text_md": "The healing spells you cast on others heal you as well. Immediately after you cast a spell with a spell slot that restores Hit Points to one or more creatures other than yourself, you regain Hit Points equal to 2 plus the spell slot’s level."
+          },
+          {
+            "level": 17,
+            "name": "Supreme Healing",
+            "text_md": "When you would normally roll one or more dice to restore Hit Points to a creature with a spell or Channel Divinity, don’t roll those dice for the healing; instead use the highest number possible for each die. For example, instead of restoring 2d6 Hit Points to a creature with a spell, you restore 12."
+          }
+        ],
+        "intro": "*Soothe the Hurts of the World*\n\nThe Life Domain focuses on the positive energy that helps sustain all life in the multiverse. Clerics who tap into this domain are masters of healing, using that life force to cure many hurts.\n\nExistence itself relies on the positive energy associated with this domain, so a Cleric of almost any religious tradition might choose it. This domain is particularly associated with agricultural deities, gods of healing or endurance, and gods of home and community. Religious orders of healing also seek the magic of this domain.",
+        "title": "Cleric Subclass: Life Domain"
+      }
+    },
+    "name": {
+      "en": "Life Domain"
+    },
+    "page": {
+      "en": 40
+    },
+    "refs": [
+      "glossary_term/hit-points",
+      "glossary_term/magic",
+      "spell/aura-of-life",
+      "spell/cure-wounds",
+      "spell/death-ward",
+      "spell/greater-restoration",
+      "spell/lesser-restoration",
+      "spell/mass-cure-wounds",
+      "spell/mass-healing-word"
+    ],
+    "section_id": "classes/cleric/cleric-subclass-life-domain",
+    "text_md": {
+      "en": "*Soothe the Hurts of the World*\n\nThe Life Domain focuses on the positive energy that helps sustain all life in the multiverse. Clerics who tap into this domain are masters of healing, using that life force to cure many hurts.\n\nExistence itself relies on the positive energy associated with this domain, so a Cleric of almost any religious tradition might choose it. This domain is particularly associated with agricultural deities, gods of healing or endurance, and gods of home and community. Religious orders of healing also seek the magic of this domain.\n\n#### Level 3: Disciple of Life\n\nWhen a spell you cast with a spell slot restores Hit Points to a creature, that creature regains additional Hit Points on the turn you cast the spell. The additional Hit Points equal 2 plus the spell slot’s level.\n\n#### Level 3: Life Domain Spells\n\nYour connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Life Domain Spells table, you thereafter always have the listed spells prepared.\n\n**Life Domain Spells**\n\n| Cleric Level | Prepared Spells |\n| --- | --- |\n| 3 | Aid, Bless, Cure Wounds, Lesser Restoration |\n| 5 | Mass Healing Word, Revivify |\n| 7 | Aura of Life, Death Ward |\n| 9 | Greater Restoration, Mass Cure Wounds |\n\n#### Level 3: Preserve Life\n\nAs a Magic action, you present your Holy Symbol and expend a use of your Channel Divinity to evoke healing energy that can restore a number of Hit Points equal to five times your Cleric level. Choose Bloodied creatures within 30 feet of yourself (which can include you), and divide those Hit Points among them. This feature can restore a creature to no more than half its Hit Point maximum.\n\n#### Level 6: Blessed Healer\n\nThe healing spells you cast on others heal you as well. Immediately after you cast a spell with a spell slot that restores Hit Points to one or more creatures other than yourself, you regain Hit Points equal to 2 plus the spell slot’s level.\n\n#### Level 17: Supreme Healing\n\nWhen you would normally roll one or more dice to restore Hit Points to a creature with a spell or Channel Divinity, don’t roll those dice for the healing; instead use the highest number possible for each die. For example, instead of restoring 2d6 Hit Points to a creature with a spell, you restore 12."
+    },
+    "type": "subclass"
+  },
+  {
+    "data": {
+      "class_id": "class/paladin",
+      "features": [
+        {
+          "level": 3,
+          "name": "Oath of Devotion Spells"
+        },
+        {
+          "level": 3,
+          "name": "Sacred Weapon"
+        },
+        {
+          "level": 7,
+          "name": "Aura of Devotion"
+        },
+        {
+          "level": 15,
+          "name": "Smite of Protection"
+        },
+        {
+          "level": 20,
+          "name": "Holy Nimbus"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/oath-of-devotion",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Oath of Devotion Spells",
+            "text_md": "The magic of your oath ensures you always have certain spells ready; when you reach a Paladin level specified in the Oath of Devotion Spells table, you thereafter always have the listed spells prepared.\n\n**Oath of Devotion Spells**\n\n| Paladin Level | Spells |\n| --- | --- |\n| 3 | Protection from Evil and Good, Shield of Faith |\n| 5 | Aid, Zone of Truth |\n| 9 | Beacon of Hope, Dispel Magic |\n| 13 | Freedom of Movement, Guardian of Faith |\n| 17 | Commune, Flame Strike |"
+          },
+          {
+            "level": 3,
+            "name": "Sacred Weapon",
+            "text_md": "When you take the Attack action, you can expend one use of your Channel Divinity to imbue one Melee weapon that you are holding with positive energy. For 10 minutes or until you use this feature again, you add your Charisma modifier to attack rolls you make with that weapon (minimum bonus of +1), and each time you hit with it, you cause it to deal its normal damage type or Radiant damage.\n\nThe weapon also emits Bright Light in a 20-foot radius and Dim Light 20 feet beyond that.\n\nYou can end this effect early (no action required). This effect also ends if you aren’t carrying the weapon."
+          },
+          {
+            "level": 7,
+            "name": "Aura of Devotion",
+            "text_md": "You and your allies have Immunity to the Charmed condition while in your Aura of Protection. If a Charmed ally enters the aura, that condition has no effect on that ally while there."
+          },
+          {
+            "level": 15,
+            "name": "Smite of Protection",
+            "text_md": "Your magical smite now radiates protective energy. Whenever you cast *Divine Smite*, you and your allies have Half Cover while in your Aura of Protection. The aura has this benefit until the start of your next turn."
+          },
+          {
+            "level": 20,
+            "name": "Holy Nimbus",
+            "text_md": "As a Bonus Action, you can imbue your Aura of Protection with holy power, granting the benefits below for 10 minutes or until you end them (no action required). Once you use this feature, you can’t use it again until you finish a Long Rest. You can also restore your use of it by expending a level 5 spell slot (no action required).\n\n***Holy Ward.*** You have Advantage on any saving throw you are forced to make by a Fiend or an Undead.\n\n***Radiant Damage.*** Whenever an enemy starts its turn in the aura, that creature takes Radiant damage equal to your Charisma modifier plus your Proficiency Bonus.\n\n***Sunlight.*** The aura is filled with Bright Light that is sunlight."
+          }
+        ],
+        "intro": "*Uphold the Ideals of Justice and Order*\n\nThe Oath of Devotion binds Paladins to the ideals of justice and order. These Paladins meet the archetype of the knight in shining armor. They hold themselves to the highest standards of conduct, and some—for better or worse—hold the rest of the world to the same standards.\n\nMany who swear this oath are devoted to gods of law and good and use their gods’ tenets as the measure of personal devotion. Others hold angels as their ideals and incorporate images of angelic wings into their helmets or coats of arms.\n\nThese paladins share the following tenets:\n\n- Let your word be your promise.\n\n- Protect the weak and never fear to act.\n\n- Let your honorable deeds be an example.",
+        "title": "Paladin Subclass: Oath of Devotion"
+      }
+    },
+    "name": {
+      "en": "Oath of Devotion"
+    },
+    "page": {
+      "en": 56
+    },
+    "refs": [
+      "condition/charmed",
+      "glossary_term/advantage",
+      "glossary_term/attack",
+      "glossary_term/bonus-action",
+      "glossary_term/bright-light",
+      "glossary_term/dim-light",
+      "glossary_term/immunity",
+      "glossary_term/long-rest",
+      "spell/beacon-of-hope",
+      "spell/dispel-magic",
+      "spell/divine-smite",
+      "spell/flame-strike",
+      "spell/freedom-of-movement",
+      "spell/guardian-of-faith",
+      "spell/protection-from-evil-and-good",
+      "spell/shield-of-faith",
+      "spell/zone-of-truth"
+    ],
+    "section_id": "classes/paladin/paladin-subclass-oath-of-devotion",
+    "text_md": {
+      "en": "*Uphold the Ideals of Justice and Order*\n\nThe Oath of Devotion binds Paladins to the ideals of justice and order. These Paladins meet the archetype of the knight in shining armor. They hold themselves to the highest standards of conduct, and some—for better or worse—hold the rest of the world to the same standards.\n\nMany who swear this oath are devoted to gods of law and good and use their gods’ tenets as the measure of personal devotion. Others hold angels as their ideals and incorporate images of angelic wings into their helmets or coats of arms.\n\nThese paladins share the following tenets:\n\n- Let your word be your promise.\n\n- Protect the weak and never fear to act.\n\n- Let your honorable deeds be an example.\n\n#### Level 3: Oath of Devotion Spells\n\nThe magic of your oath ensures you always have certain spells ready; when you reach a Paladin level specified in the Oath of Devotion Spells table, you thereafter always have the listed spells prepared.\n\n**Oath of Devotion Spells**\n\n| Paladin Level | Spells |\n| --- | --- |\n| 3 | Protection from Evil and Good, Shield of Faith |\n| 5 | Aid, Zone of Truth |\n| 9 | Beacon of Hope, Dispel Magic |\n| 13 | Freedom of Movement, Guardian of Faith |\n| 17 | Commune, Flame Strike |\n\n#### Level 3: Sacred Weapon\n\nWhen you take the Attack action, you can expend one use of your Channel Divinity to imbue one Melee weapon that you are holding with positive energy. For 10 minutes or until you use this feature again, you add your Charisma modifier to attack rolls you make with that weapon (minimum bonus of +1), and each time you hit with it, you cause it to deal its normal damage type or Radiant damage.\n\nThe weapon also emits Bright Light in a 20-foot radius and Dim Light 20 feet beyond that.\n\nYou can end this effect early (no action required). This effect also ends if you aren’t carrying the weapon.\n\n#### Level 7: Aura of Devotion\n\nYou and your allies have Immunity to the Charmed condition while in your Aura of Protection. If a Charmed ally enters the aura, that condition has no effect on that ally while there.\n\n#### Level 15: Smite of Protection\n\nYour magical smite now radiates protective energy. Whenever you cast *Divine Smite*, you and your allies have Half Cover while in your Aura of Protection. The aura has this benefit until the start of your next turn.\n\n#### Level 20: Holy Nimbus\n\nAs a Bonus Action, you can imbue your Aura of Protection with holy power, granting the benefits below for 10 minutes or until you end them (no action required). Once you use this feature, you can’t use it again until you finish a Long Rest. You can also restore your use of it by expending a level 5 spell slot (no action required).\n\n***Holy Ward.*** You have Advantage on any saving throw you are forced to make by a Fiend or an Undead.\n\n***Radiant Damage.*** Whenever an enemy starts its turn in the aura, that creature takes Radiant damage equal to your Charisma modifier plus your Proficiency Bonus.\n\n***Sunlight.*** The aura is filled with Bright Light that is sunlight."
+    },
+    "type": "subclass"
+  },
+  {
+    "data": {
+      "class_id": "class/barbarian",
+      "features": [
+        {
+          "level": 3,
+          "name": "Frenzy"
+        },
+        {
+          "level": 6,
+          "name": "Mindless Rage"
+        },
+        {
+          "level": 10,
+          "name": "Retaliation"
+        },
+        {
+          "level": 14,
+          "name": "Intimidating Presence"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/path-of-the-berserker",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Frenzy",
+            "text_md": "If you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s equal to your Rage Damage bonus, and add them together. The damage has the same type as the weapon or Unarmed Strike used for the attack."
+          },
+          {
+            "level": 6,
+            "name": "Mindless Rage",
+            "text_md": "You have Immunity to the Charmed and Frightened conditions while your Rage is active. If you’re Charmed or Frightened when you enter your Rage, the condition ends on you."
+          },
+          {
+            "level": 10,
+            "name": "Retaliation",
+            "text_md": "When you take damage from a creature that is within 5 feet of you, you can take a Reaction to make one melee attack against that creature, using a weapon or an Unarmed Strike."
+          },
+          {
+            "level": 14,
+            "name": "Intimidating Presence",
+            "text_md": "As a Bonus Action, you can strike terror into others with your menacing presence and primal power. When you do so, each creature of your choice in a 30-foot Emanation originating from you must make a Wisdom saving throw (DC 8 plus your Strength modifier and Proficiency Bonus). On a failed save, a creature has the Frightened condition for 1 minute. At the end of each of the Frightened creature’s turns, the creature repeats the save, ending the effect on itself on a success.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a use of your Rage (no action required) to restore your use of it."
+          }
+        ],
+        "intro": "*Channel Rage into Violent Fury*\n\nBarbarians who walk the Path of the Berserker direct their Rage primarily toward violence. Their path is one of untrammeled fury, and they thrill in the chaos of battle as they allow their Rage to seize and empower them.",
+        "title": "Barbarian Subclass: Path of the Berserker"
+      }
+    },
+    "name": {
+      "en": "Path of the Berserker"
+    },
+    "page": {
+      "en": 30
+    },
+    "refs": [
+      "condition/charmed",
+      "condition/frightened",
+      "glossary_term/bonus-action",
+      "glossary_term/emanation",
+      "glossary_term/immunity",
+      "glossary_term/long-rest",
+      "glossary_term/reaction",
+      "glossary_term/unarmed-strike"
+    ],
+    "section_id": "classes/barbarian/barbarian-subclass-path-of-the-berserker",
+    "text_md": {
+      "en": "*Channel Rage into Violent Fury*\n\nBarbarians who walk the Path of the Berserker direct their Rage primarily toward violence. Their path is one of untrammeled fury, and they thrill in the chaos of battle as they allow their Rage to seize and empower them.\n\n#### Level 3: Frenzy\n\nIf you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s equal to your Rage Damage bonus, and add them together. The damage has the same type as the weapon or Unarmed Strike used for the attack.\n\n#### Level 6: Mindless Rage\n\nYou have Immunity to the Charmed and Frightened conditions while your Rage is active. If you’re Charmed or Frightened when you enter your Rage, the condition ends on you.\n\n#### Level 10: Retaliation\n\nWhen you take damage from a creature that is within 5 feet of you, you can take a Reaction to make one melee attack against that creature, using a weapon or an Unarmed Strike.\n\n#### Level 14: Intimidating Presence\n\nAs a Bonus Action, you can strike terror into others with your menacing presence and primal power. When you do so, each creature of your choice in a 30-foot Emanation originating from you must make a Wisdom saving throw (DC 8 plus your Strength modifier and Proficiency Bonus). On a failed save, a creature has the Frightened condition for 1 minute. At the end of each of the Frightened creature’s turns, the creature repeats the save, ending the effect on itself on a success.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a use of your Rage (no action required) to restore your use of it."
+    },
+    "type": "subclass"
+  },
+  {
+    "data": {
+      "class_id": "class/rogue",
+      "features": [
+        {
+          "level": 3,
+          "name": "Fast Hands"
+        },
+        {
+          "level": 3,
+          "name": "Second-Story Work"
+        },
+        {
+          "level": 9,
+          "name": "Supreme Sneak"
+        },
+        {
+          "level": 13,
+          "name": "Use Magic Device"
+        },
+        {
+          "level": 17,
+          "name": "Thief’s Reflexes"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/thief",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Fast Hands",
+            "text_md": "As a Bonus Action, you can do one of the following.\n\n***Sleight of Hand.*** Make a Dexterity (Sleight of Hand) check to pick a lock or disarm a trap with Thieves’ Tools or to pick a pocket.\n\n***Use an Object.*** Take the Utilize action, or take the Magic action to use a magic item that requires that action."
+          },
+          {
+            "level": 3,
+            "name": "Second-Story Work",
+            "text_md": "You’ve trained to get into especially hard-to-reach places, granting you these benefits.\n\n***Climber.*** You gain a Climb Speed equal to your Speed.\n\n***Jumper.*** You can determine your jump distance using your Dexterity rather than your Strength."
+          },
+          {
+            "level": 9,
+            "name": "Supreme Sneak",
+            "text_md": "You gain the following Cunning Strike option.\n\n***Stealth Attack (Cost: 1d6).*** If you have the Hide action’s Invisible condition, this attack doesn’t end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover."
+          },
+          {
+            "level": 13,
+            "name": "Use Magic Device",
+            "text_md": "You’ve learned how to maximize use of magic items, granting you the following benefits.\n\n***Attunement.*** You can attune to up to four magic items at once.\n\n***Charges.*** Whenever you use a magic item property that expends charges, roll 1d6. On a roll of 6, you use the property without expending the charges.\n\n***Scrolls.*** You can use any *Spell Scroll*, using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell’s level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates."
+          },
+          {
+            "level": 17,
+            "name": "Thief’s Reflexes",
+            "text_md": "You are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10."
+          }
+        ],
+        "intro": "*Hunt for Treasure as a Classic Adventurer*\n\nA mix of burglar, treasure hunter, and explorer, you are the epitome of an adventurer. In addition to improving your agility and stealth, you gain abilities useful for delving into ruins and getting maximum benefit from the magic items you find there.",
+        "title": "Rogue Subclass: Thief"
+      }
+    },
+    "name": {
+      "en": "Thief"
+    },
+    "page": {
+      "en": 64
+    },
+    "refs": [
+      "condition/invisible",
+      "glossary_term/attunement",
+      "glossary_term/bonus-action",
+      "glossary_term/climb-speed",
+      "glossary_term/hide",
+      "glossary_term/initiative",
+      "glossary_term/magic",
+      "glossary_term/object",
+      "glossary_term/speed",
+      "glossary_term/utilize",
+      "magic_item/spell-scroll"
+    ],
+    "section_id": "classes/rogue/rogue-subclass-thief",
+    "text_md": {
+      "en": "*Hunt for Treasure as a Classic Adventurer*\n\nA mix of burglar, treasure hunter, and explorer, you are the epitome of an adventurer. In addition to improving your agility and stealth, you gain abilities useful for delving into ruins and getting maximum benefit from the magic items you find there.\n\n#### Level 3: Fast Hands\n\nAs a Bonus Action, you can do one of the following.\n\n***Sleight of Hand.*** Make a Dexterity (Sleight of Hand) check to pick a lock or disarm a trap with Thieves’ Tools or to pick a pocket.\n\n***Use an Object.*** Take the Utilize action, or take the Magic action to use a magic item that requires that action.\n\n#### Level 3: Second-Story Work\n\nYou’ve trained to get into especially hard-to-reach places, granting you these benefits.\n\n***Climber.*** You gain a Climb Speed equal to your Speed.\n\n***Jumper.*** You can determine your jump distance using your Dexterity rather than your Strength.\n\n#### Level 9: Supreme Sneak\n\nYou gain the following Cunning Strike option.\n\n***Stealth Attack (Cost: 1d6).*** If you have the Hide action’s Invisible condition, this attack doesn’t end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.\n\n#### Level 13: Use Magic Device\n\nYou’ve learned how to maximize use of magic items, granting you the following benefits.\n\n***Attunement.*** You can attune to up to four magic items at once.\n\n***Charges.*** Whenever you use a magic item property that expends charges, roll 1d6. On a roll of 6, you use the property without expending the charges.\n\n***Scrolls.*** You can use any *Spell Scroll*, using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell’s level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates.\n\n#### Level 17: Thief’s Reflexes\n\nYou are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10."
+    },
+    "type": "subclass"
+  },
+  {
+    "data": {
+      "class_id": "class/monk",
+      "features": [
+        {
+          "level": 3,
+          "name": "Open Hand Technique"
+        },
+        {
+          "level": 6,
+          "name": "Wholeness of Body"
+        },
+        {
+          "level": 11,
+          "name": "Fleet Step"
+        },
+        {
+          "level": 17,
+          "name": "Quivering Palm"
+        }
+      ]
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "subclass/warrior-of-the-open-hand",
+    "localized": {
+      "en": {
+        "features": [
+          {
+            "level": 3,
+            "name": "Open Hand Technique",
+            "text_md": "Whenever you hit a creature with an attack granted by your Flurry of Blows, you can impose one of the following effects on that target.\n\n***Addle.*** The target can’t make Opportunity Attacks until the start of its next turn.\n\n***Push.*** The target must succeed on a Strength saving throw or be pushed up to 15 feet away from you.\n\n***Topple.*** The target must succeed on a Dexterity saving throw or have the Prone condition."
+          },
+          {
+            "level": 6,
+            "name": "Wholeness of Body",
+            "text_md": "You gain the ability to heal yourself. As a Bonus Action, you can roll your Martial Arts die. You regain a number of Hit Points equal to the number rolled plus your Wisdom modifier (minimum of 1 Hit Point regained).\n\nYou can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest."
+          },
+          {
+            "level": 11,
+            "name": "Fleet Step",
+            "text_md": "When you take a Bonus Action other than Step of the Wind, you can also use Step of the Wind immediately after that Bonus Action."
+          },
+          {
+            "level": 17,
+            "name": "Quivering Palm",
+            "text_md": "You gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an Unarmed Strike, you can expend 4 Focus Points to start these imperceptible vibrations, which last for a number of days equal to your Monk level. The vibrations are harmless unless you take an action to end them. Alternatively, when you take the Attack action on your turn, you can forgo one of the attacks to end the vibrations. To end them, you and the target must be on the same plane of existence. When you end them, the target must make a Constitution saving throw, taking 10d12 Force damage on a failed save or half as much damage on a successful one.\n\nYou can have only one creature under the effect of this feature at a time. You can end the vibrations harmlessly (no action required)."
+          }
+        ],
+        "intro": "*Master Unarmed Combat Techniques*\n\nWarriors of the Open Hand are masters of unarmed combat. They learn techniques to push and trip their opponents and manipulate their own energy to protect themselves from harm.",
+        "title": "Monk Subclass: Warrior of the Open Hand"
+      }
+    },
+    "name": {
+      "en": "Warrior of the Open Hand"
+    },
+    "page": {
+      "en": 52
+    },
+    "refs": [
+      "condition/prone",
+      "glossary_term/attack",
+      "glossary_term/bonus-action",
+      "glossary_term/hit-points",
+      "glossary_term/long-rest",
+      "glossary_term/opportunity-attacks",
+      "glossary_term/unarmed-strike"
+    ],
+    "section_id": "classes/monk/monk-subclass-warrior-of-the-open-hand",
+    "text_md": {
+      "en": "*Master Unarmed Combat Techniques*\n\nWarriors of the Open Hand are masters of unarmed combat. They learn techniques to push and trip their opponents and manipulate their own energy to protect themselves from harm.\n\n#### Level 3: Open Hand Technique\n\nWhenever you hit a creature with an attack granted by your Flurry of Blows, you can impose one of the following effects on that target.\n\n***Addle.*** The target can’t make Opportunity Attacks until the start of its next turn.\n\n***Push.*** The target must succeed on a Strength saving throw or be pushed up to 15 feet away from you.\n\n***Topple.*** The target must succeed on a Dexterity saving throw or have the Prone condition.\n\n#### Level 6: Wholeness of Body\n\nYou gain the ability to heal yourself. As a Bonus Action, you can roll your Martial Arts die. You regain a number of Hit Points equal to the number rolled plus your Wisdom modifier (minimum of 1 Hit Point regained).\n\nYou can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.\n\n#### Level 11: Fleet Step\n\nWhen you take a Bonus Action other than Step of the Wind, you can also use Step of the Wind immediately after that Bonus Action.\n\n#### Level 17: Quivering Palm\n\nYou gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an Unarmed Strike, you can expend 4 Focus Points to start these imperceptible vibrations, which last for a number of days equal to your Monk level. The vibrations are harmless unless you take an action to end them. Alternatively, when you take the Attack action on your turn, you can forgo one of the attacks to end the vibrations. To end them, you and the target must be on the same plane of existence. When you end them, the target must make a Constitution saving throw, taking 10d12 Force damage on a failed save or half as much damage on a successful one.\n\nYou can have only one creature under the effect of this feature at a time. You can end the vibrations harmlessly (no action required)."
+    },
+    "type": "subclass"
+  }
+]

@@ -54,3 +54,23 @@ def spells(edition_dir) -> dict[str, dict]:
 def sections(edition_dir) -> dict[str, dict]:
     data = json.loads((edition_dir / "sections.json").read_text(encoding="utf-8"))
     return {s["id"]: s for s in data}
+
+
+ENTITY_TYPES = [
+    "spell", "monster", "magic_item", "condition", "glossary_term", "class", "subclass",
+    "species", "background", "feat", "equipment",
+]
+
+
+@pytest.fixture(scope="session")
+def entities(edition_dir) -> dict[str, dict[str, dict]]:
+    out = {}
+    for t in ENTITY_TYPES:
+        data = json.loads((edition_dir / "entities" / f"{t}.json").read_text(encoding="utf-8"))
+        out[t] = {e["id"]: e for e in data}
+    return out
+
+
+@pytest.fixture(scope="session")
+def report(edition_dir) -> dict:
+    return json.loads((edition_dir / "ingest_report.json").read_text(encoding="utf-8"))

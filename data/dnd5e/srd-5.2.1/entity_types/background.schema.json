@@ -1,0 +1,51 @@
+{
+  "$id": "rpg-rules:dnd5e-srd-5.2.1:background",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ability_scores": {
+      "items": {
+        "enum": [
+          "strength",
+          "dexterity",
+          "constitution",
+          "intelligence",
+          "wisdom",
+          "charisma"
+        ]
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "type": "array"
+    },
+    "feat": {
+      "pattern": "^feat/",
+      "type": "string"
+    },
+    "skill_proficiencies": {
+      "items": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "maxItems": 2,
+      "minItems": 2,
+      "type": "array"
+    },
+    "tool_proficiency_choice": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "ability_scores",
+    "feat",
+    "skill_proficiencies",
+    "tool_proficiency_choice"
+  ],
+  "title": "background",
+  "type": "object",
+  "x-filters": [],
+  "x-label": {
+    "en": "Background",
+    "fr": "Historique"
+  }
+}

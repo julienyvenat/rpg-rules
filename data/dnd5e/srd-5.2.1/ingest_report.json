@@ -1,29 +1,131 @@
 {
   "en": {
     "sections": 519,
-    "spell": {
-      "count": 339,
-      "expected": 339,
-      "expected_source": "union des tableaux des sections du sommaire « <Classe> Spell List »",
-      "in_class_lists": 338,
-      "spell_list_sections": [
-        "classes/bard/bard-spell-list",
-        "classes/cleric/cleric-spell-list",
-        "classes/druid/druid-spell-list",
-        "classes/paladin/paladin-spell-list",
-        "classes/ranger/ranger-spell-list",
-        "classes/sorcerer/sorcerer-spell-list",
-        "classes/warlock/warlock-spell-list",
-        "classes/wizard/wizard-spell-list"
-      ],
-      "toc_entries_under_spell_descriptions": 0
-    },
-    "toc_entries": 520
+    "toc_entries": 520,
+    "types": {
+      "background": {
+        "count": 4,
+        "errors": [],
+        "expected": 4,
+        "expected_source": "sous-sections du sommaire sous « Character Backgrounds »",
+        "warnings": []
+      },
+      "class": {
+        "count": 12,
+        "errors": [],
+        "expected": 12,
+        "expected_source": "sous-sections du sommaire sous « Classes »",
+        "warnings": []
+      },
+      "condition": {
+        "count": 15,
+        "errors": [],
+        "expected": 15,
+        "expected_source": "liste des états de l'entrée « Condition » du Rules Glossary",
+        "warnings": []
+      },
+      "equipment": {
+        "count": 188,
+        "errors": [],
+        "expected": 188,
+        "expected_source": "lignes des tableaux Weapons, Armor, Adventuring Gear, Ammunition, Mounts and Other Animals, Tack, Harness, and Drawn Vehicles, Airborne and Waterborne Vehicles (hors lignes de groupe) + titres 12 pt « Nom (coût) » des sections Artisan’s Tools et Other Tools",
+        "per_category": {
+          "adventuring_gear": 82,
+          "ammunition": 5,
+          "armor": 13,
+          "mount": 8,
+          "ship": 7,
+          "tack_and_vehicle": 10,
+          "tool": 25,
+          "weapon": 38
+        },
+        "warnings": []
+      },
+      "feat": {
+        "count": 17,
+        "errors": [],
+        "expected": 17,
+        "expected_source": "titres 12 pt des quatre sections de catégorie de dons du sommaire",
+        "per_category": {
+          "epic_boon": 7,
+          "fighting_style": 4,
+          "general": 2,
+          "origin": 4
+        },
+        "warnings": []
+      },
+      "glossary_term": {
+        "count": 140,
+        "errors": [],
+        "expected": 140,
+        "expected_source": "titres 12 pt sous « Rules Definitions » (section « Rules Glossary » du sommaire), moins les états",
+        "glossary_headings": 155,
+        "warnings": []
+      },
+      "magic_item": {
+        "count": 258,
+        "errors": [],
+        "expected": 258,
+        "expected_source": "titres 12 pt de la section du sommaire « Magic Items A–Z » (le sommaire ne liste pas les objets)",
+        "warnings": []
+      },
+      "monster": {
+        "count": 330,
+        "errors": [],
+        "expected": 330,
+        "expected_source": "feuilles du sommaire sous « Monsters A–Z » et « Animals », moins les groupes listés dans errata.py",
+        "toc_leaves": 331,
+        "warnings": [
+          "monster/young-white-dragon: abilities.int.save = 2 dans le PDF, corrigé en -2 (errata)",
+          "entrée de sommaire « Warriors » : groupe sans stat block propre (errata)"
+        ]
+      },
+      "species": {
+        "count": 9,
+        "errors": [],
+        "expected": 9,
+        "expected_source": "sous-sections du sommaire sous « Character Species »",
+        "warnings": []
+      },
+      "spell": {
+        "count": 339,
+        "errors": [],
+        "expected": 339,
+        "expected_source": "union des tableaux des sections du sommaire « <Classe> Spell List » + sorts absents des listes (errata.py)",
+        "in_class_lists": 338,
+        "spell_list_sections": [
+          "classes/bard/bard-spell-list",
+          "classes/cleric/cleric-spell-list",
+          "classes/druid/druid-spell-list",
+          "classes/paladin/paladin-spell-list",
+          "classes/ranger/ranger-spell-list",
+          "classes/sorcerer/sorcerer-spell-list",
+          "classes/warlock/warlock-spell-list",
+          "classes/wizard/wizard-spell-list"
+        ],
+        "toc_entries_under_spell_descriptions": 0,
+        "warnings": [
+          "spell/flaming-sphere: écart connu de la source avec les listes de classe ['school']",
+          "spell/mind-spike: écart connu de la source avec les listes de classe ['classes']",
+          "spell/phantasmal-force: écart connu de la source avec les listes de classe ['missing']"
+        ]
+      },
+      "subclass": {
+        "count": 12,
+        "errors": [],
+        "expected": 12,
+        "expected_source": "entrées du sommaire « <Classe> Subclass: <Nom> »",
+        "under_class": 12,
+        "warnings": []
+      }
+    }
   },
   "errors": [],
   "warnings": [
-    "spell/flaming-sphere: écart connu de la source avec les listes de classe (school)",
-    "spell/mind-spike: écart connu de la source avec les listes de classe (classes)",
-    "spell/phantasmal-force: écart connu de la source avec les listes de classe (missing)"
+    "spell: spell/flaming-sphere: écart connu de la source avec les listes de classe ['school']",
+    "spell: spell/mind-spike: écart connu de la source avec les listes de classe ['classes']",
+    "spell: spell/phantasmal-force: écart connu de la source avec les listes de classe ['missing']",
+    "monster: monster/young-white-dragon: abilities.int.save = 2 dans le PDF, corrigé en -2 (errata)",
+    "monster: entrée de sommaire « Warriors » : groupe sans stat block propre (errata)"
   ]
 }

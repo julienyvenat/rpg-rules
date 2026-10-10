@@ -228,11 +228,36 @@
   "title": "spell",
   "type": "object",
   "x-filters": [
-    "level",
-    "school",
-    "class",
-    "ritual",
-    "concentration"
+    {
+      "field": "level",
+      "name": "level",
+      "op": "eq",
+      "type": "integer"
+    },
+    {
+      "field": "school",
+      "name": "school",
+      "op": "eq",
+      "type": "string"
+    },
+    {
+      "field": "classes",
+      "name": "class",
+      "op": "contains",
+      "type": "string"
+    },
+    {
+      "field": "ritual",
+      "name": "ritual",
+      "op": "eq",
+      "type": "boolean"
+    },
+    {
+      "field": "concentration",
+      "name": "concentration",
+      "op": "eq",
+      "type": "boolean"
+    }
   ],
   "x-label": {
     "en": "Spell",

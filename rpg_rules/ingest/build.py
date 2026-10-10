@@ -5,13 +5,23 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
-from .errata import SPELL_LIST_DISCREPANCIES
+from .classes import parse_classes
+from .common import TypeResult
+from .equipment import parse_equipment
+from .errata import MONSTER_ERRATA, SPELL_LIST_DISCREPANCIES
 from .extract import Line, extract_lines, join_lines, read_toc, sha256_file
+from .feats import parse_feats
+from .glossary import parse_glossary
+from .magic_items import parse_magic_items
 from .markdown import PARAGRAPH_GAP, line_kind
-from .sections import assign_lines, build_tree, locate, section_records
+from .monsters import parse_monsters
+from .origins import parse_backgrounds, parse_species
+from .refs import link_all
+from .schemas import SCHEMAS
+from .sections import SectionNode, assign_lines, build_tree, locate, section_records
 from .sources import EDITION_DIR, EDITION_ID, SOURCES, SYSTEM_ID
 from .spells import KEYWORDS as SPELL_KEYWORDS
-from .spells import SPELL_SCHEMA, parse_class_spell_list, parse_spells
+from .spells import parse_class_spell_list, parse_spells
 
 LEGAL = {
     "en": {"title": "Legal Information", "attribution_start": "This work includes material"},
@@ -69,20 +79,7 @@ def _range(nodes: list, node, total: int) -> tuple[int, int]:
     return node.heading_end, nodes[idx + 1].start if idx + 1 < len(nodes) else total
 
 
-def ingest_en(sources_dir: Path, out_dir: Path, cache_dir: Path | None = None) -> dict:
-    lang = "en"
-    src = SOURCES[lang]
-    pdf = Path(sources_dir) / src["filename"]
-    if not pdf.exists():
-        raise IngestError(f"{pdf} absent : lancer scripts/fetch_sources.py")
-    digest = sha256_file(pdf)
-    if digest != src["sha256"]:
-        raise IngestError(f"sha256 inattendu pour {pdf} : {digest}")
-
-    lines = extract_lines(pdf, cache_dir)
-    toc = read_toc(pdf)
-    nodes = build_tree(toc)
-    locate(nodes, lines)
+def parse_all_spells(lines: list[Line], nodes: list[SectionNode], lang: str) -> TypeResult:
     titles = {n.id: n.title for n in nodes}
     spell_node = next(
         (
@@ -99,6 +96,7 @@ def ingest_en(sources_dir: Path, out_dir: Path, cache_dir: Path | None = None) -
     claimed = {i for p in parsed for i in range(p.start, p.end)}
 
     errors: list[str] = []
+    warnings: list[str] = []
     list_rx = SPELL_KEYWORDS[lang]["spell_list"]
     lists = []
     list_sections = []
@@ -117,63 +115,165 @@ def ingest_en(sources_dir: Path, out_dir: Path, cache_dir: Path | None = None) -
             errors.append(f"listes de sorts incohérentes pour {e.name}")
         rec["classes"].add(e.cls)
 
-    entities = sorted((p.entity for p in parsed), key=lambda e: e["id"])
-    ids = [e["id"] for e in entities]
-    if len(set(ids)) != len(ids):
-        errors.append("identifiants de sorts en double")
+    entities = [p.entity for p in parsed]
     known = SPELL_LIST_DISCREPANCIES[lang]
-    warnings: list[str] = []
-    validator = Draft202012Validator(SPELL_SCHEMA)
     for e in entities:
-        for err in validator.iter_errors(e["data"]):
-            errors.append(f"{e['id']}: {err.message}")
         exp = expected.get(e["name"][lang].casefold())
         d = e["data"]
         if exp is None:
-            problem = "missing"
-        elif d["level"] != exp["level"]:
-            problem = "level"
-        elif d["school"] != exp["school"]:
-            problem = "school"
-        elif set(d["classes"]) != exp["classes"]:
-            problem = "classes"
+            problems = ["missing"]
         else:
-            problem = None
-        if problem != known.get(e["id"]):
-            errors.append(f"{e['id']}: écart avec les listes de classe ({problem}) non répertorié dans errata.py")
-        elif problem:
-            warnings.append(f"{e['id']}: écart connu de la source avec les listes de classe ({problem})")
+            problems = [f for f in ("level", "school") if d[f] != exp[f]]
+            if set(d["classes"]) != exp["classes"]:
+                problems.append("classes")
+        listed = sorted(known[e["id"]]["fields"]) if e["id"] in known else []
+        if sorted(problems) != listed:
+            errors.append(
+                f"{e['id']}: écart avec les listes de classe {sorted(problems)} différent de errata.py {listed}"
+            )
+        elif problems:
+            warnings.append(f"{e['id']}: écart connu de la source avec les listes de classe {problems}")
     names = {e["name"][lang].casefold() for e in entities}
     for k, v in sorted(expected.items()):
         if k not in names:
             errors.append(f"sort des listes de classe non trouvé dans les descriptions : {v['name']}")
-    expected_count = len(expected) + sum(1 for p in known.values() if p == "missing")
+    ids = {e["id"] for e in entities}
+    for sid in sorted(known):
+        if sid not in ids:
+            errors.append(f"errata obsolète : {sid} introuvable")
+    expected_count = len(expected) + sum(1 for p in known.values() if p["fields"] == ["missing"])
+    return TypeResult(
+        key="spell",
+        entities=entities,
+        expected=expected_count,
+        expected_source="union des tableaux des sections du sommaire « <Classe> Spell List » + sorts absents des listes (errata.py)",
+        errors=errors,
+        warnings=warnings,
+        claimed=claimed,
+        details={
+            "in_class_lists": len(expected),
+            "spell_list_sections": list_sections,
+            "toc_entries_under_spell_descriptions": sum(1 for n in nodes if n.parent_id == spell_node.id),
+        },
+    )
 
-    toc_children = sum(1 for n in nodes if n.parent_id == spell_node.id)
+
+TYPE_ORDER = [
+    "spell", "monster", "magic_item", "condition", "glossary_term", "class", "subclass",
+    "species", "background", "feat", "equipment",
+]
+
+
+def _run(name: str, fn, *args):
+    try:
+        out = fn(*args)
+    except Exception as e:  # une exception d'analyseur devient une erreur du rapport
+        return None, f"{name}: {type(e).__name__}: {e}"
+    return out, None
+
+
+def _cross_checks(results: dict[str, TypeResult]) -> list[str]:
+    errors = []
+    ids = {e["id"] for r in results.values() for e in r.entities}
+    for e in results["background"].entities if "background" in results else []:
+        if e["data"]["feat"] not in ids:
+            errors.append(f"{e['id']}: don d'origine inconnu {e['data']['feat']}")
+    for e in results["subclass"].entities if "subclass" in results else []:
+        if e["data"]["class_id"] not in ids:
+            errors.append(f"{e['id']}: classe inconnue {e['data']['class_id']}")
+    for e in results["class"].entities if "class" in results else []:
+        for sid in e["data"]["subclasses"]:
+            if sid not in ids:
+                errors.append(f"{e['id']}: sous-classe inconnue {sid}")
+    all_ids = [e["id"] for r in results.values() for e in r.entities]
+    for d in sorted({i for i in all_ids if all_ids.count(i) > 1}):
+        errors.append(f"identifiant en double : {d}")
+    return errors
+
+
+def ingest_en(sources_dir: Path, out_dir: Path, cache_dir: Path | None = None) -> dict:
+    lang = "en"
+    src = SOURCES[lang]
+    pdf = Path(sources_dir) / src["filename"]
+    if not pdf.exists():
+        raise IngestError(f"{pdf} absent : lancer scripts/fetch_sources.py")
+    digest = sha256_file(pdf)
+    if digest != src["sha256"]:
+        raise IngestError(f"sha256 inattendu pour {pdf} : {digest}")
+
+    root = Path(out_dir)
+    edir = root / EDITION_DIR
+    lines = extract_lines(pdf, cache_dir)
+    toc = read_toc(pdf)
+    nodes = build_tree(toc)
+    locate(nodes, lines)
+
+    errors: list[str] = []
+    results: dict[str, TypeResult] = {}
+    calls = [
+        ("spell", parse_all_spells, (lines, nodes, lang)),
+        ("monster", parse_monsters, (lines, nodes, EDITION_ID, lang, MONSTER_ERRATA[lang])),
+        ("magic_item", parse_magic_items, (lines, nodes, EDITION_ID, lang, {})),
+        ("condition+glossary_term", parse_glossary, (lines, nodes, EDITION_ID, lang, {})),
+        ("class+subclass", parse_classes, (lines, nodes, EDITION_ID, lang, {})),
+        ("species", parse_species, (lines, nodes, EDITION_ID, lang, {})),
+        ("background", parse_backgrounds, (lines, nodes, EDITION_ID, lang, {})),
+        ("feat", parse_feats, (lines, nodes, EDITION_ID, lang, {})),
+        ("equipment", parse_equipment, (lines, nodes, EDITION_ID, lang, {})),
+    ]
+    for name, fn, args in calls:
+        out, err = _run(name, fn, *args)
+        if err:
+            errors.append(err)
+            continue
+        for r in out if isinstance(out, tuple) else (out,):
+            results[r.key] = r
+
+    for key, r in results.items():
+        validator = Draft202012Validator(SCHEMAS[key])
+        for e in r.entities:
+            for err in validator.iter_errors(e["data"]):
+                r.errors.append(f"{e['id']}: {err.message}")
+            if not (e["text_md"][lang] or "").strip():
+                r.errors.append(f"{e['id']}: text_md vide")
+        if len(r.entities) != r.expected:
+            r.errors.append(f"nombre de {key} {len(r.entities)} différent de la référence {r.expected}")
+        r.entities.sort(key=lambda e: e["id"])
+    errors.extend(_cross_checks(results))
+
     report = {
         lang: {
             "toc_entries": len(toc),
             "sections": len(nodes),
-            "spell": {
-                "count": len(entities),
-                "expected": expected_count,
-                "in_class_lists": len(expected),
-                "expected_source": "union des tableaux des sections du sommaire « <Classe> Spell List »",
-                "spell_list_sections": list_sections,
-                "toc_entries_under_spell_descriptions": toc_children,
+            "types": {
+                k: {
+                    "count": len(r.entities),
+                    "expected": r.expected,
+                    "expected_source": r.expected_source,
+                    "errors": r.errors,
+                    "warnings": r.warnings,
+                }
+                | r.details
+                for k, r in sorted(results.items(), key=lambda kv: TYPE_ORDER.index(kv[0]))
             },
         },
-        "errors": errors,
-        "warnings": warnings,
+        "errors": errors + [f"{k}: {e}" for k, r in results.items() for e in r.errors],
+        "warnings": [f"{k}: {w}" for k, r in results.items() for w in r.warnings],
     }
-    if len(entities) != expected_count:
-        errors.append(f"nombre de sorts {len(entities)} différent du nombre attendu {expected_count}")
-    if errors:
-        raise IngestError("import EN en échec :\n" + "\n".join(errors))
+    missing = [k for k in TYPE_ORDER if k not in results]
+    if missing:
+        report["errors"].append(f"types non importés : {missing}")
+    if report["errors"]:
+        dump_json(edir / "ingest_report.json", report)
+        raise IngestError("import EN en échec :\n" + "\n".join(report["errors"]))
 
+    claimed = set().union(*(r.claimed for r in results.values()))
     assign_lines(nodes, lines, claimed)
     sections = section_records(nodes, lines, EDITION_ID, lang)
     legal, attribution = legal_text(lines, lang)
+    entities = {k: results[k].entities for k in TYPE_ORDER}
+    corpus = [e["text_md"][lang] for items in entities.values() for e in items] + [s["body_md"][lang] for s in sections]
+    link_all(entities, corpus, lang)
 
     edition = {
         "id": EDITION_ID,
@@ -196,12 +296,11 @@ def ingest_en(sources_dir: Path, out_dir: Path, cache_dir: Path | None = None) -
         "modification_notice": MODIFICATION_NOTICE,
     }
 
-    root = Path(out_dir)
-    edir = root / EDITION_DIR
     dump_json(root / SYSTEM_ID / "system.json", SYSTEM)
     dump_json(edir / "edition.json", edition)
     dump_json(edir / "sections.json", sections)
-    dump_json(edir / "entity_types" / "spell.schema.json", SPELL_SCHEMA)
-    dump_json(edir / "entities" / "spell.json", entities)
+    for key in TYPE_ORDER:
+        dump_json(edir / "entity_types" / f"{key}.schema.json", SCHEMAS[key])
+        dump_json(edir / "entities" / f"{key}.json", entities[key])
     dump_json(edir / "ingest_report.json", report)
     return report

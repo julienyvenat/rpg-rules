@@ -1,0 +1,67 @@
+{
+  "$id": "rpg-rules:dnd5e-srd-5.2.1:species",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "creature_type": {
+      "enum": [
+        "aberration",
+        "beast",
+        "celestial",
+        "construct",
+        "dragon",
+        "elemental",
+        "fey",
+        "fiend",
+        "giant",
+        "humanoid",
+        "monstrosity",
+        "ooze",
+        "plant",
+        "undead"
+      ]
+    },
+    "size": {
+      "items": {
+        "enum": [
+          "tiny",
+          "small",
+          "medium",
+          "large",
+          "huge",
+          "gargantuan"
+        ]
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "speed": {
+      "minimum": 5,
+      "type": "integer"
+    },
+    "trait_count": {
+      "minimum": 1,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "creature_type",
+    "size",
+    "speed",
+    "trait_count"
+  ],
+  "title": "species",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "size",
+      "name": "size",
+      "op": "contains",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Species",
+    "fr": "Espèce"
+  }
+}

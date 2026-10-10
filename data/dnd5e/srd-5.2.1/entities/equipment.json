@@ -1,0 +1,7591 @@
+[
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/acid",
+    "localized": {
+      "en": {
+        "cost": "25 GP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Acid"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/attack"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 25 GP\n\nWhen you take the Attack action, you can replace one of your attacks with throwing a vial of Acid. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d6 Acid damage."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": 13,
+      "cargo_tons": 1,
+      "category": "ship",
+      "cost": {
+        "amount": 40000,
+        "cp": 4000000,
+        "unit": "gp"
+      },
+      "crew": 10,
+      "damage_threshold": null,
+      "hp": 300,
+      "passengers": 20,
+      "speed_mph": 8
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/airship",
+    "localized": {
+      "en": {
+        "ac": "13",
+        "cargo_tons": "1",
+        "cost": "40,000 GP",
+        "crew": "10",
+        "damage_threshold": "—",
+        "group": null,
+        "hp": "300",
+        "passengers": "20",
+        "speed": "8 mph"
+      }
+    },
+    "name": {
+      "en": "Airship"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/damage-threshold"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Speed:** 8 mph\n\n**Crew:** 10\n\n**Passengers:** 20\n\n**Cargo (Tons):** 1\n\n**AC:** 13\n\n**HP:** 300\n\n**Damage Threshold:** —\n\n**Cost:** 40,000 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/alchemists-fire",
+    "localized": {
+      "en": {
+        "cost": "50 GP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Alchemist’s Fire"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/attack"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 50 GP\n\nWhen you take the Attack action, you can replace one of your attacks with throwing a flask of Alchemist’s Fire. Target one creature or object you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 1d4 Fire damage and start burning (see “Rules Glossary”)."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "intelligence"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 8.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/alchemists-supplies",
+    "localized": {
+      "en": {
+        "ability": "Intelligence",
+        "cost": "50 GP",
+        "craft": "Acid, Alchemist’s Fire, Component Pouch, Oil, Paper, Perfume",
+        "utilize": "Identify a substance (DC 15), or start a fire (DC 15)",
+        "variants": null,
+        "weight": "8 lb."
+      }
+    },
+    "name": {
+      "en": "Alchemist’s Supplies"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Intelligence\n\n**Weight:** 8 lb.\n\n**Utilize:** Identify a substance (DC 15), or start a fire (DC 15)\n\n**Craft:** Acid, Alchemist’s Fire, Component Pouch, Oil, Paper, Perfume"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": null,
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/ammunition",
+    "localized": {
+      "en": {
+        "cost": "Varies",
+        "group": null,
+        "weight": "Varies"
+      }
+    },
+    "name": {
+      "en": "Ammunition"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/healing",
+      "magic_item/spell-scroll"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** Varies\n\n**Cost:** Varies\n\nAmmunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately.\n\n**Adventuring Gear**\n\n| Item | Weight | Cost |\n| --- | --- | --- |\n| Acid | 1 lb. | 25 GP |\n| Alchemist’s Fire | 1 lb. | 50 GP |\n| Ammunition | Varies | Varies |\n| Antitoxin | — | 50 GP |\n| Arcane Focus | Varies | Varies |\n| Backpack | 5 lb. | 2 GP |\n| Ball Bearings | 2 lb. | 1 GP |\n| Barrel | 70 lb. | 2 GP |\n| Basket | 2 lb. | 4 SP |\n| Bedroll | 7 lb. | 1 GP |\n| Bell | — | 1 GP |\n| Blanket | 3 lb. | 5 SP |\n| Block and Tackle | 5 lb. | 1 GP |\n| Book | 5 lb. | 25 GP |\n| Bottle, Glass | 2 lb. | 2 GP |\n| Bucket | 2 lb. | 5 CP |\n| Burglar’s Pack | 42 lb. | 16 GP |\n| Caltrops | 2 lb. | 1 GP |\n| Candle | — | 1 CP |\n| Case, Crossbow Bolt | 1 lb. | 1 GP |\n| Case, Map or Scroll | 1 lb. | 1 GP |\n| Chain | 10 lb. | 5 GP |\n| Chest | 25 lb. | 5 GP |\n| Climber’s Kit | 12 lb. | 25 GP |\n| Clothes, Fine | 6 lb. | 15 GP |\n| Clothes, Traveler’s | 4 lb. | 2 GP |\n| Component Pouch | 2 lb. | 25 GP |\n| Costume | 4 lb. | 5 GP |\n| Crowbar | 5 lb. | 2 GP |\n| Diplomat’s Pack | 39 lb. | 39 GP |\n| Druidic Focus | Varies | Varies |\n| Dungeoneer’s Pack | 55 lb. | 12 GP |\n| Entertainer’s Pack | 58½ lb. | 40 GP |\n| Explorer’s Pack | 55 lb. | 10 GP |\n| Flask | 1 lb. | 2 CP |\n| Grappling Hook | 4 lb. | 2 GP |\n| Healer’s Kit | 3 lb. | 5 GP |\n| Holy Symbol | Varies | Varies |\n| Holy Water | 1 lb. | 25 GP |\n| Hunting Trap | 25 lb. | 5 GP |\n| Ink | — | 10 GP |\n| Ink Pen | — | 2 CP |\n| Jug | 4 lb. | 2 CP |\n| Ladder | 25 lb. | 1 SP |\n| Lamp | 1 lb. | 5 SP |\n| Lantern, Bullseye | 2 lb. | 10 GP |\n| Lantern, Hooded | 2 lb. | 5 GP |\n| Lock | 1 lb. | 10 GP |\n| Magnifying Glass | — | 100 GP |\n| Manacles | 6 lb. | 2 GP |\n| Map | — | 1 GP |\n| Mirror | 1/2 lb. | 5 GP |\n| Net | 3 lb. | 1 GP |\n| Oil | 1 lb. | 1 SP |\n| Paper | — | 2 SP |\n| Parchment | — | 1 SP |\n| Perfume | — | 5 GP |\n| Poison, Basic | — | 100 GP |\n| Pole | 7 lb. | 5 CP |\n| Pot, Iron | 10 lb. | 2 GP |\n| Potion of Healing | 1/2 lb. | 50 GP |\n| Pouch | 1 lb. | 5 SP |\n| Priest’s Pack | 29 lb. | 33 GP |\n| Quiver | 1 lb. | 1 GP |\n| Ram, Portable | 35 lb. | 4 GP |\n| Rations | 2 lb. | 5 SP |\n| Robe | 4 lb. | 1 GP |\n| Rope | 5 lb. | 1 GP |\n| Sack | 1/2 lb. | 1 CP |\n| Scholar’s Pack | 22 lb. | 40 GP |\n| Shovel | 5 lb. | 2 GP |\n| Signal Whistle | — | 5 CP |\n| Spell Scroll (Cantrip) | — | 30 GP |\n| Spell Scroll (Level 1) | — | 50 GP |\n| Spikes, Iron | 5 lb. | 1 GP |\n| Spyglass | 1 lb. | 1,000 GP |\n| String | — | 1 SP |\n| Tent | 20 lb. | 2 GP |\n| Tinderbox | 1 lb. | 5 SP |\n| Torch | 1 lb. | 1 CP |\n| Vial | — | 1 GP |\n| Waterskin | 5 lb. (full) | 2 SP |\n\n**Ammunition**\n\n| Type | Amount | Storage | Weight | Cost |\n| --- | --- | --- | --- | --- |\n| Arrows | 20 | Quiver | 1 lb. | 1 GP |\n| Bolts | 20 | Case | 1½ lb. | 1 GP |\n| Bullets, Firearm | 10 | Pouch | 2 lb. | 3 GP |\n| Bullets, Sling | 20 | Pouch | 1½ lb. | 4 CP |\n| Needles | 50 | Pouch | 1 lb. | 1 GP |"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/antitoxin",
+    "localized": {
+      "en": {
+        "cost": "50 GP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Antitoxin"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [
+      "condition/poisoned",
+      "glossary_term/advantage",
+      "glossary_term/bonus-action"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 50 GP\n\nAs a Bonus Action, you can drink a vial of Antitoxin to gain Advantage on saving throws to avoid or end the Poisoned condition for 1 hour."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": null,
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/arcane-focus",
+    "localized": {
+      "en": {
+        "cost": "Varies",
+        "group": null,
+        "weight": "Varies"
+      }
+    },
+    "name": {
+      "en": "Arcane Focus"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [
+      "glossary_term/spellcasting-focus"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** Varies\n\n**Cost:** Varies\n\nAn Arcane Focus takes one of the forms in the Arcane Focuses table and is bejeweled or carved to channel arcane magic. A Sorcerer, Warlock, or Wizard can use such an item as a Spellcasting Focus.\n\n**Arcane Focuses**\n\n| Focus | Weight | Cost |\n| --- | --- | --- |\n| Crystal | 1 lb. | 10 GP |\n| Orb | 3 lb. | 20 GP |\n| Rod | 2 lb. | 10 GP |\n| Staff (also a Quarterstaff) | 4 lb. | 5 GP |\n| Wand | 1 lb. | 10 GP |"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "amount": 20,
+      "category": "ammunition",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "storage": "quiver",
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/arrows",
+    "localized": {
+      "en": {
+        "amount": "20",
+        "cost": "1 GP",
+        "group": null,
+        "storage": "Quiver",
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Arrows"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Amount:** 20\n\n**Storage:** Quiver\n\n**Weight:** 1 lb.\n\n**Cost:** 1 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/backpack",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "group": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Backpack"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 5 lb.\n\n**Cost:** 2 GP\n\nA Backpack holds up to 30 pounds within 1 cubic foot. It can also serve as a saddlebag."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/ball-bearings",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Ball Bearings"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [
+      "condition/prone",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 2 lb.\n\n**Cost:** 1 GP\n\nAs a Utilize action, you can spill Ball Bearings from their pouch. They spread to cover a level, 10-foot-square area within 10 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 10 Dexterity saving throw or have the Prone condition. It takes 10 minutes to recover the Ball Bearings."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "weight_lb": 70.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/barrel",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "group": null,
+        "weight": "70 lb."
+      }
+    },
+    "name": {
+      "en": "Barrel"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 70 lb.\n\n**Cost:** 2 GP\n\nA Barrel holds up to 40 gallons of liquid or up to 4 cubic feet of dry goods."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 4,
+        "cp": 40,
+        "unit": "sp"
+      },
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/basket",
+    "localized": {
+      "en": {
+        "cost": "4 SP",
+        "group": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Basket"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 2 lb.\n\n**Cost:** 4 SP\n\nA Basket holds up to 40 pounds within 2 cubic feet."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d8",
+        "type": "slashing"
+      },
+      "mastery": "topple",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": "1d10",
+          "key": "versatile",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 4.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/battleaxe",
+    "localized": {
+      "en": {
+        "cost": "10 GP",
+        "damage": "1d8 Slashing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Topple",
+        "properties": "Versatile (1d10)",
+        "weight": "4 lb."
+      }
+    },
+    "name": {
+      "en": "Battleaxe"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d8 Slashing\n\n**Properties:** Versatile (1d10)\n\n**Mastery:** Topple\n\n**Weight:** 4 lb.\n\n**Cost:** 10 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": 7.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/bedroll",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "7 lb."
+      }
+    },
+    "name": {
+      "en": "Bedroll"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 7 lb.\n\n**Cost:** 1 GP\n\nA Bedroll sleeps one Small or Medium creature. While in a Bedroll, you automatically succeed on saving throws against extreme cold (see “Gameplay Toolbox”)."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/bell",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Bell"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 1 GP\n\nWhen rung as a Utilize action, a Bell produces a sound that can be heard up to 60 feet away."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 50,
+        "unit": "sp"
+      },
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/blanket",
+    "localized": {
+      "en": {
+        "cost": "5 SP",
+        "group": null,
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Blanket"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [
+      "glossary_term/advantage"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 3 lb.\n\n**Cost:** 5 SP\n\nWhile wrapped in a blanket, you have Advantage on saving throws against extreme cold (see “Gameplay Toolbox”)."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/block-and-tackle",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Block and Tackle"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 5 lb.\n\n**Cost:** 1 GP\n\nA Block and Tackle allows you to hoist up to four times the weight you can normally lift."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1",
+        "type": "piercing"
+      },
+      "mastery": "vex",
+      "properties": [
+        {
+          "ammunition": "needle",
+          "dice": null,
+          "key": "ammunition",
+          "range": {
+            "long": 100,
+            "normal": 25
+          }
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "loading",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "ranged",
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/blowgun",
+    "localized": {
+      "en": {
+        "cost": "10 GP",
+        "damage": "1 Piercing",
+        "group": "Martial Ranged Weapons",
+        "mastery": "Vex",
+        "properties": "Ammunition (Range 25/100; Needle), Loading",
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Blowgun"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1 Piercing\n\n**Properties:** Ammunition (Range 25/100; Needle), Loading\n\n**Mastery:** Vex\n\n**Weight:** 1 lb.\n\n**Cost:** 10 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "amount": 20,
+      "category": "ammunition",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "storage": "case",
+      "weight_lb": 1.5
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/bolts",
+    "localized": {
+      "en": {
+        "amount": "20",
+        "cost": "1 GP",
+        "group": null,
+        "storage": "Case",
+        "weight": "1½ lb."
+      }
+    },
+    "name": {
+      "en": "Bolts"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Amount:** 20\n\n**Storage:** Case\n\n**Weight:** 1½ lb.\n\n**Cost:** 1 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/book",
+    "localized": {
+      "en": {
+        "cost": "25 GP",
+        "group": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Book"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 5 lb.\n\n**Cost:** 25 GP\n\nA Book contains fiction or nonfiction. If you consult an accurate nonfiction Book about its topic, you gain a +5 bonus to Intelligence (Arcana, History, Nature, or Religion) checks you make about that topic."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/bottle-glass",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "group": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Bottle, Glass"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 2 lb.\n\n**Cost:** 2 GP\n\nA Glass Bottle holds up to 11/2 pints."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": true,
+        "base": 14,
+        "bonus": null,
+        "dex_max": 2
+      },
+      "armor_category": "medium",
+      "category": "armor",
+      "cost": {
+        "amount": 400,
+        "cp": 40000,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": false,
+      "strength_requirement": null,
+      "weight_lb": 20.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/breastplate",
+    "localized": {
+      "en": {
+        "armor_class_ac": "14 + Dex modifier (max 2)",
+        "cost": "400 GP",
+        "group": "Medium Armor (5 Minutes to Don and 1 Minute to Doff)",
+        "stealth": "—",
+        "strength": "—",
+        "weight": "20 lb."
+      }
+    },
+    "name": {
+      "en": "Breastplate"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 14 + Dex modifier (max 2)\n\n**Strength:** —\n\n**Stealth:** —\n\n**Weight:** 20 lb.\n\n**Cost:** 400 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "intelligence"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 20,
+        "cp": 2000,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 9.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/brewers-supplies",
+    "localized": {
+      "en": {
+        "ability": "Intelligence",
+        "cost": "20 GP",
+        "craft": "Antitoxin",
+        "utilize": "Detect poisoned drink (DC 15), or identify alcohol (DC 10)",
+        "variants": null,
+        "weight": "9 lb."
+      }
+    },
+    "name": {
+      "en": "Brewer’s Supplies"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Intelligence\n\n**Weight:** 9 lb.\n\n**Utilize:** Detect poisoned drink (DC 15), or identify alcohol (DC 10)\n\n**Craft:** Antitoxin"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 5,
+        "unit": "cp"
+      },
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/bucket",
+    "localized": {
+      "en": {
+        "cost": "5 CP",
+        "group": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Bucket"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 2 lb.\n\n**Cost:** 5 CP\n\nA Bucket holds up to half a cubic foot of contents."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "amount": 10,
+      "category": "ammunition",
+      "cost": {
+        "amount": 3,
+        "cp": 300,
+        "unit": "gp"
+      },
+      "storage": "pouch",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/bullets-firearm",
+    "localized": {
+      "en": {
+        "amount": "10",
+        "cost": "3 GP",
+        "group": null,
+        "storage": "Pouch",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Bullets, Firearm"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Amount:** 10\n\n**Storage:** Pouch\n\n**Weight:** 2 lb.\n\n**Cost:** 3 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "amount": 20,
+      "category": "ammunition",
+      "cost": {
+        "amount": 4,
+        "cp": 4,
+        "unit": "cp"
+      },
+      "storage": "pouch",
+      "weight_lb": 1.5
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/bullets-sling",
+    "localized": {
+      "en": {
+        "amount": "20",
+        "cost": "4 CP",
+        "group": null,
+        "storage": "Pouch",
+        "weight": "1½ lb."
+      }
+    },
+    "name": {
+      "en": "Bullets, Sling"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Amount:** 20\n\n**Storage:** Pouch\n\n**Weight:** 1½ lb.\n\n**Cost:** 4 CP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 16,
+        "cp": 1600,
+        "unit": "gp"
+      },
+      "weight_lb": 42.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/burglars-pack",
+    "localized": {
+      "en": {
+        "cost": "16 GP",
+        "group": null,
+        "weight": "42 lb."
+      }
+    },
+    "name": {
+      "en": "Burglar’s Pack"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 42 lb.\n\n**Cost:** 16 GP\n\nA Burglar’s Pack contains the following items: Backpack, Ball Bearings, Bell, 10 Candles, Crowbar, Hooded Lantern, 7 flasks of Oil, 5 days of Rations, Rope, Tinderbox, and Waterskin."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "dexterity"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/calligraphers-supplies",
+    "localized": {
+      "en": {
+        "ability": "Dexterity",
+        "cost": "10 GP",
+        "craft": "Ink, Spell Scroll",
+        "utilize": "Write text with impressive flourishes that guard against forgery (DC 15)",
+        "variants": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Calligrapher’s Supplies"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize",
+      "magic_item/spell-scroll"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Dexterity\n\n**Weight:** 5 lb.\n\n**Utilize:** Write text with impressive flourishes that guard against forgery (DC 15)\n\n**Craft:** Ink, Spell Scroll"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/caltrops",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Caltrops"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [
+      "glossary_term/speed",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 2 lb.\n\n**Cost:** 1 GP\n\nAs a Utilize action, you can spread Caltrops from their bag to cover a 5-foot-square area within 5 feet of yourself. A creature that enters this area for the first time on a turn must succeed on a DC 15 Dexterity saving throw or take 1 Piercing damage and have its Speed reduced to 0 until the start of its next turn. It takes 10 minutes to recover the Caltrops."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "carrying_capacity_lb": 450.0,
+      "category": "mount",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      }
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/camel",
+    "localized": {
+      "en": {
+        "carrying_capacity": "450 lb.",
+        "cost": "50 GP",
+        "group": null
+      }
+    },
+    "name": {
+      "en": "Camel"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/carrying-capacity"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Carrying Capacity:** 450 lb.\n\n**Cost:** 50 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 1,
+        "unit": "cp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/candle",
+    "localized": {
+      "en": {
+        "cost": "1 CP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Candle"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [
+      "glossary_term/bright-light",
+      "glossary_term/dim-light"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 1 CP\n\nFor 1 hour, a lit Candle sheds Bright Light in a 5-foot radius and Dim Light for an additional 5 feet."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "strength"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 8,
+        "cp": 800,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 6.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/carpenters-tools",
+    "localized": {
+      "en": {
+        "ability": "Strength",
+        "cost": "8 GP",
+        "craft": "Club, Greatclub, Quarterstaff, Barrel, Chest, Ladder, Pole, Portable Ram, Torch",
+        "utilize": "Seal or pry open a door or container (DC 20)",
+        "variants": null,
+        "weight": "6 lb."
+      }
+    },
+    "name": {
+      "en": "Carpenter’s Tools"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Strength\n\n**Weight:** 6 lb.\n\n**Utilize:** Seal or pry open a door or container (DC 20)\n\n**Craft:** Club, Greatclub, Quarterstaff, Barrel, Chest, Ladder, Pole, Portable Ram, Torch"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "tack_and_vehicle",
+      "cost": {
+        "amount": 100,
+        "cp": 10000,
+        "unit": "gp"
+      },
+      "weight_lb": 600.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/carriage",
+    "localized": {
+      "en": {
+        "cost": "100 GP",
+        "group": null,
+        "weight": "600 lb."
+      }
+    },
+    "name": {
+      "en": "Carriage"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Weight:** 600 lb.\n\n**Cost:** 100 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "tack_and_vehicle",
+      "cost": {
+        "amount": 15,
+        "cp": 1500,
+        "unit": "gp"
+      },
+      "weight_lb": 200.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/cart",
+    "localized": {
+      "en": {
+        "cost": "15 GP",
+        "group": null,
+        "weight": "200 lb."
+      }
+    },
+    "name": {
+      "en": "Cart"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Weight:** 200 lb.\n\n**Cost:** 15 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "wisdom"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 15,
+        "cp": 1500,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 6.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/cartographers-tools",
+    "localized": {
+      "en": {
+        "ability": "Wisdom",
+        "cost": "15 GP",
+        "craft": "Map",
+        "utilize": "Draft a map of a small area (DC 15)",
+        "variants": null,
+        "weight": "6 lb."
+      }
+    },
+    "name": {
+      "en": "Cartographer’s Tools"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Wisdom\n\n**Weight:** 6 lb.\n\n**Utilize:** Draft a map of a small area (DC 15)\n\n**Craft:** Map"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/case-crossbow-bolt",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Case, Crossbow Bolt"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 1 GP\n\nA Crossbow Bolt Case holds up to 20 Bolts."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/case-map-or-scroll",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Case, Map or Scroll"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 1 GP\n\nA Map or Scroll Case holds up to 10 sheets of paper or 5 sheets of parchment."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "weight_lb": 10.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/chain",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "group": null,
+        "weight": "10 lb."
+      }
+    },
+    "name": {
+      "en": "Chain"
+    },
+    "page": {
+      "en": 96
+    },
+    "refs": [
+      "condition/grappled",
+      "condition/incapacitated",
+      "condition/restrained",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 10 lb.\n\n**Cost:** 5 GP\n\nAs a Utilize action, you can wrap a Chain around an unwilling creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Strength (Athletics) check. If the creature’s legs are bound, the creature has the Restrained condition until it escapes. Escaping the Chain requires the creature to make a successful DC 18 Dexterity (Acrobatics) check as an action. Bursting the Chain requires a successful DC 20 Strength (Athletics) check as an action."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": false,
+        "base": 16,
+        "bonus": null,
+        "dex_max": null
+      },
+      "armor_category": "heavy",
+      "category": "armor",
+      "cost": {
+        "amount": 75,
+        "cp": 7500,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": true,
+      "strength_requirement": 13,
+      "weight_lb": 55.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/chain-mail",
+    "localized": {
+      "en": {
+        "armor_class_ac": "16",
+        "cost": "75 GP",
+        "group": "Heavy Armor (10 Minutes to Don and 5 Minutes to Doff)",
+        "stealth": "Disadvantage",
+        "strength": "Str 13",
+        "weight": "55 lb."
+      }
+    },
+    "name": {
+      "en": "Chain Mail"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class",
+      "glossary_term/disadvantage"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 16\n\n**Strength:** Str 13\n\n**Stealth:** Disadvantage\n\n**Weight:** 55 lb.\n\n**Cost:** 75 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": true,
+        "base": 13,
+        "bonus": null,
+        "dex_max": 2
+      },
+      "armor_category": "medium",
+      "category": "armor",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": false,
+      "strength_requirement": null,
+      "weight_lb": 20.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/chain-shirt",
+    "localized": {
+      "en": {
+        "armor_class_ac": "13 + Dex modifier (max 2)",
+        "cost": "50 GP",
+        "group": "Medium Armor (5 Minutes to Don and 1 Minute to Doff)",
+        "stealth": "—",
+        "strength": "—",
+        "weight": "20 lb."
+      }
+    },
+    "name": {
+      "en": "Chain Shirt"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 13 + Dex modifier (max 2)\n\n**Strength:** —\n\n**Stealth:** —\n\n**Weight:** 20 lb.\n\n**Cost:** 50 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "tack_and_vehicle",
+      "cost": {
+        "amount": 250,
+        "cp": 25000,
+        "unit": "gp"
+      },
+      "weight_lb": 100.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/chariot",
+    "localized": {
+      "en": {
+        "cost": "250 GP",
+        "group": null,
+        "weight": "100 lb."
+      }
+    },
+    "name": {
+      "en": "Chariot"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Weight:** 100 lb.\n\n**Cost:** 250 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "weight_lb": 25.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/chest",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "group": null,
+        "weight": "25 lb."
+      }
+    },
+    "name": {
+      "en": "Chest"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 25 lb.\n\n**Cost:** 5 GP\n\nA Chest holds up to 12 cubic feet of contents."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "weight_lb": 12.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/climbers-kit",
+    "localized": {
+      "en": {
+        "cost": "25 GP",
+        "group": null,
+        "weight": "12 lb."
+      }
+    },
+    "name": {
+      "en": "Climber’s Kit"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [
+      "glossary_term/bonus-action",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 12 lb.\n\n**Cost:** 25 GP\n\nA Climber’s Kit includes boot tips, gloves, pitons, and a harness. As a Utilize action, you can use the Climber’s Kit to anchor yourself; when you do, you can’t fall more than 25 feet from the anchor point, and you can’t move more than 25 feet from there without undoing the anchor as a Bonus Action."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 15,
+        "cp": 1500,
+        "unit": "gp"
+      },
+      "weight_lb": 6.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/clothes-fine",
+    "localized": {
+      "en": {
+        "cost": "15 GP",
+        "group": null,
+        "weight": "6 lb."
+      }
+    },
+    "name": {
+      "en": "Clothes, Fine"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 6 lb.\n\n**Cost:** 15 GP\n\nFine Clothes are made of expensive fabrics and adorned with expertly crafted details. Some events and locations admit only people wearing these clothes."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "weight_lb": 4.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/clothes-travelers",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "group": null,
+        "weight": "4 lb."
+      }
+    },
+    "name": {
+      "en": "Clothes, Traveler’s"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 4 lb.\n\n**Cost:** 2 GP\n\nTraveler’s Clothes are resilient garments designed for travel in various environments."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 1,
+        "cp": 10,
+        "unit": "sp"
+      },
+      "damage": {
+        "dice": "1d4",
+        "type": "bludgeoning"
+      },
+      "mastery": "slow",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "light",
+          "range": null
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "melee",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/club",
+    "localized": {
+      "en": {
+        "cost": "1 SP",
+        "damage": "1d4 Bludgeoning",
+        "group": "Simple Melee Weapons",
+        "mastery": "Slow",
+        "properties": "Light",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Club"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d4 Bludgeoning\n\n**Properties:** Light\n\n**Mastery:** Slow\n\n**Weight:** 2 lb.\n\n**Cost:** 1 SP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "dexterity"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/cobblers-tools",
+    "localized": {
+      "en": {
+        "ability": "Dexterity",
+        "cost": "5 GP",
+        "craft": "Climber’s Kit",
+        "utilize": "Modify footwear to give Advantage on the wearer’s next Dexterity (Acrobatics) check (DC 10)",
+        "variants": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Cobbler’s Tools"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/advantage",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Dexterity\n\n**Weight:** 5 lb.\n\n**Utilize:** Modify footwear to give Advantage on the wearer’s next Dexterity (Acrobatics) check (DC 10)\n\n**Craft:** Climber’s Kit"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/component-pouch",
+    "localized": {
+      "en": {
+        "cost": "25 GP",
+        "group": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Component Pouch"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 2 lb.\n\n**Cost:** 25 GP\n\nA Component Pouch is watertight and filled with compartments that hold all the free Material components of your spells."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "wisdom"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 8.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/cooks-utensils",
+    "localized": {
+      "en": {
+        "ability": "Wisdom",
+        "cost": "1 GP",
+        "craft": "Rations",
+        "utilize": "Improve food’s flavor (DC 10), or detect spoiled or poisoned food (DC 15)",
+        "variants": null,
+        "weight": "8 lb."
+      }
+    },
+    "name": {
+      "en": "Cook’s Utensils"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Wisdom\n\n**Weight:** 8 lb.\n\n**Utilize:** Improve food’s flavor (DC 10), or detect spoiled or poisoned food (DC 15)\n\n**Craft:** Rations"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "weight_lb": 4.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/costume",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "group": null,
+        "weight": "4 lb."
+      }
+    },
+    "name": {
+      "en": "Costume"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [
+      "glossary_term/advantage"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 4 lb.\n\n**Cost:** 5 GP\n\nWhile wearing a Costume, you have Advantage on any ability check you make to impersonate the person or type of person it represents."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/crowbar",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "group": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Crowbar"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [
+      "glossary_term/advantage"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 5 lb.\n\n**Cost:** 2 GP\n\nUsing a Crowbar gives you Advantage on Strength checks where the Crowbar’s leverage can be applied."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d4",
+        "type": "piercing"
+      },
+      "mastery": "nick",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "finesse",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "light",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "thrown",
+          "range": {
+            "long": 60,
+            "normal": 20
+          }
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "melee",
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/dagger",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "damage": "1d4 Piercing",
+        "group": "Simple Melee Weapons",
+        "mastery": "Nick",
+        "properties": "Finesse, Light, Thrown (Range 20/60)",
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Dagger"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d4 Piercing\n\n**Properties:** Finesse, Light, Thrown (Range 20/60)\n\n**Mastery:** Nick\n\n**Weight:** 1 lb.\n\n**Cost:** 2 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 5,
+        "cp": 5,
+        "unit": "cp"
+      },
+      "damage": {
+        "dice": "1d4",
+        "type": "piercing"
+      },
+      "mastery": "vex",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "finesse",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "thrown",
+          "range": {
+            "long": 60,
+            "normal": 20
+          }
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "ranged",
+      "weight_lb": 0.25
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/dart",
+    "localized": {
+      "en": {
+        "cost": "5 CP",
+        "damage": "1d4 Piercing",
+        "group": "Simple Ranged Weapons",
+        "mastery": "Vex",
+        "properties": "Finesse, Thrown (Range 20/60)",
+        "weight": "1/4 lb."
+      }
+    },
+    "name": {
+      "en": "Dart"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d4 Piercing\n\n**Properties:** Finesse, Thrown (Range 20/60)\n\n**Mastery:** Vex\n\n**Weight:** 1/4 lb.\n\n**Cost:** 5 CP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 39,
+        "cp": 3900,
+        "unit": "gp"
+      },
+      "weight_lb": 39.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/diplomats-pack",
+    "localized": {
+      "en": {
+        "cost": "39 GP",
+        "group": null,
+        "weight": "39 lb."
+      }
+    },
+    "name": {
+      "en": "Diplomat’s Pack"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 39 lb.\n\n**Cost:** 39 GP\n\nA Diplomat’s Pack contains the following items: Chest, Fine Clothes, Ink, 5 Ink Pens, Lamp, 2 Map or Scroll Cases, 4 flasks of Oil, 5 sheets of Paper, 5 sheets of Parchment, Perfume, and Tinderbox."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "charisma"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "tool_category": "other",
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/disguise-kit",
+    "localized": {
+      "en": {
+        "ability": "Charisma",
+        "cost": "25 GP",
+        "craft": "Costume",
+        "utilize": "Apply makeup (DC 10)",
+        "variants": null,
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Disguise Kit"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Charisma\n\n**Weight:** 3 lb.\n\n**Utilize:** Apply makeup (DC 10)\n\n**Craft:** Costume"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": null,
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/druidic-focus",
+    "localized": {
+      "en": {
+        "cost": "Varies",
+        "group": null,
+        "weight": "Varies"
+      }
+    },
+    "name": {
+      "en": "Druidic Focus"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [
+      "glossary_term/spellcasting-focus"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** Varies\n\n**Cost:** Varies\n\nA Druidic Focus takes one of the forms in the Druidic Focuses table and is carved, tied with ribbon, or painted to channel primal magic. A Druid or Ranger can use such an object as a Spellcasting Focus.\n\n**Druidic Focuses**\n\n| Focus | Weight | Cost |\n| --- | --- | --- |\n| Sprig of mistletoe | — | 1 GP |\n| Wooden staff (also a Quarterstaff) | 4 lb. | 5 GP |\n| Yew wand | 1 lb. | 10 GP |"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 12,
+        "cp": 1200,
+        "unit": "gp"
+      },
+      "weight_lb": 55.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/dungeoneers-pack",
+    "localized": {
+      "en": {
+        "cost": "12 GP",
+        "group": null,
+        "weight": "55 lb."
+      }
+    },
+    "name": {
+      "en": "Dungeoneer’s Pack"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 55 lb.\n\n**Cost:** 12 GP\n\nA Dungeoneer’s Pack contains the following items: Backpack, Caltrops, Crowbar, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "carrying_capacity_lb": 1320.0,
+      "category": "mount",
+      "cost": {
+        "amount": 200,
+        "cp": 20000,
+        "unit": "gp"
+      }
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/elephant",
+    "localized": {
+      "en": {
+        "carrying_capacity": "1,320 lb.",
+        "cost": "200 GP",
+        "group": null
+      }
+    },
+    "name": {
+      "en": "Elephant"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/carrying-capacity"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Carrying Capacity:** 1,320 lb.\n\n**Cost:** 200 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 40,
+        "cp": 4000,
+        "unit": "gp"
+      },
+      "weight_lb": 58.5
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/entertainers-pack",
+    "localized": {
+      "en": {
+        "cost": "40 GP",
+        "group": null,
+        "weight": "58½ lb."
+      }
+    },
+    "name": {
+      "en": "Entertainer’s Pack"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 58½ lb.\n\n**Cost:** 40 GP\n\nAn Entertainer’s Pack contains the following items: Backpack, Bedroll, Bell, Bullseye Lantern, 3 Costumes, Mirror, 8 flasks of Oil, 9 days of Rations, Tinderbox, and Waterskin."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "weight_lb": 55.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/explorers-pack",
+    "localized": {
+      "en": {
+        "cost": "10 GP",
+        "group": null,
+        "weight": "55 lb."
+      }
+    },
+    "name": {
+      "en": "Explorer’s Pack"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 55 lb.\n\n**Cost:** 10 GP\n\nAn Explorer’s Pack contains the following items: Backpack, Bedroll, 2 flasks of Oil, 10 days of Rations, Rope, Tinderbox, 10 Torches, and Waterskin."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "tack_and_vehicle",
+      "cost": {
+        "amount": 5,
+        "cp": 5,
+        "unit": "cp"
+      },
+      "weight_lb": 10.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/feed-per-day",
+    "localized": {
+      "en": {
+        "cost": "5 CP",
+        "group": null,
+        "weight": "10 lb."
+      }
+    },
+    "name": {
+      "en": "Feed per day"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Weight:** 10 lb.\n\n**Cost:** 5 CP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d8",
+        "type": "bludgeoning"
+      },
+      "mastery": "sap",
+      "properties": [],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/flail",
+    "localized": {
+      "en": {
+        "cost": "10 GP",
+        "damage": "1d8 Bludgeoning",
+        "group": "Martial Melee Weapons",
+        "mastery": "Sap",
+        "properties": "—",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Flail"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d8 Bludgeoning\n\n**Properties:** —\n\n**Mastery:** Sap\n\n**Weight:** 2 lb.\n\n**Cost:** 10 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 2,
+        "unit": "cp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/flask",
+    "localized": {
+      "en": {
+        "cost": "2 CP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Flask"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 2 CP\n\nA Flask holds up to 1 pint."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "dexterity"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 15,
+        "cp": 1500,
+        "unit": "gp"
+      },
+      "tool_category": "other",
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/forgery-kit",
+    "localized": {
+      "en": {
+        "ability": "Dexterity",
+        "cost": "15 GP",
+        "craft": null,
+        "utilize": "Mimic 10 or fewer words of someone else’s handwriting (DC 15), or duplicate a wax seal (DC 20)",
+        "variants": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Forgery Kit"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Dexterity\n\n**Weight:** 5 lb.\n\n**Utilize:** Mimic 10 or fewer words of someone else’s handwriting (DC 15), or duplicate a wax seal (DC 20)"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": 15,
+      "cargo_tons": 150,
+      "category": "ship",
+      "cost": {
+        "amount": 30000,
+        "cp": 3000000,
+        "unit": "gp"
+      },
+      "crew": 80,
+      "damage_threshold": 20,
+      "hp": 500,
+      "passengers": null,
+      "speed_mph": 4
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/galley",
+    "localized": {
+      "en": {
+        "ac": "15",
+        "cargo_tons": "150",
+        "cost": "30,000 GP",
+        "crew": "80",
+        "damage_threshold": "20",
+        "group": null,
+        "hp": "500",
+        "passengers": "—",
+        "speed": "4 mph"
+      }
+    },
+    "name": {
+      "en": "Galley"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/damage-threshold"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Speed:** 4 mph\n\n**Crew:** 80\n\n**Passengers:** —\n\n**Cargo (Tons):** 150\n\n**AC:** 15\n\n**HP:** 500\n\n**Damage Threshold:** 20\n\n**Cost:** 30,000 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "wisdom"
+      ],
+      "category": "tool",
+      "cost": null,
+      "tool_category": "other",
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/gaming-set",
+    "localized": {
+      "en": {
+        "ability": "Wisdom",
+        "cost": "Varies",
+        "craft": null,
+        "utilize": "Discern whether someone is cheating (DC 10), or win the game (DC 20)",
+        "variants": "Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)",
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Gaming Set"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Wisdom\n\n**Weight:** —\n\n**Utilize:** Discern whether someone is cheating (DC 10), or win the game (DC 20)\n\n**Variants:** Dice (1 SP), dragonchess (1 GP), playing cards (5 SP), three-dragon ante (1 GP)"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 20,
+        "cp": 2000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d10",
+        "type": "slashing"
+      },
+      "mastery": "graze",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "heavy",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "reach",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 6.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/glaive",
+    "localized": {
+      "en": {
+        "cost": "20 GP",
+        "damage": "1d10 Slashing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Graze",
+        "properties": "Heavy, Reach, Two-Handed",
+        "weight": "6 lb."
+      }
+    },
+    "name": {
+      "en": "Glaive"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [
+      "glossary_term/reach"
+    ],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d10 Slashing\n\n**Properties:** Heavy, Reach, Two-Handed\n\n**Mastery:** Graze\n\n**Weight:** 6 lb.\n\n**Cost:** 20 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "intelligence"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 30,
+        "cp": 3000,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/glassblowers-tools",
+    "localized": {
+      "en": {
+        "ability": "Intelligence",
+        "cost": "30 GP",
+        "craft": "Glass Bottle, Magnifying Glass, Spyglass, Vial",
+        "utilize": "Discern what a glass object held in the past 24 hours (DC 15)",
+        "variants": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Glassblower’s Tools"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Intelligence\n\n**Weight:** 5 lb.\n\n**Utilize:** Discern what a glass object held in the past 24 hours (DC 15)\n\n**Craft:** Glass Bottle, Magnifying Glass, Spyglass, Vial"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "weight_lb": 4.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/grappling-hook",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "group": null,
+        "weight": "4 lb."
+      }
+    },
+    "name": {
+      "en": "Grappling Hook"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 4 lb.\n\n**Cost:** 2 GP\n\nAs a Utilize action, you can throw the Grappling Hook at a railing, a ledge, or another catch within 50 feet of yourself, and the hook catches on if you succeed on a DC 13 Dexterity (Acrobatics) check. If you tied a Rope to the hook, you can then climb it."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 30,
+        "cp": 3000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d12",
+        "type": "slashing"
+      },
+      "mastery": "cleave",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "heavy",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 7.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/greataxe",
+    "localized": {
+      "en": {
+        "cost": "30 GP",
+        "damage": "1d12 Slashing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Cleave",
+        "properties": "Heavy, Two-Handed",
+        "weight": "7 lb."
+      }
+    },
+    "name": {
+      "en": "Greataxe"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d12 Slashing\n\n**Properties:** Heavy, Two-Handed\n\n**Mastery:** Cleave\n\n**Weight:** 7 lb.\n\n**Cost:** 30 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 2,
+        "cp": 20,
+        "unit": "sp"
+      },
+      "damage": {
+        "dice": "1d8",
+        "type": "bludgeoning"
+      },
+      "mastery": "push",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "melee",
+      "weight_lb": 10.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/greatclub",
+    "localized": {
+      "en": {
+        "cost": "2 SP",
+        "damage": "1d8 Bludgeoning",
+        "group": "Simple Melee Weapons",
+        "mastery": "Push",
+        "properties": "Two-Handed",
+        "weight": "10 lb."
+      }
+    },
+    "name": {
+      "en": "Greatclub"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d8 Bludgeoning\n\n**Properties:** Two-Handed\n\n**Mastery:** Push\n\n**Weight:** 10 lb.\n\n**Cost:** 2 SP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "2d6",
+        "type": "slashing"
+      },
+      "mastery": "graze",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "heavy",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 6.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/greatsword",
+    "localized": {
+      "en": {
+        "cost": "50 GP",
+        "damage": "2d6 Slashing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Graze",
+        "properties": "Heavy, Two-Handed",
+        "weight": "6 lb."
+      }
+    },
+    "name": {
+      "en": "Greatsword"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 2d6 Slashing\n\n**Properties:** Heavy, Two-Handed\n\n**Mastery:** Graze\n\n**Weight:** 6 lb.\n\n**Cost:** 50 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 20,
+        "cp": 2000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d10",
+        "type": "slashing"
+      },
+      "mastery": "cleave",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "heavy",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "reach",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 6.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/halberd",
+    "localized": {
+      "en": {
+        "cost": "20 GP",
+        "damage": "1d10 Slashing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Cleave",
+        "properties": "Heavy, Reach, Two-Handed",
+        "weight": "6 lb."
+      }
+    },
+    "name": {
+      "en": "Halberd"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [
+      "glossary_term/reach"
+    ],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d10 Slashing\n\n**Properties:** Heavy, Reach, Two-Handed\n\n**Mastery:** Cleave\n\n**Weight:** 6 lb.\n\n**Cost:** 20 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": true,
+        "base": 15,
+        "bonus": null,
+        "dex_max": 2
+      },
+      "armor_category": "medium",
+      "category": "armor",
+      "cost": {
+        "amount": 750,
+        "cp": 75000,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": true,
+      "strength_requirement": null,
+      "weight_lb": 40.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/half-plate-armor",
+    "localized": {
+      "en": {
+        "armor_class_ac": "15 + Dex modifier (max 2)",
+        "cost": "750 GP",
+        "group": "Medium Armor (5 Minutes to Don and 1 Minute to Doff)",
+        "stealth": "Disadvantage",
+        "strength": "—",
+        "weight": "40 lb."
+      }
+    },
+    "name": {
+      "en": "Half Plate Armor"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class",
+      "glossary_term/disadvantage"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 15 + Dex modifier (max 2)\n\n**Strength:** —\n\n**Stealth:** Disadvantage\n\n**Weight:** 40 lb.\n\n**Cost:** 750 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 75,
+        "cp": 7500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d6",
+        "type": "piercing"
+      },
+      "mastery": "vex",
+      "properties": [
+        {
+          "ammunition": "bolt",
+          "dice": null,
+          "key": "ammunition",
+          "range": {
+            "long": 120,
+            "normal": 30
+          }
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "light",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "loading",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "ranged",
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/hand-crossbow",
+    "localized": {
+      "en": {
+        "cost": "75 GP",
+        "damage": "1d6 Piercing",
+        "group": "Martial Ranged Weapons",
+        "mastery": "Vex",
+        "properties": "Ammunition (Range 30/120; Bolt), Light, Loading",
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Hand Crossbow"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d6 Piercing\n\n**Properties:** Ammunition (Range 30/120; Bolt), Light, Loading\n\n**Mastery:** Vex\n\n**Weight:** 3 lb.\n\n**Cost:** 75 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d6",
+        "type": "slashing"
+      },
+      "mastery": "vex",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "light",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "thrown",
+          "range": {
+            "long": 60,
+            "normal": 20
+          }
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "melee",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/handaxe",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "damage": "1d6 Slashing",
+        "group": "Simple Melee Weapons",
+        "mastery": "Vex",
+        "properties": "Light, Thrown (Range 20/60)",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Handaxe"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d6 Slashing\n\n**Properties:** Light, Thrown (Range 20/60)\n\n**Mastery:** Vex\n\n**Weight:** 2 lb.\n\n**Cost:** 5 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/healers-kit",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "group": null,
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Healer’s Kit"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [
+      "condition/unconscious",
+      "glossary_term/hit-points",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 3 lb.\n\n**Cost:** 5 GP\n\nA Healer’s Kit has ten uses. As a Utilize action, you can expend one of its uses to stabilize an Unconscious creature that has 0 Hit Points without needing to make a Wisdom (Medicine) check."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d10",
+        "type": "piercing"
+      },
+      "mastery": "push",
+      "properties": [
+        {
+          "ammunition": "bolt",
+          "dice": null,
+          "key": "ammunition",
+          "range": {
+            "long": 400,
+            "normal": 100
+          }
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "heavy",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "loading",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "ranged",
+      "weight_lb": 18.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/heavy-crossbow",
+    "localized": {
+      "en": {
+        "cost": "50 GP",
+        "damage": "1d10 Piercing",
+        "group": "Martial Ranged Weapons",
+        "mastery": "Push",
+        "properties": "Ammunition (Range 100/400; Bolt), Heavy, Loading, Two-Handed",
+        "weight": "18 lb."
+      }
+    },
+    "name": {
+      "en": "Heavy Crossbow"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d10 Piercing\n\n**Properties:** Ammunition (Range 100/400; Bolt), Heavy, Loading, Two-Handed\n\n**Mastery:** Push\n\n**Weight:** 18 lb.\n\n**Cost:** 50 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "intelligence"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "tool_category": "other",
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/herbalism-kit",
+    "localized": {
+      "en": {
+        "ability": "Intelligence",
+        "cost": "5 GP",
+        "craft": "Antitoxin, Candle, Healer’s Kit, Potion of Healing",
+        "utilize": "Identify a plant (DC 10)",
+        "variants": null,
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Herbalism Kit"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/healing",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Intelligence\n\n**Weight:** 3 lb.\n\n**Utilize:** Identify a plant (DC 10)\n\n**Craft:** Antitoxin, Candle, Healer’s Kit, Potion of Healing"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": true,
+        "base": 12,
+        "bonus": null,
+        "dex_max": 2
+      },
+      "armor_category": "medium",
+      "category": "armor",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": false,
+      "strength_requirement": null,
+      "weight_lb": 12.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/hide-armor",
+    "localized": {
+      "en": {
+        "armor_class_ac": "12 + Dex modifier (max 2)",
+        "cost": "10 GP",
+        "group": "Medium Armor (5 Minutes to Don and 1 Minute to Doff)",
+        "stealth": "—",
+        "strength": "—",
+        "weight": "12 lb."
+      }
+    },
+    "name": {
+      "en": "Hide Armor"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 12 + Dex modifier (max 2)\n\n**Strength:** —\n\n**Stealth:** —\n\n**Weight:** 12 lb.\n\n**Cost:** 10 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": null,
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/holy-symbol",
+    "localized": {
+      "en": {
+        "cost": "Varies",
+        "group": null,
+        "weight": "Varies"
+      }
+    },
+    "name": {
+      "en": "Holy Symbol"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [
+      "glossary_term/spellcasting-focus"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** Varies\n\n**Cost:** Varies\n\nA Holy Symbol takes one of the forms in the Holy Symbol table and is bejeweled or painted to channel divine magic. A Cleric or Paladin can use a Holy Symbol as a Spellcasting Focus.\n\nThe table indicates whether a Holy Symbol needs to be held, worn, or borne on fabric (such as a tabard or banner) or a Shield.\n\n**Holy Symbols**\n\n| Symbol | Weight | Cost |\n| --- | --- | --- |\n| Amulet (worn or held) | 1 lb. | 5 GP |\n| Emblem (borne on fabric or a Shield) | — | 5 GP |\n| Reliquary (held) | 2 lb. | 5 GP |"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/holy-water",
+    "localized": {
+      "en": {
+        "cost": "25 GP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Holy Water"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [
+      "glossary_term/attack"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 25 GP\n\nWhen you take the Attack action, you can replace one of your attacks with throwing a flask of Holy Water. Target one creature you can see within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or take 2d8 Radiant damage if it is a Fiend or an Undead."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "carrying_capacity_lb": 540.0,
+      "category": "mount",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      }
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/horse-draft",
+    "localized": {
+      "en": {
+        "carrying_capacity": "540 lb.",
+        "cost": "50 GP",
+        "group": null
+      }
+    },
+    "name": {
+      "en": "Horse, Draft"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/carrying-capacity"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Carrying Capacity:** 540 lb.\n\n**Cost:** 50 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "carrying_capacity_lb": 480.0,
+      "category": "mount",
+      "cost": {
+        "amount": 75,
+        "cp": 7500,
+        "unit": "gp"
+      }
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/horse-riding",
+    "localized": {
+      "en": {
+        "carrying_capacity": "480 lb.",
+        "cost": "75 GP",
+        "group": null
+      }
+    },
+    "name": {
+      "en": "Horse, Riding"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/carrying-capacity"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Carrying Capacity:** 480 lb.\n\n**Cost:** 75 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "weight_lb": 25.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/hunting-trap",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "group": null,
+        "weight": "25 lb."
+      }
+    },
+    "name": {
+      "en": "Hunting Trap"
+    },
+    "page": {
+      "en": 97
+    },
+    "refs": [
+      "glossary_term/speed",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 25 lb.\n\n**Cost:** 5 GP\n\nAs a Utilize action, you can set a Hunting Trap, which is a sawtooth steel ring that snaps shut when a creature steps on a pressure plate in the center. The trap is affixed by a heavy chain to an immobile object, such as a tree or a spike driven into the ground. A creature that steps on the plate must succeed on a DC 13 Dexterity saving throw or take 1d4 Piercing damage and have its Speed reduced to 0 until the start of its next turn. Thereafter, until the creature breaks free of the trap, its movement is limited by the length of the chain (typically 3 feet). A creature can use its action to make a DC 13 Strength (Athletics) check, freeing itself or another creature within its reach on a success. Each failed check deals 1 Piercing damage to the trapped creature."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/ink",
+    "localized": {
+      "en": {
+        "cost": "10 GP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Ink"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 10 GP\n\nInk comes in a 1-ounce bottle, which provides enough ink to write about 500 pages."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 2,
+        "unit": "cp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/ink-pen",
+    "localized": {
+      "en": {
+        "cost": "2 CP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Ink Pen"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 2 CP\n\nUsing Ink, an Ink Pen is used to write or draw."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 5,
+        "cp": 50,
+        "unit": "sp"
+      },
+      "damage": {
+        "dice": "1d6",
+        "type": "piercing"
+      },
+      "mastery": "slow",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "thrown",
+          "range": {
+            "long": 120,
+            "normal": 30
+          }
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "melee",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/javelin",
+    "localized": {
+      "en": {
+        "cost": "5 SP",
+        "damage": "1d6 Piercing",
+        "group": "Simple Melee Weapons",
+        "mastery": "Slow",
+        "properties": "Thrown (Range 30/120)",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Javelin"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d6 Piercing\n\n**Properties:** Thrown (Range 30/120)\n\n**Mastery:** Slow\n\n**Weight:** 2 lb.\n\n**Cost:** 5 SP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "intelligence"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/jewelers-tools",
+    "localized": {
+      "en": {
+        "ability": "Intelligence",
+        "cost": "25 GP",
+        "craft": "Arcane Focus, Holy Symbol",
+        "utilize": "Discern a gem’s value (DC 15)",
+        "variants": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Jeweler’s Tools"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Intelligence\n\n**Weight:** 2 lb.\n\n**Utilize:** Discern a gem’s value (DC 15)\n\n**Craft:** Arcane Focus, Holy Symbol"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 2,
+        "unit": "cp"
+      },
+      "weight_lb": 4.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/jug",
+    "localized": {
+      "en": {
+        "cost": "2 CP",
+        "group": null,
+        "weight": "4 lb."
+      }
+    },
+    "name": {
+      "en": "Jug"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 4 lb.\n\n**Cost:** 2 CP\n\nA Jug holds up to 1 gallon."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": 15,
+      "cargo_tons": 0.5,
+      "category": "ship",
+      "cost": {
+        "amount": 3000,
+        "cp": 300000,
+        "unit": "gp"
+      },
+      "crew": 1,
+      "damage_threshold": 10,
+      "hp": 100,
+      "passengers": 6,
+      "speed_mph": 1
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/keelboat",
+    "localized": {
+      "en": {
+        "ac": "15",
+        "cargo_tons": "1/2",
+        "cost": "3,000 GP",
+        "crew": "1",
+        "damage_threshold": "10",
+        "group": null,
+        "hp": "100",
+        "passengers": "6",
+        "speed": "1 mph"
+      }
+    },
+    "name": {
+      "en": "Keelboat"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/damage-threshold"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Speed:** 1 mph\n\n**Crew:** 1\n\n**Passengers:** 6\n\n**Cargo (Tons):** 1/2\n\n**AC:** 15\n\n**HP:** 100\n\n**Damage Threshold:** 10\n\n**Cost:** 3,000 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 10,
+        "unit": "sp"
+      },
+      "weight_lb": 25.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/ladder",
+    "localized": {
+      "en": {
+        "cost": "1 SP",
+        "group": null,
+        "weight": "25 lb."
+      }
+    },
+    "name": {
+      "en": "Ladder"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 25 lb.\n\n**Cost:** 1 SP\n\nA Ladder is 10 feet tall. You must climb to move up or down it."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 50,
+        "unit": "sp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/lamp",
+    "localized": {
+      "en": {
+        "cost": "5 SP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Lamp"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [
+      "glossary_term/bright-light",
+      "glossary_term/dim-light"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 5 SP\n\nA Lamp burns Oil as fuel to cast Bright Light in a 15- foot radius and Dim Light for an additional 30 feet."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d10",
+        "type": "piercing"
+      },
+      "mastery": "topple",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "heavy",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "reach",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 6.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/lance",
+    "localized": {
+      "en": {
+        "cost": "10 GP",
+        "damage": "1d10 Piercing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Topple",
+        "properties": "Heavy, Reach, Two-Handed (unless mounted)",
+        "weight": "6 lb."
+      }
+    },
+    "name": {
+      "en": "Lance"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [
+      "glossary_term/reach"
+    ],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d10 Piercing\n\n**Properties:** Heavy, Reach, Two-Handed (unless mounted)\n\n**Mastery:** Topple\n\n**Weight:** 6 lb.\n\n**Cost:** 10 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/lantern-bullseye",
+    "localized": {
+      "en": {
+        "cost": "10 GP",
+        "group": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Lantern, Bullseye"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [
+      "glossary_term/bright-light",
+      "glossary_term/cone",
+      "glossary_term/dim-light"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 2 lb.\n\n**Cost:** 10 GP\n\nA Bullseye Lantern burns Oil as fuel to cast Bright Light in a 60-foot Cone and Dim Light for an additional 60 feet."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/lantern-hooded",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "group": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Lantern, Hooded"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [
+      "glossary_term/bonus-action",
+      "glossary_term/bright-light",
+      "glossary_term/dim-light"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 2 lb.\n\n**Cost:** 5 GP\n\nA Hooded Lantern burns Oil as fuel to cast Bright Light in a 30-foot radius and Dim Light for an additional 30 feet. As a Bonus Action, you can lower the hood, reducing the light to Dim Light in a 5-foot radius, or raise it again."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": true,
+        "base": 11,
+        "bonus": null,
+        "dex_max": null
+      },
+      "armor_category": "light",
+      "category": "armor",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": false,
+      "strength_requirement": null,
+      "weight_lb": 10.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/leather-armor",
+    "localized": {
+      "en": {
+        "armor_class_ac": "11 + Dex modifier",
+        "cost": "10 GP",
+        "group": "Light Armor (1 Minute to Don or Doff)",
+        "stealth": "—",
+        "strength": "—",
+        "weight": "10 lb."
+      }
+    },
+    "name": {
+      "en": "Leather Armor"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 11 + Dex modifier\n\n**Strength:** —\n\n**Stealth:** —\n\n**Weight:** 10 lb.\n\n**Cost:** 10 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "dexterity"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/leatherworkers-tools",
+    "localized": {
+      "en": {
+        "ability": "Dexterity",
+        "cost": "5 GP",
+        "craft": "Sling, Whip, Hide Armor, Leather Armor, Studded Leather Armor, Backpack, Crossbow Bolt Case, Map or Scroll Case, Parchment, Pouch, Quiver, Waterskin",
+        "utilize": "Add a design to a leather item (DC 10)",
+        "variants": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Leatherworker’s Tools"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Dexterity\n\n**Weight:** 5 lb.\n\n**Utilize:** Add a design to a leather item (DC 10)\n\n**Craft:** Sling, Whip, Hide Armor, Leather Armor, Studded Leather Armor, Backpack, Crossbow Bolt Case, Map or Scroll Case, Parchment, Pouch, Quiver, Waterskin"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "mastery": "slow",
+      "properties": [
+        {
+          "ammunition": "bolt",
+          "dice": null,
+          "key": "ammunition",
+          "range": {
+            "long": 320,
+            "normal": 80
+          }
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "loading",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "ranged",
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/light-crossbow",
+    "localized": {
+      "en": {
+        "cost": "25 GP",
+        "damage": "1d8 Piercing",
+        "group": "Simple Ranged Weapons",
+        "mastery": "Slow",
+        "properties": "Ammunition (Range 80/320; Bolt), Loading, Two-Handed",
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Light Crossbow"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d8 Piercing\n\n**Properties:** Ammunition (Range 80/320; Bolt), Loading, Two-Handed\n\n**Mastery:** Slow\n\n**Weight:** 5 lb.\n\n**Cost:** 25 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d4",
+        "type": "bludgeoning"
+      },
+      "mastery": "nick",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "light",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "thrown",
+          "range": {
+            "long": 60,
+            "normal": 20
+          }
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "melee",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/light-hammer",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "damage": "1d4 Bludgeoning",
+        "group": "Simple Melee Weapons",
+        "mastery": "Nick",
+        "properties": "Light, Thrown (Range 20/60)",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Light Hammer"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d4 Bludgeoning\n\n**Properties:** Light, Thrown (Range 20/60)\n\n**Mastery:** Nick\n\n**Weight:** 2 lb.\n\n**Cost:** 2 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/lock",
+    "localized": {
+      "en": {
+        "cost": "10 GP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Lock"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 10 GP\n\nA Lock comes with a key. Without the key, a creature can use Thieves’ Tools to pick this Lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "mastery": "slow",
+      "properties": [
+        {
+          "ammunition": "arrow",
+          "dice": null,
+          "key": "ammunition",
+          "range": {
+            "long": 600,
+            "normal": 150
+          }
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "heavy",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "ranged",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/longbow",
+    "localized": {
+      "en": {
+        "cost": "50 GP",
+        "damage": "1d8 Piercing",
+        "group": "Martial Ranged Weapons",
+        "mastery": "Slow",
+        "properties": "Ammunition (Range 150/600; Arrow), Heavy, Two-Handed",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Longbow"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d8 Piercing\n\n**Properties:** Ammunition (Range 150/600; Arrow), Heavy, Two-Handed\n\n**Mastery:** Slow\n\n**Weight:** 2 lb.\n\n**Cost:** 50 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": 15,
+      "cargo_tons": 10,
+      "category": "ship",
+      "cost": {
+        "amount": 10000,
+        "cp": 1000000,
+        "unit": "gp"
+      },
+      "crew": 40,
+      "damage_threshold": 15,
+      "hp": 300,
+      "passengers": 150,
+      "speed_mph": 3
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/longship",
+    "localized": {
+      "en": {
+        "ac": "15",
+        "cargo_tons": "10",
+        "cost": "10,000 GP",
+        "crew": "40",
+        "damage_threshold": "15",
+        "group": null,
+        "hp": "300",
+        "passengers": "150",
+        "speed": "3 mph"
+      }
+    },
+    "name": {
+      "en": "Longship"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/damage-threshold"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Speed:** 3 mph\n\n**Crew:** 40\n\n**Passengers:** 150\n\n**Cargo (Tons):** 10\n\n**AC:** 15\n\n**HP:** 300\n\n**Damage Threshold:** 15\n\n**Cost:** 10,000 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 15,
+        "cp": 1500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d8",
+        "type": "slashing"
+      },
+      "mastery": "sap",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": "1d10",
+          "key": "versatile",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/longsword",
+    "localized": {
+      "en": {
+        "cost": "15 GP",
+        "damage": "1d8 Slashing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Sap",
+        "properties": "Versatile (1d10)",
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Longsword"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d8 Slashing\n\n**Properties:** Versatile (1d10)\n\n**Mastery:** Sap\n\n**Weight:** 3 lb.\n\n**Cost:** 15 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d6",
+        "type": "bludgeoning"
+      },
+      "mastery": "sap",
+      "properties": [],
+      "weapon_category": "simple",
+      "weapon_type": "melee",
+      "weight_lb": 4.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/mace",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "damage": "1d6 Bludgeoning",
+        "group": "Simple Melee Weapons",
+        "mastery": "Sap",
+        "properties": "—",
+        "weight": "4 lb."
+      }
+    },
+    "name": {
+      "en": "Mace"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d6 Bludgeoning\n\n**Properties:** —\n\n**Mastery:** Sap\n\n**Weight:** 4 lb.\n\n**Cost:** 5 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 100,
+        "cp": 10000,
+        "unit": "gp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/magnifying-glass",
+    "localized": {
+      "en": {
+        "cost": "100 GP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Magnifying Glass"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [
+      "glossary_term/advantage"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 100 GP\n\nA Magnifying Glass grants Advantage on any ability check made to appraise or inspect a highly detailed item. Lighting a fire with a Magnifying Glass requires light as bright as sunlight to focus, tinder to ignite, and about 5 minutes for the fire to ignite."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "weight_lb": 6.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/manacles",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "group": null,
+        "weight": "6 lb."
+      }
+    },
+    "name": {
+      "en": "Manacles"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [
+      "condition/grappled",
+      "condition/incapacitated",
+      "condition/restrained",
+      "glossary_term/disadvantage",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 6 lb.\n\n**Cost:** 2 GP\n\nAs a Utilize action, you can use Manacles to bind an unwilling Small or Medium creature within 5 feet of yourself that has the Grappled, Incapacitated, or Restrained condition if you succeed on a DC 13 Dexterity (Sleight of Hand) check. While bound, a creature has Disadvantage on attack rolls, and the creature is Restrained if the Manacles are attached to a chain or hook that is fixed in place. Escaping the Manacles requires a successful DC 20 Dexterity (Sleight of Hand) check as an action. Bursting them requires a successful DC 25 Strength (Athletics) check as an action.\n\nEach set of Manacles comes with a key. Without the key, a creature can use Thieves’ Tools to pick the Manacles’ lock with a successful DC 15 Dexterity (Sleight of Hand) check."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/map",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Map"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 1 GP\n\nIf you consult an accurate Map, you gain a +5 bonus to Wisdom (Survival) checks you make to find your way in the place represented on it."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "strength"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 8.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/masons-tools",
+    "localized": {
+      "en": {
+        "ability": "Strength",
+        "cost": "10 GP",
+        "craft": "Block and Tackle",
+        "utilize": "Chisel a symbol or hole in stone (DC 10)",
+        "variants": null,
+        "weight": "8 lb."
+      }
+    },
+    "name": {
+      "en": "Mason’s Tools"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Strength\n\n**Weight:** 8 lb.\n\n**Utilize:** Chisel a symbol or hole in stone (DC 10)\n\n**Craft:** Block and Tackle"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "carrying_capacity_lb": 195.0,
+      "category": "mount",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      }
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/mastiff",
+    "localized": {
+      "en": {
+        "carrying_capacity": "195 lb.",
+        "cost": "25 GP",
+        "group": null
+      }
+    },
+    "name": {
+      "en": "Mastiff"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/carrying-capacity"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Carrying Capacity:** 195 lb.\n\n**Cost:** 25 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "2d6",
+        "type": "bludgeoning"
+      },
+      "mastery": "topple",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "heavy",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 10.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/maul",
+    "localized": {
+      "en": {
+        "cost": "10 GP",
+        "damage": "2d6 Bludgeoning",
+        "group": "Martial Melee Weapons",
+        "mastery": "Topple",
+        "properties": "Heavy, Two-Handed",
+        "weight": "10 lb."
+      }
+    },
+    "name": {
+      "en": "Maul"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 2d6 Bludgeoning\n\n**Properties:** Heavy, Two-Handed\n\n**Mastery:** Topple\n\n**Weight:** 10 lb.\n\n**Cost:** 10 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "weight_lb": 0.5
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/mirror",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "group": null,
+        "weight": "1/2 lb."
+      }
+    },
+    "name": {
+      "en": "Mirror"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1/2 lb.\n\n**Cost:** 5 GP\n\nA handheld steel Mirror is useful for personal cosmetics but also for peeking around corners and reflecting light as a signal."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 15,
+        "cp": 1500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "mastery": "sap",
+      "properties": [],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 4.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/morningstar",
+    "localized": {
+      "en": {
+        "cost": "15 GP",
+        "damage": "1d8 Piercing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Sap",
+        "properties": "—",
+        "weight": "4 lb."
+      }
+    },
+    "name": {
+      "en": "Morningstar"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d8 Piercing\n\n**Properties:** —\n\n**Mastery:** Sap\n\n**Weight:** 4 lb.\n\n**Cost:** 15 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "carrying_capacity_lb": 420.0,
+      "category": "mount",
+      "cost": {
+        "amount": 8,
+        "cp": 800,
+        "unit": "gp"
+      }
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/mule",
+    "localized": {
+      "en": {
+        "carrying_capacity": "420 lb.",
+        "cost": "8 GP",
+        "group": null
+      }
+    },
+    "name": {
+      "en": "Mule"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/carrying-capacity"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Carrying Capacity:** 420 lb.\n\n**Cost:** 8 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "charisma"
+      ],
+      "category": "tool",
+      "cost": null,
+      "tool_category": "other",
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/musical-instrument",
+    "localized": {
+      "en": {
+        "ability": "Charisma",
+        "cost": "Varies",
+        "craft": null,
+        "utilize": "Play a known tune (DC 10), or improvise a song (DC 15)",
+        "variants": "Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)",
+        "weight": "Varies"
+      }
+    },
+    "name": {
+      "en": "Musical Instrument"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Charisma\n\n**Weight:** Varies\n\n**Utilize:** Play a known tune (DC 10), or improvise a song (DC 15)\n\n**Variants:** Bagpipes (30 GP, 6 lb.), drum (6 GP, 3 lb.), dulcimer (25 GP, 10 lb.), flute (2 GP, 1 lb.), horn (3 GP, 2 lb.), lute (35 GP, 2 lb.), lyre (30 GP, 2 lb.), pan flute (12 GP, 2 lb.), shawm (2 GP, 1 lb.), viol (30 GP, 1 lb.)"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 500,
+        "cp": 50000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d12",
+        "type": "piercing"
+      },
+      "mastery": "slow",
+      "properties": [
+        {
+          "ammunition": "bullet",
+          "dice": null,
+          "key": "ammunition",
+          "range": {
+            "long": 120,
+            "normal": 40
+          }
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "loading",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "ranged",
+      "weight_lb": 10.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/musket",
+    "localized": {
+      "en": {
+        "cost": "500 GP",
+        "damage": "1d12 Piercing",
+        "group": "Martial Ranged Weapons",
+        "mastery": "Slow",
+        "properties": "Ammunition (Range 40/120; Bullet), Loading, Two-Handed",
+        "weight": "10 lb."
+      }
+    },
+    "name": {
+      "en": "Musket"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d12 Piercing\n\n**Properties:** Ammunition (Range 40/120; Bullet), Loading, Two-Handed\n\n**Mastery:** Slow\n\n**Weight:** 10 lb.\n\n**Cost:** 500 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "wisdom"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "tool_category": "other",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/navigators-tools",
+    "localized": {
+      "en": {
+        "ability": "Wisdom",
+        "cost": "25 GP",
+        "craft": null,
+        "utilize": "Plot a course (DC 10), or determine position by stargazing (DC 15)",
+        "variants": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Navigator’s Tools"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Wisdom\n\n**Weight:** 2 lb.\n\n**Utilize:** Plot a course (DC 10), or determine position by stargazing (DC 15)"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "amount": 50,
+      "category": "ammunition",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "storage": "pouch",
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/needles",
+    "localized": {
+      "en": {
+        "amount": "50",
+        "cost": "1 GP",
+        "group": null,
+        "storage": "Pouch",
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Needles"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Amount:** 50\n\n**Storage:** Pouch\n\n**Weight:** 1 lb.\n\n**Cost:** 1 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/net",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Net"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [
+      "condition/restrained",
+      "glossary_term/attack",
+      "glossary_term/immunity"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 3 lb.\n\n**Cost:** 1 GP\n\nWhen you take the Attack action, you can replace one of your attacks with throwing a Net. Target a creature you can see within 15 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or have the Restrained condition until it escapes. The target succeeds automatically if it is Huge or larger.\n\nTo escape, the target or a creature within 5 feet of it must take an action to make a DC 10 Strength (Athletics) check, freeing the Restrained creature on a success. Destroying the Net (AC 10; 5 HP; Immunity to Bludgeoning, Poison, and Psychic damage) also frees the target, ending the effect."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 10,
+        "unit": "sp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/oil",
+    "localized": {
+      "en": {
+        "cost": "1 SP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Oil"
+    },
+    "page": {
+      "en": 98
+    },
+    "refs": [
+      "glossary_term/attack",
+      "glossary_term/creature",
+      "glossary_term/object",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 1 SP\n\nYou can douse a creature, object, or space with Oil or use it as fuel, as detailed below.\n\n***Dousing a Creature or an Object.*** When you take the Attack action, you can replace one of your attacks with throwing an Oil flask. Target one creature or object within 20 feet of yourself. The target must succeed on a Dexterity saving throw (DC 8 plus your Dexterity modifier and Proficiency Bonus) or be covered in oil. If the target takes Fire damage before the oil dries (after 1 minute), the target takes an extra 5 Fire damage from burning oil.\n\n***Dousing a Space.*** You can take the Utilize action to pour an Oil flask on level ground to cover a 5-foot-square area within 5 feet of yourself. If lit, the oil burns until the end of the turn 2 rounds from when the oil was lit (or 12 seconds) and deals 5 Fire damage to any creature that enters the area or ends its turn there. A creature can take this damage only once per turn.\n\n***Fuel.*** Oil serves as fuel for Lamps and Lanterns. Once lit, a flask of Oil burns for 6 hours in a Lamp or Lantern. That duration doesn’t need to be consecutive; you can extinguish the burning Oil (as a Utilize action) and rekindle it again until it has burned for a total of 6 hours."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": true,
+        "base": 11,
+        "bonus": null,
+        "dex_max": null
+      },
+      "armor_category": "light",
+      "category": "armor",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": true,
+      "strength_requirement": null,
+      "weight_lb": 8.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/padded-armor",
+    "localized": {
+      "en": {
+        "armor_class_ac": "11 + Dex modifier",
+        "cost": "5 GP",
+        "group": "Light Armor (1 Minute to Don or Doff)",
+        "stealth": "Disadvantage",
+        "strength": "—",
+        "weight": "8 lb."
+      }
+    },
+    "name": {
+      "en": "Padded Armor"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class",
+      "glossary_term/disadvantage"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 11 + Dex modifier\n\n**Strength:** —\n\n**Stealth:** Disadvantage\n\n**Weight:** 8 lb.\n\n**Cost:** 5 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "wisdom"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/painters-supplies",
+    "localized": {
+      "en": {
+        "ability": "Wisdom",
+        "cost": "10 GP",
+        "craft": "Druidic Focus, Holy Symbol",
+        "utilize": "Paint a recognizable image of something you’ve seen (DC 10)",
+        "variants": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Painter’s Supplies"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Wisdom\n\n**Weight:** 5 lb.\n\n**Utilize:** Paint a recognizable image of something you’ve seen (DC 10)\n\n**Craft:** Druidic Focus, Holy Symbol"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 20,
+        "unit": "sp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/paper",
+    "localized": {
+      "en": {
+        "cost": "2 SP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Paper"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 2 SP\n\nOne sheet of Paper can hold about 250 handwritten words."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 10,
+        "unit": "sp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/parchment",
+    "localized": {
+      "en": {
+        "cost": "1 SP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Parchment"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 1 SP\n\nOne sheet of Parchment can hold about 250 handwritten words."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/perfume",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Perfume"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [
+      "glossary_term/advantage"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 5 GP\n\nPerfume comes in a 4-ounce vial. For 1 hour after applying Perfume to yourself, you have Advantage on Charisma (Persuasion) checks made to influence an Indifferent Humanoid within 5 feet of yourself."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d10",
+        "type": "piercing"
+      },
+      "mastery": "push",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "heavy",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "reach",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 18.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/pike",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "damage": "1d10 Piercing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Push",
+        "properties": "Heavy, Reach, Two-Handed",
+        "weight": "18 lb."
+      }
+    },
+    "name": {
+      "en": "Pike"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [
+      "glossary_term/reach"
+    ],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d10 Piercing\n\n**Properties:** Heavy, Reach, Two-Handed\n\n**Mastery:** Push\n\n**Weight:** 18 lb.\n\n**Cost:** 5 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 250,
+        "cp": 25000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d10",
+        "type": "piercing"
+      },
+      "mastery": "vex",
+      "properties": [
+        {
+          "ammunition": "bullet",
+          "dice": null,
+          "key": "ammunition",
+          "range": {
+            "long": 90,
+            "normal": 30
+          }
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "loading",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "ranged",
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/pistol",
+    "localized": {
+      "en": {
+        "cost": "250 GP",
+        "damage": "1d10 Piercing",
+        "group": "Martial Ranged Weapons",
+        "mastery": "Vex",
+        "properties": "Ammunition (Range 30/90; Bullet), Loading",
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Pistol"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d10 Piercing\n\n**Properties:** Ammunition (Range 30/90; Bullet), Loading\n\n**Mastery:** Vex\n\n**Weight:** 3 lb.\n\n**Cost:** 250 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": false,
+        "base": 18,
+        "bonus": null,
+        "dex_max": null
+      },
+      "armor_category": "heavy",
+      "category": "armor",
+      "cost": {
+        "amount": 1500,
+        "cp": 150000,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": true,
+      "strength_requirement": 15,
+      "weight_lb": 65.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/plate-armor",
+    "localized": {
+      "en": {
+        "armor_class_ac": "18",
+        "cost": "1,500 GP",
+        "group": "Heavy Armor (10 Minutes to Don and 5 Minutes to Doff)",
+        "stealth": "Disadvantage",
+        "strength": "Str 15",
+        "weight": "65 lb."
+      }
+    },
+    "name": {
+      "en": "Plate Armor"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class",
+      "glossary_term/disadvantage"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 18\n\n**Strength:** Str 15\n\n**Stealth:** Disadvantage\n\n**Weight:** 65 lb.\n\n**Cost:** 1,500 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 100,
+        "cp": 10000,
+        "unit": "gp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/poison-basic",
+    "localized": {
+      "en": {
+        "cost": "100 GP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Poison, Basic"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [
+      "glossary_term/bonus-action"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 100 GP\n\nAs a Bonus Action, you can use a vial of Basic Poison to coat one weapon or up to three pieces of ammunition. A creature that takes Piercing or Slashing damage from the poisoned weapon or ammunition takes an extra 1d4 Poison damage. Once applied, the poison retains potency for 1 minute or until its damage is dealt, whichever comes first."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "intelligence"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "tool_category": "other",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/poisoners-kit",
+    "localized": {
+      "en": {
+        "ability": "Intelligence",
+        "cost": "50 GP",
+        "craft": "Basic Poison",
+        "utilize": "Detect a poisoned object (DC 10)",
+        "variants": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Poisoner’s Kit"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Intelligence\n\n**Weight:** 2 lb.\n\n**Utilize:** Detect a poisoned object (DC 10)\n\n**Craft:** Basic Poison"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 5,
+        "unit": "cp"
+      },
+      "weight_lb": 7.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/pole",
+    "localized": {
+      "en": {
+        "cost": "5 CP",
+        "group": null,
+        "weight": "7 lb."
+      }
+    },
+    "name": {
+      "en": "Pole"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [
+      "glossary_term/advantage",
+      "glossary_term/long-jump"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 7 lb.\n\n**Cost:** 5 CP\n\nA Pole is 10 feet long. You can use it to touch something up to 10 feet away. If you must make a Strength (Athletics) check as part of a High or Long Jump, you can use the Pole to vault, giving yourself Advantage on the check."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "carrying_capacity_lb": 225.0,
+      "category": "mount",
+      "cost": {
+        "amount": 30,
+        "cp": 3000,
+        "unit": "gp"
+      }
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/pony",
+    "localized": {
+      "en": {
+        "carrying_capacity": "225 lb.",
+        "cost": "30 GP",
+        "group": null
+      }
+    },
+    "name": {
+      "en": "Pony"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/carrying-capacity"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Carrying Capacity:** 225 lb.\n\n**Cost:** 30 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "weight_lb": 10.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/pot-iron",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "group": null,
+        "weight": "10 lb."
+      }
+    },
+    "name": {
+      "en": "Pot, Iron"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 10 lb.\n\n**Cost:** 2 GP\n\nAn Iron Pot holds up to 1 gallon."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "weight_lb": 0.5
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/potion-of-healing",
+    "localized": {
+      "en": {
+        "cost": "50 GP",
+        "group": null,
+        "weight": "1/2 lb."
+      }
+    },
+    "name": {
+      "en": "Potion of Healing"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [
+      "glossary_term/bonus-action",
+      "glossary_term/hit-points"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1/2 lb.\n\n**Cost:** 50 GP\n\nThis potion is a magic item. As a Bonus Action, you can drink it or administer it to another creature within 5 feet of yourself. The creature that drinks the magical red fluid in this vial regains 2d4 + 2 Hit Points."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "intelligence"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/potters-tools",
+    "localized": {
+      "en": {
+        "ability": "Intelligence",
+        "cost": "10 GP",
+        "craft": "Jug, Lamp",
+        "utilize": "Discern what a ceramic object held in the past 24 hours (DC 15)",
+        "variants": null,
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Potter’s Tools"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Intelligence\n\n**Weight:** 3 lb.\n\n**Utilize:** Discern what a ceramic object held in the past 24 hours (DC 15)\n\n**Craft:** Jug, Lamp"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 50,
+        "unit": "sp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/pouch",
+    "localized": {
+      "en": {
+        "cost": "5 SP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Pouch"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 5 SP\n\nA Pouch holds up to 6 pounds within one-fifth of a cubic foot."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 33,
+        "cp": 3300,
+        "unit": "gp"
+      },
+      "weight_lb": 29.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/priests-pack",
+    "localized": {
+      "en": {
+        "cost": "33 GP",
+        "group": null,
+        "weight": "29 lb."
+      }
+    },
+    "name": {
+      "en": "Priest’s Pack"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 29 lb.\n\n**Cost:** 33 GP\n\nA Priest’s Pack contains the following items: Backpack, Blanket, Holy Water, Lamp, 7 days of Rations, Robe, and Tinderbox."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 2,
+        "cp": 20,
+        "unit": "sp"
+      },
+      "damage": {
+        "dice": "1d6",
+        "type": "bludgeoning"
+      },
+      "mastery": "topple",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": "1d8",
+          "key": "versatile",
+          "range": null
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "melee",
+      "weight_lb": 4.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/quarterstaff",
+    "localized": {
+      "en": {
+        "cost": "2 SP",
+        "damage": "1d6 Bludgeoning",
+        "group": "Simple Melee Weapons",
+        "mastery": "Topple",
+        "properties": "Versatile (1d8)",
+        "weight": "4 lb."
+      }
+    },
+    "name": {
+      "en": "Quarterstaff"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d6 Bludgeoning\n\n**Properties:** Versatile (1d8)\n\n**Mastery:** Topple\n\n**Weight:** 4 lb.\n\n**Cost:** 2 SP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/quiver",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Quiver"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 1 GP\n\nA Quiver holds up to 20 Arrows."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 4,
+        "cp": 400,
+        "unit": "gp"
+      },
+      "weight_lb": 35.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/ram-portable",
+    "localized": {
+      "en": {
+        "cost": "4 GP",
+        "group": null,
+        "weight": "35 lb."
+      }
+    },
+    "name": {
+      "en": "Ram, Portable"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [
+      "glossary_term/advantage"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 35 lb.\n\n**Cost:** 4 GP\n\nYou can use a Portable Ram to break down doors. When doing so, you gain a +4 bonus to the Strength check. One other character can help you use the ram, giving you Advantage on this check."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "mastery": "vex",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "finesse",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/rapier",
+    "localized": {
+      "en": {
+        "cost": "25 GP",
+        "damage": "1d8 Piercing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Vex",
+        "properties": "Finesse",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Rapier"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d8 Piercing\n\n**Properties:** Finesse\n\n**Mastery:** Vex\n\n**Weight:** 2 lb.\n\n**Cost:** 25 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 50,
+        "unit": "sp"
+      },
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/rations",
+    "localized": {
+      "en": {
+        "cost": "5 SP",
+        "group": null,
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Rations"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 2 lb.\n\n**Cost:** 5 SP\n\nRations consist of travel-ready food, including jerky, dried fruit, hardtack, and nuts. See “Malnutrition” in “Rules Glossary” for the risks of not eating."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": false,
+        "base": 14,
+        "bonus": null,
+        "dex_max": null
+      },
+      "armor_category": "heavy",
+      "category": "armor",
+      "cost": {
+        "amount": 30,
+        "cp": 3000,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": true,
+      "strength_requirement": null,
+      "weight_lb": 40.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/ring-mail",
+    "localized": {
+      "en": {
+        "armor_class_ac": "14",
+        "cost": "30 GP",
+        "group": "Heavy Armor (10 Minutes to Don and 5 Minutes to Doff)",
+        "stealth": "Disadvantage",
+        "strength": "—",
+        "weight": "40 lb."
+      }
+    },
+    "name": {
+      "en": "Ring Mail"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class",
+      "glossary_term/disadvantage"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 14\n\n**Strength:** —\n\n**Stealth:** Disadvantage\n\n**Weight:** 40 lb.\n\n**Cost:** 30 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": 4.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/robe",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "4 lb."
+      }
+    },
+    "name": {
+      "en": "Robe"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 4 lb.\n\n**Cost:** 1 GP\n\nA Robe has vocational or ceremonial significance. Some events and locations admit only people wearing a Robe bearing certain colors or symbols."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/rope",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Rope"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [
+      "condition/grappled",
+      "condition/incapacitated",
+      "condition/restrained",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 5 lb.\n\n**Cost:** 1 GP\n\nAs a Utilize action, you can tie a knot with Rope if you succeed on a DC 10 Dexterity (Sleight of Hand) check. The Rope can be burst with a successful DC 20 Strength (Athletics) check.\n\nYou can bind an unwilling creature with the Rope only if the creature has the Grappled, Incapacitated, or Restrained condition. If the creature’s legs are bound, the creature has the Restrained condition until it escapes. Escaping the Rope requires the creature to make a successful DC 15 Dexterity (Acrobatics) check as an action."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": 11,
+      "cargo_tons": null,
+      "category": "ship",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "crew": 1,
+      "damage_threshold": null,
+      "hp": 50,
+      "passengers": 3,
+      "speed_mph": 1.5
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/rowboat",
+    "localized": {
+      "en": {
+        "ac": "11",
+        "cargo_tons": "—",
+        "cost": "50 GP",
+        "crew": "1",
+        "damage_threshold": "—",
+        "group": null,
+        "hp": "50",
+        "passengers": "3",
+        "speed": "1½ mph"
+      }
+    },
+    "name": {
+      "en": "Rowboat"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/damage-threshold"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Speed:** 1½ mph\n\n**Crew:** 1\n\n**Passengers:** 3\n\n**Cargo (Tons):** —\n\n**AC:** 11\n\n**HP:** 50\n\n**Damage Threshold:** —\n\n**Cost:** 50 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 1,
+        "unit": "cp"
+      },
+      "weight_lb": 0.5
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/sack",
+    "localized": {
+      "en": {
+        "cost": "1 CP",
+        "group": null,
+        "weight": "1/2 lb."
+      }
+    },
+    "name": {
+      "en": "Sack"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1/2 lb.\n\n**Cost:** 1 CP\n\nA Sack holds up to 30 pounds within 1 cubic foot."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "tack_and_vehicle",
+      "cost": {
+        "amount": 60,
+        "cp": 6000,
+        "unit": "gp"
+      },
+      "weight_lb": 40.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/saddle-exotic",
+    "localized": {
+      "en": {
+        "cost": "60 GP",
+        "group": "Saddle",
+        "weight": "40 lb."
+      }
+    },
+    "name": {
+      "en": "Saddle, Exotic"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Weight:** 40 lb.\n\n**Cost:** 60 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "tack_and_vehicle",
+      "cost": {
+        "amount": 20,
+        "cp": 2000,
+        "unit": "gp"
+      },
+      "weight_lb": 30.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/saddle-military",
+    "localized": {
+      "en": {
+        "cost": "20 GP",
+        "group": "Saddle",
+        "weight": "30 lb."
+      }
+    },
+    "name": {
+      "en": "Saddle, Military"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Weight:** 30 lb.\n\n**Cost:** 20 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "tack_and_vehicle",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "weight_lb": 25.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/saddle-riding",
+    "localized": {
+      "en": {
+        "cost": "10 GP",
+        "group": "Saddle",
+        "weight": "25 lb."
+      }
+    },
+    "name": {
+      "en": "Saddle, Riding"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Weight:** 25 lb.\n\n**Cost:** 10 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": 15,
+      "cargo_tons": 100,
+      "category": "ship",
+      "cost": {
+        "amount": 10000,
+        "cp": 1000000,
+        "unit": "gp"
+      },
+      "crew": 20,
+      "damage_threshold": 15,
+      "hp": 300,
+      "passengers": 20,
+      "speed_mph": 2
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/sailing-ship",
+    "localized": {
+      "en": {
+        "ac": "15",
+        "cargo_tons": "100",
+        "cost": "10,000 GP",
+        "crew": "20",
+        "damage_threshold": "15",
+        "group": null,
+        "hp": "300",
+        "passengers": "20",
+        "speed": "2 mph"
+      }
+    },
+    "name": {
+      "en": "Sailing Ship"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/damage-threshold"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Speed:** 2 mph\n\n**Crew:** 20\n\n**Passengers:** 20\n\n**Cargo (Tons):** 100\n\n**AC:** 15\n\n**HP:** 300\n\n**Damage Threshold:** 15\n\n**Cost:** 10,000 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": true,
+        "base": 14,
+        "bonus": null,
+        "dex_max": 2
+      },
+      "armor_category": "medium",
+      "category": "armor",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": true,
+      "strength_requirement": null,
+      "weight_lb": 45.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/scale-mail",
+    "localized": {
+      "en": {
+        "armor_class_ac": "14 + Dex modifier (max 2)",
+        "cost": "50 GP",
+        "group": "Medium Armor (5 Minutes to Don and 1 Minute to Doff)",
+        "stealth": "Disadvantage",
+        "strength": "—",
+        "weight": "45 lb."
+      }
+    },
+    "name": {
+      "en": "Scale Mail"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class",
+      "glossary_term/disadvantage"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 14 + Dex modifier (max 2)\n\n**Strength:** —\n\n**Stealth:** Disadvantage\n\n**Weight:** 45 lb.\n\n**Cost:** 50 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 40,
+        "cp": 4000,
+        "unit": "gp"
+      },
+      "weight_lb": 22.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/scholars-pack",
+    "localized": {
+      "en": {
+        "cost": "40 GP",
+        "group": null,
+        "weight": "22 lb."
+      }
+    },
+    "name": {
+      "en": "Scholar’s Pack"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 22 lb.\n\n**Cost:** 40 GP\n\nA Scholar’s Pack contains the following items: Backpack, Book, Ink, Ink Pen, Lamp, 10 flasks of Oil, 10 sheets of Parchment, and Tinderbox."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d6",
+        "type": "slashing"
+      },
+      "mastery": "nick",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "finesse",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "light",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/scimitar",
+    "localized": {
+      "en": {
+        "cost": "25 GP",
+        "damage": "1d6 Slashing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Nick",
+        "properties": "Finesse, Light",
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Scimitar"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d6 Slashing\n\n**Properties:** Finesse, Light\n\n**Mastery:** Nick\n\n**Weight:** 3 lb.\n\n**Cost:** 25 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": false,
+        "base": null,
+        "bonus": 2,
+        "dex_max": null
+      },
+      "armor_category": "shield",
+      "category": "armor",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": false,
+      "strength_requirement": null,
+      "weight_lb": 6.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/shield",
+    "localized": {
+      "en": {
+        "armor_class_ac": "+2",
+        "cost": "10 GP",
+        "group": "Shield (Utilize Action to Don or Doff)",
+        "stealth": "—",
+        "strength": "—",
+        "weight": "6 lb."
+      }
+    },
+    "name": {
+      "en": "Shield"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** +2\n\n**Strength:** —\n\n**Stealth:** —\n\n**Weight:** 6 lb.\n\n**Cost:** 10 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d6",
+        "type": "piercing"
+      },
+      "mastery": "vex",
+      "properties": [
+        {
+          "ammunition": "arrow",
+          "dice": null,
+          "key": "ammunition",
+          "range": {
+            "long": 320,
+            "normal": 80
+          }
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "two_handed",
+          "range": null
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "ranged",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/shortbow",
+    "localized": {
+      "en": {
+        "cost": "25 GP",
+        "damage": "1d6 Piercing",
+        "group": "Simple Ranged Weapons",
+        "mastery": "Vex",
+        "properties": "Ammunition (Range 80/320; Arrow), Two-Handed",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Shortbow"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d6 Piercing\n\n**Properties:** Ammunition (Range 80/320; Arrow), Two-Handed\n\n**Mastery:** Vex\n\n**Weight:** 2 lb.\n\n**Cost:** 25 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 10,
+        "cp": 1000,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d6",
+        "type": "piercing"
+      },
+      "mastery": "vex",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "finesse",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "light",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/shortsword",
+    "localized": {
+      "en": {
+        "cost": "10 GP",
+        "damage": "1d6 Piercing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Vex",
+        "properties": "Finesse, Light",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Shortsword"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d6 Piercing\n\n**Properties:** Finesse, Light\n\n**Mastery:** Vex\n\n**Weight:** 2 lb.\n\n**Cost:** 10 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/shovel",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "group": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Shovel"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 5 lb.\n\n**Cost:** 2 GP\n\nWorking for 1 hour, you can use a Shovel to dig a hole that is 5 feet on each side in soil or similar material."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d4",
+        "type": "slashing"
+      },
+      "mastery": "nick",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "light",
+          "range": null
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "melee",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/sickle",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "damage": "1d4 Slashing",
+        "group": "Simple Melee Weapons",
+        "mastery": "Nick",
+        "properties": "Light",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "Sickle"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d4 Slashing\n\n**Properties:** Light\n\n**Mastery:** Nick\n\n**Weight:** 2 lb.\n\n**Cost:** 1 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 5,
+        "unit": "cp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/signal-whistle",
+    "localized": {
+      "en": {
+        "cost": "5 CP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Signal Whistle"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 5 CP\n\nWhen blown as a Utilize action, a Signal Whistle produces a sound that can be heard up to 600 feet away."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "tack_and_vehicle",
+      "cost": {
+        "amount": 20,
+        "cp": 2000,
+        "unit": "gp"
+      },
+      "weight_lb": 300.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/sled",
+    "localized": {
+      "en": {
+        "cost": "20 GP",
+        "group": null,
+        "weight": "300 lb."
+      }
+    },
+    "name": {
+      "en": "Sled"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Weight:** 300 lb.\n\n**Cost:** 20 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 1,
+        "cp": 10,
+        "unit": "sp"
+      },
+      "damage": {
+        "dice": "1d4",
+        "type": "bludgeoning"
+      },
+      "mastery": "slow",
+      "properties": [
+        {
+          "ammunition": "bullet",
+          "dice": null,
+          "key": "ammunition",
+          "range": {
+            "long": 120,
+            "normal": 30
+          }
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "ranged",
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/sling",
+    "localized": {
+      "en": {
+        "cost": "1 SP",
+        "damage": "1d4 Bludgeoning",
+        "group": "Simple Ranged Weapons",
+        "mastery": "Slow",
+        "properties": "Ammunition (Range 30/120; Bullet)",
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Sling"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d4 Bludgeoning\n\n**Properties:** Ammunition (Range 30/120; Bullet)\n\n**Mastery:** Slow\n\n**Weight:** —\n\n**Cost:** 1 SP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "strength"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 20,
+        "cp": 2000,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 8.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/smiths-tools",
+    "localized": {
+      "en": {
+        "ability": "Strength",
+        "cost": "20 GP",
+        "craft": "Any Melee weapon (except Club, Greatclub, Quarterstaff, and Whip), Medium armor (except Hide), Heavy armor, Ball Bearings, Bucket, Caltrops, Chain, Crowbar, Firearm Bullets, Grappling Hook, Iron Pot, Iron Spikes, Sling Bullets",
+        "utilize": "Pry open a door or container (DC 20)",
+        "variants": null,
+        "weight": "8 lb."
+      }
+    },
+    "name": {
+      "en": "Smith’s Tools"
+    },
+    "page": {
+      "en": 93
+    },
+    "refs": [
+      "glossary_term/hide",
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Strength\n\n**Weight:** 8 lb.\n\n**Utilize:** Pry open a door or container (DC 20)\n\n**Craft:** Any Melee weapon (except Club, Greatclub, Quarterstaff, and Whip), Medium armor (except Hide), Heavy armor, Ball Bearings, Bucket, Caltrops, Chain, Crowbar, Firearm Bullets, Grappling Hook, Iron Pot, Iron Spikes, Sling Bullets"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d6",
+        "type": "piercing"
+      },
+      "mastery": "sap",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "thrown",
+          "range": {
+            "long": 60,
+            "normal": 20
+          }
+        },
+        {
+          "ammunition": null,
+          "dice": "1d8",
+          "key": "versatile",
+          "range": null
+        }
+      ],
+      "weapon_category": "simple",
+      "weapon_type": "melee",
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/spear",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "damage": "1d6 Piercing",
+        "group": "Simple Melee Weapons",
+        "mastery": "Sap",
+        "properties": "Thrown (Range 20/60), Versatile (1d8)",
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Spear"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d6 Piercing\n\n**Properties:** Thrown (Range 20/60), Versatile (1d8)\n\n**Mastery:** Sap\n\n**Weight:** 3 lb.\n\n**Cost:** 1 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 30,
+        "cp": 3000,
+        "unit": "gp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/spell-scroll-cantrip",
+    "localized": {
+      "en": {
+        "cost": "30 GP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Spell Scroll (Cantrip)"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [
+      "magic_item/spell-scroll"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 30 GP\n\nA *Spell Scroll* (Cantrip) or *Spell Scroll* (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll’s creator. If the spell is on your class’s spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\n\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/spell-scroll-level-1",
+    "localized": {
+      "en": {
+        "cost": "50 GP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Spell Scroll (Level 1)"
+    },
+    "page": {
+      "en": 99
+    },
+    "refs": [
+      "magic_item/spell-scroll"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 50 GP\n\nA *Spell Scroll* (Cantrip) or *Spell Scroll* (Level 1) is a magic item that bears the words of a cantrip or level 1 spell, respectively, determined by the scroll’s creator. If the spell is on your class’s spell list, you can read the scroll and cast the spell using its normal casting time and without providing any Material components.\n\nIf the spell requires a saving throw or an attack roll, the spell save DC is 13, and the attack bonus is +5. The scroll disintegrates when the casting is completed."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/spikes-iron",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Spikes, Iron"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 5 lb.\n\n**Cost:** 1 GP\n\nIron Spikes come in bundles of ten. As a Utilize action, you can use a blunt object, such as a Light Hammer, to hammer a spike into wood, earth, or a similar material. You can do so to jam a door shut or to then tie a Rope or Chain to the Spike."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": false,
+        "base": 17,
+        "bonus": null,
+        "dex_max": null
+      },
+      "armor_category": "heavy",
+      "category": "armor",
+      "cost": {
+        "amount": 200,
+        "cp": 20000,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": true,
+      "strength_requirement": 15,
+      "weight_lb": 60.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/splint-armor",
+    "localized": {
+      "en": {
+        "armor_class_ac": "17",
+        "cost": "200 GP",
+        "group": "Heavy Armor (10 Minutes to Don and 5 Minutes to Doff)",
+        "stealth": "Disadvantage",
+        "strength": "Str 15",
+        "weight": "60 lb."
+      }
+    },
+    "name": {
+      "en": "Splint Armor"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class",
+      "glossary_term/disadvantage"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 17\n\n**Strength:** Str 15\n\n**Stealth:** Disadvantage\n\n**Weight:** 60 lb.\n\n**Cost:** 200 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1000,
+        "cp": 100000,
+        "unit": "gp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/spyglass",
+    "localized": {
+      "en": {
+        "cost": "1,000 GP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Spyglass"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 1,000 GP\n\nObjects viewed through a Spyglass are magnified to twice their size."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "tack_and_vehicle",
+      "cost": {
+        "amount": 5,
+        "cp": 50,
+        "unit": "sp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/stabling-per-day",
+    "localized": {
+      "en": {
+        "cost": "5 SP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Stabling per day"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 5 SP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 10,
+        "unit": "sp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/string",
+    "localized": {
+      "en": {
+        "cost": "1 SP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "String"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 1 SP\n\nString is 10 feet long. You can tie a knot in it as a Utilize action."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": {
+        "add_dex": true,
+        "base": 12,
+        "bonus": null,
+        "dex_max": null
+      },
+      "armor_category": "light",
+      "category": "armor",
+      "cost": {
+        "amount": 45,
+        "cp": 4500,
+        "unit": "gp"
+      },
+      "stealth_disadvantage": false,
+      "strength_requirement": null,
+      "weight_lb": 13.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/studded-leather-armor",
+    "localized": {
+      "en": {
+        "armor_class_ac": "12 + Dex modifier",
+        "cost": "45 GP",
+        "group": "Light Armor (1 Minute to Don or Doff)",
+        "stealth": "—",
+        "strength": "—",
+        "weight": "13 lb."
+      }
+    },
+    "name": {
+      "en": "Studded Leather Armor"
+    },
+    "page": {
+      "en": 92
+    },
+    "refs": [
+      "glossary_term/armor-class"
+    ],
+    "section_id": "equipment/armor",
+    "text_md": {
+      "en": "**Armor Class (AC):** 12 + Dex modifier\n\n**Strength:** —\n\n**Stealth:** —\n\n**Weight:** 13 lb.\n\n**Cost:** 45 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "weight_lb": 20.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/tent",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "group": null,
+        "weight": "20 lb."
+      }
+    },
+    "name": {
+      "en": "Tent"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 20 lb.\n\n**Cost:** 2 GP\n\nA Tent sleeps up to two Small or Medium creatures."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "dexterity"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 25,
+        "cp": 2500,
+        "unit": "gp"
+      },
+      "tool_category": "other",
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/thieves-tools",
+    "localized": {
+      "en": {
+        "ability": "Dexterity",
+        "cost": "25 GP",
+        "craft": null,
+        "utilize": "Pick a lock (DC 15), or disarm a trap (DC 15)",
+        "variants": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Thieves’ Tools"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Dexterity\n\n**Weight:** 1 lb.\n\n**Utilize:** Pick a lock (DC 15), or disarm a trap (DC 15)"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 5,
+        "cp": 50,
+        "unit": "sp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/tinderbox",
+    "localized": {
+      "en": {
+        "cost": "5 SP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Tinderbox"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/bonus-action"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 5 SP\n\nA Tinderbox is a small container holding flint, fire steel, and tinder (usually dry cloth soaked in light oil) used to kindle a fire. Using it to light a Candle, Lamp, Lantern, or Torch—or anything else with exposed fuel—takes a Bonus Action. Lighting any other fire takes 1 minute."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "dexterity"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 50,
+        "cp": 5000,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 10.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/tinkers-tools",
+    "localized": {
+      "en": {
+        "ability": "Dexterity",
+        "cost": "50 GP",
+        "craft": "Musket, Pistol, Bell, Bullseye Lantern, Flask, Hooded Lantern, Hunting Trap, Lock, Manacles, Mirror, Shovel, Signal Whistle, Tinderbox",
+        "utilize": "Assemble a Tiny item composed of scrap, which falls apart in 1 minute (DC 20)",
+        "variants": null,
+        "weight": "10 lb."
+      }
+    },
+    "name": {
+      "en": "Tinker’s Tools"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Dexterity\n\n**Weight:** 10 lb.\n\n**Utilize:** Assemble a Tiny item composed of scrap, which falls apart in 1 minute (DC 20)\n\n**Craft:** Musket, Pistol, Bell, Bullseye Lantern, Flask, Hooded Lantern, Hunting Trap, Lock, Manacles, Mirror, Shovel, Signal Whistle, Tinderbox"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 1,
+        "unit": "cp"
+      },
+      "weight_lb": 1.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/torch",
+    "localized": {
+      "en": {
+        "cost": "1 CP",
+        "group": null,
+        "weight": "1 lb."
+      }
+    },
+    "name": {
+      "en": "Torch"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/attack",
+      "glossary_term/bright-light",
+      "glossary_term/dim-light"
+    ],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 1 lb.\n\n**Cost:** 1 CP\n\nA Torch burns for 1 hour, casting Bright Light in a 20-foot radius and Dim Light for an additional 20 feet. When you take the Attack action, you can attack with the Torch, using it as a Simple Melee weapon. On a hit, the target takes 1 Fire damage."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "mastery": "topple",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "thrown",
+          "range": {
+            "long": 60,
+            "normal": 20
+          }
+        },
+        {
+          "ammunition": null,
+          "dice": "1d10",
+          "key": "versatile",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 4.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/trident",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "damage": "1d8 Piercing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Topple",
+        "properties": "Thrown (Range 20/60), Versatile (1d10)",
+        "weight": "4 lb."
+      }
+    },
+    "name": {
+      "en": "Trident"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d8 Piercing\n\n**Properties:** Thrown (Range 20/60), Versatile (1d10)\n\n**Mastery:** Topple\n\n**Weight:** 4 lb.\n\n**Cost:** 5 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "weight_lb": null
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/vial",
+    "localized": {
+      "en": {
+        "cost": "1 GP",
+        "group": null,
+        "weight": "—"
+      }
+    },
+    "name": {
+      "en": "Vial"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** —\n\n**Cost:** 1 GP\n\nA Vial holds up to 4 ounces."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "tack_and_vehicle",
+      "cost": {
+        "amount": 35,
+        "cp": 3500,
+        "unit": "gp"
+      },
+      "weight_lb": 400.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/wagon",
+    "localized": {
+      "en": {
+        "cost": "35 GP",
+        "group": null,
+        "weight": "400 lb."
+      }
+    },
+    "name": {
+      "en": "Wagon"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Weight:** 400 lb.\n\n**Cost:** 35 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 5,
+        "cp": 500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d8",
+        "type": "piercing"
+      },
+      "mastery": "sap",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": "1d10",
+          "key": "versatile",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 2.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/war-pick",
+    "localized": {
+      "en": {
+        "cost": "5 GP",
+        "damage": "1d8 Piercing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Sap",
+        "properties": "Versatile (1d10)",
+        "weight": "2 lb."
+      }
+    },
+    "name": {
+      "en": "War Pick"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d8 Piercing\n\n**Properties:** Versatile (1d10)\n\n**Mastery:** Sap\n\n**Weight:** 2 lb.\n\n**Cost:** 5 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 15,
+        "cp": 1500,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d8",
+        "type": "bludgeoning"
+      },
+      "mastery": "push",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": "1d10",
+          "key": "versatile",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/warhammer",
+    "localized": {
+      "en": {
+        "cost": "15 GP",
+        "damage": "1d8 Bludgeoning",
+        "group": "Martial Melee Weapons",
+        "mastery": "Push",
+        "properties": "Versatile (1d10)",
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Warhammer"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d8 Bludgeoning\n\n**Properties:** Versatile (1d10)\n\n**Mastery:** Push\n\n**Weight:** 5 lb.\n\n**Cost:** 15 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "carrying_capacity_lb": 540.0,
+      "category": "mount",
+      "cost": {
+        "amount": 400,
+        "cp": 40000,
+        "unit": "gp"
+      }
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/warhorse",
+    "localized": {
+      "en": {
+        "carrying_capacity": "540 lb.",
+        "cost": "400 GP",
+        "group": null
+      }
+    },
+    "name": {
+      "en": "Warhorse"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/carrying-capacity"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Carrying Capacity:** 540 lb.\n\n**Cost:** 400 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ac": 15,
+      "cargo_tons": 200,
+      "category": "ship",
+      "cost": {
+        "amount": 25000,
+        "cp": 2500000,
+        "unit": "gp"
+      },
+      "crew": 60,
+      "damage_threshold": 20,
+      "hp": 500,
+      "passengers": 60,
+      "speed_mph": 2.5
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/warship",
+    "localized": {
+      "en": {
+        "ac": "15",
+        "cargo_tons": "200",
+        "cost": "25,000 GP",
+        "crew": "60",
+        "damage_threshold": "20",
+        "group": null,
+        "hp": "500",
+        "passengers": "60",
+        "speed": "2½ mph"
+      }
+    },
+    "name": {
+      "en": "Warship"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [
+      "glossary_term/damage-threshold"
+    ],
+    "section_id": "equipment/mounts-and-vehicles",
+    "text_md": {
+      "en": "**Speed:** 2½ mph\n\n**Crew:** 60\n\n**Passengers:** 60\n\n**Cargo (Tons):** 200\n\n**AC:** 15\n\n**HP:** 500\n\n**Damage Threshold:** 20\n\n**Cost:** 25,000 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "adventuring_gear",
+      "cost": {
+        "amount": 2,
+        "cp": 20,
+        "unit": "sp"
+      },
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/waterskin",
+    "localized": {
+      "en": {
+        "cost": "2 SP",
+        "group": null,
+        "weight": "5 lb. (full)"
+      }
+    },
+    "name": {
+      "en": "Waterskin"
+    },
+    "page": {
+      "en": 100
+    },
+    "refs": [],
+    "section_id": "equipment/adventuring-gear",
+    "text_md": {
+      "en": "**Weight:** 5 lb. (full)\n\n**Cost:** 2 SP\n\nA Waterskin holds up to 4 pints. If you don’t drink sufficient water, you risk dehydration (see “Rules Glossary”)."
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "dexterity"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/weavers-tools",
+    "localized": {
+      "en": {
+        "ability": "Dexterity",
+        "cost": "1 GP",
+        "craft": "Padded Armor, Basket, Bedroll, Blanket, Fine Clothes, Net, Robe, Rope, Sack, String, Tent, Traveler’s Clothes",
+        "utilize": "Mend a tear in clothing (DC 10), or sew a Tiny design (DC 10)",
+        "variants": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Weaver’s Tools"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Dexterity\n\n**Weight:** 5 lb.\n\n**Utilize:** Mend a tear in clothing (DC 10), or sew a Tiny design (DC 10)\n\n**Craft:** Padded Armor, Basket, Bedroll, Blanket, Fine Clothes, Net, Robe, Rope, Sack, String, Tent, Traveler’s Clothes"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "category": "weapon",
+      "cost": {
+        "amount": 2,
+        "cp": 200,
+        "unit": "gp"
+      },
+      "damage": {
+        "dice": "1d4",
+        "type": "slashing"
+      },
+      "mastery": "slow",
+      "properties": [
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "finesse",
+          "range": null
+        },
+        {
+          "ammunition": null,
+          "dice": null,
+          "key": "reach",
+          "range": null
+        }
+      ],
+      "weapon_category": "martial",
+      "weapon_type": "melee",
+      "weight_lb": 3.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/whip",
+    "localized": {
+      "en": {
+        "cost": "2 GP",
+        "damage": "1d4 Slashing",
+        "group": "Martial Melee Weapons",
+        "mastery": "Slow",
+        "properties": "Finesse, Reach",
+        "weight": "3 lb."
+      }
+    },
+    "name": {
+      "en": "Whip"
+    },
+    "page": {
+      "en": 89
+    },
+    "refs": [
+      "glossary_term/reach"
+    ],
+    "section_id": "equipment/weapons",
+    "text_md": {
+      "en": "**Damage:** 1d4 Slashing\n\n**Properties:** Finesse, Reach\n\n**Mastery:** Slow\n\n**Weight:** 3 lb.\n\n**Cost:** 2 GP"
+    },
+    "type": "equipment"
+  },
+  {
+    "data": {
+      "ability": [
+        "dexterity"
+      ],
+      "category": "tool",
+      "cost": {
+        "amount": 1,
+        "cp": 100,
+        "unit": "gp"
+      },
+      "tool_category": "artisan",
+      "weight_lb": 5.0
+    },
+    "edition_id": "dnd5e-srd-5.2.1",
+    "id": "equipment/woodcarvers-tools",
+    "localized": {
+      "en": {
+        "ability": "Dexterity",
+        "cost": "1 GP",
+        "craft": "Club, Greatclub, Quarterstaff, Ranged weapons (except Pistol, Musket, and Sling), Arcane Focus, Arrows, Bolts, Druidic Focus, Ink Pen, Needles",
+        "utilize": "Carve a pattern in wood (DC 10)",
+        "variants": null,
+        "weight": "5 lb."
+      }
+    },
+    "name": {
+      "en": "Woodcarver’s Tools"
+    },
+    "page": {
+      "en": 94
+    },
+    "refs": [
+      "glossary_term/utilize"
+    ],
+    "section_id": "equipment/tools",
+    "text_md": {
+      "en": "**Ability:** Dexterity\n\n**Weight:** 5 lb.\n\n**Utilize:** Carve a pattern in wood (DC 10)\n\n**Craft:** Club, Greatclub, Quarterstaff, Ranged weapons (except Pistol, Musket, and Sling), Arcane Focus, Arrows, Bolts, Druidic Focus, Ink Pen, Needles"
+    },
+    "type": "equipment"
+  }
+]

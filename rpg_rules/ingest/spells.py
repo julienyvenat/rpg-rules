@@ -285,22 +285,7 @@ def parse_spells(
             "refs": [],
         }
         out.append(ParsedSpell(entity=entity, start=i, end=end))
-    _link_refs([p.entity for p in out], lang)
     return out
-
-
-_ITALIC = re.compile(r"(?<![*\\])\*(?!\*)([^*]+?)(?<![*\\])\*(?!\*)")
-
-
-def _link_refs(entities: list[dict], lang: str) -> None:
-    by_name = {e["name"][lang].casefold(): e["id"] for e in entities}
-    for e in entities:
-        refs = set()
-        for m in _ITALIC.finditer(e["text_md"][lang]):
-            target = by_name.get(normalize_space(m.group(1)).casefold())
-            if target and target != e["id"]:
-                refs.add(target)
-        e["refs"] = sorted(refs)
 
 
 @dataclass(frozen=True)
@@ -348,7 +333,13 @@ SPELL_SCHEMA = {
     "$id": "rpg-rules:dnd5e-srd-5.2.1:spell",
     "title": "spell",
     "x-label": {"en": "Spell", "fr": "Sort"},
-    "x-filters": ["level", "school", "class", "ritual", "concentration"],
+    "x-filters": [
+        {"name": "level", "field": "level", "type": "integer", "op": "eq"},
+        {"name": "school", "field": "school", "type": "string", "op": "eq"},
+        {"name": "class", "field": "classes", "type": "string", "op": "contains"},
+        {"name": "ritual", "field": "ritual", "type": "boolean", "op": "eq"},
+        {"name": "concentration", "field": "concentration", "type": "boolean", "op": "eq"},
+    ],
     "type": "object",
     "additionalProperties": False,
     "required": [

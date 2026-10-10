@@ -1,0 +1,52 @@
+{
+  "$id": "rpg-rules:dnd5e-srd-5.2.1:subclass",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "class_id": {
+      "pattern": "^class/",
+      "type": "string"
+    },
+    "features": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "level": {
+            "maximum": 20,
+            "minimum": 1,
+            "type": "integer"
+          },
+          "name": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "level",
+          "name"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    }
+  },
+  "required": [
+    "class_id",
+    "features"
+  ],
+  "title": "subclass",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "class_id",
+      "name": "class",
+      "op": "eq",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Subclass",
+    "fr": "Sous-classe"
+  }
+}

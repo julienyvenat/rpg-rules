@@ -1,0 +1,29 @@
+{
+  "$id": "rpg-rules:dnd5e-srd-5.2.1:condition",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "tags": {
+      "items": {
+        "enum": [
+          "action",
+          "area_of_effect",
+          "attitude",
+          "condition",
+          "hazard"
+        ]
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "tags"
+  ],
+  "title": "condition",
+  "type": "object",
+  "x-filters": [],
+  "x-label": {
+    "en": "Condition",
+    "fr": "État"
+  }
+}

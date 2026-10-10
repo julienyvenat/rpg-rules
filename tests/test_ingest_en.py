@@ -25,7 +25,7 @@ def _expected_spell_names(en_lines, en_toc):
 
 def test_spell_count_matches_toc(spells, en_lines, en_toc):
     names, toc_children = _expected_spell_names(en_lines, en_toc)
-    missing_from_lists = [k for k, v in SPELL_LIST_DISCREPANCIES["en"].items() if v == "missing"]
+    missing_from_lists = [k for k, v in SPELL_LIST_DISCREPANCIES["en"].items() if v["fields"] == ["missing"]]
     if toc_children:
         assert len(spells) == len(toc_children)
     expected = len(names) + len(missing_from_lists)
@@ -111,8 +111,9 @@ def test_layout_variants(spells):
     assert spells["spell/instant-summons"]["data"]["material_cost_gp"] == 1000
 
 
-def test_material_cost_and_refs(spells):
-    assert all(r in spells for s in spells.values() for r in s["refs"])
+def test_material_cost_and_refs(spells, entities):
+    known = {i for items in entities.values() for i in items}
+    assert all(r in known for s in spells.values() for r in s["refs"])
     assert any(s["refs"] for s in spells.values())
 
 
@@ -152,4 +153,6 @@ def test_edition_attribution(edition_dir):
 def test_no_report_errors(edition_dir):
     report = json.loads((edition_dir / "ingest_report.json").read_text(encoding="utf-8"))
     assert report["errors"] == []
-    assert report["en"]["spell"]["count"] == report["en"]["spell"]["expected"]
+    for key, t in report["en"]["types"].items():
+        assert t["count"] == t["expected"], key
+        assert t["errors"] == [], key
