@@ -6,3 +6,4 @@ sources/*.pdf
 *.sqlite
 *.db
 .cache/
+*.egg-info/

@@ -1,0 +1,241 @@
+{
+  "$id": "rpg-rules:dnd5e-srd-5.2.1:spell",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "casting_time": {
+      "items": {
+        "additionalProperties": false,
+        "properties": {
+          "amount": {
+            "minimum": 1,
+            "type": "integer"
+          },
+          "unit": {
+            "enum": [
+              "action",
+              "bonus_action",
+              "reaction",
+              "minute",
+              "hour"
+            ]
+          }
+        },
+        "required": [
+          "amount",
+          "unit"
+        ],
+        "type": "object"
+      },
+      "minItems": 1,
+      "type": "array"
+    },
+    "classes": {
+      "items": {
+        "enum": [
+          "bard",
+          "cleric",
+          "druid",
+          "paladin",
+          "ranger",
+          "sorcerer",
+          "warlock",
+          "wizard"
+        ]
+      },
+      "minItems": 1,
+      "type": "array",
+      "uniqueItems": true
+    },
+    "components": {
+      "additionalProperties": false,
+      "properties": {
+        "m": {
+          "type": "boolean"
+        },
+        "s": {
+          "type": "boolean"
+        },
+        "v": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "v",
+        "s",
+        "m"
+      ],
+      "type": "object"
+    },
+    "concentration": {
+      "type": "boolean"
+    },
+    "damage_dice": {
+      "items": {
+        "pattern": "^[0-9]+d[0-9]+$",
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "duration": {
+      "additionalProperties": false,
+      "properties": {
+        "amount": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "instantaneous",
+            "timed",
+            "until_dispelled",
+            "until_dispelled_or_triggered",
+            "special"
+          ]
+        },
+        "unit": {
+          "enum": [
+            "round",
+            "minute",
+            "hour",
+            "day",
+            null
+          ]
+        },
+        "up_to": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "kind",
+        "amount",
+        "unit",
+        "up_to"
+      ],
+      "type": "object"
+    },
+    "level": {
+      "maximum": 9,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "material_consumed": {
+      "type": "boolean"
+    },
+    "material_cost_gp": {
+      "minimum": 0,
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "range": {
+      "additionalProperties": false,
+      "properties": {
+        "area": {
+          "additionalProperties": false,
+          "properties": {
+            "feet": {
+              "minimum": 1,
+              "type": "integer"
+            },
+            "shape": {
+              "enum": [
+                "cone",
+                "cube",
+                "cylinder",
+                "emanation",
+                "line",
+                "sphere"
+              ]
+            }
+          },
+          "required": [
+            "shape",
+            "feet"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "feet": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "kind": {
+          "enum": [
+            "self",
+            "touch",
+            "distance",
+            "sight",
+            "unlimited",
+            "special"
+          ]
+        },
+        "miles": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "feet",
+        "miles",
+        "area"
+      ],
+      "type": "object"
+    },
+    "ritual": {
+      "type": "boolean"
+    },
+    "school": {
+      "enum": [
+        "abjuration",
+        "conjuration",
+        "divination",
+        "enchantment",
+        "evocation",
+        "illusion",
+        "necromancy",
+        "transmutation"
+      ]
+    }
+  },
+  "required": [
+    "level",
+    "school",
+    "classes",
+    "ritual",
+    "concentration",
+    "casting_time",
+    "range",
+    "duration",
+    "components",
+    "material_cost_gp",
+    "material_consumed",
+    "damage_dice"
+  ],
+  "title": "spell",
+  "type": "object",
+  "x-filters": [
+    "level",
+    "school",
+    "class",
+    "ritual",
+    "concentration"
+  ],
+  "x-label": {
+    "en": "Spell",
+    "fr": "Sort"
+  }
+}

@@ -1,0 +1,56 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import pytest
+
+from rpg_rules.ingest.build import ingest_en
+from rpg_rules.ingest.extract import extract_lines, read_toc
+from rpg_rules.ingest.sources import EDITION_DIR, SOURCES
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCES_DIR = ROOT / "sources"
+CACHE_DIR = ROOT / ".cache"
+EN_PDF = SOURCES_DIR / SOURCES["en"]["filename"]
+
+
+@pytest.fixture(scope="session")
+def en_pdf() -> Path:
+    if not EN_PDF.exists():
+        pytest.skip("PDF EN absent : lancer scripts/fetch_sources.py")
+    return EN_PDF
+
+
+@pytest.fixture(scope="session")
+def en_lines(en_pdf):
+    return extract_lines(en_pdf, CACHE_DIR)
+
+
+@pytest.fixture(scope="session")
+def en_toc(en_pdf):
+    return read_toc(en_pdf)
+
+
+@pytest.fixture(scope="session")
+def built(en_pdf, tmp_path_factory) -> Path:
+    out = tmp_path_factory.mktemp("data")
+    ingest_en(SOURCES_DIR, out, CACHE_DIR)
+    return out
+
+
+@pytest.fixture(scope="session")
+def edition_dir(built) -> Path:
+    return built / EDITION_DIR
+
+
+@pytest.fixture(scope="session")
+def spells(edition_dir) -> dict[str, dict]:
+    data = json.loads((edition_dir / "entities" / "spell.json").read_text(encoding="utf-8"))
+    return {e["id"]: e for e in data}
+
+
+@pytest.fixture(scope="session")
+def sections(edition_dir) -> dict[str, dict]:
+    data = json.loads((edition_dir / "sections.json").read_text(encoding="utf-8"))
+    return {s["id"]: s for s in data}

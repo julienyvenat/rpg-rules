@@ -1,0 +1,32 @@
+import re
+from pathlib import Path
+
+from rpg_rules.ingest.build import ingest_en
+
+from .conftest import CACHE_DIR, ROOT, SOURCES_DIR
+
+
+def _files(root: Path) -> dict[str, bytes]:
+    return {str(p.relative_to(root)): p.read_bytes() for p in sorted(root.rglob("*.json"))}
+
+
+def test_two_runs_are_byte_identical(built, tmp_path):
+    ingest_en(SOURCES_DIR, tmp_path, CACHE_DIR)
+    first, second = _files(built), _files(tmp_path)
+    assert first.keys() == second.keys()
+    for name in first:
+        assert first[name] == second[name], name
+
+
+def test_committed_data_is_up_to_date(built):
+    committed = _files(ROOT / "data")
+    assert committed, "data/ vide : lancer rpg-rules ingest --lang en"
+    assert committed == _files(built)
+
+
+def test_json_format(built):
+    for name, content in _files(built).items():
+        text = content.decode("utf-8")
+        assert text.endswith("}\n") or text.endswith("]\n"), name
+        assert not re.search(r"\\u00[01][0-9a-f]", text), name
+        assert "\\u00e9" not in text and "\\u2019" not in text, name
