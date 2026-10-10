@@ -24,8 +24,8 @@ CONDITIONS = [
     "invisible", "paralyzed", "petrified", "poisoned", "prone", "restrained", "stunned", "unconscious",
 ]
 ALIGNMENTS = [
-    "lawful good", "neutral good", "chaotic good", "lawful neutral", "neutral", "chaotic neutral",
-    "lawful evil", "neutral evil", "chaotic evil", "unaligned",
+    "lawful_good", "neutral_good", "chaotic_good", "lawful_neutral", "neutral", "chaotic_neutral",
+    "lawful_evil", "neutral_evil", "chaotic_evil", "unaligned",
 ]
 SPEED_MODES = ["walk", "burrow", "climb", "fly", "swim"]
 SENSES = ["blindsight", "darkvision", "tremorsense", "truesight"]
@@ -38,7 +38,9 @@ KEYWORDS: dict[str, dict] = {
         "swarm": re.compile(r"^Swarm of (?P<size>\w+) (?P<type>\w+)$"),
         "or": re.compile(r",? or |, "),
         "speed_modes": {"Burrow": "burrow", "Climb": "climb", "Fly": "fly", "Swim": "swim"},
+        "alignments": {a.replace("_", " "): a for a in ALIGNMENTS},
         "feet": re.compile(r"^(?P<n>\d+) ft\.(?: \((?P<note>[^)]*)\))?$"),
+        "speed_choice": re.compile(r"^(?P<modes>(?:Burrow|Climb|Fly|Swim)(?: or (?:Burrow|Climb|Fly|Swim))+) (?P<n>\d+) ft\.(?: \((?P<note>[^)]*)\))?$"),
         "hover": "hover",
         "senses": {"Blindsight": "blindsight", "Darkvision": "darkvision", "Tremorsense": "tremorsense", "Truesight": "truesight"},
         "passive": re.compile(r"Passive Perception (?P<n>\d+)"),
@@ -90,8 +92,8 @@ def parse_meta(meta: str, kw: dict) -> dict:
         types = [kw["types"].get(t) for t in kw["or"].split(rest) if t]
     if not sizes or not types or None in types or swarm is None and sm:
         raise ValueError(f"ligne de type inconnue : {meta!r}")
-    align = alignment.lower()
-    if align not in ALIGNMENTS:
+    align = kw["alignments"].get(alignment.lower())
+    if align is None:
         raise ValueError(f"alignement inconnu : {meta!r}")
     if or_smaller:
         sizes = SIZES[: SIZES.index(sizes[0]) + 1]
@@ -106,8 +108,13 @@ def parse_meta(meta: str, kw: dict) -> dict:
 
 
 def parse_speed(text: str, kw: dict) -> dict:
-    out: dict = {m: None for m in SPEED_MODES} | {"hover": False}
+    out: dict = {m: None for m in SPEED_MODES} | {"hover": False, "choice": None}
     for part in text.split(", "):
+        ch = kw["speed_choice"].match(part)
+        if ch:  # « Climb or Fly 20 ft. (GM's choice) » : un seul mode parmi plusieurs, au choix
+            modes = [kw["speed_modes"][w] for w in ch.group("modes").split(" or ")]
+            out["choice"] = {"modes": modes, "speed": int(ch.group("n"))}
+            continue
         mode = "walk"
         for label, key in kw["speed_modes"].items():
             if part.startswith(label + " "):
@@ -235,6 +242,7 @@ def monster_localized(sb: StatBlock) -> dict:
     p = sb.properties
     loc = {
         "type_line": sb.meta,
+        "alignment": sb.meta.rpartition(", ")[2],
         "ac": p["ac"],
         "initiative": p.get("initiative"),
         "hp": p["hp"],

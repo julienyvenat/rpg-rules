@@ -44,6 +44,9 @@ KEYWORDS: dict[str, dict] = {
         "no_feature": {"—", "Subclass feature"},
         "slot_banner": re.compile(r"—+[^—]*—+\s*"),
         "dash": "—",
+        "feet": re.compile(r"^(?P<n>[+−-]?\d+) ft\.$"),
+        "die": re.compile(r"^D(?P<n>\d+)$"),
+        "qualifier": re.compile(r"\s*\(.*\)$"),
         "options": re.compile(r"^.+ Options$"),
     }
 }
@@ -53,9 +56,18 @@ def _cell_value(text: str, kw: dict):
     t = text.strip()
     if t in ("", kw["dash"]):
         return None
+    # Valeurs neutres en langue : entiers (pieds pour les distances, faces pour un dé « D6 »).
+    m = kw["feet"].match(t) or kw["die"].match(t)
+    if m:
+        t = m.group("n")
     if re.fullmatch(r"[+−-]?\d+", t):
         return int(t.replace("−", "-"))
     return t
+
+
+def feature_id(name: str, kw: dict) -> str:
+    """Identifiant neutre d'une aptitude : slug du nom sans qualificatif entre parenthèses."""
+    return slugify(kw["qualifier"].sub("", name))
 
 
 def _abilities(text: str, kw: dict) -> list[str]:
@@ -91,7 +103,9 @@ def _progression(table: dict, kw: dict) -> tuple[list[dict], list[str]]:
             elif kind == "pb":
                 entry["proficiency_bonus"] = v
             elif kind == "features":
-                entry["features"] = [] if v is None else [f.strip() for f in str(v).split(", ")]
+                labels = [] if v is None else [f.strip() for f in str(v).split(", ")]
+                entry["features"] = [feature_id(f, kw) for f in labels]
+                entry["_labels"] = labels
             elif kind == "slot":
                 slots[key] = v or 0
             else:
@@ -108,7 +122,8 @@ def _features(lines: list[Line], lo: int, hi: int, kw: dict) -> list[dict]:
     for n, (start, after, title) in enumerate(hs):
         end = hs[n + 1][0] if n + 1 < len(hs) else hi
         m = kw["feature"].match(title)
-        out.append({"level": int(m.group("level")), "name": m.group("name"), "text_md": lines_to_markdown(lines[after:end])})
+        out.append({"level": int(m.group("level")), "feature_id": feature_id(m.group("name"), kw), "name": m.group("name"),
+                    "text_md": lines_to_markdown(lines[after:end])})
     return out
 
 
@@ -163,24 +178,24 @@ def parse_classes(
             "weapon_proficiencies": [v for k, v in kw["weapons"].items() if k.lower() in weapons.lower()],
             "armor_training": [v for k, v in kw["armor"].items() if k.lower() in armor.lower()],
             "progression": progression,
-            "features": [{"level": f["level"], "name": f["name"]} for f in features],
+            "features": [{"level": f["level"], "feature_id": f["feature_id"]} for f in features],
             "subclasses": [],
         }
         loc = {k: traits.get(k) for k in kw["traits"].values()} | {
             "progression_header": header,
+            "progression_features": [r.pop("_labels", []) for r in progression],
             "features": features,
             "option_groups": option_groups,
         }
         # Contrôle : chaque aptitude du tableau de progression a son titre « Level N: Nom ».
         # Une aptitude répétée (« Ability Score Improvement », « Action Surge (two uses) ») est décrite
         # une seule fois, au premier niveau où elle apparaît.
-        for row in progression:
-            for feat in row["features"]:
-                if feat in kw["no_feature"]:
+        for row, labels in zip(progression, loc["progression_features"]):
+            for label, fid in zip(labels, row["features"]):
+                if label in kw["no_feature"]:
                     continue
-                base = re.sub(r"\s*\(.*\)$", "", feat).casefold()
-                if not any(f["level"] <= row["level"] and f["name"].casefold() == base for f in features):
-                    errors.append(f"{cid}: aptitude du tableau sans description : niveau {row['level']} {feat!r}")
+                if not any(f["level"] <= row["level"] and f["feature_id"] == fid for f in features):
+                    errors.append(f"{cid}: aptitude du tableau sans description : niveau {row['level']} {label!r}")
         text_md = "\n\n".join([own_md] + [f"## {g['title']}\n\n{g['text_md']}" for g in option_groups])
         ent = make_entity("class", cn.title, edition_id, cn.id, lang, data, loc, text_md, lines[cn.start].page)
         classes.append(ent)
@@ -201,7 +216,7 @@ def parse_classes(
             subclasses.append(
                 make_entity(
                     "subclass", m.group("name"), edition_id, k.id, lang,
-                    {"class_id": cid, "features": [{"level": f["level"], "name": f["name"]} for f in feats]},
+                    {"class_id": cid, "features": [{"level": f["level"], "feature_id": f["feature_id"]} for f in feats]},
                     {"title": k.title, "intro": intro or None, "features": feats},
                     sub_md, lines[k.start].page,
                 )

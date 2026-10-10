@@ -45,7 +45,8 @@ def f(name: str, field: str, kind: str, op: str = "eq") -> dict:
 COST = {"type": ["object", "null"], "additionalProperties": False, "required": ["amount", "unit", "cp"],
         "properties": {"amount": {"type": "number"}, "unit": {"enum": ["cp", "sp", "ep", "gp", "pp"]}, "cp": {"type": "number"}}}
 ABILITY_SCORE = obj({"score": INT, "mod": INT, "save": INT})
-NAMED_REF = obj({"level": {"type": "integer", "minimum": 1, "maximum": 20}, "name": STR})
+SLUG = {"type": "string", "pattern": r"^[a-z0-9]+(-[a-z0-9]+)*$"}
+FEATURE_REF = obj({"level": {"type": "integer", "minimum": 1, "maximum": 20}, "feature_id": SLUG})
 
 MONSTER = schema(
     "monster", "Monster", "Monstre",
@@ -61,7 +62,10 @@ MONSTER = schema(
         "ac": {"type": "integer", "minimum": 1},
         "initiative": obj({"mod": INT, "score": INT}),
         "hp": obj({"average": {"type": "integer", "minimum": 1}, "formula": {"type": "string", "pattern": r"^\d+d\d+( [+-] \d+)?$"}}),
-        "speed": obj({m: NINT for m in SPEED_MODES} | {"hover": BOOL}),
+        "speed": obj({m: NINT for m in SPEED_MODES} | {"hover": BOOL, "choice": {
+            "type": ["object", "null"], "additionalProperties": False, "required": ["modes", "speed"],
+            "description": "Vitesse au choix du MJ entre plusieurs modes (Swarm of Insects : Climb or Fly 20 ft.).",
+            "properties": {"modes": arr({"enum": SPEED_MODES}, minItems=2), "speed": INT}}}),
         "abilities": obj({a: ABILITY_SCORE for a in ABILITIES}),
         "skills": {"type": "object", "additionalProperties": INT},
         "damage_resistances": arr({"enum": DAMAGE_TYPES}),
@@ -82,7 +86,7 @@ MONSTER = schema(
 
 MAGIC_ITEM = schema(
     "magic_item", "Magic Item", "Objet magique",
-    [f("rarity", "rarity", "string"), f("attunement", "attunement", "boolean"), f("item_type", "item_type", "string")],
+    [f("rarity", "rarities", "string", "contains"), f("attunement", "attunement", "boolean"), f("item_type", "item_type", "string")],
     obj({
         "item_type": {"enum": ITEM_TYPES},
         "rarity": {"enum": RARITIES + ["varies"]},
@@ -99,8 +103,13 @@ GLOSSARY_TERM = schema("glossary_term", "Glossary Term", "Terme du glossaire", [
 PROGRESSION_ROW = obj({
     "level": {"type": "integer", "minimum": 1, "maximum": 20},
     "proficiency_bonus": {"type": "integer", "minimum": 2, "maximum": 6},
-    "features": arr(STR),
-    "columns": {"type": "object", "additionalProperties": {"type": ["integer", "string", "null"]}},
+    "features": arr(SLUG),
+    "columns": {
+        "type": "object",
+        "description": "Colonnes propres à la classe, valeurs neutres : entiers (distances en pieds, dé de barde en "
+                       "nombre de faces), formules de dés « 1d8 », null si la case est vide.",
+        "additionalProperties": {"type": ["integer", "string", "null"], "pattern": r"^\d+d\d+$"},
+    },
     "spell_slots": {"type": ["array", "null"], "items": {"type": "integer", "minimum": 0}},
 })
 CLASS = schema(
@@ -114,13 +123,13 @@ CLASS = schema(
         "weapon_proficiencies": arr({"enum": ["simple", "martial"]}),
         "armor_training": arr({"enum": ["light", "medium", "heavy", "shield"]}),
         "progression": arr(PROGRESSION_ROW, minItems=20, maxItems=20),
-        "features": arr(NAMED_REF, minItems=1),
+        "features": arr(FEATURE_REF, minItems=1),
         "subclasses": arr({"type": "string", "pattern": "^subclass/"}),
     }),
 )
 SUBCLASS = schema(
     "subclass", "Subclass", "Sous-classe", [f("class", "class_id", "string")],
-    obj({"class_id": {"type": "string", "pattern": "^class/"}, "features": arr(NAMED_REF, minItems=1)}),
+    obj({"class_id": {"type": "string", "pattern": "^class/"}, "features": arr(FEATURE_REF, minItems=1)}),
 )
 SPECIES = schema(
     "species", "Species", "Espèce", [f("size", "size", "string", "contains")],
