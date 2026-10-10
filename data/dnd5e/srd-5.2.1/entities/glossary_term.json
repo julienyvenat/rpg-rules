@@ -801,7 +801,21 @@
       "en": 179
     },
     "refs": [
-      "condition/exhaustion"
+      "condition/blinded",
+      "condition/charmed",
+      "condition/deafened",
+      "condition/exhaustion",
+      "condition/frightened",
+      "condition/grappled",
+      "condition/incapacitated",
+      "condition/invisible",
+      "condition/paralyzed",
+      "condition/petrified",
+      "condition/poisoned",
+      "condition/prone",
+      "condition/restrained",
+      "condition/stunned",
+      "condition/unconscious"
     ],
     "section_id": "rules-glossary",
     "text_md": {
@@ -1831,7 +1845,12 @@
     "page": {
       "en": 182
     },
-    "refs": [],
+    "refs": [
+      "glossary_term/burning",
+      "glossary_term/dehydration",
+      "glossary_term/falling",
+      "glossary_term/malnutrition"
+    ],
     "section_id": "rules-glossary",
     "text_md": {
       "en": "A hazard is an environmental danger. *See also* “Burning,” “Dehydration,” “Falling,” “Malnutrition,” and “Suffocation.”"
@@ -3210,7 +3229,11 @@
     "refs": [
       "glossary_term/burrow-speed",
       "glossary_term/climb-speed",
+      "glossary_term/climbing",
+      "glossary_term/crawling",
       "glossary_term/fly-speed",
+      "glossary_term/flying",
+      "glossary_term/jumping",
       "glossary_term/swim-speed"
     ],
     "section_id": "rules-glossary",

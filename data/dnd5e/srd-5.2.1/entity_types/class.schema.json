@@ -18,19 +18,19 @@
       "items": {
         "additionalProperties": false,
         "properties": {
+          "feature_id": {
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "type": "string"
+          },
           "level": {
             "maximum": 20,
             "minimum": 1,
             "type": "integer"
-          },
-          "name": {
-            "minLength": 1,
-            "type": "string"
           }
         },
         "required": [
           "level",
-          "name"
+          "feature_id"
         ],
         "type": "object"
       },
@@ -65,17 +65,19 @@
         "properties": {
           "columns": {
             "additionalProperties": {
+              "pattern": "^\\d+d\\d+$",
               "type": [
                 "integer",
                 "string",
                 "null"
               ]
             },
+            "description": "Colonnes propres à la classe, valeurs neutres : entiers (distances en pieds, dé de barde en nombre de faces), formules de dés « 1d8 », null si la case est vide.",
             "type": "object"
           },
           "features": {
             "items": {
-              "minLength": 1,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
               "type": "string"
             },
             "type": "array"

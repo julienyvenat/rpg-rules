@@ -171,15 +171,15 @@
     },
     "alignment": {
       "enum": [
-        "lawful good",
-        "neutral good",
-        "chaotic good",
-        "lawful neutral",
+        "lawful_good",
+        "neutral_good",
+        "chaotic_good",
+        "lawful_neutral",
         "neutral",
-        "chaotic neutral",
-        "lawful evil",
-        "neutral evil",
-        "chaotic evil",
+        "chaotic_neutral",
+        "lawful_evil",
+        "neutral_evil",
+        "chaotic_evil",
         "unaligned"
       ]
     },
@@ -442,6 +442,36 @@
             "null"
           ]
         },
+        "choice": {
+          "additionalProperties": false,
+          "description": "Vitesse au choix du MJ entre plusieurs modes (Swarm of Insects : Climb or Fly 20 ft.).",
+          "properties": {
+            "modes": {
+              "items": {
+                "enum": [
+                  "walk",
+                  "burrow",
+                  "climb",
+                  "fly",
+                  "swim"
+                ]
+              },
+              "minItems": 2,
+              "type": "array"
+            },
+            "speed": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "modes",
+            "speed"
+          ],
+          "type": [
+            "object",
+            "null"
+          ]
+        },
         "climb": {
           "type": [
             "integer",
@@ -476,7 +506,8 @@
         "climb",
         "fly",
         "swim",
-        "hover"
+        "hover",
+        "choice"
       ],
       "type": "object"
     },

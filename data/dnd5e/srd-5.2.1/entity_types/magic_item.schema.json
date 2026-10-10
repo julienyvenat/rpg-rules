@@ -77,9 +77,9 @@
   "type": "object",
   "x-filters": [
     {
-      "field": "rarity",
+      "field": "rarities",
       "name": "rarity",
-      "op": "eq",
+      "op": "contains",
       "type": "string"
     },
     {

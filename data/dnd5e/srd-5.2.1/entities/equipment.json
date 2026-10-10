@@ -68,7 +68,7 @@
       "en": "Airship"
     },
     "page": {
-      "en": 100
+      "en": 101
     },
     "refs": [
       "glossary_term/damage-threshold"
@@ -181,7 +181,7 @@
     ],
     "section_id": "equipment/adventuring-gear",
     "text_md": {
-      "en": "**Weight:** Varies\n\n**Cost:** Varies\n\nAmmunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately.\n\n**Adventuring Gear**\n\n| Item | Weight | Cost |\n| --- | --- | --- |\n| Acid | 1 lb. | 25 GP |\n| Alchemist’s Fire | 1 lb. | 50 GP |\n| Ammunition | Varies | Varies |\n| Antitoxin | — | 50 GP |\n| Arcane Focus | Varies | Varies |\n| Backpack | 5 lb. | 2 GP |\n| Ball Bearings | 2 lb. | 1 GP |\n| Barrel | 70 lb. | 2 GP |\n| Basket | 2 lb. | 4 SP |\n| Bedroll | 7 lb. | 1 GP |\n| Bell | — | 1 GP |\n| Blanket | 3 lb. | 5 SP |\n| Block and Tackle | 5 lb. | 1 GP |\n| Book | 5 lb. | 25 GP |\n| Bottle, Glass | 2 lb. | 2 GP |\n| Bucket | 2 lb. | 5 CP |\n| Burglar’s Pack | 42 lb. | 16 GP |\n| Caltrops | 2 lb. | 1 GP |\n| Candle | — | 1 CP |\n| Case, Crossbow Bolt | 1 lb. | 1 GP |\n| Case, Map or Scroll | 1 lb. | 1 GP |\n| Chain | 10 lb. | 5 GP |\n| Chest | 25 lb. | 5 GP |\n| Climber’s Kit | 12 lb. | 25 GP |\n| Clothes, Fine | 6 lb. | 15 GP |\n| Clothes, Traveler’s | 4 lb. | 2 GP |\n| Component Pouch | 2 lb. | 25 GP |\n| Costume | 4 lb. | 5 GP |\n| Crowbar | 5 lb. | 2 GP |\n| Diplomat’s Pack | 39 lb. | 39 GP |\n| Druidic Focus | Varies | Varies |\n| Dungeoneer’s Pack | 55 lb. | 12 GP |\n| Entertainer’s Pack | 58½ lb. | 40 GP |\n| Explorer’s Pack | 55 lb. | 10 GP |\n| Flask | 1 lb. | 2 CP |\n| Grappling Hook | 4 lb. | 2 GP |\n| Healer’s Kit | 3 lb. | 5 GP |\n| Holy Symbol | Varies | Varies |\n| Holy Water | 1 lb. | 25 GP |\n| Hunting Trap | 25 lb. | 5 GP |\n| Ink | — | 10 GP |\n| Ink Pen | — | 2 CP |\n| Jug | 4 lb. | 2 CP |\n| Ladder | 25 lb. | 1 SP |\n| Lamp | 1 lb. | 5 SP |\n| Lantern, Bullseye | 2 lb. | 10 GP |\n| Lantern, Hooded | 2 lb. | 5 GP |\n| Lock | 1 lb. | 10 GP |\n| Magnifying Glass | — | 100 GP |\n| Manacles | 6 lb. | 2 GP |\n| Map | — | 1 GP |\n| Mirror | 1/2 lb. | 5 GP |\n| Net | 3 lb. | 1 GP |\n| Oil | 1 lb. | 1 SP |\n| Paper | — | 2 SP |\n| Parchment | — | 1 SP |\n| Perfume | — | 5 GP |\n| Poison, Basic | — | 100 GP |\n| Pole | 7 lb. | 5 CP |\n| Pot, Iron | 10 lb. | 2 GP |\n| Potion of Healing | 1/2 lb. | 50 GP |\n| Pouch | 1 lb. | 5 SP |\n| Priest’s Pack | 29 lb. | 33 GP |\n| Quiver | 1 lb. | 1 GP |\n| Ram, Portable | 35 lb. | 4 GP |\n| Rations | 2 lb. | 5 SP |\n| Robe | 4 lb. | 1 GP |\n| Rope | 5 lb. | 1 GP |\n| Sack | 1/2 lb. | 1 CP |\n| Scholar’s Pack | 22 lb. | 40 GP |\n| Shovel | 5 lb. | 2 GP |\n| Signal Whistle | — | 5 CP |\n| Spell Scroll (Cantrip) | — | 30 GP |\n| Spell Scroll (Level 1) | — | 50 GP |\n| Spikes, Iron | 5 lb. | 1 GP |\n| Spyglass | 1 lb. | 1,000 GP |\n| String | — | 1 SP |\n| Tent | 20 lb. | 2 GP |\n| Tinderbox | 1 lb. | 5 SP |\n| Torch | 1 lb. | 1 CP |\n| Vial | — | 1 GP |\n| Waterskin | 5 lb. (full) | 2 SP |\n\n**Ammunition**\n\n| Type | Amount | Storage | Weight | Cost |\n| --- | --- | --- | --- | --- |\n| Arrows | 20 | Quiver | 1 lb. | 1 GP |\n| Bolts | 20 | Case | 1½ lb. | 1 GP |\n| Bullets, Firearm | 10 | Pouch | 2 lb. | 3 GP |\n| Bullets, Sling | 20 | Pouch | 1½ lb. | 4 CP |\n| Needles | 50 | Pouch | 1 lb. | 1 GP |"
+      "en": "**Weight:** Varies\n\n**Cost:** Varies\n\nAmmunition is required by a weapon that has the Ammunition property. A weapon’s description specifies the type of ammunition used by the weapon. The Ammunition table lists the different types and the amount you get when you buy them. The table also lists the item that is typically used to store each type; storage must be bought separately.\n\n**Adventuring Gear**\n\n| Item | Weight | Cost |\n| --- | --- | --- |\n| Acid | 1 lb. | 25 GP |\n| Alchemist’s Fire | 1 lb. | 50 GP |\n| Ammunition | Varies | Varies |\n| Antitoxin | — | 50 GP |\n| Arcane Focus | Varies | Varies |\n| Backpack | 5 lb. | 2 GP |\n| Ball Bearings | 2 lb. | 1 GP |\n| Barrel | 70 lb. | 2 GP |\n| Basket | 2 lb. | 4 SP |\n| Bedroll | 7 lb. | 1 GP |\n| Bell | — | 1 GP |\n| Blanket | 3 lb. | 5 SP |\n| Block and Tackle | 5 lb. | 1 GP |\n| Book | 5 lb. | 25 GP |\n| Bottle, Glass | 2 lb. | 2 GP |\n| Bucket | 2 lb. | 5 CP |\n| Burglar’s Pack | 42 lb. | 16 GP |\n| Caltrops | 2 lb. | 1 GP |\n| Candle | — | 1 CP |\n| Case, Crossbow Bolt | 1 lb. | 1 GP |\n| Case, Map or Scroll | 1 lb. | 1 GP |\n| Chain | 10 lb. | 5 GP |\n| Chest | 25 lb. | 5 GP |\n| Climber’s Kit | 12 lb. | 25 GP |\n| Clothes, Fine | 6 lb. | 15 GP |\n| Clothes, Traveler’s | 4 lb. | 2 GP |\n| Component Pouch | 2 lb. | 25 GP |\n| Costume | 4 lb. | 5 GP |\n| Crowbar | 5 lb. | 2 GP |\n| Diplomat’s Pack | 39 lb. | 39 GP |\n| Druidic Focus | Varies | Varies |\n| Dungeoneer’s Pack | 55 lb. | 12 GP |\n| Entertainer’s Pack | 58½ lb. | 40 GP |\n| Explorer’s Pack | 55 lb. | 10 GP |\n| Flask | 1 lb. | 2 CP |\n| Grappling Hook | 4 lb. | 2 GP |\n| Healer’s Kit | 3 lb. | 5 GP |\n| Holy Symbol | Varies | Varies |\n| Holy Water | 1 lb. | 25 GP |\n| Hunting Trap | 25 lb. | 5 GP |\n| Ink | — | 10 GP |\n| Ink Pen | — | 2 CP |\n| Jug | 4 lb. | 2 CP |\n| Ladder | 25 lb. | 1 SP |\n| Lamp | 1 lb. | 5 SP |\n| Lantern, Bullseye | 2 lb. | 10 GP |\n| Lantern, Hooded | 2 lb. | 5 GP |\n| Lock | 1 lb. | 10 GP |\n| Magnifying Glass | — | 100 GP |\n| Manacles | 6 lb. | 2 GP |\n| Map | — | 1 GP |\n| Mirror | 1/2 lb. | 5 GP |\n| Net | 3 lb. | 1 GP |\n| Oil | 1 lb. | 1 SP |\n| Paper | — | 2 SP |\n| Parchment | — | 1 SP |\n| Perfume | — | 5 GP |\n| Poison, Basic | — | 100 GP |\n| Pole | 7 lb. | 5 CP |\n| Pot, Iron | 10 lb. | 2 GP |\n| Potion of Healing | 1/2 lb. | 50 GP |\n| Pouch | 1 lb. | 5 SP |\n| Priest’s Pack | 29 lb. | 33 GP |\n| Quiver | 1 lb. | 1 GP |\n| Ram, Portable | 35 lb. | 4 GP |\n| Rations | 2 lb. | 5 SP |\n| Robe | 4 lb. | 1 GP |\n| Rope | 5 lb. | 1 GP |\n| Sack | 1/2 lb. | 1 CP |\n| Scholar’s Pack | 22 lb. | 40 GP |\n| Shovel | 5 lb. | 2 GP |\n| Signal Whistle | — | 5 CP |\n| *Spell Scroll* (Cantrip) | — | 30 GP |\n| *Spell Scroll* (Level 1) | — | 50 GP |\n| Spikes, Iron | 5 lb. | 1 GP |\n| Spyglass | 1 lb. | 1,000 GP |\n| String | — | 1 SP |\n| Tent | 20 lb. | 2 GP |\n| Tinderbox | 1 lb. | 5 SP |\n| Torch | 1 lb. | 1 CP |\n| Vial | — | 1 GP |\n| Waterskin | 5 lb. (full) | 2 SP |\n\n**Ammunition**\n\n| Type | Amount | Storage | Weight | Cost |\n| --- | --- | --- | --- | --- |\n| Arrows | 20 | Quiver | 1 lb. | 1 GP |\n| Bolts | 20 | Case | 1½ lb. | 1 GP |\n| Bullets, Firearm | 10 | Pouch | 2 lb. | 3 GP |\n| Bullets, Sling | 20 | Pouch | 1½ lb. | 4 CP |\n| Needles | 50 | Pouch | 1 lb. | 1 GP |"
     },
     "type": "equipment"
   },
@@ -278,7 +278,7 @@
       "en": "Arrows"
     },
     "page": {
-      "en": 94
+      "en": 96
     },
     "refs": [],
     "section_id": "equipment/adventuring-gear",
@@ -459,7 +459,7 @@
       "en": "Battleaxe"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -650,7 +650,7 @@
       "en": "Blowgun"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -686,7 +686,7 @@
       "en": "Bolts"
     },
     "page": {
-      "en": 94
+      "en": 96
     },
     "refs": [],
     "section_id": "equipment/adventuring-gear",
@@ -905,7 +905,7 @@
       "en": "Bullets, Firearm"
     },
     "page": {
-      "en": 94
+      "en": 96
     },
     "refs": [],
     "section_id": "equipment/adventuring-gear",
@@ -941,7 +941,7 @@
       "en": "Bullets, Sling"
     },
     "page": {
-      "en": 94
+      "en": 96
     },
     "refs": [],
     "section_id": "equipment/adventuring-gear",
@@ -1672,7 +1672,7 @@
       "en": "Club"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -1920,7 +1920,7 @@
       "en": "Dagger"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -1979,7 +1979,7 @@
       "en": "Dart"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -2287,7 +2287,7 @@
       "en": "Flail"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -2404,7 +2404,7 @@
       "en": "Galley"
     },
     "page": {
-      "en": 100
+      "en": 101
     },
     "refs": [
       "glossary_term/damage-threshold"
@@ -2505,7 +2505,7 @@
       "en": "Glaive"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [
       "glossary_term/reach"
@@ -2638,7 +2638,7 @@
       "en": "Greataxe"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -2688,7 +2688,7 @@
       "en": "Greatclub"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -2744,7 +2744,7 @@
       "en": "Greatsword"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -2806,7 +2806,7 @@
       "en": "Halberd"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [
       "glossary_term/reach"
@@ -2920,7 +2920,7 @@
       "en": "Hand Crossbow"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -2979,7 +2979,7 @@
       "en": "Handaxe"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -3086,7 +3086,7 @@
       "en": "Heavy Crossbow"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -3458,7 +3458,7 @@
       "en": "Javelin"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -3575,7 +3575,7 @@
       "en": "Keelboat"
     },
     "page": {
-      "en": 100
+      "en": 101
     },
     "refs": [
       "glossary_term/damage-threshold"
@@ -3706,7 +3706,7 @@
       "en": "Lance"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [
       "glossary_term/reach"
@@ -3932,7 +3932,7 @@
       "en": "Light Crossbow"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -3991,7 +3991,7 @@
       "en": "Light Hammer"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -4088,7 +4088,7 @@
       "en": "Longbow"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -4132,7 +4132,7 @@
       "en": "Longship"
     },
     "page": {
-      "en": 100
+      "en": 101
     },
     "refs": [
       "glossary_term/damage-threshold"
@@ -4184,7 +4184,7 @@
       "en": "Longsword"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -4227,7 +4227,7 @@
       "en": "Mace"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -4462,7 +4462,7 @@
       "en": "Maul"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -4537,7 +4537,7 @@
       "en": "Morningstar"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -4673,7 +4673,7 @@
       "en": "Musket"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -4750,7 +4750,7 @@
       "en": "Needles"
     },
     "page": {
-      "en": 94
+      "en": 96
     },
     "refs": [],
     "section_id": "equipment/adventuring-gear",
@@ -5071,7 +5071,7 @@
       "en": "Pike"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [
       "glossary_term/reach"
@@ -5132,7 +5132,7 @@
       "en": "Pistol"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -5545,7 +5545,7 @@
       "en": "Quarterstaff"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -5661,7 +5661,7 @@
       "en": "Rapier"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -5853,7 +5853,7 @@
       "en": "Rowboat"
     },
     "page": {
-      "en": 100
+      "en": 101
     },
     "refs": [
       "glossary_term/damage-threshold"
@@ -6027,7 +6027,7 @@
       "en": "Sailing Ship"
     },
     "page": {
-      "en": 100
+      "en": 101
     },
     "refs": [
       "glossary_term/damage-threshold"
@@ -6164,7 +6164,7 @@
       "en": "Scimitar"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -6269,7 +6269,7 @@
       "en": "Shortbow"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -6325,7 +6325,7 @@
       "en": "Shortsword"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -6407,7 +6407,7 @@
       "en": "Sickle"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -6526,7 +6526,7 @@
       "en": "Sling"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -6627,7 +6627,7 @@
       "en": "Spear"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -7163,7 +7163,7 @@
       "en": "Trident"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -7277,7 +7277,7 @@
       "en": "War Pick"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -7327,7 +7327,7 @@
       "en": "Warhammer"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [],
     "section_id": "equipment/weapons",
@@ -7405,7 +7405,7 @@
       "en": "Warship"
     },
     "page": {
-      "en": 100
+      "en": 101
     },
     "refs": [
       "glossary_term/damage-threshold"
@@ -7536,7 +7536,7 @@
       "en": "Whip"
     },
     "page": {
-      "en": 89
+      "en": 91
     },
     "refs": [
       "glossary_term/reach"
