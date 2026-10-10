@@ -7,7 +7,8 @@ Règle d'exclusion des mots courants (pour éviter « light », « action », «
 
 1. Mises en valeur typographiques du SRD : un passage en italique (`*…*`) égal au nom d'un sort
    ou d'un objet magique, ou un passage en gras (`**…**`) égal au nom d'un monstre, est un lien
-   (casse ignorée). C'est la seule façon de citer un sort, un objet ou un monstre dont le nom
+   (casse ignorée) ; ce passage n'est alors plus lu comme texte courant (« *Darkness* » est le sort,
+   pas le terme du glossaire). C'est la seule façon de citer un sort, un objet ou un monstre dont le nom
    tient en un seul mot (« *Light* », « *Shield* », « **Wolf** »).
 2. Texte courant : sont cherchés les noms d'états et de termes du glossaire, et les noms de
    plusieurs mots des sorts, monstres et objets.
@@ -19,6 +20,9 @@ Règle d'exclusion des mots courants (pour éviter « light », « action », «
    - Un nom d'un seul mot accolé à un autre mot à majuscule (« Legendary Resistance »,
      « Spell Slot ») n'est pas un lien, sauf si ce mot est un mot-outil de début de phrase
      (« The Prone condition », liste SENTENCE_OPENERS).
+   - Un nom d'un seul mot en début de phrase reste un lien quand il est suivi d'une virgule ou d'un
+     point-virgule (élément de liste : « Charmed, Frightened, or Poisoned ») ; après une étiquette de
+     stat block (« **Immunities** Charmed, … »), seule une valeur de liste ou seule sur sa ligne compte.
    - Un nom étiqueté du glossaire suivi de son étiquette (« Dash action », « Prone condition »)
      compte toujours, casse ignorée.
 3. En cas de chevauchement, la correspondance la plus longue l'emporte (« Bright Light » avant
@@ -74,6 +78,7 @@ class Linker:
         lower_names = [n.lower() for n in plain]
         found = set(re.findall(_LEFT + "(" + _alternation(lower_names) + ")" + _RIGHT, text)) if lower_names else set()
         self.plain_ids = {_key(n): i for n, i in plain.items()}
+        self.condition_keys = {k for k, i in self.plain_ids.items() if i.startswith("condition/")}
         ci = [n for n in plain if n.lower() not in found]
         cs = [n for n in plain if n.lower() in found]
         tagged = []
@@ -104,22 +109,44 @@ class Linker:
         return not stripped or stripped[-1] in ".!?:\n|#-—“("
 
     @staticmethod
-    def _in_title_phrase(text: str, a: int, b: int) -> bool:
-        """Mot accolé à un autre mot à majuscule (« Legendary Resistance », « Spell Slot »)."""
+    def _list_item(text: str, b: int, or_line_end: bool = False) -> bool:
+        """Mot suivi d'une virgule ou d'un point-virgule (« Charmed, Frightened, or Poisoned ») : un élément
+        de liste, pas un début de phrase. Après une étiquette de stat block, une valeur seule en fin de ligne l'est aussi."""
+        nxt = text[b:b + 1]
+        return nxt in (",", ";") or (or_line_end and (nxt in ("", "\n") or text[b:].lstrip(" \t").startswith("(")))
+
+    def _in_title_phrase(self, text: str, a: int, b: int) -> bool:
+        """Mot accolé à un autre mot à majuscule (« Legendary Resistance », « Spell Slot »), sauf si ce
+        voisin est lui-même un nom d'état (liste d'états « Blinded Grappled Poisoned … »)."""
         prev = re.search(r"(\S+)[ \t]+$", text[:a])
         if (
             prev
             and prev.group(1)[:1].isupper()
             and prev.group(1)[-1] not in ".,;:!?)”"
             and prev.group(1).casefold() not in SENTENCE_OPENERS
+            and _key(prev.group(1)) not in self.condition_keys
         ):
             return True
         nxt = re.match(r"[ \t]+(\S+)", text[b:])
-        return bool(nxt and nxt.group(1)[:1].isupper())
+        return bool(nxt and nxt.group(1)[:1].isupper() and _key(nxt.group(1)) not in self.condition_keys)
+
+    def _mask_emphasis(self, md: str) -> str:
+        """Remplace les passages déjà liés par la mise en valeur (« *Darkness* » = le sort) pour qu'ils ne
+        soient pas aussi lus comme texte courant (le terme du glossaire « Darkness »)."""
+        for rx, types in ((_ITALIC, ITALIC_TYPES), (_BOLD, BOLD_TYPES)):
+            def sub(m, types=types):
+                k = _key(strip_md(m.group("t")).rstrip(".,;:"))
+                return "\u25ca" if any(k in self.by_key[t] for t in types) else m.group(0)
+            md = rx.sub(sub, md)
+        return md
 
     def _plain(self, md: str) -> set[str]:
+        md = self._mask_emphasis(md)
         # Les libellés en gras (« **Senses** », « ***Bite.*** ») sont des frontières, pas du texte courant.
-        text = strip_md(re.sub(r"(?<![*\\])(\*{2,3})(?!\*)([^*\n]+?)(?<![*\\])\1(?!\*)", r"\n\2\n", md))
+        # Une étiquette de stat block (« **Immunities** », sans point final) introduit une valeur : ce qui la
+        # suit n'est pas un début de phrase (« **Immunities** Charmed, … » cite l'état Charmed).
+        text = re.sub(r"(?<![*\\])\*\*(?!\*)([^*\n.]+?)(?<![*\\])\*\*(?!\*)", r"\n\1 =", md)
+        text = strip_md(re.sub(r"(?<![*\\])(\*{2,3})(?!\*)([^*\n]+?)(?<![*\\])\1(?!\*)", r"\n\2\n", text))
         spans = []
         for m in self.rx_ci.finditer(text):
             if " " not in m.group(0) and m.group(0)[:1].isupper() and self._in_title_phrase(text, m.start(), m.end()):
@@ -128,7 +155,9 @@ class Linker:
         if self.rx_cs is not None:
             for m in self.rx_cs.finditer(text):
                 if " " not in m.group(0) and (
-                    self._sentence_start(text, m.start()) or self._in_title_phrase(text, m.start(), m.end())
+                    (self._sentence_start(text, m.start()) and not self._list_item(text, m.end()))
+                    or self._in_title_phrase(text, m.start(), m.end())
+                    or (text[:m.start()].rstrip(" \t").endswith("=") and not self._list_item(text, m.end(), True))
                 ):
                     continue
                 spans.append((m.start(), m.end(), m.group(0)))

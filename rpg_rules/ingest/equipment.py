@@ -5,7 +5,7 @@ import re
 
 from ..core.slug import slugify
 from .common import (
-    TypeResult, headings, make_entity, md_tables, node_by_title, parse_cost, parse_weight, subtree_range,
+    TypeResult, headings, make_entity, md_tables, node_by_title, parse_cost, parse_weight, strip_md, subtree_range,
 )
 from .extract import Line, join_pair, normalize_space
 from .markdown import _escape, lines_to_markdown
@@ -72,8 +72,31 @@ def _row_md(header: list[str], row: list[str], skip_first: bool = True) -> str:
     return "\n\n".join(f"**{_escape(h)}:** {_escape(c)}" for h, c in cells if c)
 
 
+def _row_pages(lines: list[Line], lo: int, hi: int, caption: str, rows: list[list[str]]) -> tuple[list[int], list[str]]:
+    """Page réelle de chaque ligne d'un tableau : première ligne PDF commençant par la cellule de nom,
+    en avançant dans l'ordre à partir de la légende (un tableau peut passer d'une page à l'autre)."""
+    cur = next((i for i in range(lo, hi) if lines[i].text.strip() == caption), None)
+    if cur is None:
+        return [lines[lo].page] * len(rows), [f"légende « {caption} » introuvable pour les pages"]
+    pages, problems = [], []
+    for row in rows:
+        want = row[0].strip().casefold()
+        i = next((j for j in range(cur + 1, hi) if lines[j].text.strip().casefold().startswith(want)), None)
+        if i is None:
+            problems.append(f"{caption} : ligne « {row[0]} » introuvable dans le PDF")
+            pages.append(lines[cur].page)
+            continue
+        pages.append(lines[i].page)
+        cur = i
+    return pages, problems
+
+
 def _table(tables: list[dict], caption: str) -> dict | None:
-    return next((t for t in tables if t["caption"] == caption), None)
+    """Tableau de légende donnée, cellules en texte brut (l'italique des cellules, ex. « *Spell Scroll* », est retiré)."""
+    t = next((t for t in tables if t["caption"] == caption), None)
+    if t is None:
+        return None
+    return t | {"rows": [[strip_md(c) for c in r] for r in t["rows"]]}
 
 
 def _weapon(name: str, row: list[str], group: dict, kw: dict) -> dict:
@@ -218,8 +241,6 @@ def parse_equipment(
         entities.append(make_entity("equipment", name, edition_id, sec_nodes[sec].id, lang, data, loc, text, page))
         per_category[etype_cat] = per_category.get(etype_cat, 0) + 1
 
-    first_page = {k: lines[n.start].page for k, n in sec_nodes.items()}
-
     # Armes et armures : un enregistrement par ligne du tableau, les lignes en italique sont des groupes.
     for cat, sec, group_rx, builder in (
         ("weapon", "weapon", kw["weapon_groups"], _weapon),
@@ -230,7 +251,9 @@ def parse_equipment(
             errors.append(f"tableau « {kw['tables'][cat]} » introuvable")
             continue
         group = None
-        for row in table["rows"]:
+        pages, problems = _row_pages(lines, *rng[sec], kw["tables"][cat], table["rows"])
+        errors.extend(problems)
+        for row, row_page in zip(table["rows"], pages):
             if not any(row[1:]):
                 g = group_rx.match(row[0])
                 if not g:
@@ -253,7 +276,7 @@ def parse_equipment(
                 errors.append(str(e))
                 continue
             loc = dict(zip([slugify(h).replace("-", "_") for h in table["header"][1:]], row[1:])) | {"group": group["label"]}
-            add(cat, row[0], sec, data, loc, _row_md(table["header"], row), first_page[sec])
+            add(cat, row[0], sec, data, loc, _row_md(table["header"], row), row_page)
 
     # Outils : un titre 12 pt « Nom (coût) » par outil, dans « Artisan’s Tools » et « Other Tools ».
     lo, hi = rng["tool"]
@@ -304,7 +327,9 @@ def parse_equipment(
         keys = [slugify(h).replace("-", "_") for h in table["header"]]
         group = None
         indented = _indented_rows(lines, *rng[sec])
-        for row in table["rows"]:
+        pages, problems = _row_pages(lines, *rng[sec], kw["tables"][cat], table["rows"])
+        errors.extend(problems)
+        for row, row_page in zip(table["rows"], pages):
             if not any(row[1:]):
                 group = row[0]
                 continue
@@ -332,7 +357,7 @@ def parse_equipment(
                     "damage_threshold": _num(vals["damage_threshold"]),
                 }
             text = _row_md(table["header"], row)
-            page = first_page[sec]
+            page = row_page
             if cat in ("adventuring_gear", "ammunition"):
                 desc = gear_desc.get(name.casefold()) or gear_desc.get(re.sub(r"\s*\(.*\)$", "", name).casefold())
                 if desc:

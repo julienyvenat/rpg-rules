@@ -205,6 +205,24 @@ def _rows_aligned(raw_lines: list[tuple[int, float, list[Span]]], hy: float) -> 
     return matched / len(right) >= 0.8
 
 
+def _table_run(raw_lines: list[tuple[int, float, list[Span]]], col: int, hy: float) -> list[float]:
+    """Hauteurs des lignes de tableau d'une colonne sous un en-tête (en-tête compris), écart maximal 45 pt."""
+    ys = sorted(y for c, y, sp in raw_lines if c == col and y > hy - 1.0 and _is_table_font(sp))
+    run: list[float] = []
+    for y in ys:
+        if run and y - run[-1] > 45:  # cellules multi-lignes : les lignes d'un même tableau restent proches
+            break
+        run.append(y)
+    return run
+
+
+def _rows_span_aligned(raw_lines: list[tuple[int, float, list[Span]]], hy: float) -> bool:
+    """Deux moitiés d'un même tableau pleine largeur (« Lever | Up » à gauche, « Down » à droite) : sous des
+    en-têtes à la même hauteur, les lignes de tableau des deux colonnes commencent et finissent à la même hauteur."""
+    left, right = _table_run(raw_lines, 0, hy + 1.0), _table_run(raw_lines, 1, hy + 1.0)
+    return bool(left and len(right) >= 3 and abs(left[0] - right[0]) < 1.0 and abs(left[-1] - right[-1]) < 1.0)
+
+
 def _widen_tables(raw_lines: list[tuple[int, float, list[Span]]], mid: float):
     groups: list[tuple[int, float, list[Span]]] = []
     for col, y, spans in sorted((r for r in raw_lines if _is_table_header(r[2])), key=lambda r: (r[0], r[1])):
@@ -217,6 +235,7 @@ def _widen_tables(raw_lines: list[tuple[int, float, list[Span]]], mid: float):
         return normalize_space(" ".join(x.text for x in sorted(spans, key=lambda x: x.bbox[0])))
 
     wide_ys: list[float] = []
+    half_ys: list[float] = []
     for col, y, spans in groups:
         if col != 0:
             continue
@@ -226,11 +245,17 @@ def _widen_tables(raw_lines: list[tuple[int, float, list[Span]]], mid: float):
                     break
                 if min(x.bbox[0] for x in right) > mid + WIDE_TABLE_OFFSET or _rows_aligned(raw_lines, y):
                     wide_ys.append(y)
+                elif _rows_span_aligned(raw_lines, y):
+                    half_ys.append(y)
                 break
     wide_ys.extend(y for col, y, spans in raw_lines if col == -1 and _is_table_font(spans))
-    if not wide_ys:
-        return raw_lines
     out = list(raw_lines)
+    for hy in half_ys:
+        # La moitié droite rejoint la colonne de gauche : elle se lit dans le même tableau, après son texte.
+        right = set(_table_run(raw_lines, 1, hy))
+        out = [(0, y, sp) if c == 1 and y in right and _is_table_font(sp) else (c, y, sp) for c, y, sp in out]
+    if not wide_ys:
+        return out
     order = sorted(range(len(out)), key=lambda i: out[i][1])
     for seed in sorted(set(wide_ys)):
         pos = next(n for n, i in enumerate(order) if abs(out[i][1] - seed) < 1.0)

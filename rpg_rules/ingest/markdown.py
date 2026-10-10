@@ -126,8 +126,11 @@ class Runs:
 def _cells(line_spans: list[Span], starts: list[float]) -> list[list[Span]]:
     bounds = [s - 6 for s in starts] + [10_000.0]
     out: list[list[Span]] = [[] for _ in starts]
+    last: int | None = None
     for sp in line_spans:
         if not sp.text.strip():
+            if sp.text and last is not None:  # espace entre deux spans d'une même cellule (« 1–2, » puis « Darkness »)
+                out[last].append(sp)
             continue
         best, best_ov = 0, -1e9
         for i in range(len(starts)):
@@ -136,6 +139,7 @@ def _cells(line_spans: list[Span], starts: list[float]) -> list[list[Span]]:
             if ov > best_ov:
                 best, best_ov = i, ov
         out[best].append(sp)
+        last = best
     return out
 
 
@@ -161,6 +165,16 @@ def _cell_text(spans: list[Span]) -> str:
     return normalize_space("".join(s.text for s in spans))
 
 
+def _cell_markdown(runs: Runs) -> str:
+    """Contenu d'une cellule : seul l'italique est conservé (le gras des cellules est typographique), et
+    seulement si la cellule mélange italique et texte droit (une cellule toute en italique est un libellé
+    de ligne ou de groupe, pas une mise en valeur : « Simple Melee Weapons »)."""
+    items = [(t, (False, i)) for t, (_, i) in runs.items]
+    if all(i for t, (_, i) in items if t.strip()):
+        items = [(t, (False, False)) for t, _ in items]
+    return Runs([list(it) for it in items]).markdown()
+
+
 class _Table:
     def __init__(self, header_lines: list[Line]):
         self.starts = _column_starts(header_lines)
@@ -169,12 +183,12 @@ class _Table:
             for i, c in enumerate(_cells(l.spans, self.starts)):
                 self.header[i] = join_pair(self.header[i], _cell_text(c))
         self.signature = " ".join(l.text for l in header_lines)
-        self.rows: list[list[str]] = []
+        self.rows: list[list[Runs]] = []
         self.last: Line | None = None
         self.split: list[tuple[float, str]] | None = None
 
     def add(self, line: Line) -> None:
-        cells = [_cell_text(c) for c in _cells(line.spans, self.starts)]
+        cells = _cells(line.spans, self.starts)
         new_row = (
             self.last is None
             or not self.rows
@@ -183,22 +197,21 @@ class _Table:
             or line.y - self.last.y >= ROW_GAP
         )
         if new_row:
-            self.rows.append(cells)
-        else:
-            row = self.rows[-1]
-            for i, c in enumerate(cells):
-                row[i] = join_pair(row[i], c)
+            self.rows.append([Runs() for _ in cells])
+        for runs, c in zip(self.rows[-1], cells):
+            if c:
+                runs.add_line(Line(line.page, line.column, line.y, c))
         self.last = line
 
     def markdown(self) -> str:
         def fmt(cells: list[str]) -> str:
-            return "| " + " | ".join(_escape(c) for c in cells) + " |"
+            return "| " + " | ".join(cells) + " |"
 
         def render(cols: list[int]) -> str:
-            header = [self.header[i] for i in cols]
+            header = [_escape(self.header[i]) for i in cols]
             out = [fmt(header), "| " + " | ".join("---" for _ in header) + " |"]
             for r in self.rows:
-                cells = [r[i] for i in cols]
+                cells = [_cell_markdown(r[i]) for i in cols]
                 if any(cells):
                     out.append(fmt(cells))
             return "\n".join(out)
