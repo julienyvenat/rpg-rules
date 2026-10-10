@@ -7,3 +7,8 @@ sources/*.pdf
 *.db
 .cache/
 *.egg-info/
+# --- Configuration IA locale (non versionnée) ---
+.ai/
+CLAUDE.md
+AGENTS.md
+setup_unified_factory.sh
