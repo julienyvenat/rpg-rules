@@ -24,6 +24,9 @@ KEYWORDS: dict[str, dict] = {
             "Legendary": "legendary", "Artifact": "artifact",
         },
         "varies": "Rarity Varies",
+        "rarity_header": "Rarity",
+        # Intertitres « ***Nom (Rare).*** » des objets à rareté variable (Ioun Stone, Figurine…).
+        "run_in_rarity": re.compile(r"^\*\*\*[^*\n]*\((Very Rare|Uncommon|Common|Rare|Legendary|Artifact)\)\.\*\*\*", re.M),
         "rarity": re.compile(r"(Very Rare|Uncommon|Common|Rare|Legendary|Artifact)(?: \((?!Requires)(?P<variant>[^)]*)\))?"),
         "attunement": re.compile(r"\(Requires Attunement(?: by (?P<by>[^)]*))?\)"),
         "classes": {c.capitalize(): c for c in CLASSES},
@@ -42,9 +45,18 @@ def _type_line(lines: list[Line], k: int, hi: int, kw: dict) -> tuple[str, int]:
             break
         text = join_pair(text, l.text)
         k += 1
-        if text.count("(") == text.count(")") and not kw["continues"].search(text):
-            break
     return text, k
+
+
+def varies_rarities(tables: list[dict], text_md: str, kw: dict) -> list[str]:
+    """Raretés d'un objet « Rarity Varies » : colonne « Rarity » des tableaux et intertitres du texte."""
+    found: set[str] = set()
+    for t in tables:
+        if kw["rarity_header"] in t["header"]:
+            col = t["header"].index(kw["rarity_header"])
+            found.update(kw["rarities"][r[col]] for r in t["rows"] if r[col] in kw["rarities"])
+    found.update(kw["rarities"][m] for m in kw["run_in_rarity"].findall(text_md))
+    return sorted(found, key=RARITIES.index)
 
 
 def parse_type_line(text: str, kw: dict) -> dict:
@@ -112,6 +124,8 @@ def parse_magic_items(
             continue
         text_md = lines_to_markdown(lines[k:end])
         loc = parsed["localized"] | {"tables": md_tables(text_md)}
+        if parsed["data"]["rarity"] == "varies" and not parsed["data"]["rarities"]:
+            parsed["data"]["rarities"] = varies_rarities(loc["tables"], text_md, kw)
         entities.append(
             make_entity("magic_item", name, edition_id, node.id, lang, parsed["data"], loc, text_md, lines[start].page)
         )
