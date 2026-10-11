@@ -12,3 +12,5 @@ sources/*.pdf
 CLAUDE.md
 AGENTS.md
 setup_unified_factory.sh
+.aideignore
+.claudeignore
