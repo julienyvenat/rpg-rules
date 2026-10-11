@@ -39,6 +39,10 @@ def create_mcp(repo: Repository) -> MCPServer:
     def list_editions(lang: str = "en") -> dict[str, Any]:
         return invoke(repo.editions, lang)
 
+    @server.tool(description="Lire le catalogue mécanique immuable d’une édition explicite pour calculer une fiche PJ. Vérifier capabilities avant tout calcul ; aucun effet absent ne peut être supposé valide.")
+    def get_character_mechanics(edition:str,lang:str='en')->dict[str,Any]:
+        return invoke(repo.character_mechanics,edition,lang)
+
     @server.tool(description="Retrouver une règle par mots-clés FR ou EN. Renvoie des extraits courts et des identifiants ; utilisez ensuite get_entity ou get_section.")
     def search_rules(query: str, lang: str = "en", edition: str | None = None,
                      types: list[str] | None = None, limit: int = 20, offset: int = 0) -> dict[str, Any]:

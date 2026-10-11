@@ -17,6 +17,7 @@ from starlette.routing import Route
 from rpg_rules.core.database import DEFAULT_DATA, DEFAULT_DB, build_database
 from rpg_rules.core.repository import NotFound, Repository
 from rpg_rules.core.models import EntityType
+from rpg_rules.core.mechanics import MechanicsResponse
 from rpg_rules.core.observability import LOGGER, REQUEST_ID, configure_logging
 
 
@@ -127,6 +128,11 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
     @app.get("/api/v1/editions/{edition}")
     def get_edition(edition: str, lang: Literal["en", "fr"] = "en"):
         return repo.get_edition(edition, lang)
+
+    @app.get('/api/v1/editions/{edition}/character-mechanics',response_model=MechanicsResponse,
+             description='Catalogue mécanique public versionné ; capacités absentes explicitement refusées par les consommateurs.')
+    def character_mechanics(edition:str,lang:Literal['en','fr']='en'):
+        return repo.character_mechanics(edition,lang)
 
     @app.get("/api/v1/editions/{edition}/sections")
     def sections(edition: str, lang: Literal["en", "fr"] = "en"):

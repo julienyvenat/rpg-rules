@@ -350,6 +350,8 @@ def _write_common(root: Path, edition: dict, sections: list[dict], entities: dic
         dump_json(edir / "entity_types" / f"{key}.schema.json", SCHEMAS[key])
         dump_json(edir / "entities" / f"{key}.json", entities[key])
     dump_json(edir / "ingest_report.json", report)
+    from .mechanics import write_snapshot
+    write_snapshot(edir)
 
 
 def ingest_en(sources_dir: Path, out_dir: Path, cache_dir: Path | None = None) -> dict:

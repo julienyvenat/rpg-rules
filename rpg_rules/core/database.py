@@ -10,6 +10,7 @@ from sqlalchemy import event, text
 from sqlmodel import Session, SQLModel, create_engine
 
 from .models import load_edition
+from .mechanics import load_snapshot
 
 ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_DATA = ROOT / "data"
@@ -49,6 +50,9 @@ def build_database(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB) ->
                 loaded = load_edition(path.parent)
                 session.merge(loaded.system)
                 session.add(loaded.edition)
+                mechanics=load_snapshot(path.parent/"character_mechanics.json",loaded.edition.id)
+                if mechanics is not None:
+                    session.add(mechanics)
                 session.add_all(loaded.entity_types + loaded.sections + loaded.entities)
                 session.flush()
                 counts["editions"] += 1
