@@ -4,7 +4,7 @@ Plateforme de référence des règles de jeux de rôle, servie à la fois aux hu
 
 ## État
 
-Phase 1 (squelette, extraction) et début de phase 2 (import EN des sections et des sorts). L'API, le MCP et la web UI viendront ensuite.
+SRD 5.2.1 bilingue : 1 324 entités, 519 sections par langue et 11 types. Import, repository SQLAlchemy, recherche FTS5, API REST, MCP HTTP/stdio et pages Jinja2/htmx. Le contenu est en lecture seule.
 
 ## Installation
 
@@ -18,6 +18,10 @@ python3.10 -m venv .venv
 
 ```sh
 .venv/bin/rpg-rules ingest --lang en   # régénère data/dnd5e/srd-5.2.1/ à partir du PDF anglais
+.venv/bin/rpg-rules ingest --lang fr   # apparie et écrit les enregistrements bilingues
+.venv/bin/rpg-rules build-db          # reconstruit .cache/rules.sqlite
+.venv/bin/rpg-rules serve             # http://127.0.0.1:8000 ; base reconstruite au démarrage
+.venv/bin/rpg-rules mcp               # transport MCP stdio ; stdout réservé au protocole
 .venv/bin/pytest
 ```
 
@@ -30,9 +34,42 @@ data/dnd5e/system.json
 data/dnd5e/srd-5.2.1/edition.json            licence, sources, texte légal, mention de modification
 data/dnd5e/srd-5.2.1/sections.json           arbre des sections (sommaire du PDF), corps en Markdown
 data/dnd5e/srd-5.2.1/entity_types/spell.schema.json
-data/dnd5e/srd-5.2.1/entities/spell.json     sorts, triés par id
+data/dnd5e/srd-5.2.1/entities/<type>.json    11 types d'entités, triés par id
 data/dnd5e/srd-5.2.1/ingest_report.json      décomptes et contrôles de l'import
 ```
+
+## API, MCP et web
+
+API : `/api/v1/systems`, `/api/v1/editions`, `/api/v1/editions/{edition}/sections`, `/api/v1/editions/{edition}/entity-types`, `/api/v1/editions/{edition}/entities` et `/api/v1/search`. Documentation : `/api/docs`, schéma : `/api/openapi.json`.
+
+Les réponses portent `data`, `license` et `attribution`. `lang=en` ou `lang=fr` sélectionne la langue ; sans `lang`, les champs bilingues sont conservés. Les listes d'entités portent aussi `total`, `limit` (1–200) et `offset`. Les filtres sont décrits par `entity-types[].filters`. Exemple : `/api/v1/editions/dnd5e-srd-5.2.1/entities?type=spell&level=3&class=wizard&lang=fr`.
+
+MCP streamable HTTP : `/mcp`. Six outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`. Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
+
+Web : `/`, `/{edition}`, `/{edition}/s/{section_id}`, `/{edition}/{type}`, `/{edition}/{type}/{slug}` et `/search`. La bascule de langue conserve la page et les filtres. Les assets sont servis depuis `/static/`, notamment htmx 2.0.8 avec sa licence ; aucun CDN n'est requis par les pages.
+
+## Vérification navigateur
+
+```sh
+PLAYWRIGHT_BROWSERS_PATH=/tmp/rpg-browsers .venv/bin/python -m playwright install chromium
+.venv/bin/rpg-rules serve --port 8765 --db /tmp/rpg-browser.sqlite
+# Dans un autre terminal :
+PLAYWRIGHT_BROWSERS_PATH=/tmp/rpg-browsers RPG_BROWSER_URL=http://127.0.0.1:8765 .venv/bin/pytest tests/test_browser.py
+```
+
+Ce test contrôle les pages à 390 px, les filtres htmx, la langue, les valeurs communes à l'API et au web, les appels externes et les erreurs console. Les tests de protocole MCP vérifient aussi HTTP et stdio.
+
+## Image locale et Traefik
+
+```sh
+docker build -t rpg-rules:local .
+docker run --rm -p 127.0.0.1:8000:8000 --read-only --tmpfs /tmp:mode=1777,size=256m rpg-rules:local
+docker compose config
+```
+
+L'image utilise un utilisateur non privilégié ; la base est reconstruite dans `/tmp` depuis les JSON embarqués. Le compose est préparé pour un réseau Traefik externe, sans port publié. `.env.example` contient des valeurs de démonstration : domaine, réseau et configuration TLS du proxy doivent être fixés avant une mise en ligne. Aucun déploiement n'est lancé par ce dépôt.
+
+L'intégration AIGM (ticket 09) reste suspendue conformément à son instruction de refactorisation préalable.
 
 ## Licence du contenu et attribution
 
