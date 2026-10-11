@@ -71,11 +71,15 @@ def _build_db(args):
 def _serve(args):
     import uvicorn
     from .api.app import create_app
-    uvicorn.run(create_app(args.data, args.db), host=args.host, port=args.port)
+    from .core.observability import LOG_CONFIG
+    uvicorn.run(create_app(args.data, args.db), host=args.host, port=args.port,
+                log_config=LOG_CONFIG, access_log=False)
     return 0
 
 
 def _mcp(args):
+    from .core.observability import configure_logging
+    configure_logging()
     from .core.database import build_database
     from .core.repository import Repository
     from .mcp.server import create_mcp

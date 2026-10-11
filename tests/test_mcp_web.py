@@ -32,7 +32,8 @@ def test_api_mcp_same_data(client):
             resources = await server.read_resource(uri)
             assert resources
         bad = await server.call_tool("get_entity", {"type": "spell", "slug_or_name": "missing"})
-        assert bad.structured_content["error"] and bad.structured_content["license"]
+        assert bad.is_error and bad.structured_content["error"]["code"] == "not_found"
+        assert bad.structured_content["license"]
     asyncio.run(check())
 
 

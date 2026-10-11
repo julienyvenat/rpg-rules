@@ -54,7 +54,9 @@ Entity       id ("spell/fireball", slug dérivé du nom EN)  type  edition_id  s
 - `GET /editions/{edition}/entities?type=&q=&lang=&limit=&offset=&<filtre>=` : filtres déclarés par type (spell : level, school, class, ritual, concentration ; monster : cr_min, cr_max, size, creature_type ; magic_item : rarity, attunement...).
 - `GET /editions/{edition}/entities/{type}/{slug}`
 - `GET /search?q=&lang=&edition=&types=&limit=` : plein texte FTS5 sur titres et textes, dans les deux langues. Le nom FR et le nom EN trouvent tous deux l'entité.
-- `lang` vaut `en` ou `fr` (défaut `en`). Il choisit la langue des champs texte ; sans `lang`, on renvoie les deux langues.
+- `lang` vaut `en` ou `fr` (défaut `en`). Il choisit la langue des champs texte ; une valeur invalide est refusée. Les projections bilingues restent disponibles dans les données et ressources MCP explicitement décrites comme bilingues.
+- Les réponses portent `lang`. Les listes paginées utilisent `items`, `total`, `limit`, `offset` ; les réponses unitaires et collections bornées non paginées conservent `data`.
+- `/healthz`, logs JSON UTC, `X-Request-ID` et erreurs `{error: {code, message, details}, request_id}` suivent les conventions plateforme. Les filtres dynamiques sont déclarés dans OpenAPI avec leurs éditions et types applicables.
 - **Chaque réponse contient `license` et `attribution`** (dans la langue demandée).
 
 ## Serveur MCP (`/mcp`, transport streamable HTTP, plus `rpg-rules mcp` en stdio)

@@ -48,24 +48,24 @@ def test_fts_cross_language_and_accents(repo):
     for query, lang in (("fireball", "fr"), ("boule de feu", "en"), ("fleche acide", "fr")):
         result = repo.search(query, lang, EDITION, ["spell"], limit=200)
         expected = "spell/acid-arrow" if "fleche" in query else "spell/fireball"
-        assert expected in {i["id"] for i in result["data"]}
-        assert len({i["id"] for i in result["data"]}) == len(result["data"])
-    assert repo.search('zzzzinvalid"; DROP TABLE entity; --', "en")["data"] == []
+        assert expected in {i["id"] for i in result["items"]}
+        assert len({i["id"] for i in result["items"]}) == len(result["items"])
+    assert repo.search('zzzzinvalid"; DROP TABLE entity; --', "en")["items"] == []
 
 
 def test_filters_and_pagination(client):
     response = client.get(BASE + "/entities", params={"type": "spell", "level": 3, "class": "wizard", "concentration": "false", "limit": 2})
     assert response.status_code == 200, response.text
     result = response.json()
-    assert len(result["data"]) == 2 and result["total"] > 2
-    assert all(e["data"]["level"] == 3 and "wizard" in e["data"]["classes"] and not e["data"]["concentration"] for e in result["data"])
+    assert len(result["items"]) == 2 and result["total"] > 2
+    assert all(e["data"]["level"] == 3 and "wizard" in e["data"]["classes"] and not e["data"]["concentration"] for e in result["items"])
     page = client.get(BASE + "/entities", params={"type": "spell", "level": 3, "class": "wizard", "concentration": "false", "limit": 2, "offset": 2}).json()
-    assert not {e["id"] for e in page["data"]} & {e["id"] for e in result["data"]}
+    assert not {e["id"] for e in page["items"]} & {e["id"] for e in result["items"]}
     monsters = client.get(BASE + "/entities", params={"type": "monster", "cr_min": 1, "cr_max": 2, "size": "medium"}).json()
-    assert monsters["data"]
-    assert all(1 <= e["data"]["cr_value"] <= 2 and "medium" in e["data"]["size"] for e in monsters["data"])
+    assert monsters["items"]
+    assert all(1 <= e["data"]["cr_value"] <= 2 and "medium" in e["data"]["size"] for e in monsters["items"])
     items = client.get(BASE + "/entities", params={"type": "magic_item", "rarity": "rare"}).json()
-    assert all("rare" in e["data"]["rarities"] for e in items["data"])
+    assert all("rare" in e["data"]["rarities"] for e in items["items"])
 
 
 @pytest.mark.parametrize("params", [{"lang": "de"}, {"limit": 0}, {"offset": -1}, {"type": "spell", "level": "3.1"}, {"type": "spell", "level": "nan"}, {"type": "spell", "ritual": "maybe"}, {"type": "spell", "unknown": "1"}, {"level": 1}])

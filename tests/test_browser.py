@@ -34,7 +34,7 @@ def test_browser_mobile_htmx_and_facade_values():
         page.locator('[data-entity-id="spell/fireball"]').wait_for()
         api = page.request.get(base + f"/api/v1/editions/{EDITION}/entities?type=spell&level=3&lang=fr").json()
         names = page.locator("#results .result h2").all_inner_texts()
-        assert names == [e["name"] for e in api["data"]]
+        assert names == [e["name"] for e in api["items"]]
         page.locator(".language").click()
         assert page.locator("html").get_attribute("lang") == "en"
         assert "level=3" in page.url

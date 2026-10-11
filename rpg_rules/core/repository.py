@@ -75,7 +75,8 @@ class Repository:
                 "attribution": attributions[editions[0].id] if edition else attributions}
 
     def bundle(self, data, edition=None, lang=None, **extra):
-        return {"data": data, **extra, **self.metadata(edition, lang)}
+        key = "items" if "total" in extra else "data"
+        return {key: data, "lang": lang, **extra, **self.metadata(edition, lang)}
 
     def systems(self, lang=None):
         language(lang)

@@ -76,7 +76,7 @@ def register_web(app, repo):
             offset = 0
             while True:
                 page = repo.query_entities(edition, typ["key"], lang=lang, limit=200, offset=offset)
-                all_refs.extend(page["data"])
+                all_refs.extend(page["items"])
                 offset += 200
                 if offset >= page["total"]:
                     break

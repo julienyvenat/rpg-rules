@@ -42,7 +42,9 @@ data/dnd5e/srd-5.2.1/ingest_report.json      décomptes et contrôles de l'impor
 
 API : `/api/v1/systems`, `/api/v1/editions`, `/api/v1/editions/{edition}/sections`, `/api/v1/editions/{edition}/entity-types`, `/api/v1/editions/{edition}/entities` et `/api/v1/search`. Documentation : `/api/docs`, schéma : `/api/openapi.json`.
 
-Les réponses portent `data`, `license` et `attribution`. `lang=en` ou `lang=fr` sélectionne la langue ; sans `lang`, les champs bilingues sont conservés. Les listes d'entités portent aussi `total`, `limit` (1–200) et `offset`. Les filtres sont décrits par `entity-types[].filters`. Exemple : `/api/v1/editions/dnd5e-srd-5.2.1/entities?type=spell&level=3&class=wizard&lang=fr`.
+Les réponses portent `lang`, `license` et `attribution`. `lang=en` (défaut) ou `lang=fr` sélectionne la langue. Les réponses unitaires et collections bornées utilisent `data` ; les listes paginées et recherches utilisent `items`, `total`, `limit` (1–200) et `offset`. Les filtres sont décrits par `entity-types[].filters` et OpenAPI. Exemple : `/api/v1/editions/dnd5e-srd-5.2.1/entities?type=spell&level=3&class=wizard&lang=fr`.
+
+`/healthz` vérifie la vie du service. Les erreurs utilisent `{error: {code, message, details}, request_id}`. Les logs sont en JSON UTC sur stderr, sans valeurs d'entrée ; `X-Request-ID` permet la corrélation. Les erreurs métier MCP sont signalées avec `isError=true` et conservent l'attribution.
 
 MCP streamable HTTP : `/mcp`. Six outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`. Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
 
