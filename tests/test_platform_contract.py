@@ -83,3 +83,19 @@ def test_mcp_default_language_pagination_and_errors(client):
         bad_lang = await server.call_tool("list_editions", {"lang":"de"})
         assert bad_lang.is_error and bad_lang.structured_content["error"]["code"] == "validation_error"
     asyncio.run(check())
+
+
+def test_http_mcp_log_uses_http_correlation(client):
+    stream = io.StringIO()
+    handler = logging.StreamHandler(stream)
+    handler.setFormatter(JsonFormatter())
+    logging.getLogger().addHandler(handler)
+    request_id = "cc985746-4cf9-409e-92b1-daf6c10420b4"
+    try:
+        response = client.post("/mcp", headers={"Accept":"application/json, text/event-stream", "Host":"localhost", "X-Request-ID":request_id},
+            json={"jsonrpc":"2.0","id":1,"method":"tools/call", "params":{"name":"get_entity", "arguments":{"type":"spell","slug_or_name":"fireball"}}})
+        assert response.status_code == 200
+    finally:
+        logging.getLogger().removeHandler(handler)
+    events = [json.loads(line) for line in stream.getvalue().splitlines() if line.startswith("{")]
+    assert any(event["event"] == "mcp_tool" and event["request_id"] == request_id for event in events)

@@ -3,23 +3,37 @@ from __future__ import annotations
 
 import json
 from typing import Any
+from time import perf_counter
+from uuid import uuid4
 
 from mcp.server.mcpserver import MCPServer
 from mcp.types import CallToolResult, TextContent
 
 from rpg_rules.core.repository import NotFound, Repository
+from rpg_rules.core.observability import LOGGER, REQUEST_ID
 
 
 def create_mcp(repo: Repository) -> MCPServer:
     server = MCPServer("rpg-rules", instructions="Référence SRD bilingue en lecture seule. Cherchez d'abord une règle, puis lisez sa fiche ou sa section. Chaque résultat inclut l'attribution CC-BY.")
 
     def invoke(fn, *args, **kwargs):
+        request_id = REQUEST_ID.get() or str(uuid4())
+        started = perf_counter()
+        status = "ok"
         try:
             return fn(*args, **kwargs)
-        except (ValueError, NotFound) as exc:
-            code = "not_found" if isinstance(exc, NotFound) else "validation_error"
-            payload = {"error": {"code": code, "message": "Rule request failed", "details": []}, **repo.metadata(lang="en")}
+        except Exception as exc:
+            code = "not_found" if isinstance(exc, NotFound) else "validation_error" if isinstance(exc, ValueError) else "internal_error"
+            status = code
+            try:
+                metadata = repo.metadata(lang="en")
+            except Exception:
+                metadata = {}
+            payload = {"error": {"code": code, "message": "Rule request failed", "details": []}, **metadata}
             return CallToolResult(content=[TextContent(text=json.dumps(payload))], structuredContent=payload, isError=True)
+        finally:
+            LOGGER.info("MCP invocation completed", extra={"event":"mcp_tool", "request_id":request_id,
+                        "tool":fn.__name__, "status":status, "duration_ms":round((perf_counter()-started)*1000,3)})
 
     @server.tool(description="Lister les éditions et leur attribution avant de choisir le corpus de règles du MJ.")
     def list_editions(lang: str = "en") -> dict[str, Any]:

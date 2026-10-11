@@ -17,7 +17,7 @@ from starlette.routing import Route
 from rpg_rules.core.database import DEFAULT_DATA, DEFAULT_DB, build_database
 from rpg_rules.core.repository import NotFound, Repository
 from rpg_rules.core.models import EntityType
-from rpg_rules.core.observability import LOGGER, configure_logging
+from rpg_rules.core.observability import LOGGER, REQUEST_ID, configure_logging
 
 
 def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuild: bool = True) -> FastAPI:
@@ -55,11 +55,14 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
         except (ValueError, AttributeError):
             request_id = str(uuid4())
         request.state.request_id = request_id
+        context_token = REQUEST_ID.set(request_id)
         start = perf_counter()
         try:
             response = await call_next(request)
         except Exception:
             response = error(request, 500)
+        finally:
+            REQUEST_ID.reset(context_token)
         response.headers["X-Request-ID"] = request_id
         route = request.scope.get("route")
         LOGGER.info("HTTP request completed", extra={"event": "http_request", "request_id": request_id,

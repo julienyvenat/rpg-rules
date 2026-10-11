@@ -2,21 +2,24 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from contextvars import ContextVar
 import json
 import logging
 from logging.config import dictConfig
 
 LOGGER = logging.getLogger("rpg.rules")
+REQUEST_ID = ContextVar("rules_request_id", default=None)
 
 
 class JsonFormatter(logging.Formatter):
     def format(self, record):
-        event = "http_request" if record.name == "rpg.rules" and getattr(record, "event", None) == "http_request" else "library_event"
-        message = "HTTP request completed" if event == "http_request" else "Library event"
+        candidate = getattr(record, "event", None)
+        event = candidate if record.name == "rpg.rules" and candidate in ("http_request", "mcp_tool") else "library_event"
+        message = {"http_request":"HTTP request completed", "mcp_tool":"MCP invocation completed"}.get(event,"Library event")
         fields = {"timestamp": datetime.fromtimestamp(record.created, timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"),
                   "level": record.levelname, "service": "rpg-rules", "event": event, "message": message}
         if record.name == "rpg.rules":
-            for key in ("request_id", "method", "route", "status", "duration_ms"):
+            for key in ("request_id", "method", "route", "status", "duration_ms", "tool"):
                 if hasattr(record, key):
                     fields[key] = getattr(record, key)
         return json.dumps(fields, ensure_ascii=False)

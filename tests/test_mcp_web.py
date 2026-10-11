@@ -84,7 +84,11 @@ def test_stdio_protocol(tmp_path):
 
     async def check():
         params = StdioServerParameters(command=sys.executable, args=["-m", "rpg_rules.cli", "mcp", "--db", str(tmp_path / "stdio.sqlite")])
-        async with stdio_client(params) as (reader, writer):
+        with (tmp_path / "stdio-events.log").open("w") as errlog:
+            async with stdio_client(params, errlog=errlog) as (reader, writer):
+                await check_session(reader, writer)
+
+    async def check_session(reader, writer):
             async with ClientSession(reader, writer) as session:
                 await session.initialize()
                 tools = await session.list_tools()
@@ -92,8 +96,17 @@ def test_stdio_protocol(tmp_path):
                 result = await session.call_tool("get_entity", {"type": "monster", "slug_or_name": "LOUP", "lang": "fr"})
                 assert result.structured_content["data"]["id"] == "monster/wolf"
                 assert result.structured_content["license"] == "CC-BY-4.0"
+                assert not (await session.call_tool("get_entity", {"type":"spell", "slug_or_name":"fireball"})).is_error
+                assert (await session.call_tool("get_entity", {"type":"spell", "slug_or_name":"SECRET_SENTINEL"})).is_error
                 resource = await session.read_resource(f"rules://{EDITION}/sections/spells/casting-spells")
                 assert json.loads(resource.contents[0].text)["data"]["id"] == "spells/casting-spells"
     async def bounded():
         await asyncio.wait_for(check(), timeout=30)
     asyncio.run(bounded())
+    from uuid import UUID
+    logs = (tmp_path / "stdio-events.log").read_text()
+    assert "SECRET_SENTINEL" not in logs
+    events = [json.loads(line) for line in logs.splitlines() if line.startswith("{")]
+    invocations = [event for event in events if event["event"] == "mcp_tool"]
+    ids = [str(UUID(event["request_id"])) for event in invocations]
+    assert len(ids) >= 3 and len(ids) == len(set(ids))
