@@ -1,0 +1,27 @@
+services:
+  rules:
+    build: .
+    image: rpg-rules:local
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp:mode=1777,size=256m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    environment:
+      RULES_ALLOWED_HOSTS: ${RULES_HOST:-rules.example.test},${RULES_HOST:-rules.example.test}:*
+    networks:
+      - proxy
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: ${TRAEFIK_NETWORK:-proxy}
+      traefik.http.routers.rpg-rules.rule: Host(`${RULES_HOST:-rules.example.test}`)
+      traefik.http.routers.rpg-rules.entrypoints: websecure
+      traefik.http.routers.rpg-rules.tls: "true"
+      traefik.http.services.rpg-rules.loadbalancer.server.port: "8000"
+networks:
+  proxy:
+    external: true
+    name: ${TRAEFIK_NETWORK:-proxy}

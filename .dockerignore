@@ -1,0 +1,14 @@
+.git
+.ai
+.venv
+.cache
+sources
+tests
+scripts
+__pycache__
+*.egg-info
+*.sqlite*
+.env
+.pytest_cache
+build
+dist
