@@ -1,0 +1,2 @@
+{% extends 'base.html' %}
+{% block content %}<article class="rule" data-section-id="{{ item.id }}"><p class="eyebrow">{{ t.contents }}</p><h1>{{ item.title }}</h1><div class="prose">{{ body }}</div><p class="source">{{ t.source }} · SRD 5.2.1 · page {{ item.page }}</p></article>{% endblock %}

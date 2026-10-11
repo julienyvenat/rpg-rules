@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title|default(t.home) }} · rpg-rules</title>
+  <link rel="stylesheet" href="/static/rules.css">
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+  <script src="/static/htmx.min.js" defer></script>
+  <meta name="htmx-config" content='{"selfRequestsOnly":true,"allowEval":false}'>
+</head>
+<body>
+<a class="skip" href="#main">{{ t.contents }}</a>
+<header class="masthead"><a class="brand" href="/?lang={{ lang }}">rpg<span>—</span>rules</a><nav aria-label="Navigation"><a href="/search?lang={{ lang }}">{{ t.search }}</a>{% if edition %}<a href="/{{ edition }}?lang={{ lang }}">{{ t.contents }}</a>{% endif %}<a id="language-switch" class="language" href="{{ switch_url }}" aria-label="{{ 'English' if lang == 'fr' else 'Français' }}">{{ 'EN' if lang == 'fr' else 'FR' }}</a></nav></header>
+<main id="main">{% block content %}{% endblock %}</main>
+<footer><strong>{{ license }}</strong><p>{{ citation }}</p><p>{{ 'Texte restructuré en sections et données par rpg-rules.' if lang == 'fr' else 'Text reorganized into sections and structured data by rpg-rules.' }}</p></footer>
+</body></html>

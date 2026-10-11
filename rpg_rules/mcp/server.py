@@ -1,0 +1,55 @@
+"""Outils MJ et ressources MCP utilisant le repository commun."""
+from __future__ import annotations
+
+import json
+from typing import Any
+
+from mcp.server.mcpserver import MCPServer
+
+from rpg_rules.core.repository import NotFound, Repository
+
+
+def create_mcp(repo: Repository) -> MCPServer:
+    server = MCPServer("rpg-rules", instructions="Référence SRD bilingue en lecture seule. Cherchez d'abord une règle, puis lisez sa fiche ou sa section. Chaque résultat inclut l'attribution CC-BY.")
+
+    def invoke(fn, *args, **kwargs):
+        try:
+            return fn(*args, **kwargs)
+        except (ValueError, NotFound) as exc:
+            return {"error": str(exc), **repo.metadata()}
+
+    @server.tool(description="Lister les éditions et leur attribution avant de choisir le corpus de règles du MJ.")
+    def list_editions() -> dict[str, Any]:
+        return repo.editions()
+
+    @server.tool(description="Retrouver une règle par mots-clés FR ou EN. Renvoie des extraits courts et des identifiants ; utilisez ensuite get_entity ou get_section.")
+    def search_rules(query: str, lang: str | None = None, edition: str | None = None,
+                     types: list[str] | None = None, limit: int = 20) -> dict[str, Any]:
+        return invoke(repo.search, query, lang, edition, types, limit)
+
+    @server.tool(description="Lire une section complète par son identifiant (ex. spells/casting-spells), pour arbitrer une règle de jeu générale.")
+    def get_section(section_id: str, lang: str | None = None, edition: str | None = None) -> dict[str, Any]:
+        return invoke(repo.get_section, edition or repo.default_edition(), section_id, lang)
+
+    @server.tool(description="Lire la fiche complète d'un sort, monstre, objet ou autre entité. Accepte un slug ou un nom FR/EN, sans distinction de casse ni d'accents.")
+    def get_entity(type: str, slug_or_name: str, lang: str | None = None, edition: str | None = None) -> dict[str, Any]:
+        return invoke(repo.get_entity, edition or repo.default_edition(), type, slug_or_name, lang)
+
+    @server.tool(description="Lister les entités pour préparer une rencontre ou choisir des sorts/objets. Utilisez uniquement les filtres déclarés par list_entity_types (ex. level, class, cr_min, rarity).")
+    def query_entities(type: str, filters: dict | None = None, lang: str | None = None,
+                       limit: int = 50, edition: str | None = None, offset: int = 0) -> dict[str, Any]:
+        return invoke(repo.query_entities, edition or repo.default_edition(), type, None, lang, limit, offset, filters)
+
+    @server.tool(description="Lister les types d'entités et leurs filtres déclarés avant d'appeler query_entities. Les filtres sont identiques à ceux de l'API REST.")
+    def list_entity_types(edition: str | None = None) -> dict[str, Any]:
+        return invoke(repo.entity_types, edition or repo.default_edition())
+
+    @server.resource("rules://{edition}/sections/{+section_id}", mime_type="application/json", description="Section bilingue avec attribution.")
+    def section_resource(edition: str, section_id: str):
+        return json.dumps(invoke(repo.get_section, edition, section_id), ensure_ascii=False)
+
+    @server.resource("rules://{edition}/{type}/{slug}", mime_type="application/json", description="Fiche bilingue d'entité avec attribution.")
+    def entity_resource(edition: str, type: str, slug: str):
+        return json.dumps(invoke(repo.get_entity, edition, type, slug), ensure_ascii=False)
+
+    return server
