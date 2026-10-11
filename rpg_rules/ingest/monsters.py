@@ -7,6 +7,7 @@ from fractions import Fraction
 from ..core.slug import slugify
 from .common import TypeResult, children, make_entity, node_by_title, subtree_range
 from .extract import Line
+from .units import m_to_ft
 from .sections import SectionNode, _norm
 from .statblock import ABILITIES, BLOCK_ORDER, StatBlock, is_statblock_title, parse_statblock, render_markdown
 
@@ -53,20 +54,153 @@ KEYWORDS: dict[str, dict] = {
         ),
         "skill": re.compile(r"^(?P<name>[A-Za-z ]+?) (?P<bonus>[+−-]\d+)$"),
         "legendary_uses": re.compile(r"Legendary Action Uses: (?P<n>\d+)(?: \((?P<lair>\d+) in Lair\))?"),
-    }
+        "skill_names": None,
+        "damage_types": {d: d for d in DAMAGE_TYPES},
+        "conditions": {c: c for c in CONDITIONS},
+        "list_split": re.compile(r",\s*(?:and\s+|or\s+)?|\s+and\s+"),
+        "sense_re": r" (\d+) ft\.",
+        "choice_or": " or ",
+        "tags": None,
+        "meta_re": None,
+    },
+    "fr": {
+        "roots": ["Monstres de A à Z", "Animaux"],
+        "sizes": {"TP": "tiny", "P": "small", "M": "medium", "G": "large", "TG": "huge", "Gig": "gargantuan"},
+        "types": {
+            "Aberration": "aberration", "Aberrations": "aberration", "Bête": "beast", "Bêtes": "beast",
+            "Céleste": "celestial", "Célestes": "celestial", "Artificiel": "construct", "Artificiels": "construct",
+            "Dragon": "dragon", "Dragons": "dragon", "Élémentaire": "elemental", "Élémentaires": "elemental",
+            "Fée": "fey", "Fées": "fey", "Fiélon": "fiend", "Fiélons": "fiend", "Géant": "giant", "Géants": "giant",
+            "Humanoïde": "humanoid", "Humanoïdes": "humanoid", "Monstruosité": "monstrosity",
+            "Monstruosités": "monstrosity", "Vase": "ooze", "Vases": "ooze", "Plante": "plant", "Plantes": "plant",
+            "Mort-vivant": "undead", "Morts-vivants": "undead",
+        },
+        "tags": {
+            "chromatique": "chromatic", "métallique": "metallic", "diable": "devil", "démon": "demon",
+            "dinosaure": "dinosaur", "gobelinoïde": "goblinoid", "lycanthrope": "lycanthrope", "magicien": "wizard",
+            "ange": "angel", "clerc": "cleric", "génie": "genie", "titan": "titan", "druide": "druid",
+        },
+        "meta_re": re.compile(
+            r"^(?P<type>[^,]+?) de taille (?P<size>TP|P|M|G|TG|Gig)(?: ou (?P<size2>TP|P|M|G|TG|Gig|inférieure))?, (?P<align>.+)$"
+        ),
+        "swarm_re": re.compile(
+            r"^Nuée de taille (?P<size>TP|P|M|G|TG|Gig) de (?P<type>[^,]+?) de taille (?P<swarm>TP|P|M|G|TG|Gig), (?P<align>.+)$"
+        ),
+        "or": re.compile(r",? ou |, "),
+        "speed_modes": {"escalade": "climb", "fouissement": "burrow", "nage": "swim", "vol": "fly"},
+        "alignments": {
+            "loyal bon": "lawful_good", "loyale bonne": "lawful_good",
+            "neutre bon": "neutral_good", "neutre bonne": "neutral_good",
+            "chaotique bon": "chaotic_good", "chaotique bonne": "chaotic_good",
+            "loyal neutre": "lawful_neutral", "loyale neutre": "lawful_neutral",
+            "neutre": "neutral",
+            "chaotique neutre": "chaotic_neutral",
+            "loyal mauvais": "lawful_evil", "loyale mauvaise": "lawful_evil",
+            "neutre mauvais": "neutral_evil", "neutre mauvaise": "neutral_evil",
+            "chaotique mauvais": "chaotic_evil", "chaotique mauvaise": "chaotic_evil",
+            "non aligné": "unaligned", "non alignée": "unaligned",
+        },
+        "feet": re.compile(r"^(?P<m>\d+(?:,\d+)?) m(?: \((?P<note>[^)]*)\))?$"),
+        "speed_choice": re.compile(
+            r"^(?P<modes>(?:escalade|fouissement|nage|vol)(?: ou (?:escalade|fouissement|nage|vol))+) "
+            r"(?P<m>\d+(?:,\d+)?) m(?: \((?P<note>[^)]*)\))?$"
+        ),
+        "choice_or": " ou ",
+        "hover": "vol stationnaire",
+        "senses": {
+            "Vision aveugle": "blindsight", "Vision dans le noir": "darkvision",
+            "Perception des vibrations": "tremorsense", "Vision lucide": "truesight",
+        },
+        "sense_re": r" (\d+(?:,\d+)?) m",
+        "passive": re.compile(r"Perception passive (?P<n>\d+)"),
+        "hp": re.compile(r"^(?P<avg>\d+) \((?P<formula>\d+d\d+(?: [+−–-] \d+)?)\)$"),
+        "ac": re.compile(r"^(?P<ac>\d+)(?: \((?P<note>[^)]*)\))?$"),
+        "initiative": re.compile(r"^(?P<mod>[+−–-]\d+) \((?P<score>\d+)\)$"),
+        "cr": re.compile(
+            r"^(?P<cr>\d+(?:/\d+)?) \((?:PX (?P<xp>[\d\s\u202f]+)|(?P<xp_b>[\d\s\u202f]+) PX)"
+            r"(?:, ou (?P<lair>[\d\s\u202f]+) dans son antre)? ?; BM \+(?P<pb>\d+)\)$"
+        ),
+        "skill": re.compile(r"^(?P<name>[A-Za-zÀ-ÿ ]+?) (?P<bonus>[+−–-]\d+)$"),
+        "skill_names": {
+            "Acrobaties": "acrobatics", "Arcanes": "arcana", "Athlétisme": "athletics", "Discrétion": "stealth",
+            "Dressage": "animal_handling", "Escamotage": "sleight_of_hand", "Histoire": "history",
+            "Intimidation": "intimidation", "Intuition": "insight", "Investigation": "investigation",
+            "Médecine": "medicine", "Nature": "nature", "Perception": "perception", "Persuasion": "persuasion",
+            "Religion": "religion", "Représentation": "performance", "Survie": "survival", "Tromperie": "deception",
+        },
+        "damage_types": {
+            "acide": "acid", "contondants": "bludgeoning", "froid": "cold", "feu": "fire", "force": "force",
+            "foudre": "lightning", "nécrotiques": "necrotic", "perforants": "piercing", "poison": "poison",
+            "psychiques": "psychic", "radiants": "radiant", "tranchants": "slashing", "tonnerre": "thunder",
+        },
+        "conditions": {
+            "aveuglé": "blinded", "charmé": "charmed", "assourdi": "deafened", "épuisement": "exhaustion",
+            "effrayé": "frightened", "agrippé": "grappled", "neutralisé": "incapacitated", "invisible": "invisible",
+            "paralysé": "paralyzed", "pétrifié": "petrified", "empoisonné": "poisoned", "à terre": "prone",
+            "entravé": "restrained", "étourdi": "stunned", "inconscient": "unconscious",
+        },
+        "list_split": re.compile(r",\s*(?:et\s+|ou\s+)?|\s+et\s+"),
+        "legendary_uses": re.compile(r"Utilisations d’action Légendaire : (?P<n>\d+)(?: \((?P<lair>\d+) dans son antre\))?"),
+    },
 }
 
 
 def _int(text: str) -> int:
-    return int(text.replace(",", "").replace("−", "-"))
+    return int(re.sub(r"[,\s\u202f\u00a0]", "", text).replace("−", "-").replace("–", "-"))
 
 
-def _split_list(text: str) -> list[str]:
-    parts = re.split(r",\s*(?:and\s+|or\s+)?|\s+and\s+", text)
-    return [p.strip() for p in parts if p.strip()]
+def _split_list(text: str, kw: dict) -> list[str]:
+    parts = kw["list_split"].split(text)
+    return [p.strip() for p in parts if p and p.strip()]
+
+
+def _parse_meta_re(meta: str, kw: dict) -> dict:
+    """Ligne de type par expressions régulières du dictionnaire (FR : « Bête de taille G, non alignée »)."""
+    sizes_kw = kw["sizes"]
+    sm = kw["swarm_re"].match(meta)
+    if sm:
+        swarm = sizes_kw[sm.group("swarm")]
+        types = [kw["types"].get(sm.group("type"))]
+        sizes = [sizes_kw[sm.group("size")]]
+        align_txt = sm.group("align")
+        tags: list[str] = []
+    else:
+        m = kw["meta_re"].match(meta)
+        if m is None:
+            raise ValueError(f"ligne de type inconnue : {meta!r}")
+        swarm = None
+        align_txt = m.group("align")
+        sizes = [sizes_kw[m.group("size")]]
+        if m.group("size2") == "inférieure":
+            sizes = SIZES[: SIZES.index(sizes[0]) + 1]
+        elif m.group("size2"):
+            sizes.append(sizes_kw[m.group("size2")])
+        rest = m.group("type")
+        tags = []
+        tm = re.search(r"\s*\((?P<tags>[^)]*)\)$", rest)
+        if tm:
+            tags = [t.strip().lower() for t in tm.group("tags").split(",")]
+            rest = rest[: tm.start()]
+        types = [kw["types"].get(t) for t in kw["or"].split(rest) if t]
+    unknown_tags = [t for t in tags if t not in kw["tags"]]
+    if None in types or not types or unknown_tags:
+        raise ValueError(f"ligne de type inconnue : {meta!r}")
+    align = kw["alignments"].get(align_txt.lower())
+    if align is None:
+        raise ValueError(f"alignement inconnu : {meta!r}")
+    return {
+        "size": sorted(set(sizes), key=SIZES.index),
+        "creature_type": types[0],
+        "creature_types": types,
+        "type_tags": [kw["tags"][t] for t in tags],
+        "swarm_of_size": swarm,
+        "alignment": align,
+    }
 
 
 def parse_meta(meta: str, kw: dict) -> dict:
+    if kw["meta_re"] is not None:
+        return _parse_meta_re(meta, kw)
     head, _, alignment = meta.rpartition(", ")
     words = head.split(" ")
     sizes = []
@@ -107,13 +241,19 @@ def parse_meta(meta: str, kw: dict) -> dict:
     }
 
 
+def _distance(m: re.Match) -> int:
+    """Distance en pieds : « 30 ft. » (EN) ou « 9 m » (FR, converti)."""
+    gd = m.groupdict()
+    return m_to_ft(gd["m"]) if gd.get("m") else int(gd["n"])
+
+
 def parse_speed(text: str, kw: dict) -> dict:
     out: dict = {m: None for m in SPEED_MODES} | {"hover": False, "choice": None}
     for part in text.split(", "):
         ch = kw["speed_choice"].match(part)
         if ch:  # « Climb or Fly 20 ft. (GM's choice) » : un seul mode parmi plusieurs, au choix
-            modes = [kw["speed_modes"][w] for w in ch.group("modes").split(" or ")]
-            out["choice"] = {"modes": modes, "speed": int(ch.group("n"))}
+            modes = [kw["speed_modes"][w] for w in ch.group("modes").split(kw["choice_or"])]
+            out["choice"] = {"modes": modes, "speed": _distance(ch)}
             continue
         mode = "walk"
         for label, key in kw["speed_modes"].items():
@@ -128,16 +268,16 @@ def parse_speed(text: str, kw: dict) -> dict:
         elif m.group("note") and out[mode] is not None:
             continue  # vitesse conditionnelle (« 40 ft. (bear form only) ») : texte dans localized
         if out[mode] is None:
-            out[mode] = int(m.group("n"))
+            out[mode] = _distance(m)
     return out
 
 
 def parse_senses(text: str, kw: dict) -> dict:
     out: dict = {s: None for s in SENSES}
     for label, key in kw["senses"].items():
-        m = re.search(re.escape(label) + r" (\d+) ft\.", text)
+        m = re.search(re.escape(label) + kw["sense_re"], text)
         if m:
-            out[key] = int(m.group(1))
+            out[key] = m_to_ft(m.group(1)) if kw["sense_re"].endswith(" m") else int(m.group(1))
     m = kw["passive"].search(text)
     out["passive_perception"] = int(m.group("n")) if m else None
     return out
@@ -148,11 +288,13 @@ def parse_skills(text: str | None, kw: dict) -> dict:
     for part in (text or "").split(", "):
         m = kw["skill"].match(part.strip())
         if m:
-            out[slugify(m.group("name")).replace("-", "_")] = _int(m.group("bonus"))
+            name = m.group("name")
+            key = kw["skill_names"][name] if kw["skill_names"] else slugify(name).replace("-", "_")
+            out[key] = _int(m.group("bonus"))
     return out
 
 
-def parse_defenses(text: str | None) -> tuple[list[str], list[str], str | None]:
+def parse_defenses(text: str | None, kw: dict) -> tuple[list[str], list[str], str | None]:
     """« Poison, Psychic; Charmed (…), Exhaustion » -> (dégâts, états, reste non structuré)."""
     damage: list[str] = []
     conditions: list[str] = []
@@ -160,14 +302,17 @@ def parse_defenses(text: str | None) -> tuple[list[str], list[str], str | None]:
     if not text:
         return damage, conditions, None
     for group in text.split(";"):
-        for item in _split_list(group):
+        for item in _split_list(group, kw):
             base = re.sub(r"\s*\(.*\)$", "", item).lower()
-            if base in DAMAGE_TYPES:
-                damage.append(base)
-            elif base in CONDITIONS:
-                conditions.append(base)
+            if base in kw["damage_types"]:
+                damage.append(kw["damage_types"][base])
+            elif base in kw["conditions"]:
+                conditions.append(kw["conditions"][base])
             else:
                 other.append(item)
+    # Ordre canonique (l'ordre alphabétique de la source varie d'une langue à l'autre).
+    damage.sort(key=DAMAGE_TYPES.index)
+    conditions.sort(key=CONDITIONS.index)
     return damage, conditions, "; ".join(other) or None
 
 
@@ -187,9 +332,9 @@ def monster_data(sb: StatBlock, lang: str) -> dict:
         raise ValueError(f"{sb.name}: CA/PV/initiative/FP illisibles {p!r}")
     if set(sb.abilities) != set(ABILITIES):
         raise ValueError(f"{sb.name}: caractéristiques incomplètes {sorted(sb.abilities)}")
-    res, _, _ = parse_defenses(p.get("resistances"))
-    vul, _, _ = parse_defenses(p.get("vulnerabilities"))
-    imm, cimm, _ = parse_defenses(p.get("immunities"))
+    res, _, _ = parse_defenses(p.get("resistances"), kw)
+    vul, _, _ = parse_defenses(p.get("vulnerabilities"), kw)
+    imm, cimm, _ = parse_defenses(p.get("immunities"), kw)
     uses = None
     if sb.legendary_intro:
         m = kw["legendary_uses"].search(sb.legendary_intro)

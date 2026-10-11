@@ -146,7 +146,10 @@ def test_edition_attribution(edition_dir):
     assert en["legal_text"].startswith("The System Reference Document 5.2.1 (“SRD 5.2.1”) is provided to you free")
     assert en["legal_text"].endswith("limits our liability to you.")
     assert edition["license"] == "CC-BY-4.0"
-    assert set(edition["sources"]) == {"en", "fr"} and edition["sources"]["fr"]["attribution"] is None
+    assert set(edition["sources"]) == {"en", "fr"}
+    assert edition["sources"]["fr"]["attribution"].startswith(
+        "Cette œuvre inclut du matériel issu du System Reference Document 5.2.1"
+    )
     assert edition["modification_notice"]["en"] and edition["modification_notice"]["fr"]
 
 

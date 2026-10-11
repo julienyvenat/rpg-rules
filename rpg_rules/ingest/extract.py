@@ -4,7 +4,7 @@ import hashlib
 import json
 import re
 import unicodedata
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
 import pymupdf
@@ -308,6 +308,46 @@ def _line_from_json(d: dict) -> Line:
     return Line(page=d["page"], column=d["column"], y=d["y"], spans=spans)
 
 
+INDENT_STEP = 8.0
+INDENT_TOLERANCE = 0.6
+MIN_TAB_LINES = 10
+
+
+def _infer_indents(lines: list[Line]) -> list[Line]:
+    """Alinéas de la traduction FR : le PDF EN marque le début d'un paragraphe par une tabulation, le PDF FR
+    par un décalage de 8 pt. Dans un document sans tabulation, une ligne de corps isolée décalée de 8 pt par
+    rapport à la marge de sa colonne (hors blocs décalés par une illustration) reçoit la tabulation et la
+    position de marge, comme dans le PDF EN."""
+    if sum(1 for l in lines if l.raw.startswith("\t")) >= MIN_TAB_LINES:
+        return lines
+    margin: dict[int, float] = {}
+    for col in (0, 1):
+        xs = [round(l.x0, 1) for l in lines if l.column == col and l.font.startswith("Cambria")]
+        if xs:
+            margin[col] = max(set(xs), key=xs.count)
+
+    def shifted(l: Line) -> bool:
+        return (
+            l.column in margin
+            and l.font.startswith("Cambria")
+            and abs(l.x0 - margin[l.column] - INDENT_STEP) <= INDENT_TOLERANCE
+        )
+
+    out: list[Line] = []
+    for k, l in enumerate(lines):
+        near = [
+            m for m in (lines[k - 1] if k else None, lines[k + 1] if k + 1 < len(lines) else None)
+            if m is not None and m.page == l.page and m.column == l.column
+        ]
+        if shifted(l) and not any(shifted(m) for m in near):
+            first = l.spans[0]
+            spans = [replace(first, text="\t" + first.text, bbox=(first.bbox[0] - INDENT_STEP, *first.bbox[1:]))]
+            out.append(Line(page=l.page, column=l.column, y=l.y, spans=spans + l.spans[1:]))
+        else:
+            out.append(l)
+    return out
+
+
 def extract_lines(pdf_path: Path | str, cache_dir: Path | str | None = None) -> list[Line]:
     pdf_path = Path(pdf_path)
     cache: Path | None = None
@@ -317,7 +357,7 @@ def extract_lines(pdf_path: Path | str, cache_dir: Path | str | None = None) -> 
         if cache.exists():
             return [_line_from_json(d) for d in json.loads(cache.read_text(encoding="utf-8"))]
     with pymupdf.open(pdf_path) as doc:
-        lines = [l for page in doc for l in _page_lines(page)]
+        lines = _infer_indents([l for page in doc for l in _page_lines(page)])
     if cache is not None:
         cache.parent.mkdir(parents=True, exist_ok=True)
         tmp = cache.with_suffix(".tmp")
@@ -333,6 +373,12 @@ def extract_spans(pdf_path: Path | str, cache_dir: Path | str | None = None) -> 
 def read_toc(pdf_path: Path | str) -> list[TocEntry]:
     with pymupdf.open(pdf_path) as doc:
         return [TocEntry(level=e[0], title=normalize_space(e[1]), page=e[2]) for e in doc.get_toc(simple=True)]
+
+
+def read_cover_title(pdf_path: Path | str) -> str:
+    """Titre courant du document (première ligne de l'en-tête de page)."""
+    with pymupdf.open(pdf_path) as doc:
+        return normalize_space(doc[0].get_text().split("\n")[0])
 
 
 HEADING_LEVELS: dict[float, int] = {26.0: 1, 18.0: 2, 14.0: 3}
@@ -376,6 +422,8 @@ def join_mode(left: str, right: str) -> str:
     if _HYPHEN_END.search(left) and right[:1].islower():
         return "concat" if _COMPOUND_END.search(left) else "hyphen"
     if left.endswith("/") and re.search(r"https?://\S+$", left):
+        return "concat"
+    if re.search(r"[A-Za-zÀ-ÿ]/$", left) and right[:1].isalpha():  # « Enlarge/ » puis « Reduce »
         return "concat"
     return "space"
 

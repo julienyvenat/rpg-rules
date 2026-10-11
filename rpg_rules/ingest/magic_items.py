@@ -32,7 +32,39 @@ KEYWORDS: dict[str, dict] = {
         "classes": {c.capitalize(): c for c in CLASSES},
         "class_list": re.compile(r"^an? |,? or |, "),
         "continues": re.compile(r"(?:,| or| Very| Rarity| \(Requires)$"),
-    }
+        "type_re": None,
+    },
+    "fr": {
+        "section": "Objets magiques de A à Z",
+        "types": {
+            "Armure": "armor", "Potion": "potion", "Anneau": "ring", "Sceptre": "rod", "Parchemin": "scroll",
+            "Bâton": "staff", "Baguette": "wand", "Arme": "weapon", "Objet merveilleux": "wondrous_item",
+        },
+        "rarities": {
+            "courant": "common", "courante": "common", "peu courant": "uncommon", "peu courante": "uncommon",
+            "rare": "rare", "très rare": "very_rare", "légendaire": "legendary", "Artefact": "artifact",
+        },
+        "varies": "rareté variable",
+        "rarity_header": "Rareté",
+        "run_in_rarity": re.compile(
+            r"^\*\*\*[^*\n]*\((très rare|peu courante?|courante?|rare|légendaire|Artefact)\)\.\*\*\*", re.M
+        ),
+        "rarity": re.compile(
+            r"\b(très rare|peu courante?|courante?|rare|légendaire|Artefact)\b(?: \((?!Harmonisation)(?P<variant>[^)]*)\))?"
+        ),
+        "attunement": re.compile(r"\(Harmonisation requise(?: avec (?P<by>[^)]*))?\)"),
+        "classes": {
+            "Barbare": "barbarian", "Barde": "bard", "Clerc": "cleric", "Druide": "druid", "Guerrier": "fighter",
+            "Moine": "monk", "Paladin": "paladin", "Rôdeur": "ranger", "Roublard": "rogue",
+            "Ensorceleur": "sorcerer", "Occultiste": "warlock", "Magicien": "wizard",
+        },
+        "class_list": re.compile(r"^(?:un|une) |,? ou |, "),
+        "continues": None,
+        "type_re": re.compile(
+            r"^(?P<type>[^,(]+?)(?: \((?P<detail>.*?)\))?,? "
+            r"(?P<rest>(?:rareté variable|Artefact|courante?|peu courante?|très rare|rare|légendaire)\b.*)$"
+        ),
+    },
 }
 
 
@@ -51,19 +83,24 @@ def _type_line(lines: list[Line], k: int, hi: int, kw: dict) -> tuple[str, int]:
 def varies_rarities(tables: list[dict], text_md: str, kw: dict) -> list[str]:
     """Raretés d'un objet « Rarity Varies » : colonne « Rarity » des tableaux et intertitres du texte."""
     found: set[str] = set()
+    by_case = {k.casefold(): v for k, v in kw["rarities"].items()}  # cellules « Peu courante », « Très rare »
     for t in tables:
         if kw["rarity_header"] in t["header"]:
             col = t["header"].index(kw["rarity_header"])
-            found.update(kw["rarities"][r[col]] for r in t["rows"] if r[col] in kw["rarities"])
+            found.update(by_case[r[col].casefold()] for r in t["rows"] if r[col].casefold() in by_case)
     found.update(kw["rarities"][m] for m in kw["run_in_rarity"].findall(text_md))
     return sorted(found, key=RARITIES.index)
 
 
 def parse_type_line(text: str, kw: dict) -> dict:
-    head, sep, rest = text.partition("), ") if text.split(",")[0].count("(") else text.partition(", ")
-    if sep == "), ":
-        head += ")"
-    m = re.match(r"^(?P<type>[A-Za-z ]+?)(?: \((?P<detail>.*)\))?$", head)
+    if kw["type_re"] is not None:
+        m = kw["type_re"].match(text)
+        rest = m.group("rest") if m else ""
+    else:
+        head, sep, rest = text.partition("), ") if text.split(",")[0].count("(") else text.partition(", ")
+        if sep == "), ":
+            head += ")"
+        m = re.match(r"^(?P<type>[A-Za-z ]+?)(?: \((?P<detail>.*)\))?$", head)
     if not m or m.group("type") not in kw["types"]:
         raise ValueError(f"type d'objet inconnu : {text!r}")
     att = kw["attunement"].search(rest)
@@ -122,7 +159,7 @@ def parse_magic_items(
         except ValueError as e:
             errors.append(f"{name}: {e}")
             continue
-        text_md = lines_to_markdown(lines[k:end])
+        text_md = lines_to_markdown(lines[k:end], lang)
         loc = parsed["localized"] | {"tables": md_tables(text_md)}
         if parsed["data"]["rarity"] == "varies" and not parsed["data"]["rarities"]:
             parsed["data"]["rarities"] = varies_rarities(loc["tables"], text_md, kw)

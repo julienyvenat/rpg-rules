@@ -11,6 +11,7 @@ ROW_GAP = 13.8
 OUTDENT = 4.0
 BULLET = re.compile(r"^[•●▪]\s*")
 NUMBERED = re.compile(r"^(\d+)[:.]\s+")
+COLON = {"en": ":", "fr": " :"}
 CAPTION_SPLIT_GAP = 30.0
 CAPTION_SPLIT_TOLERANCE = 15.0
 
@@ -127,6 +128,11 @@ def _cells(line_spans: list[Span], starts: list[float]) -> list[list[Span]]:
     bounds = [s - 6 for s in starts] + [10_000.0]
     out: list[list[Span]] = [[] for _ in starts]
     last: int | None = None
+    filled = [sp for sp in line_spans if sp.text.strip()]
+    if len(filled) == 1 and filled[0].italic and filled[0].bbox[0] < bounds[1]:
+        # libellé de groupe en italique, plus long que la première colonne : il reste dans la première
+        out[0].append(filled[0])
+        return out
     for sp in line_spans:
         if not sp.text.strip():
             if sp.text and last is not None:  # espace entre deux spans d'une même cellule (« 1–2, » puis « Darkness »)
@@ -277,7 +283,7 @@ def defer_sidebars(lines: list[Line]) -> list[Line]:
     return out
 
 
-def _plain_markdown(lines: list[Line]) -> str:
+def _plain_markdown(lines: list[Line], lang: str = "en") -> str:
     lines = defer_sidebars(lines)
     blocks: list[str] = []
     para: Runs | None = None
@@ -328,7 +334,8 @@ def _plain_markdown(lines: list[Line]) -> str:
     def flush_kv():
         nonlocal kv, kv_last
         for key, value in kv:
-            blocks.append(f"- **{_escape(key)}:** {_escape(value)}" if value else f"- **{_escape(key)}**")
+            colon = COLON.get(lang, ":")
+            blocks.append(f"- **{_escape(key)}{colon}** {_escape(value)}" if value else f"- **{_escape(key)}**")
         kv, kv_last = [], None
 
     def flush_all():
@@ -348,7 +355,19 @@ def _plain_markdown(lines: list[Line]) -> str:
             flush_heading()
             key = normalize_space("".join(sp.text for sp in line.spans if _is_header_span(sp)))
             value = normalize_space("".join(sp.text for sp in line.spans if not _is_header_span(sp)))
-            kv.append([key, value])
+            if (
+                kv
+                and kv_last is not None
+                and line.page == kv_last.page
+                and line.column == kv_last.column
+                and line.y - kv_last.y < ROW_GAP
+            ):
+                # libellé sur deux lignes dont chacune porte un bout de valeur (traduction FR)
+                kv[-1][0] = join_pair(kv[-1][0], key)
+                if value:
+                    kv[-1][1] = join_pair(kv[-1][1], value)
+            else:
+                kv.append([key, value])
             kv_last = line
             continue
         if kv:
@@ -445,7 +464,7 @@ def _plain_markdown(lines: list[Line]) -> str:
     return re.sub(r"(?m)^(> .*)\n\n(?=> )", r"\1\n>\n", md)
 
 
-def lines_to_markdown(lines: list[Line]) -> str:
+def lines_to_markdown(lines: list[Line], lang: str = "en") -> str:
     """Rendu Markdown ; les stat blocks sont rendus par statblock.render_markdown."""
     from .statblock import is_statblock_title, parse_statblock, render_markdown
 
@@ -455,14 +474,14 @@ def lines_to_markdown(lines: list[Line]) -> str:
     while i < len(lines):
         if is_statblock_title(lines, i):
             if buf:
-                parts.append(_plain_markdown(buf))
+                parts.append(_plain_markdown(buf, lang))
                 buf = []
-            sb = parse_statblock(lines, i, len(lines))
-            parts.append(render_markdown(sb, heading="###"))
+            sb = parse_statblock(lines, i, len(lines), lang)
+            parts.append(render_markdown(sb, lang, heading="###"))
             i = sb.end
             continue
         buf.append(lines[i])
         i += 1
     if buf:
-        parts.append(_plain_markdown(buf))
+        parts.append(_plain_markdown(buf, lang))
     return "\n\n".join(p for p in parts if p.strip())

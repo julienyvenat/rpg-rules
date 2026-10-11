@@ -16,7 +16,8 @@ from .markdown import Runs, _escape
 
 STATBLOCK_TITLE_SIZE = 14.77
 ABILITIES = ["str", "dex", "con", "int", "wis", "cha"]
-_ABILITY_ROW = re.compile(r"(Str|Dex|Con|Int|Wis|Cha)\s+(\d+)\s*([+−-]?\s*\d+)\s+([+−-]?\s*\d+)")
+# Libellés de caractéristiques de toutes les langues (la langue exacte est vérifiée par kw["abilities"]).
+_ABILITY_ROW = re.compile(r"(Str|Dex|Con|Int|Wis|Cha|For|Sag)\s+(\d+)\s*([+−-]?\s*\d+)\s+([+−-]?\s*\d+)")
 
 KEYWORDS: dict[str, dict] = {
     "en": {
@@ -46,7 +47,35 @@ KEYWORDS: dict[str, dict] = {
         "score_header": "Score",
         "mod_header": "Mod",
         "save_header": "Save",
-    }
+    },
+    "fr": {
+        "properties": {
+            "CA": "ac",
+            "Pv": "hp",
+            "Vitesse": "speed",
+            "Compétences": "skills",
+            "Résistances": "resistances",
+            "Vulnérabilités": "vulnerabilities",
+            "Immunités": "immunities",
+            "Équipement": "gear",
+            "Sens": "senses",
+            "Langues": "languages",
+            "FP": "cr",
+        },
+        "inline": {"Initiative": "initiative"},
+        "blocks": {
+            "Traits": "traits",
+            "Actions": "actions",
+            "Actions Bonus": "bonus_actions",
+            "Réactions": "reactions",
+            "Actions Légendaires": "legendary_actions",
+        },
+        "abilities": {"For": "str", "Dex": "dex", "Con": "con", "Int": "int", "Sag": "wis", "Cha": "cha"},
+        "ability_header": "Caractéristique",
+        "score_header": "Valeur",
+        "mod_header": "Mod",
+        "save_header": "JS",
+    },
 }
 BLOCK_ORDER = ["traits", "actions", "bonus_actions", "reactions", "legendary_actions"]
 
@@ -82,6 +111,7 @@ def statblock_end(lines: list[Line], i: int, hi: int) -> int:
 class Entry:
     name: str
     lines: list[Line] = field(default_factory=list)
+    name_done: bool = True
 
     def text_md(self) -> str:
         paras: list[Runs] = []
@@ -205,9 +235,16 @@ def parse_statblock(lines: list[Line], i: int, hi: int, lang: str = "en") -> Sta
             legendary_intro = join_pair(legendary_intro, text)
             continue
         if l.main.font.startswith("Optima-BoldItalic"):
-            flush_entry()
             ename, rest = _split_entry_name(l)
-            entry = Entry(name=ename.rstrip(".").strip())
+            if entry is not None and not entry.lines and not entry.name_done:
+                # Nom replié sur deux lignes (fréquent en FR) : la première ligne ne finit pas par « . ».
+                entry.name = join_pair(entry.name, ename.rstrip(".").strip())
+                entry.name_done = ename.endswith(".")
+                if rest is not None:
+                    entry.lines.append(rest)
+                continue
+            flush_entry()
+            entry = Entry(name=ename.rstrip(".").strip(), name_done=ename.endswith("."))
             if rest is not None:
                 entry.lines.append(rest)
             entries.append(entry)

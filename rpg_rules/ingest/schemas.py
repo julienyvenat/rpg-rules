@@ -161,7 +161,7 @@ FEAT = schema(
 
 PROPERTY = obj({"key": STR, "range": {"type": ["object", "null"], "additionalProperties": False,
                                        "required": ["normal", "long"], "properties": {"normal": INT, "long": INT}},
-                "ammunition": NSTR, "dice": NSTR})
+                "ammunition": NSTR, "dice": NSTR, "condition": NSTR})
 _EQ_COMMON = {"category": {"enum": EQUIPMENT_CATEGORIES}, "cost": COST}
 EQUIPMENT = schema(
     "equipment", "Equipment", "Équipement",

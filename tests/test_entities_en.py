@@ -141,7 +141,7 @@ def test_all_entities_validate_and_are_complete(entities, edition_dir):
             assert e["type"] == t and eid.startswith(t + "/")
             assert not list(validator.iter_errors(e["data"])), eid
             assert e["text_md"]["en"].strip(), eid
-            assert set(e["localized"]) == {"en"} and set(e["name"]) == {"en"}
+            assert set(e["localized"]) == {"en", "fr"} and set(e["name"]) == {"en", "fr"}
             assert isinstance(e["page"]["en"], int) and e["section_id"], eid
         assert list(entities[t]) == sorted(entities[t])
 
@@ -259,13 +259,13 @@ def test_longsword_and_plate_armor(entities):
     assert ls["data"] == {
         "category": "weapon", "weapon_category": "martial", "weapon_type": "melee",
         "damage": {"dice": "1d8", "type": "slashing"},
-        "properties": [{"key": "versatile", "range": None, "ammunition": None, "dice": "1d10"}],
+        "properties": [{"key": "versatile", "range": None, "ammunition": None, "dice": "1d10", "condition": None}],
         "mastery": "sap", "weight_lb": 3.0, "cost": {"amount": 15, "unit": "gp", "cp": 1500},
     }
     assert ls["section_id"] == "equipment/weapons"
     hc = entities["equipment"]["equipment/heavy-crossbow"]["data"]
     assert hc["properties"][0] == {"key": "ammunition", "range": {"normal": 100, "long": 400}, "ammunition": "bolt",
-                                   "dice": None}
+                                   "dice": None, "condition": None}
     assert [p["key"] for p in hc["properties"]] == ["ammunition", "heavy", "loading", "two_handed"]
     pa = entities["equipment"]["equipment/plate-armor"]["data"]
     assert pa == {
@@ -413,7 +413,7 @@ def test_models_loader(edition_dir, entities):
         s.add_all(loaded.sections + loaded.entity_types + loaded.entities)
         s.commit()
         e = s.exec(select(Entity).where(Entity.id == "monster/wolf")).one()
-        assert e.slug == "wolf" and e.data["cr"] == "1/4" and e.name == {"en": "Wolf"}
+        assert e.slug == "wolf" and e.data["cr"] == "1/4" and e.name == {"en": "Wolf", "fr": "Loup"}
         t = s.exec(select(EntityType).where(EntityType.key == "spell")).one()
         assert t.data_schema["title"] == "spell"
 

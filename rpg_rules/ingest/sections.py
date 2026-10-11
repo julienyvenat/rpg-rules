@@ -139,7 +139,7 @@ def section_records(nodes: list[SectionNode], lines: list[Line], edition_id: str
                 "order": n.order,
                 "depth": n.depth,
                 "title": {lang: n.title},
-                "body_md": {lang: lines_to_markdown([lines[i] for i in n.lines])},
+                "body_md": {lang: lines_to_markdown([lines[i] for i in n.lines], lang)},
                 "page": {lang: lines[n.start].page},
             }
         )

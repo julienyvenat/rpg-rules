@@ -1,9 +1,10 @@
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 
 from .extract import Line, join_pair, normalize_space
+from .units import km_to_miles, m_to_ft
 from .markdown import line_kind, lines_to_markdown
 from ..core.slug import slugify
 
@@ -55,11 +56,85 @@ KEYWORDS: dict[str, dict] = {
         ],
         "units": {"round": "round", "minute": "minute", "hour": "hour", "day": "day"},
         "material": re.compile(r"^(?P<letters>[VSM, ]+?)\s*(?:\((?P<material>.*)\))?$"),
-        "cost": re.compile(r"worth (?:at least )?(?P<gp>[\d,]+)\+? GP"),
+        "cost": re.compile(r"(?:worth (?:at least )?|\b)(?P<gp>[\d,]+)\+? GP"),
         "consumed": re.compile(r"\bconsume[sd]?\b"),
         "spell_list": re.compile(r"^(?P<cls>[A-Za-z]+) Spell List$"),
         "list_caption": re.compile(r"^(?:Cantrips \(Level 0 [A-Za-z]+ Spells\)|Level (?P<level>\d) [A-Za-z]+ Spells)$"),
-    }
+    },
+    "fr": {
+        "wrapped_names": True,
+        "level_line": re.compile(r"^(?P<school>[A-Za-zÀ-ÿ]+) du (?P<level>\d)(?:er|e) niveau \((?P<classes>[^)]*)\)$"),
+        "cantrip_line": re.compile(r"^(?P<school>[A-Za-zÀ-ÿ]+) mineure? \((?P<classes>[^)]*)\)$"),
+        "labels": {
+            "Temps d’incantation": "casting_time",
+            "Portée": "range",
+            "Composantes": "components",
+            "Composante": "components",
+            "Durée": "duration",
+        },
+        "schools": {
+            "Abjuration": "abjuration",
+            "Invocation": "conjuration",
+            "Divination": "divination",
+            "Enchantement": "enchantment",
+            "Évocation": "evocation",
+            "Illusion": "illusion",
+            "Nécromancie": "necromancy",
+            "Transmutation": "transmutation",
+        },
+        "classes": {
+            "Barde": "bard",
+            "Clerc": "cleric",
+            "Druide": "druid",
+            "Paladin": "paladin",
+            "Rôdeur": "ranger",
+            "Ensorceleur": "sorcerer",
+            "Occultiste": "warlock",
+            "Magicien": "wizard",
+        },
+        "ritual": re.compile(r"\s+ou rituel$"),
+        "or": " ou ",
+        "triggered": ("Réaction", "action Bonus"),
+        "higher_level": re.compile(r"\*\*\*(?:Emplacement de niveau supérieur|Amélioration de sort mineur)\.\*\*\*"),
+        "casting": [
+            (re.compile(r"^action$"), "action", None),
+            (re.compile(r"^action Bonus\b.*$"), "bonus_action", None),
+            (re.compile(r"^Réaction\b.*$"), "reaction", None),
+            (re.compile(r"^(?P<n>\d+) minutes?$"), "minute", "n"),
+            (re.compile(r"^(?P<n>\d+) heures?$"), "hour", "n"),
+        ],
+        "range": [
+            (re.compile(r"^personnelle$"), "self"),
+            (re.compile(r"^personnelle \((?P<shape>[A-Za-zÀ-ÿ]+) de (?P<size_m>\d+(?:,\d+)?) m(?: de rayon)?\)$"), "self"),
+            (re.compile(r"^contact$"), "touch"),
+            (re.compile(r"^(?P<m>\d+(?:,\d+)?) m$"), "distance"),
+            (re.compile(r"^(?P<km>\d+(?:,\d+)?) km$"), "distance"),
+            (re.compile(r"^champ de vision$"), "sight"),
+            (re.compile(r"^illimitée$"), "unlimited"),
+            (re.compile(r"^spéciale$"), "special"),
+        ],
+        "shapes": {
+            "Cône": "cone", "Cube": "cube", "Cylindre": "cylinder", "Émanation": "emanation",
+            "Ligne": "line", "Sphère": "sphere",
+        },
+        "concentration": re.compile(r"^Concentration,? jusqu’à (?P<rest>.+)$"),
+        "duration": [
+            (re.compile(r"^instantanée$"), "instantaneous"),
+            (re.compile(r"^jusqu’à dissipation ou activation$"), "until_dispelled_or_triggered"),
+            (re.compile(r"^jusqu’à dissipation$"), "until_dispelled"),
+            (re.compile(r"^spéciale$"), "special"),
+            (re.compile(r"^(?P<upto>jusqu’à )?(?P<n>\d+) (?P<unit>rounds?|minutes?|heures?|jours?)$"), "timed"),
+        ],
+        "units": {"round": "round", "minute": "minute", "heure": "hour", "jour": "day"},
+        "material": re.compile(r"^(?P<letters>[VSM, ]+?)\s*(?:\((?P<material>.*)\))?$"),
+        "cost": re.compile(r"(?:valeur (?:minimale )?de |au moins )(?P<gp>\d+(?:[   ]\d{3})*)\+? po"),
+        "consumed": re.compile(r"\b(?:détruit|détruisent|consomm\w*)\b"),
+        "spell_list": re.compile(r"^Liste des sorts (?:de |d’)(?P<cls>[A-Za-zÀ-ÿ]+)$"),
+        "list_caption": re.compile(
+            r"^(?:Sorts mineurs \(sorts (?:de |d’)[A-Za-zÀ-ÿ]+ du niveau 0\)|"
+            r"Sorts (?:de |d’)[A-Za-zÀ-ÿ]+ du (?P<level>\d)(?:er|e) niveau)$"
+        ),
+    },
 }
 
 
@@ -163,11 +238,16 @@ def _range(text: str, kw: dict) -> dict:
             out["feet"] = int(gd["feet"].replace(",", ""))
         if gd.get("miles"):
             out["miles"] = int(gd["miles"].replace(",", ""))
+        if gd.get("m"):
+            out["feet"] = m_to_ft(gd["m"])
+        if gd.get("km"):
+            out["miles"] = km_to_miles(gd["km"])
         if gd.get("shape"):
             shape = kw["shapes"].get(gd["shape"])
             if shape is None:
                 raise SpellParseError(f"forme inconnue : {text!r}")
-            out["area"] = {"shape": shape, "feet": int(gd["size"])}
+            size = m_to_ft(gd["size_m"]) if gd.get("size_m") else int(gd["size"])
+            out["area"] = {"shape": shape, "feet": size}
         return out
     raise SpellParseError(f"portée inconnue : {text!r}")
 
@@ -206,7 +286,7 @@ def _components(text: str, kw: dict) -> tuple[dict, str | None, int | None, bool
     if material:
         c = kw["cost"].search(material)
         if c:
-            cost = int(c.group("gp").replace(",", ""))
+            cost = int(re.sub(r"[,\s\u202f\u00a0]", "", c.group("gp")))
         consumed = bool(kw["consumed"].search(material))
     return comps, material, cost, consumed
 
@@ -215,13 +295,11 @@ _DICE = re.compile(r"\b(\d+)d(\d+)\b")
 
 
 def _dice(md: str, kw: dict) -> list[str]:
+    """Dés du texte hors « aux niveaux supérieurs », triés (faces puis nombre) : l'ordre d'apparition dépend
+    de la langue, pas la donnée."""
     main = kw["higher_level"].split(md)[0]
-    seen: list[str] = []
-    for a, b in _DICE.findall(main):
-        d = f"{int(a)}d{int(b)}"
-        if d not in seen:
-            seen.append(d)
-    return seen
+    seen = {(int(b), int(a)) for a, b in _DICE.findall(main)}
+    return [f"{a}d{b}" for b, a in sorted(seen)]
 
 
 def parse_spells(
@@ -249,7 +327,7 @@ def parse_spells(
         casting, ritual = _casting(fields["casting_time"], kw)
         duration, concentration = _duration(fields["duration"], kw)
         comps, material, cost, consumed = _components(fields["components"], kw)
-        text_md = lines_to_markdown(lines[k:end])
+        text_md = lines_to_markdown(lines[k:end], lang)
         slug = slugify(name)
         entity = {
             "id": f"spell/{slug}",
@@ -303,12 +381,22 @@ def parse_class_spell_list(lines: list[Line], lo: int, hi: int, cls_label: str, 
         raise SpellParseError(f"classe inconnue : {cls_label!r}")
     level = None
     out: list[SpellListEntry] = []
-    for l in lines[lo:hi]:
-        kind = line_kind(l)
+    caption = ""
+    prev_caption: Line | None = None
+    for idx in range(lo, hi + 1):
+        l = lines[idx] if idx < hi else None
+        kind = line_kind(l) if l is not None else None
         if kind == "table_caption":
-            m = kw["list_caption"].match(l.text)
-            level = (int(m.group("level")) if m.group("level") else 0) if m else None
+            # Légende sur deux lignes (FR) : on joint les lignes contiguës.
+            caption = join_pair(caption, l.text) if prev_caption is not None else l.text
+            prev_caption = l
             continue
+        if prev_caption is not None:
+            m = kw["list_caption"].match(caption)
+            level = (int(m.group("level")) if m.group("level") else 0) if m else None
+            prev_caption = None
+        if l is None:
+            break
         if kind == "heading":
             level = None
             continue
@@ -316,6 +404,10 @@ def parse_class_spell_list(lines: list[Line], lo: int, hi: int, cls_label: str, 
             continue
         name = normalize_space("".join(s.text for s in l.spans if s.italic))
         rest = [normalize_space(s.text) for s in l.spans if not s.italic and s.text.strip()]
+        if name and not rest and out and kw.get("wrapped_names"):
+            # Nom sur deux lignes (FR) : la ligne de continuation n'a ni école ni colonne Spécial.
+            out[-1] = replace(out[-1], name=join_pair(out[-1].name, name))
+            continue
         if not name or not rest:
             continue
         school = kw["schools"].get(rest[0])

@@ -1,7 +1,7 @@
 import re
 from pathlib import Path
 
-from rpg_rules.ingest.build import ingest_en
+from rpg_rules.ingest.build import ingest_en, ingest_fr
 
 from .conftest import CACHE_DIR, ROOT, SOURCES_DIR
 
@@ -10,8 +10,9 @@ def _files(root: Path) -> dict[str, bytes]:
     return {str(p.relative_to(root)): p.read_bytes() for p in sorted(root.rglob("*.json"))}
 
 
-def test_two_runs_are_byte_identical(built, tmp_path):
+def test_en_then_fr_twice_is_byte_identical(built, tmp_path):
     ingest_en(SOURCES_DIR, tmp_path, CACHE_DIR)
+    ingest_fr(SOURCES_DIR, tmp_path, CACHE_DIR)
     first, second = _files(built), _files(tmp_path)
     assert first.keys() == second.keys()
     for name in first:
@@ -20,7 +21,7 @@ def test_two_runs_are_byte_identical(built, tmp_path):
 
 def test_committed_data_is_up_to_date(built):
     committed = _files(ROOT / "data")
-    assert committed, "data/ vide : lancer rpg-rules ingest --lang en"
+    assert committed, "data/ vide : lancer rpg-rules ingest --lang en puis --lang fr"
     assert committed == _files(built)
 
 

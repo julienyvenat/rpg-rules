@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from rpg_rules.ingest.build import ingest_en
+from rpg_rules.ingest.build import ingest_en, ingest_fr
 from rpg_rules.ingest.extract import extract_lines, read_toc
 from rpg_rules.ingest.sources import EDITION_DIR, SOURCES
 
@@ -13,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES_DIR = ROOT / "sources"
 CACHE_DIR = ROOT / ".cache"
 EN_PDF = SOURCES_DIR / SOURCES["en"]["filename"]
+FR_PDF = SOURCES_DIR / SOURCES["fr"]["filename"]
 
 
 @pytest.fixture(scope="session")
@@ -20,6 +21,13 @@ def en_pdf() -> Path:
     if not EN_PDF.exists():
         pytest.skip("PDF EN absent : lancer scripts/fetch_sources.py")
     return EN_PDF
+
+
+@pytest.fixture(scope="session")
+def fr_pdf() -> Path:
+    if not FR_PDF.exists():
+        pytest.skip("PDF FR absent : lancer scripts/fetch_sources.py")
+    return FR_PDF
 
 
 @pytest.fixture(scope="session")
@@ -36,6 +44,7 @@ def en_toc(en_pdf):
 def built(en_pdf, tmp_path_factory) -> Path:
     out = tmp_path_factory.mktemp("data")
     ingest_en(SOURCES_DIR, out, CACHE_DIR)
+    ingest_fr(SOURCES_DIR, out, CACHE_DIR)  # même séquence que la CLI : l'EN, puis le FR qui écrit les enregistrements bilingues
     return out
 
 

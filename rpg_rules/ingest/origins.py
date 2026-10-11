@@ -7,7 +7,9 @@ from ..core.slug import slugify
 from .common import TypeResult, children, make_entity, node_by_title, own_range
 from .extract import Line, join_pair, normalize_space
 from .markdown import _escape, lines_to_markdown
+from .monsters import KEYWORDS as MONSTER_KEYWORDS
 from .sections import SectionNode
+from .units import m_to_ft
 
 ABILITIES = ["strength", "dexterity", "constitution", "intelligence", "wisdom", "charisma"]
 SIZES = ["tiny", "small", "medium", "large", "huge", "gargantuan"]
@@ -29,12 +31,45 @@ KEYWORDS: dict[str, dict] = {
         "abilities": {a.capitalize(): a for a in ABILITIES},
         "sizes": {s.capitalize(): s for s in SIZES},
         "feet": re.compile(r"^(?P<n>\d+) feet$"),
+        "colon": ":",
+        "creature_types": None,
+        "size_re": re.compile(r"[A-Z][a-z]+"),
+        "skill_names": None,
         "feat": re.compile(r"^(?P<name>.+?)(?: \((?P<variant>[A-Z][^)]*)\))?(?: \(see .*\))?$"),
         "and": re.compile(r",\s*(?:and\s+)?|\s+and\s+"),
         "choose": re.compile(r"^Choose "),
         "options": re.compile(r"\((?P<letter>[A-Z])\)\s*(?P<items>.*?)(?=;\s*or\s*\([A-Z]\)|$)"),
         "trait": re.compile(r"^\*\*\*(?P<name>.+?)\.\*\*\*\s*"),
-    }
+    },
+    "fr": {
+        "species_section": "Espèces des personnages",
+        "backgrounds_section": "Historiques de personnage",
+        "fields": {
+            "Type de créature": "creature_type",
+            "Catégorie de taille": "size",
+            "Vitesse": "speed",
+            "Valeurs de caractéristique": "ability_scores",
+            "Don": "feat",
+            "Maîtrises de compétence": "skill_proficiencies",
+            "Maîtrise d’outils": "tool_proficiency",
+            "Équipement": "equipment",
+        },
+        "abilities": {
+            "Force": "strength", "Dextérité": "dexterity", "Constitution": "constitution",
+            "Intelligence": "intelligence", "Sagesse": "wisdom", "Charisme": "charisma",
+        },
+        "sizes": MONSTER_KEYWORDS["fr"]["sizes"],
+        "feet": re.compile(r"^(?P<m>\d+(?:,\d+)?) m$"),
+        "colon": " :",
+        "creature_types": {"Humanoïde": "humanoid"},
+        "size_re": re.compile(r"\b(?:TP|P|M|G|TG|Gig)\b(?= \()"),
+        "skill_names": MONSTER_KEYWORDS["fr"]["skill_names"],
+        "feat": re.compile(r"^(?P<name>.+?)(?: \((?P<variant>[A-Z][^)]*)\))?(?: \(cf\. .*\))?$"),
+        "and": re.compile(r",\s*(?:et\s+)?|\s+et\s+"),
+        "choose": re.compile(r"^Choisissez "),
+        "options": re.compile(r"\((?P<letter>[A-Z])\)\s*(?P<items>.*?)(?=\s*;\s*ou\s*\([A-Z]\)|$)"),
+        "trait": re.compile(r"^\*\*\*(?P<name>.+?)\.\*\*\*\s*"),
+    },
 }
 
 
@@ -49,8 +84,8 @@ def _fields(lines: list[Line], lo: int, hi: int, kw: dict) -> tuple[dict[str, st
             break
         label = normalize_space("".join(s.text for s in l.spans if s.font.startswith("GillSans-SemiBold")))
         value = normalize_space("".join(s.text for s in l.spans if not s.font.startswith("GillSans-SemiBold")))
-        if label.endswith(":") and label[:-1] in kw["fields"]:
-            last = kw["fields"][label[:-1]]
+        if label.endswith(":") and label[:-1].strip() in kw["fields"]:
+            last = kw["fields"][label[:-1].strip()]
             out[last] = value
         elif last is not None:
             out[last] = join_pair(out[last], l.text)
@@ -82,7 +117,7 @@ def _equipment_options(text: str, kw: dict) -> list[dict]:
 
 
 def _with_fields(f: dict[str, str], text_md: str, kw: dict) -> str:
-    body = "\n\n".join(f"**{_escape(label)}:** {_escape(f[key])}" for label, key in kw["fields"].items() if key in f)
+    body = "\n\n".join(f"**{_escape(label)}{kw['colon']}** {_escape(f[key])}" for label, key in kw["fields"].items() if key in f)
     return body + ("\n\n" + text_md if text_md else "")
 
 
@@ -99,18 +134,18 @@ def parse_species(lines: list[Line], nodes: list[SectionNode], edition_id: str, 
         if missing:
             errors.append(f"{node.title}: champs manquants {missing}")
             continue
-        text_md = lines_to_markdown(lines[k:hi])
+        text_md = lines_to_markdown(lines[k:hi], lang)
         intro, traits = split_traits(text_md, kw)
-        sizes = sorted({kw["sizes"][w] for w in re.findall(r"[A-Z][a-z]+", f["size"]) if w in kw["sizes"]}, key=SIZES.index)
+        sizes = sorted({kw["sizes"][w] for w in kw["size_re"].findall(f["size"]) if w in kw["sizes"]}, key=SIZES.index)
         speed = kw["feet"].match(f["speed"])
-        ctype = f["creature_type"].lower()
-        if not sizes or not speed:
+        ctype = f["creature_type"].lower() if kw["creature_types"] is None else kw["creature_types"].get(f["creature_type"])
+        if not sizes or not speed or not ctype:
             errors.append(f"{node.title}: taille ou vitesse illisible {f!r}")
             continue
         data = {
             "creature_type": ctype,
             "size": sizes,
-            "speed": int(speed.group("n")),
+            "speed": m_to_ft(speed.group("m")) if "m" in speed.groupdict() else int(speed.group("n")),
             "trait_count": len(traits),
         }
         loc = {
@@ -151,9 +186,16 @@ def parse_backgrounds(
             errors.append(f"{node.title}: caractéristiques illisibles {f['ability_scores']!r}")
             continue
         fm = kw["feat"].match(f["feat"])
-        skills = [slugify(s).replace("-", "_") for s in kw["and"].split(f["skill_proficiencies"]) if s]
+        names = [x for x in kw["and"].split(f["skill_proficiencies"]) if x]
+        if kw["skill_names"] is None:
+            skills = sorted(slugify(x).replace("-", "_") for x in names)
+        elif all(x in kw["skill_names"] for x in names):
+            skills = sorted(kw["skill_names"][x] for x in names)
+        else:
+            errors.append(f"{node.title}: compétences illisibles {f['skill_proficiencies']!r}")
+            continue
         tool = f["tool_proficiency"]
-        text_md = lines_to_markdown(lines[k:hi])
+        text_md = lines_to_markdown(lines[k:hi], lang)
         data = {
             "ability_scores": abilities,
             "feat": "feat/" + slugify(fm.group("name")),

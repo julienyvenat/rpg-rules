@@ -23,7 +23,25 @@ KEYWORDS: dict[str, dict] = {
         "categories": {"Origin": "origin", "General": "general", "Fighting Style": "fighting_style", "Epic Boon": "epic_boon"},
         "repeatable": re.compile(r"\*\*\*Repeatable\.\*\*\*"),
         "level": re.compile(r"\bLevel (?P<n>\d+)\+"),
-    }
+    },
+    "fr": {
+        "section": "Description des dons",
+        "category_sections": {
+            "Dons d’origines": "origin",
+            "Dons généraux": "general",
+            "Dons de Style de combat": "fighting_style",
+            "Dons de faveur épique": "epic_boon",
+        },
+        "category_line": re.compile(
+            r"^Don (?P<cat>d’origines|général|de Style de combat|de faveur épique)(?: \(prérequis : (?P<pre>.*)\))?$"
+        ),
+        "categories": {
+            "d’origines": "origin", "général": "general", "de Style de combat": "fighting_style",
+            "de faveur épique": "epic_boon",
+        },
+        "repeatable": re.compile(r"\*\*\*Répétable\.\*\*\*"),
+        "level": re.compile(r"\bniveau (?P<n>\d+)\b"),
+    },
 }
 
 
@@ -59,7 +77,7 @@ def parse_feats(lines: list[Line], nodes: list[SectionNode], edition_id: str, la
                 continue
             if kw["categories"][m.group("cat")] != cat:
                 errors.append(f"{name}: catégorie {m.group('cat')!r} dans la section {sec.title!r}")
-            text_md = lines_to_markdown(lines[k:end])
+            text_md = lines_to_markdown(lines[k:end], lang)
             pre = m.group("pre")
             lvl = kw["level"].search(pre or "")
             data = {

@@ -38,18 +38,33 @@ TARGET_TYPES = ["condition", "glossary_term", "spell", "magic_item", "monster"]
 PLAIN_SINGLE_WORD_TYPES = {"condition", "glossary_term"}
 ITALIC_TYPES = ("spell", "magic_item")
 BOLD_TYPES = ("monster",)
-TAG_WORDS = {"action": "action", "condition": "condition"}
+TAG_WORDS = {"en": {"action": "action", "condition": "condition"}, "fr": {"action": "action", "condition": "état"}}
 # Mots-outils qui, en tête de phrase, portent une majuscule sans former un titre avec le mot suivant.
 SENTENCE_OPENERS = {
-    "a", "an", "the", "your", "its", "their", "his", "her", "this", "that", "these", "those", "each",
-    "every", "any", "no", "if", "while", "when", "whenever", "with", "without", "on", "in", "as", "and", "or",
-    "you", "it", "they", "until", "unless", "after", "before", "once",
+    "en": {
+        "a", "an", "the", "your", "its", "their", "his", "her", "this", "that", "these", "those", "each",
+        "every", "any", "no", "if", "while", "when", "whenever", "with", "without", "on", "in", "as", "and", "or",
+        "you", "it", "they", "until", "unless", "after", "before", "once",
+    },
+    "fr": {
+        "le", "la", "les", "l", "un", "une", "des", "du", "de", "d", "au", "aux", "votre", "vos", "son", "sa",
+        "ses", "leur", "leurs", "ce", "cet", "cette", "ces", "chaque", "tout", "toute", "tous", "toutes",
+        "aucun", "aucune", "si", "lorsque", "lorsqu", "quand", "pendant", "avec", "sans", "sur", "sous", "dans",
+        "en", "comme", "et", "ou", "vous", "il", "elle", "ils", "elles", "jusqu", "jusqu’à", "à", "sauf",
+        "après", "avant", "par", "pour", "que", "qu", "qui", "dès", "chacun", "chacune", "une fois", "puis",
+        "mais", "donc", "or", "ni", "car", "tant", "dont", "où", "se", "s",
+    },
 }
+# Séparateurs de mots : l'apostrophe anglaise (possessif « 's ») et l'élision française (« l’État », « d’Invisibilité »).
+_LEFT = {
+    "en": r"(?<![\w’'-])",
+    "fr": r"(?<![\w-])(?:(?<![’'])|(?<=\b[ldjnsctmLDJNSCTM][’'])|(?<=\bqu[’'])|(?<=\bQu[’']))",
+}
+_RIGHT = {"en": r"(?![\w-]|’(?!s\b))", "fr": r"(?![\w-])"}
+SENTENCE_PUNCT = {"en": ".!?:\n|#-—“(", "fr": ".!?:\n|#-—«(“"}
 
 _ITALIC = re.compile(r"(?<![*\\])\*(?!\*)(?P<t>[^*\n]+?)(?<![*\\])\*(?!\*)")
 _BOLD = re.compile(r"(?<![*\\])\*\*(?!\*)(?P<t>[^*\n]+?)(?<![*\\])\*\*(?!\*)")
-_LEFT = r"(?<![\w’'-])"
-_RIGHT = r"(?![\w-]|’(?!s\b))"
 
 
 def _key(name: str) -> str:
@@ -63,6 +78,9 @@ def _alternation(names: list[str]) -> str:
 class Linker:
     def __init__(self, entities: dict[str, list[dict]], corpus: list[str], lang: str):
         self.lang = lang
+        left, right = _LEFT[lang], _RIGHT[lang]
+        self.openers = SENTENCE_OPENERS[lang]
+        self.sentence_punct = SENTENCE_PUNCT[lang]
         self.by_key: dict[str, dict[str, str]] = {t: {} for t in TARGET_TYPES}
         for t in TARGET_TYPES:
             for e in entities.get(t, []):
@@ -76,20 +94,24 @@ class Linker:
                     continue
                 plain.setdefault(name, e["id"])
         lower_names = [n.lower() for n in plain]
-        found = set(re.findall(_LEFT + "(" + _alternation(lower_names) + ")" + _RIGHT, text)) if lower_names else set()
+        found = set(re.findall(left + "(" + _alternation(lower_names) + ")" + right, text)) if lower_names else set()
         self.plain_ids = {_key(n): i for n, i in plain.items()}
         self.condition_keys = {k for k, i in self.plain_ids.items() if i.startswith("condition/")}
-        ci = [n for n in plain if n.lower() not in found]
-        cs = [n for n in plain if n.lower() in found]
+        # Une abréviation en capitales (« JS ») est traitée comme un mot courant : jamais en en-tête de tableau
+        # ni en début de phrase, seulement dans le texte (« JS de Dex »).
+        common = [n for n in plain if n.lower() in found or (n.isupper() and " " not in n and len(n) <= 3)]
+        ci = [n for n in plain if n not in common]
+        cs = common
         tagged = []
         for t in ("condition", "glossary_term"):
             for e in entities.get(t, []):
                 for tag in e["data"].get("tags", []):
-                    if tag in TAG_WORDS:
-                        tagged.append((e["name"][lang] + " " + TAG_WORDS[tag], e["id"]))
+                    if tag in TAG_WORDS[lang]:
+                        word, name = TAG_WORDS[lang][tag], e["name"][lang]
+                        tagged.append((f"{name} {word}" if lang == "en" else f"{word} {name}", e["id"]))
         self.tag_ids = {_key(n): i for n, i in tagged}
-        self.rx_ci = re.compile(_LEFT + "(?:" + _alternation(ci + [n for n, _ in tagged]) + ")" + _RIGHT, re.I)
-        self.rx_cs = re.compile(_LEFT + "(?:" + _alternation(cs) + ")" + _RIGHT) if cs else None
+        self.rx_ci = re.compile(left + "(?:" + _alternation(ci + [n for n, _ in tagged]) + ")" + right, re.I)
+        self.rx_cs = re.compile(left + "(?:" + _alternation(cs) + ")" + right) if cs else None
         self.common = {_key(n) for n in cs}
 
     def _emphasis(self, md: str) -> set[str]:
@@ -103,10 +125,9 @@ class Linker:
                         break
         return out
 
-    @staticmethod
-    def _sentence_start(text: str, a: int) -> bool:
+    def _sentence_start(self, text: str, a: int) -> bool:
         stripped = text[:a].rstrip(" \t")
-        return not stripped or stripped[-1] in ".!?:\n|#-—“("
+        return not stripped or stripped[-1] in self.sentence_punct
 
     @staticmethod
     def _list_item(text: str, b: int, or_line_end: bool = False) -> bool:
@@ -119,12 +140,15 @@ class Linker:
         """Mot accolé à un autre mot à majuscule (« Legendary Resistance », « Spell Slot »), sauf si ce
         voisin est lui-même un nom d'état (liste d'états « Blinded Grappled Poisoned … »)."""
         prev = re.search(r"(\S+)[ \t]+$", text[:a])
+        word = prev.group(1) if prev else ""
+        if self.lang == "fr":
+            word = re.split(r"[’']", word, maxsplit=1)[-1]  # « L’Action » : le mot est « Action »
         if (
             prev
-            and prev.group(1)[:1].isupper()
-            and prev.group(1)[-1] not in ".,;:!?)”"
-            and prev.group(1).casefold() not in SENTENCE_OPENERS
-            and _key(prev.group(1)) not in self.condition_keys
+            and word[:1].isupper()
+            and word[-1] not in ".,;:!?)”»"
+            and word.casefold() not in self.openers
+            and _key(word) not in self.condition_keys
         ):
             return True
         nxt = re.match(r"[ \t]+(\S+)", text[b:])
