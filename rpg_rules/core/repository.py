@@ -89,12 +89,16 @@ class Repository:
     def get_edition(self, edition, lang=None):
         return self.bundle(serialize(self.edition(edition), language(lang)), edition, lang)
 
-    def character_mechanics(self, edition, lang='en'):
+    def character_mechanics(self, edition, lang='en', version=None):
         from .mechanics import MechanicsSnapshot, validate_catalog
         lang=language(lang)
         self.edition(edition)
         with Session(self.engine) as session:
-            record=session.get(MechanicsSnapshot,edition)
+            if version is not None:
+                record=session.get(MechanicsSnapshot,(edition,version))
+            else:
+                records=session.exec(select(MechanicsSnapshot).where(MechanicsSnapshot.edition_id==edition)).all()
+                record=max(records,key=lambda r:tuple(map(int,r.version.split('.'))),default=None)
         if record is None:
             raise NotFound('No reviewed mechanics catalogue for this edition')
         data=validate_catalog(record.payload,edition)

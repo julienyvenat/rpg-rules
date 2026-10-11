@@ -51,8 +51,13 @@ def build_database(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB) ->
                 session.merge(loaded.system)
                 session.add(loaded.edition)
                 mechanics=load_snapshot(path.parent/"character_mechanics.json",loaded.edition.id)
-                if mechanics is not None:
-                    session.add(mechanics)
+                versions={mechanics.version:mechanics} if mechanics is not None else {}
+                for snapshot_path in sorted((path.parent/'character_mechanics_versions').glob('*.json')):
+                    archived=load_snapshot(snapshot_path,loaded.edition.id)
+                    if archived.version in versions and archived.sha256!=versions[archived.version].sha256:
+                        raise ValueError('Conflicting mechanics snapshots')
+                    versions[archived.version]=archived
+                session.add_all(versions.values())
                 session.add_all(loaded.entity_types + loaded.sections + loaded.entities)
                 session.flush()
                 counts["editions"] += 1

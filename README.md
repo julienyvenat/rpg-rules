@@ -80,3 +80,9 @@ Le contenu de `data/` provient du System Reference Document 5.2.1, publié sous 
 > This work includes material from the System Reference Document 5.2.1 (“SRD 5.2.1”) by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License, available at https://creativecommons.org/licenses/by/4.0/legalcode.
 
 Modifications : le texte a été restructuré en données (JSON) par rpg-rules, c'est-à-dire réorganisé en sections et en entités structurées. Les PDF sources ne sont pas versionnés dans ce dépôt.
+
+Le catalogue mécanique de création SRD est disponible en version **1.1.0** :
+langues, caractéristiques, lots/achats d'équipement, sorts, lignées et choix de
+classe/origine structurés. REST et MCP acceptent une version explicite ; **1.0.0
+reste disponible** pour les adaptateurs existants. Voir
+[le contrat et la procédure d'adoption par characters](docs/character-mechanics.md).

@@ -131,8 +131,9 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
 
     @app.get('/api/v1/editions/{edition}/character-mechanics',response_model=MechanicsResponse,
              description='Catalogue mécanique public versionné ; capacités absentes explicitement refusées par les consommateurs.')
-    def character_mechanics(edition:str,lang:Literal['en','fr']='en'):
-        return repo.character_mechanics(edition,lang)
+    def character_mechanics(edition:str,lang:Literal['en','fr']='en',
+                            version:str|None=Query(None,pattern=r'^\d+\.\d+\.\d+$')):
+        return repo.character_mechanics(edition,lang,version)
 
     @app.get("/api/v1/editions/{edition}/sections")
     def sections(edition: str, lang: Literal["en", "fr"] = "en"):

@@ -17,7 +17,7 @@ KINDS={'class','subclass','species','background','feat','equipment','spell','con
 
 class MechanicsSnapshot(SQLModel,table=True):
     edition_id: str = SQLField(primary_key=True)
-    version: str
+    version: str = SQLField(primary_key=True)
     sha256: str
     payload: dict = SQLField(sa_column=Column(JSON,nullable=False))
 

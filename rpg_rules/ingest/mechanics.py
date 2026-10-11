@@ -1,5 +1,9 @@
 """Offline generator from the validated SRD entities plus reviewed explicit rules."""
+import json
 from pathlib import Path
+from copy import deepcopy
+
+CURRENT_VERSION='1.1.0'
 
 from jsonschema import Draft202012Validator
 from rpg_rules.core.mechanics import KINDS, canonical, content_hash, validate_catalog, EDITION
@@ -52,7 +56,7 @@ CAPABILITIES={
 }
 
 
-def generate(edition_dir:Path,version='1.0.0'):
+def generate(edition_dir:Path,version=CURRENT_VERSION):
     loaded=load_edition(edition_dir)
     if loaded.edition.id!=EDITION:
         raise ValueError('No reviewed adapter for this edition')
@@ -75,20 +79,39 @@ def generate(edition_dir:Path,version='1.0.0'):
     for section in ('species_effects','class_effects','subclass_effects','feat_effects'):
         if any(ref not in entities for ref in RULES[section]):
             raise ValueError('Unresolved mechanics reference')
+    rules=deepcopy(RULES)
+    capabilities=deepcopy(CAPABILITIES)
+    if version!='1.0.0':
+        from .creation import generate_creation
+        rules['creation']=generate_creation(entities)
+        capabilities.update({key:True for key in ('creation_languages','ability_score_generation',
+            'starting_equipment_choices','spell_selection_level_one','origin_choices_level_one',
+            'class_choices_level_one')})
     catalog={'schema_version':'1','edition_id':EDITION,'version':version,'sha256':'0'*64,
              'source_hashes':{lang:SOURCES[lang]['sha256'] for lang in ('en','fr')},
-             'capabilities':CAPABILITIES,'mechanics':{'rules':RULES,'entities':entities},'labels':labels,'pages':pages}
+             'capabilities':capabilities,'mechanics':{'rules':rules,'entities':entities},'labels':labels,'pages':pages}
     catalog['sha256']=content_hash(catalog)
     return validate_catalog(catalog,EDITION)
 
 
-def write_snapshot(edition_dir:Path,version='1.0.0'):
+def write_snapshot(edition_dir:Path,version=CURRENT_VERSION):
     catalog=generate(edition_dir,version)
+    archive=edition_dir/'character_mechanics_versions'
+    archive.mkdir(exist_ok=True)
+    legacy=generate(edition_dir,'1.0.0')
+    legacy_path=archive/'1.0.0.json'
+    if legacy_path.exists() and content_hash(json.loads(legacy_path.read_bytes()))!=legacy['sha256']:
+        raise ValueError('Published legacy mechanics changed')
+    legacy_path.write_bytes(canonical(legacy)+b'\n')
+    version_path=archive/(version+'.json')
+    if version_path.exists() and content_hash(json.loads(version_path.read_bytes()))!=catalog['sha256']:
+        raise ValueError('Published mechanics version changed')
     path=edition_dir/'character_mechanics.json'
     if path.exists():
         from rpg_rules.core.mechanics import load_snapshot
         old=load_snapshot(path,EDITION)
         if old.version==version and old.sha256!=catalog['sha256']:
             raise ValueError('Bump the mechanics version before changing a published snapshot')
+    version_path.write_bytes(canonical(catalog)+b'\n')
     path.write_bytes(canonical(catalog)+b'\n')
     return {'version':version,'sha256':catalog['sha256'],'bytes':path.stat().st_size}
