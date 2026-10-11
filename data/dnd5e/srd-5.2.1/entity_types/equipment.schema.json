@@ -74,6 +74,12 @@
                   "null"
                 ]
               },
+              "condition": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
               "dice": {
                 "type": [
                   "string",
@@ -108,7 +114,8 @@
               "key",
               "range",
               "ammunition",
-              "dice"
+              "dice",
+              "condition"
             ],
             "type": "object"
           },

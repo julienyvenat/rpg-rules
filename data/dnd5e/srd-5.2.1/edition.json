@@ -19,9 +19,9 @@
       "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf"
     },
     "fr": {
-      "attribution": null,
+      "attribution": "Cette œuvre inclut du matériel issu du System Reference Document 5.2.1 (« SRD 5.2.1 ») de Wizards of the Coast LLC, disponible à l’adresse https://www.dndbeyond.com/srd. Le SRD 5.2.1 est régi par la Licence Creative Commons Attribution 4.0 International, disponible à l’adresse https://creativecommons.org/licenses/by/4.0/legalcode.",
       "filename": "FR_SRD_CC_v5.2.1.pdf",
-      "legal_text": null,
+      "legal_text": "Le System Reference Document 5.2.1 (ci-après « SRD 5.2.1 ») vous est fourni à titre gratuit par Wizards of the Coast LLC (ci-après « Wizards ») en vertu des termes de la Licence Creative Commons Attribution 4.0 International (ci-après « CC-BY-4.0 »). Vous êtes libre d’utiliser le contenu de ce document de toute manière autorisée par la licence CC-BY-4.0, sous réserve d’inclure la déclaration d’attribution suivante dans vos œuvres :\n\nCette œuvre inclut du matériel issu du System Reference Document 5.2.1 (« SRD 5.2.1 ») de Wizards of the Coast LLC, disponible à l’adresse https://www.dndbeyond.com/srd. Le SRD 5.2.1 est régi par la Licence Creative Commons Attribution 4.0 International, disponible à l’adresse https://creativecommons.org/licenses/by/4.0/legalcode.\n\nVeuillez n’inclure aucune autre attribution à Wizards, sa société mère ou ses sociétés affiliées que celle fournie ci-dessus. Vous pouvez cependant faire figurer sur votre œuvre une mention indiquant qu’elle est « compatible avec la cinquième édition » ou « compatible 5E ».\n\nL’article 5 de la licence CC-BY-4.0 contient une clause d’exclusion de garanties et de limitation de responsabilité qui limite notre responsabilité envers vous.",
       "sha256": "480604d949a3bb77f639cf31c1e9e1e7ebb04ae481d943db662ba546828d94bf",
       "url": "https://media.dndbeyond.com/compendium-images/srd/5.2/FR_SRD_CC_v5.2.1.pdf"
     }
@@ -29,7 +29,7 @@
   "system_id": "dnd5e",
   "title": {
     "en": "System Reference Document 5.2.1",
-    "fr": null
+    "fr": "Document de Référence du Système 5.2.1"
   },
   "version": "5.2.1"
 }

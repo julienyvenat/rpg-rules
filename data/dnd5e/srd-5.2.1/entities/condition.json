@@ -13,13 +13,21 @@
           "Condition"
         ],
         "title": "Blinded [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Aveuglé [État]"
       }
     },
     "name": {
-      "en": "Blinded"
+      "en": "Blinded",
+      "fr": "Aveuglé"
     },
     "page": {
-      "en": 177
+      "en": 177,
+      "fr": 189
     },
     "refs": [
       "glossary_term/advantage",
@@ -27,7 +35,8 @@
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Blinded condition, you experience the following effects.\n\n***Can’t See.*** You can’t see and automatically fail any ability check that requires sight.\n\n***Attacks Affected.*** Attack rolls against you have Advantage, and your attack rolls have Disadvantage."
+      "en": "While you have the Blinded condition, you experience the following effects.\n\n***Can’t See.*** You can’t see and automatically fail any ability check that requires sight.\n\n***Attacks Affected.*** Attack rolls against you have Advantage, and your attack rolls have Disadvantage.",
+      "fr": "Tant que vous avez l’état Aveuglé, vous subissez les effets suivants.\n\n***Incapable de voir.*** Vous ne voyez rien et ratez automatiquement tout test de caractéristique reposant sur la vue.\n\n***Effet sur les attaques.*** Les jets d’attaque contre vous ont l’Avantage, et vos jets d’attaque subissent le Désavantage."
     },
     "type": "condition"
   },
@@ -45,20 +54,29 @@
           "Condition"
         ],
         "title": "Charmed [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Charmé [État]"
       }
     },
     "name": {
-      "en": "Charmed"
+      "en": "Charmed",
+      "fr": "Charmé"
     },
     "page": {
-      "en": 178
+      "en": 178,
+      "fr": 190
     },
     "refs": [
       "glossary_term/advantage"
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Charmed condition, you experience the following effects.\n\n***Can’t Harm the Charmer.*** You can’t attack the charmer or target the charmer with damaging abilities or magical effects.\n\n***Social Advantage.*** The charmer has Advantage on any ability check to interact with you socially."
+      "en": "While you have the Charmed condition, you experience the following effects.\n\n***Can’t Harm the Charmer.*** You can’t attack the charmer or target the charmer with damaging abilities or magical effects.\n\n***Social Advantage.*** The charmer has Advantage on any ability check to interact with you socially.",
+      "fr": "Tant que vous avez l’état Charmé, vous subissez les effets suivants.\n\n***Ne pas nuire au charmeur.*** Vous ne pouvez pas attaquer votre « charmeur » ni le cibler avec des aptitudes ou effets magiques qui infligent des dégâts.\n\n***Interaction avec Avantage.*** Le charmeur a l’Avantage aux tests de caractéristique d’interaction sociale avec vous."
     },
     "type": "condition"
   },
@@ -76,18 +94,27 @@
           "Condition"
         ],
         "title": "Deafened [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Assourdi [État]"
       }
     },
     "name": {
-      "en": "Deafened"
+      "en": "Deafened",
+      "fr": "Assourdi"
     },
     "page": {
-      "en": 181
+      "en": 181,
+      "fr": 188
     },
     "refs": [],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Deafened condition, you experience the following effect.\n\n***Can’t Hear.*** You can’t hear and automatically fail any ability check that requires hearing."
+      "en": "While you have the Deafened condition, you experience the following effect.\n\n***Can’t Hear.*** You can’t hear and automatically fail any ability check that requires hearing.",
+      "fr": "Tant que vous avez l’état Assourdi, vous subissez les effets suivants.\n\n***Incapable d’entendre.*** Vous n’entendez rien et ratez automatiquement tous les tests de caractéristique qui reposent sur l’ouïe."
     },
     "type": "condition"
   },
@@ -105,13 +132,21 @@
           "Condition"
         ],
         "title": "Exhaustion [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Épuisement [État]"
       }
     },
     "name": {
-      "en": "Exhaustion"
+      "en": "Exhaustion",
+      "fr": "Épuisement"
     },
     "page": {
-      "en": 181
+      "en": 181,
+      "fr": 192
     },
     "refs": [
       "glossary_term/d20-test",
@@ -120,7 +155,8 @@
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Exhaustion condition, you experience the following effects.\n\n***Exhaustion Levels.*** This condition is cumulative. Each time you receive it, you gain 1 Exhaustion level. You die if your Exhaustion level is 6.\n\n***D20 Tests Affected.*** When you make a D20 Test, the roll is reduced by 2 times your Exhaustion level.\n\n***Speed Reduced.*** Your Speed is reduced by a number of feet equal to 5 times your Exhaustion level.\n\n***Removing Exhaustion Levels.*** Finishing a Long Rest removes 1 of your Exhaustion levels. When your Exhaustion level reaches 0, the condition ends."
+      "en": "While you have the Exhaustion condition, you experience the following effects.\n\n***Exhaustion Levels.*** This condition is cumulative. Each time you receive it, you gain 1 Exhaustion level. You die if your Exhaustion level is 6.\n\n***D20 Tests Affected.*** When you make a D20 Test, the roll is reduced by 2 times your Exhaustion level.\n\n***Speed Reduced.*** Your Speed is reduced by a number of feet equal to 5 times your Exhaustion level.\n\n***Removing Exhaustion Levels.*** Finishing a Long Rest removes 1 of your Exhaustion levels. When your Exhaustion level reaches 0, the condition ends.",
+      "fr": "Tant que vous avez l’état Épuisement, vous subissez les effets suivants.\n\n***Niveaux d’Épuisement.*** Cet état est cumulatif. Chaque fois que vous le recevez, vous subissez 1 niveau d’Épuisement. Vous mourez quand votre niveau d’Épuisement atteint 6.\n\n***Tests d20 affectés.*** Lorsque vous effectuez un Test d20, le résultat est réduit de 2 fois votre niveau actuel d’Épuisement.\n\n***Vitesse réduite.*** Votre Vitesse est réduite de 1,50 m x votre niveau actuel d’Épuisement.\n\n***Suppression des niveaux d’Épuisement.*** Terminer un Repos long dissipe 1 niveau d’Épuisement. Lorsque votre niveau d’Épuisement atteint 0, l’état prend fin pour vous."
     },
     "type": "condition"
   },
@@ -138,20 +174,29 @@
           "Condition"
         ],
         "title": "Frightened [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Effrayé [État]"
       }
     },
     "name": {
-      "en": "Frightened"
+      "en": "Frightened",
+      "fr": "Effrayé"
     },
     "page": {
-      "en": 182
+      "en": 182,
+      "fr": 191
     },
     "refs": [
       "glossary_term/disadvantage"
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Frightened condition, you experience the following effects.\n\n***Ability Checks and Attacks Affected.*** You have Disadvantage on ability checks and attack rolls while the source of fear is within line of sight.\n\n***Can’t Approach.*** You can’t willingly move closer to the source of fear."
+      "en": "While you have the Frightened condition, you experience the following effects.\n\n***Ability Checks and Attacks Affected.*** You have Disadvantage on ability checks and attack rolls while the source of fear is within line of sight.\n\n***Can’t Approach.*** You can’t willingly move closer to the source of fear.",
+      "fr": "Tant que vous avez l’état Effrayé, vous subissez les effets suivants.\n\n***Effet sur les attaques et les tests de caractéristique.*** Vous subissez le Désavantage aux tests de caractéristique et aux jets d’attaque tant que la source de votre effroi est dans votre champ de vision.\n\n***Impossible d’approcher.*** Vous ne pouvez pas vous rapprocher volontairement de la source de votre effroi."
     },
     "type": "condition"
   },
@@ -169,13 +214,21 @@
           "Condition"
         ],
         "title": "Grappled [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Agrippé [État]"
       }
     },
     "name": {
-      "en": "Grappled"
+      "en": "Grappled",
+      "fr": "Agrippé"
     },
     "page": {
-      "en": 182
+      "en": 182,
+      "fr": 187
     },
     "refs": [
       "glossary_term/disadvantage",
@@ -183,7 +236,8 @@
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Grappled condition, you experience the following effects.\n\n***Speed 0.*** Your Speed is 0 and can’t increase.\n\n***Attacks Affected.*** You have Disadvantage on attack rolls against any target other than the grappler.\n\n***Movable.*** The grappler can drag or carry you when it moves, but every foot of movement costs it 1 extra foot unless you are Tiny or two or more sizes smaller than it."
+      "en": "While you have the Grappled condition, you experience the following effects.\n\n***Speed 0.*** Your Speed is 0 and can’t increase.\n\n***Attacks Affected.*** You have Disadvantage on attack rolls against any target other than the grappler.\n\n***Movable.*** The grappler can drag or carry you when it moves, but every foot of movement costs it 1 extra foot unless you are Tiny or two or more sizes smaller than it.",
+      "fr": "Tant que vous avez l’état Agrippé, vous subissez les effets suivants.\n\n***Vitesse 0.*** Votre Vitesse est de 0 et ne peut pas augmenter.\n\n***Effet sur les attaques.*** Vous subissez le Désavantage aux jets d’attaque contre toute cible hormis l’agrippeur.\n\n***Déplaçable.*** L’agrippeur peut vous tirer ou vous porter lorsqu’il se déplace, mais ses coûts de déplacement sont doublés, sauf si vous êtes de taille TP ou que votre catégorie de taille est inférieure d’au moins deux crans à la sienne."
     },
     "type": "condition"
   },
@@ -201,13 +255,21 @@
           "Condition"
         ],
         "title": "Incapacitated [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Neutralisé [État]"
       }
     },
     "name": {
-      "en": "Incapacitated"
+      "en": "Incapacitated",
+      "fr": "Neutralisé"
     },
     "page": {
-      "en": 184
+      "en": 184,
+      "fr": 196
     },
     "refs": [
       "glossary_term/bonus-action",
@@ -218,7 +280,8 @@
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Incapacitated condition, you experience the following effects.\n\n***Inactive.*** You can’t take any action, Bonus Action, or Reaction.\n\n***No Concentration.*** Your Concentration is broken.\n\n***Speechless.*** You can’t speak.\n\n***Surprised.*** If you’re Incapacitated when you roll Initiative, you have Disadvantage on the roll."
+      "en": "While you have the Incapacitated condition, you experience the following effects.\n\n***Inactive.*** You can’t take any action, Bonus Action, or Reaction.\n\n***No Concentration.*** Your Concentration is broken.\n\n***Speechless.*** You can’t speak.\n\n***Surprised.*** If you’re Incapacitated when you roll Initiative, you have Disadvantage on the roll.",
+      "fr": "Tant que vous avez l’état Neutralisé, vous subissez les effets suivants.\n\n***Inactif.*** Vous ne pouvez entreprendre ni action, ni action Bonus ni Réaction. ***Concentration brisée.*** Votre Concentration est brisée. ***Sans voix.*** Vous ne pouvez pas parler. ***Surpris.*** Si vous êtes Neutralisé au moment de jouer\n\nl’Initiative, vous subissez le Désavantage à ce jet."
     },
     "type": "condition"
   },
@@ -236,13 +299,21 @@
           "Condition"
         ],
         "title": "Invisible [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Invisible [État]"
       }
     },
     "name": {
-      "en": "Invisible"
+      "en": "Invisible",
+      "fr": "Invisible"
     },
     "page": {
-      "en": 184
+      "en": 184,
+      "fr": 195
     },
     "refs": [
       "glossary_term/advantage",
@@ -251,7 +322,8 @@
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Invisible condition, you experience the following effects.\n\n***Surprise.*** If you’re Invisible when you roll Initiative, you have Advantage on the roll.\n\n***Concealed.*** You aren’t affected by any effect that requires its target to be seen unless the effect’s creator can somehow see you. Any equipment you are wearing or carrying is also concealed.\n\n***Attacks Affected.*** Attack rolls against you have Disadvantage, and your attack rolls have Advantage. If a creature can somehow see you, you don’t gain this benefit against that creature."
+      "en": "While you have the Invisible condition, you experience the following effects.\n\n***Surprise.*** If you’re Invisible when you roll Initiative, you have Advantage on the roll.\n\n***Concealed.*** You aren’t affected by any effect that requires its target to be seen unless the effect’s creator can somehow see you. Any equipment you are wearing or carrying is also concealed.\n\n***Attacks Affected.*** Attack rolls against you have Disadvantage, and your attack rolls have Advantage. If a creature can somehow see you, you don’t gain this benefit against that creature.",
+      "fr": "Tant que vous avez l’état Invisible, vous subissez les effets suivants.\n\n***Surprise.*** Si vous êtes Invisible au moment de jouer l’Initiative, vous avez l’Avantage à ce jet.\n\n***Dissimulé.*** Vous n’êtes pas affecté par les effets qui exigent que la cible soit vue, sauf si le créateur de l’effet vous « voit » par un biais ou un autre. Tout l’équipement que vous portez est lui aussi dissimulé.\n\n***Effet sur les attaques.*** Les jets d’attaque contre vous subissent le Désavantage, et vos jets d’attaque ont l’Avantage. Si une créature vous voit par un biais ou un autre, vous ne recevez pas ce bénéfice contre elle."
     },
     "type": "condition"
   },
@@ -269,13 +341,21 @@
           "Condition"
         ],
         "title": "Paralyzed [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Paralysé [État]"
       }
     },
     "name": {
-      "en": "Paralyzed"
+      "en": "Paralyzed",
+      "fr": "Paralysé"
     },
     "page": {
-      "en": 186
+      "en": 186,
+      "fr": 196
     },
     "refs": [
       "condition/incapacitated",
@@ -285,7 +365,8 @@
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Paralyzed condition, you experience the following effects.\n\n***Incapacitated.*** You have the Incapacitated condition.\n\n***Speed 0.*** Your Speed is 0 and can’t increase.\n\n***Saving Throws Affected.*** You automatically fail Strength and Dexterity saving throws.\n\n***Attacks Affected.*** Attack rolls against you have Advantage.\n\n***Automatic Critical Hits.*** Any attack roll that hits you is a Critical Hit if the attacker is within 5 feet of you."
+      "en": "While you have the Paralyzed condition, you experience the following effects.\n\n***Incapacitated.*** You have the Incapacitated condition.\n\n***Speed 0.*** Your Speed is 0 and can’t increase.\n\n***Saving Throws Affected.*** You automatically fail Strength and Dexterity saving throws.\n\n***Attacks Affected.*** Attack rolls against you have Advantage.\n\n***Automatic Critical Hits.*** Any attack roll that hits you is a Critical Hit if the attacker is within 5 feet of you.",
+      "fr": "Tant que vous avez l’état Paralysé, vous subissez les effets suivants.\n\n***Neutralisé.*** Vous subissez l’état Neutralisé.\n\n***Vitesse 0.*** Votre Vitesse est de 0 et ne peut pas augmenter.\n\n***Effet sur les jets de sauvegarde.*** Vous ratez automatiquement vos jets de sauvegarde de Force et de Dextérité.\n\n***Effet sur les attaques.*** Les jets d’attaque contre vous ont l’Avantage.\n\n***Coups critiques automatiques.*** Tout jet d’attaque qui vous touche est un Coup critique si l’assaillant qui la porte se trouve dans un rayon de 1,50 m."
     },
     "type": "condition"
   },
@@ -303,13 +384,21 @@
           "Condition"
         ],
         "title": "Petrified [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Pétrifié [État]"
       }
     },
     "name": {
-      "en": "Petrified"
+      "en": "Petrified",
+      "fr": "Pétrifié"
     },
     "page": {
-      "en": 186
+      "en": 186,
+      "fr": 197
     },
     "refs": [
       "condition/incapacitated",
@@ -321,7 +410,8 @@
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Petrified condition, you experience the following effects.\n\n***Turned to Inanimate Substance.*** You are transformed, along with any nonmagical objects you are wearing and carrying, into a solid inanimate substance (usually stone). Your weight increases by a factor of ten, and you cease aging.\n\n***Incapacitated.*** You have the Incapacitated condition.\n\n***Speed 0.*** Your Speed is 0 and can’t increase.\n\n***Attacks Affected.*** Attack rolls against you have Advantage.\n\n***Saving Throws Affected.*** You automatically fail Strength and Dexterity saving throws.\n\n***Resist Damage.*** You have Resistance to all damage.\n\n***Poison Immunity.*** You have Immunity to the Poisoned condition."
+      "en": "While you have the Petrified condition, you experience the following effects.\n\n***Turned to Inanimate Substance.*** You are transformed, along with any nonmagical objects you are wearing and carrying, into a solid inanimate substance (usually stone). Your weight increases by a factor of ten, and you cease aging.\n\n***Incapacitated.*** You have the Incapacitated condition.\n\n***Speed 0.*** Your Speed is 0 and can’t increase.\n\n***Attacks Affected.*** Attack rolls against you have Advantage.\n\n***Saving Throws Affected.*** You automatically fail Strength and Dexterity saving throws.\n\n***Resist Damage.*** You have Resistance to all damage.\n\n***Poison Immunity.*** You have Immunity to the Poisoned condition.",
+      "fr": "Tant que vous avez l’état Pétrifié, vous subissez les effets suivants.\n\n***Transformé en substance inanimée.*** Vous êtes transformé, ainsi que les objets non magiques que vous portez, en une substance inanimée et dense (généralement de la pierre). Votre poids est décuplé et vous n’êtes plus soumis au vieillissement. ***Neutralisé.*** Vous subissez l’état Neutralisé. ***Vitesse 0.*** Votre Vitesse est de 0 et ne peut pas\n\naugmenter.\n\n***Effet sur les attaques.*** Les jets d’attaque contre vous ont l’Avantage.\n\n***Effet sur les jets de sauvegarde.*** Vous ratez automatiquement vos jets de sauvegarde de Force et de Dextérité.\n\n***Résistance aux dégâts.*** Vous avez la Résistance à tous les dégâts.\n\n***Immunité contre le poison.*** Vous avez l’Immunité contre l’état Empoisonné."
     },
     "type": "condition"
   },
@@ -339,20 +429,29 @@
           "Condition"
         ],
         "title": "Poisoned [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Empoisonné [État]"
       }
     },
     "name": {
-      "en": "Poisoned"
+      "en": "Poisoned",
+      "fr": "Empoisonné"
     },
     "page": {
-      "en": 186
+      "en": 186,
+      "fr": 192
     },
     "refs": [
       "glossary_term/disadvantage"
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Poisoned condition, you experience the following effect.\n\n***Ability Checks and Attacks Affected.*** You have Disadvantage on attack rolls and ability checks."
+      "en": "While you have the Poisoned condition, you experience the following effect.\n\n***Ability Checks and Attacks Affected.*** You have Disadvantage on attack rolls and ability checks.",
+      "fr": "Tant que vous avez l’état Empoisonné, vous subissez l’effet suivant.\n\n***Effet sur les attaques et les tests de caractéristique.*** Vous subissez le Désavantage aux jets d’attaque et aux tests de caractéristique."
     },
     "type": "condition"
   },
@@ -370,13 +469,21 @@
           "Condition"
         ],
         "title": "Prone [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "À terre [État]"
       }
     },
     "name": {
-      "en": "Prone"
+      "en": "Prone",
+      "fr": "À terre"
     },
     "page": {
-      "en": 186
+      "en": 186,
+      "fr": 187
     },
     "refs": [
       "glossary_term/advantage",
@@ -385,7 +492,8 @@
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Prone condition, you experience the following effects.\n\n***Restricted Movement.*** Your only movement options are to crawl or to spend an amount of movement equal to half your Speed (round down) to right yourself and thereby end the condition. If your Speed is 0, you can’t right yourself.\n\n***Attacks Affected.*** You have Disadvantage on attack rolls. An attack roll against you has Advantage if the attacker is within 5 feet of you. Otherwise, that attack roll has Disadvantage."
+      "en": "While you have the Prone condition, you experience the following effects.\n\n***Restricted Movement.*** Your only movement options are to crawl or to spend an amount of movement equal to half your Speed (round down) to right yourself and thereby end the condition. If your Speed is 0, you can’t right yourself.\n\n***Attacks Affected.*** You have Disadvantage on attack rolls. An attack roll against you has Advantage if the attacker is within 5 feet of you. Otherwise, that attack roll has Disadvantage.",
+      "fr": "Tant que vous avez l’état À terre, vous subissez les effets suivants.\n\n***Déplacement limité.*** Vos seules possibilités de déplacement sont ramper ou vous relever en dépensant la moitié de votre Vitesse (arrondie à l’inférieur), ce qui met un terme à l’état. Si votre Vitesse est de 0, vous ne pouvez pas vous relever.\n\n***Effet sur les attaques.*** Vous subissez le Désavantage aux jets d’attaque. Un jet d’attaque contre vous reçoit l’Avantage si l’assaillant se trouve dans un rayon de 1,50 m de vous. Sans cela, ce jet d’attaque subit le Désavantage."
     },
     "type": "condition"
   },
@@ -403,13 +511,21 @@
           "Condition"
         ],
         "title": "Restrained [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Entravé [État]"
       }
     },
     "name": {
-      "en": "Restrained"
+      "en": "Restrained",
+      "fr": "Entravé"
     },
     "page": {
-      "en": 187
+      "en": 187,
+      "fr": 192
     },
     "refs": [
       "glossary_term/advantage",
@@ -418,7 +534,8 @@
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Restrained condition, you experience the following effects.\n\n***Speed 0.*** Your Speed is 0 and can’t increase.\n\n***Attacks Affected.*** Attack rolls against you have Advantage, and your attack rolls have Disadvantage.\n\n***Saving Throws Affected.*** You have Disadvantage on Dexterity saving throws."
+      "en": "While you have the Restrained condition, you experience the following effects.\n\n***Speed 0.*** Your Speed is 0 and can’t increase.\n\n***Attacks Affected.*** Attack rolls against you have Advantage, and your attack rolls have Disadvantage.\n\n***Saving Throws Affected.*** You have Disadvantage on Dexterity saving throws.",
+      "fr": "Tant que vous avez l’état Entravé, vous subissez les effets suivants.\n\n***Vitesse 0.*** Votre Vitesse est de 0 et ne peut pas augmenter.\n\n***Effet sur les attaques.*** Les jets d’attaque contre vous ont l’Avantage, et vos jets d’attaque subissent le Désavantage.\n\n***Effet sur les jets de sauvegarde.*** Vous subissez le Désavantage aux jets de sauvegarde de Dextérité."
     },
     "type": "condition"
   },
@@ -436,13 +553,21 @@
           "Condition"
         ],
         "title": "Stunned [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Étourdi [État]"
       }
     },
     "name": {
-      "en": "Stunned"
+      "en": "Stunned",
+      "fr": "Étourdi"
     },
     "page": {
-      "en": 189
+      "en": 189,
+      "fr": 192
     },
     "refs": [
       "condition/incapacitated",
@@ -450,7 +575,8 @@
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Stunned condition, you experience the following effects.\n\n***Incapacitated.*** You have the Incapacitated condition.\n\n***Saving Throws Affected.*** You automatically fail Strength and Dexterity saving throws.\n\n***Attacks Affected.*** Attack rolls against you have Advantage."
+      "en": "While you have the Stunned condition, you experience the following effects.\n\n***Incapacitated.*** You have the Incapacitated condition.\n\n***Saving Throws Affected.*** You automatically fail Strength and Dexterity saving throws.\n\n***Attacks Affected.*** Attack rolls against you have Advantage.",
+      "fr": "Tant que vous avez l’état Étourdi, vous subissez les effets suivants. ***Neutralisé.*** Vous subissez l’état Neutralisé. ***Effet sur les jets de sauvegarde.*** Vous ratez auto-\n\nmatiquement vos jets de sauvegarde de Force et de Dextérité.\n\n***Effet sur les attaques.*** Les jets d’attaque contre vous ont l’Avantage."
     },
     "type": "condition"
   },
@@ -468,13 +594,21 @@
           "Condition"
         ],
         "title": "Unconscious [Condition]"
+      },
+      "fr": {
+        "tags": [
+          "État"
+        ],
+        "title": "Inconscient [État]"
       }
     },
     "name": {
-      "en": "Unconscious"
+      "en": "Unconscious",
+      "fr": "Inconscient"
     },
     "page": {
-      "en": 191
+      "en": 191,
+      "fr": 194
     },
     "refs": [
       "condition/incapacitated",
@@ -485,7 +619,8 @@
     ],
     "section_id": "rules-glossary",
     "text_md": {
-      "en": "While you have the Unconscious condition, you experience the following effects.\n\n***Inert.*** You have the Incapacitated and Prone conditions, and you drop whatever you’re holding. When this condition ends, you remain Prone.\n\n***Speed 0.*** Your Speed is 0 and can’t increase.\n\n***Attacks Affected.*** Attack rolls against you have Advantage.\n\n***Saving Throws Affected.*** You automatically fail Strength and Dexterity saving throws.\n\n***Automatic Critical Hits.*** Any attack roll that hits you is a Critical Hit if the attacker is within 5 feet of you.\n\n***Unaware.*** You’re unaware of your surroundings."
+      "en": "While you have the Unconscious condition, you experience the following effects.\n\n***Inert.*** You have the Incapacitated and Prone conditions, and you drop whatever you’re holding. When this condition ends, you remain Prone.\n\n***Speed 0.*** Your Speed is 0 and can’t increase.\n\n***Attacks Affected.*** Attack rolls against you have Advantage.\n\n***Saving Throws Affected.*** You automatically fail Strength and Dexterity saving throws.\n\n***Automatic Critical Hits.*** Any attack roll that hits you is a Critical Hit if the attacker is within 5 feet of you.\n\n***Unaware.*** You’re unaware of your surroundings.",
+      "fr": "Tant que vous avez l’état Inconscient, vous subissez les effets suivants.\n\n***Inerte.*** Vous subissez les états À terre et Neutralisé, et laissez choir tout ce que vous teniez. Lorsque cet état prend fin, vous êtes toujours À terre.\n\n***Vitesse 0.*** Votre Vitesse est de 0 et ne peut pas augmenter.\n\n***Effet sur les attaques.*** Les jets d’attaque contre vous ont l’Avantage.\n\n***Effet sur les jets de sauvegarde.*** Vous ratez automatiquement vos jets de sauvegarde de Force et de Dextérité.\n\n***Coups critiques automatiques.*** Tout jet d’attaque qui vous touche est un Coup critique si l’assaillant qui la porte se trouve dans un rayon de 1,50 m.\n\n***Dénué de conscience.*** Vous n’avez pas conscience de ce qui vous entoure."
     },
     "type": "condition"
   }

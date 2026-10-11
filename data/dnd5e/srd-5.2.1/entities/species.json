@@ -38,13 +38,43 @@
             "text_md": "When you reach character level 5, you can channel draconic magic to give yourself temporary flight. As a Bonus Action, you sprout spectral wings on your back that last for 10 minutes or until you retract the wings (no action required) or have the Incapacitated condition. During that time, you have a Fly Speed equal to your Speed. Your wings appear to be made of the same energy as your Breath Weapon. Once you use this trait, you can’t use it again until you finish a Long Rest."
           }
         ]
+      },
+      "fr": {
+        "creature_type": "Humanoïde",
+        "intro": "En tant que drakéide, vous disposez des traits spéciaux suivants.",
+        "size": "M (moyenne, entre 1,50 m et 2,10 m)",
+        "speed": "9 m",
+        "traits": [
+          {
+            "name": "Ascendance draconique",
+            "text_md": "Votre lignée remonte à un géniteur dragon. Choisissez le type de dragon dans la table « Ancêtres draconiques ». Ce choix affecte vos traits Souffle et Résistance aux dégâts, ainsi que votre apparence.\n\n**Ancêtres draconiques**\n\n| Dragon | Type de dégâts | Dragon | Type de dégâts |\n| --- | --- | --- | --- |\n| Airain | Feu | Cuivre | Acide |\n| Argent | Froid | Noir | Acide |\n| Blanc | Froid | Or | Feu |\n| Bleu | Foudre | Rouge | Feu |\n| Bronze | Foudre | Vert | Poison |"
+          },
+          {
+            "name": "Résistance aux dégâts",
+            "text_md": "Vous bénéficiez de la résistance au type de dégâts déterminé par votre trait Ascendance draconique."
+          },
+          {
+            "name": "Souffle",
+            "text_md": "Lorsque vous entreprenez l’action Attaque à votre tour, vous pouvez remplacer l’une de vos attaques par une expiration d’énergie magique sous la forme d’un Cône de 4,50 m ou d’une Ligne de 9 m de long et 1,50 m de large (choisissez la forme à chaque fois). Chaque créature prise dans la zone effectue un jet de sauvegarde de Dextérité (DD 8 + votre modificateur de Constitution + votre bonus de maîtrise). En cas d’échec, la créature subit 1d10 dégâts du type déterminé par votre trait Ascendance draconique. En cas de réussite, elle ne subit que la moitié de ces dégâts. Les dégâts augmentent de 1d10 lorsque vous atteignez les niveaux de personnage 5 (2d10), 11 (3d10) et 17 (4d10).\n\nVous pouvez recourir à ce Souffle autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos long."
+          },
+          {
+            "name": "Vision dans le noir",
+            "text_md": "Vous disposez de la Vision dans le noir sur 18 m."
+          },
+          {
+            "name": "Vol draconique",
+            "text_md": "Lorsque vous atteignez le niveau de personnage 5, vous pouvez canaliser la magie draconique pour vous octroyer le vol de façon temporaire. Par une action Bonus, il vous pousse des ailes spectrales dans le dos qui persistent 10 minutes ou jusqu’à ce que vous rétractiez ces ailes (pas d’action requise) ou subissiez l’état Neutralisé. Pour toute la durée, vous disposez d’une Vitesse de vol égale à votre Vitesse. Ces ailes semblent être faites de la même énergie que votre souffle. Une fois ce trait utilisé, vous devez terminer un Repos long pour pouvoir y recourir de nouveau."
+          }
+        ]
       }
     },
     "name": {
-      "en": "Dragonborn"
+      "en": "Dragonborn",
+      "fr": "Drakéide"
     },
     "page": {
-      "en": 84
+      "en": 84,
+      "fr": 88
     },
     "refs": [
       "condition/incapacitated",
@@ -61,7 +91,8 @@
     ],
     "section_id": "character-origins/character-species/dragonborn",
     "text_md": {
-      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 5–7 feet tall)\n\n**Speed:** 30 feet\n\nAs a Dragonborn, you have these special traits.\n\n***Draconic Ancestry.*** Your lineage stems from a dragon progenitor. Choose the kind of dragon from the Draconic Ancestors table. Your choice affects your Breath Weapon and Damage Resistance traits as well as your appearance.\n\n**Draconic Ancestors**\n\n| Dragon | Damage Type | Dragon | Damage Type |\n| --- | --- | --- | --- |\n| Black | Acid | Gold | Fire |\n| Blue | Lightning | Green | Poison |\n| Brass | Fire | Red | Fire |\n| Bronze | Lightning | Silver | Cold |\n| Copper | Acid | White | Cold |\n\n***Breath Weapon.*** When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in that area must make a Dexterity saving throw (DC 8 plus your Constitution modifier and Proficiency Bonus). On a failed save, a creature takes 1d10 damage of the type determined by your Draconic Ancestry trait. On a successful save, a creature takes half as much damage. This damage increases by 1d10 when you reach character levels 5 (2d10), 11 (3d10), and 17 (4d10).\n\nYou can use this Breath Weapon a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.\n\n***Damage Resistance.*** You have Resistance to the damage type determined by your Draconic Ancestry trait.\n\n***Darkvision.*** You have Darkvision with a range of 60 feet.\n\n***Draconic Flight.*** When you reach character level 5, you can channel draconic magic to give yourself temporary flight. As a Bonus Action, you sprout spectral wings on your back that last for 10 minutes or until you retract the wings (no action required) or have the Incapacitated condition. During that time, you have a Fly Speed equal to your Speed. Your wings appear to be made of the same energy as your Breath Weapon. Once you use this trait, you can’t use it again until you finish a Long Rest."
+      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 5–7 feet tall)\n\n**Speed:** 30 feet\n\nAs a Dragonborn, you have these special traits.\n\n***Draconic Ancestry.*** Your lineage stems from a dragon progenitor. Choose the kind of dragon from the Draconic Ancestors table. Your choice affects your Breath Weapon and Damage Resistance traits as well as your appearance.\n\n**Draconic Ancestors**\n\n| Dragon | Damage Type | Dragon | Damage Type |\n| --- | --- | --- | --- |\n| Black | Acid | Gold | Fire |\n| Blue | Lightning | Green | Poison |\n| Brass | Fire | Red | Fire |\n| Bronze | Lightning | Silver | Cold |\n| Copper | Acid | White | Cold |\n\n***Breath Weapon.*** When you take the Attack action on your turn, you can replace one of your attacks with an exhalation of magical energy in either a 15-foot Cone or a 30-foot Line that is 5 feet wide (choose the shape each time). Each creature in that area must make a Dexterity saving throw (DC 8 plus your Constitution modifier and Proficiency Bonus). On a failed save, a creature takes 1d10 damage of the type determined by your Draconic Ancestry trait. On a successful save, a creature takes half as much damage. This damage increases by 1d10 when you reach character levels 5 (2d10), 11 (3d10), and 17 (4d10).\n\nYou can use this Breath Weapon a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.\n\n***Damage Resistance.*** You have Resistance to the damage type determined by your Draconic Ancestry trait.\n\n***Darkvision.*** You have Darkvision with a range of 60 feet.\n\n***Draconic Flight.*** When you reach character level 5, you can channel draconic magic to give yourself temporary flight. As a Bonus Action, you sprout spectral wings on your back that last for 10 minutes or until you retract the wings (no action required) or have the Incapacitated condition. During that time, you have a Fly Speed equal to your Speed. Your wings appear to be made of the same energy as your Breath Weapon. Once you use this trait, you can’t use it again until you finish a Long Rest.",
+      "fr": "**Type de créature :** Humanoïde\n\n**Catégorie de taille :** M (moyenne, entre 1,50 m et 2,10 m)\n\n**Vitesse :** 9 m\n\nEn tant que drakéide, vous disposez des traits spéciaux suivants.\n\n***Ascendance draconique.*** Votre lignée remonte à un géniteur dragon. Choisissez le type de dragon dans la table « Ancêtres draconiques ». Ce choix affecte vos traits Souffle et Résistance aux dégâts, ainsi que votre apparence.\n\n**Ancêtres draconiques**\n\n| Dragon | Type de dégâts | Dragon | Type de dégâts |\n| --- | --- | --- | --- |\n| Airain | Feu | Cuivre | Acide |\n| Argent | Froid | Noir | Acide |\n| Blanc | Froid | Or | Feu |\n| Bleu | Foudre | Rouge | Feu |\n| Bronze | Foudre | Vert | Poison |\n\n***Résistance aux dégâts.*** Vous bénéficiez de la résistance au type de dégâts déterminé par votre trait Ascendance draconique.\n\n***Souffle.*** Lorsque vous entreprenez l’action Attaque à votre tour, vous pouvez remplacer l’une de vos attaques par une expiration d’énergie magique sous la forme d’un Cône de 4,50 m ou d’une Ligne de 9 m de long et 1,50 m de large (choisissez la forme à chaque fois). Chaque créature prise dans la zone effectue un jet de sauvegarde de Dextérité (DD 8 + votre modificateur de Constitution + votre bonus de maîtrise). En cas d’échec, la créature subit 1d10 dégâts du type déterminé par votre trait Ascendance draconique. En cas de réussite, elle ne subit que la moitié de ces dégâts. Les dégâts augmentent de 1d10 lorsque vous atteignez les niveaux de personnage 5 (2d10), 11 (3d10) et 17 (4d10).\n\nVous pouvez recourir à ce Souffle autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos long.\n\n***Vision dans le noir.*** Vous disposez de la Vision dans le noir sur 18 m.\n\n***Vol draconique.*** Lorsque vous atteignez le niveau de personnage 5, vous pouvez canaliser la magie draconique pour vous octroyer le vol de façon temporaire. Par une action Bonus, il vous pousse des ailes spectrales dans le dos qui persistent 10 minutes ou jusqu’à ce que vous rétractiez ces ailes (pas d’action requise) ou subissiez l’état Neutralisé. Pour toute la durée, vous disposez d’une Vitesse de vol égale à votre Vitesse. Ces ailes semblent être faites de la même énergie que votre souffle. Une fois ce trait utilisé, vous devez terminer un Repos long pour pouvoir y recourir de nouveau."
     },
     "type": "species"
   },
@@ -100,13 +131,39 @@
             "text_md": "As a Bonus Action, you gain Tremorsense with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this Tremorsense. The stone can be natural or worked.\n\nYou can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
           }
         ]
+      },
+      "fr": {
+        "creature_type": "Humanoïde",
+        "intro": "En tant que nain, vous disposez des traits spéciaux suivants.",
+        "size": "M (moyenne, entre 1,20 m et 1,50 m)",
+        "speed": "9 m",
+        "traits": [
+          {
+            "name": "Connaissance de la pierre",
+            "text_md": "Par une action Bonus, vous recevez la Perception des vibrations à 18 m pendant 10 minutes. Cette Perception des vibrations nécessite que vous soyez sur une surface en pierre ou en contact physique avec une telle surface. Cette pierre peut être naturelle ou façonnée.\n\nVous pouvez recourir à cette action Bonus autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos long."
+          },
+          {
+            "name": "Résistance naine",
+            "text_md": "Vous bénéficiez de la Résistance aux dégâts de poison. Vous avez en outre l’Avantage aux jets de sauvegarde visant à éviter l’état Empoisonné ou à y mettre un terme sur vous-même."
+          },
+          {
+            "name": "Ténacité naine",
+            "text_md": "Votre maximum de points de vie augmente de 1, et augmente encore de 1 chaque fois que vous gagnez un niveau."
+          },
+          {
+            "name": "Vision dans le noir",
+            "text_md": "Vous disposez de la Vision dans le noir sur 36 m."
+          }
+        ]
       }
     },
     "name": {
-      "en": "Dwarf"
+      "en": "Dwarf",
+      "fr": "Nain"
     },
     "page": {
-      "en": 84
+      "en": 84,
+      "fr": 90
     },
     "refs": [
       "condition/poisoned",
@@ -120,7 +177,8 @@
     ],
     "section_id": "character-origins/character-species/dwarf",
     "text_md": {
-      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 4–5 feet tall)\n\n**Speed:** 30 feet\n\nAs a Dwarf, you have these special traits.\n\n***Darkvision.*** You have Darkvision with a range of 120 feet.\n\n***Dwarven Resilience.*** You have Resistance to Poison damage. You also have Advantage on saving throws you make to avoid or end the Poisoned condition.\n\n***Dwarven Toughness.*** Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level.\n\n***Stonecunning.*** As a Bonus Action, you gain Tremorsense with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this Tremorsense. The stone can be natural or worked.\n\nYou can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest."
+      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 4–5 feet tall)\n\n**Speed:** 30 feet\n\nAs a Dwarf, you have these special traits.\n\n***Darkvision.*** You have Darkvision with a range of 120 feet.\n\n***Dwarven Resilience.*** You have Resistance to Poison damage. You also have Advantage on saving throws you make to avoid or end the Poisoned condition.\n\n***Dwarven Toughness.*** Your Hit Point maximum increases by 1, and it increases by 1 again whenever you gain a level.\n\n***Stonecunning.*** As a Bonus Action, you gain Tremorsense with a range of 60 feet for 10 minutes. You must be on a stone surface or touching a stone surface to use this Tremorsense. The stone can be natural or worked.\n\nYou can use this Bonus Action a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest.",
+      "fr": "**Type de créature :** Humanoïde\n\n**Catégorie de taille :** M (moyenne, entre 1,20 m et 1,50 m)\n\n**Vitesse :** 9 m\n\nEn tant que nain, vous disposez des traits spéciaux suivants.\n\n***Connaissance de la pierre.*** Par une action Bonus, vous recevez la Perception des vibrations à 18 m pendant 10 minutes. Cette Perception des vibrations nécessite que vous soyez sur une surface en pierre ou en contact physique avec une telle surface. Cette pierre peut être naturelle ou façonnée.\n\nVous pouvez recourir à cette action Bonus autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos long.\n\n***Résistance naine.*** Vous bénéficiez de la Résistance aux dégâts de poison. Vous avez en outre l’Avantage aux jets de sauvegarde visant à éviter l’état Empoisonné ou à y mettre un terme sur vous-même.\n\n***Ténacité naine.*** Votre maximum de points de vie augmente de 1, et augmente encore de 1 chaque fois que vous gagnez un niveau.\n\n***Vision dans le noir.*** Vous disposez de la Vision dans le noir sur 36 m."
     },
     "type": "species"
   },
@@ -163,13 +221,43 @@
             "text_md": "You don’t need to sleep, and magic can’t put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you retain consciousness."
           }
         ]
+      },
+      "fr": {
+        "creature_type": "Humanoïde",
+        "intro": "En tant qu’elfe, vous disposez des traits spéciaux suivants.",
+        "size": "M (moyenne, entre 1,50 m et 1,80 m)",
+        "speed": "9 m",
+        "traits": [
+          {
+            "name": "Ascendance féerique",
+            "text_md": "Vous avez l’Avantage aux jets de sauvegarde visant à éviter l’état Charmé ou à y mettre un terme."
+          },
+          {
+            "name": "Lignage elfique",
+            "text_md": "Vous appartenez à un lignage qui vous octroie des aptitudes surnaturelles. Choisissez-en un dans la table « Lignages elfiques ». Vous recevez le bénéfice du niveau 1 de ce lignage.\n\nLorsque vous atteignez les niveaux de personnage 3 et 5, vous apprenez un sort de niveau supérieur, comme indiqué sur la table. Ce sort est toujours considéré comme préparé pour vous. Vous pouvez le lancer une fois sans dépenser d’emplacement de sort et récupérez cette aptitude en terminant un Repos long. Vous pouvez également le lancer avec vos éventuels emplacements de sort de niveau adéquat.\n\nL’Intelligence, la Sagesse ou le Charisme est votre caractéristique d’incantation pour les sorts que vous lancez avec ce trait (décidez de la caractéristique lors de la sélection du lignage)."
+          },
+          {
+            "name": "Sens aiguisés",
+            "text_md": "Vous bénéficiez de la maîtrise de la compétence Intuition, Perception ou Survie au choix."
+          },
+          {
+            "name": "Transe",
+            "text_md": "Vous vous passez de sommeil et la magie ne peut pas vous endormir. Vous pouvez terminer un Repos long en 4 heures si vous les passez en transe méditative durant laquelle vous restez en éveil.\n\n**Lignages elfiques**\n\n| Lignage | Niveau 1 | Niveau 3 | Niveau 5 |\n| --- | --- | --- | --- |\n| Drow | La portée de votre Vision dans le noir passe à 36 m. Vous connaissez également le sort mineur *lumières dansantes*. | lueurs féeriques | ténèbres |\n| Elfe sylvestre | Votre Vitesse passe à 10,50 m. Vous connaissez également le sort mineur *druidisme*. | grande foulée | passage sans trace |\n| Haut-elfe | Vous connaissez le sort mineur *prestidigitation*. Chaque fois que vous terminez un Repos long, vous pouvez remplacer ce sort mineur par un autre sort mineur de la liste de sorts du Magicien. | détection de la magie | foulée brumeuse |"
+          },
+          {
+            "name": "Vision dans le noir",
+            "text_md": "Vous disposez de la Vision dans le noir sur 18 m."
+          }
+        ]
       }
     },
     "name": {
-      "en": "Elf"
+      "en": "Elf",
+      "fr": "Elfe"
     },
     "page": {
-      "en": 84
+      "en": 84,
+      "fr": 88
     },
     "refs": [
       "condition/charmed",
@@ -189,7 +277,8 @@
     ],
     "section_id": "character-origins/character-species/elf",
     "text_md": {
-      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 5–6 feet tall)\n\n**Speed:** 30 feet\n\nAs an Elf, you have these special traits.\n\n***Darkvision.*** You have Darkvision with a range of 60 feet.\n\n***Elven Lineage.*** You are part of a lineage that grants you supernatural abilities. Choose a lineage from the Elven Lineages table. You gain the level 1 benefit of that lineage.\n\nWhen you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.\n\n**Elven Lineages**\n\n| Lineage | Level 1 | Level 3 | Level 5 |\n| --- | --- | --- | --- |\n| Drow | The range of your Darkvision increases to 120 feet. You also know the *Dancing Lights* cantrip. | Faerie Fire | Darkness |\n| High Elf | You know the *Prestidigitation* cantrip. Whenever you finish a Long Rest, you can replace that cantrip with a different cantrip from the Wizard spell list. | Detect Magic | Misty Step |\n| Wood Elf | Your Speed increases to 35 feet. You also know the *Druidcraft* cantrip. | Longstrider | Pass without Trace |\n\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage).\n\n***Fey Ancestry.*** You have Advantage on saving throws you make to avoid or end the Charmed condition.\n\n***Keen Senses.*** You have proficiency in the Insight, Perception, or Survival skill.\n\n***Trance.*** You don’t need to sleep, and magic can’t put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you retain consciousness."
+      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 5–6 feet tall)\n\n**Speed:** 30 feet\n\nAs an Elf, you have these special traits.\n\n***Darkvision.*** You have Darkvision with a range of 60 feet.\n\n***Elven Lineage.*** You are part of a lineage that grants you supernatural abilities. Choose a lineage from the Elven Lineages table. You gain the level 1 benefit of that lineage.\n\nWhen you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.\n\n**Elven Lineages**\n\n| Lineage | Level 1 | Level 3 | Level 5 |\n| --- | --- | --- | --- |\n| Drow | The range of your Darkvision increases to 120 feet. You also know the *Dancing Lights* cantrip. | Faerie Fire | Darkness |\n| High Elf | You know the *Prestidigitation* cantrip. Whenever you finish a Long Rest, you can replace that cantrip with a different cantrip from the Wizard spell list. | Detect Magic | Misty Step |\n| Wood Elf | Your Speed increases to 35 feet. You also know the *Druidcraft* cantrip. | Longstrider | Pass without Trace |\n\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage).\n\n***Fey Ancestry.*** You have Advantage on saving throws you make to avoid or end the Charmed condition.\n\n***Keen Senses.*** You have proficiency in the Insight, Perception, or Survival skill.\n\n***Trance.*** You don’t need to sleep, and magic can’t put you to sleep. You can finish a Long Rest in 4 hours if you spend those hours in a trancelike meditation, during which you retain consciousness.",
+      "fr": "**Type de créature :** Humanoïde\n\n**Catégorie de taille :** M (moyenne, entre 1,50 m et 1,80 m)\n\n**Vitesse :** 9 m\n\nEn tant qu’elfe, vous disposez des traits spéciaux suivants.\n\n***Ascendance féerique.*** Vous avez l’Avantage aux jets de sauvegarde visant à éviter l’état Charmé ou à y mettre un terme.\n\n***Lignage elfique.*** Vous appartenez à un lignage qui vous octroie des aptitudes surnaturelles. Choisissez-en un dans la table « Lignages elfiques ». Vous recevez le bénéfice du niveau 1 de ce lignage.\n\nLorsque vous atteignez les niveaux de personnage 3 et 5, vous apprenez un sort de niveau supérieur, comme indiqué sur la table. Ce sort est toujours considéré comme préparé pour vous. Vous pouvez le lancer une fois sans dépenser d’emplacement de sort et récupérez cette aptitude en terminant un Repos long. Vous pouvez également le lancer avec vos éventuels emplacements de sort de niveau adéquat.\n\nL’Intelligence, la Sagesse ou le Charisme est votre caractéristique d’incantation pour les sorts que vous lancez avec ce trait (décidez de la caractéristique lors de la sélection du lignage).\n\n***Sens aiguisés.*** Vous bénéficiez de la maîtrise de la compétence Intuition, Perception ou Survie au choix.\n\n***Transe.*** Vous vous passez de sommeil et la magie ne peut pas vous endormir. Vous pouvez terminer un Repos long en 4 heures si vous les passez en transe méditative durant laquelle vous restez en éveil.\n\n**Lignages elfiques**\n\n| Lignage | Niveau 1 | Niveau 3 | Niveau 5 |\n| --- | --- | --- | --- |\n| Drow | La portée de votre Vision dans le noir passe à 36 m. Vous connaissez également le sort mineur *lumières dansantes*. | lueurs féeriques | ténèbres |\n| Elfe sylvestre | Votre Vitesse passe à 10,50 m. Vous connaissez également le sort mineur *druidisme*. | grande foulée | passage sans trace |\n| Haut-elfe | Vous connaissez le sort mineur *prestidigitation*. Chaque fois que vous terminez un Repos long, vous pouvez remplacer ce sort mineur par un autre sort mineur de la liste de sorts du Magicien. | détection de la magie | foulée brumeuse |\n\n***Vision dans le noir.*** Vous disposez de la Vision dans le noir sur 18 m."
     },
     "type": "species"
   },
@@ -224,13 +313,35 @@
             "text_md": "You are part of a lineage that grants you supernatural abilities. Choose one of the following options; whichever one you choose, Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage):\n\n- **Forest Gnome.** You know the *Minor Illusion* cantrip. You also always have the *Speak with Animals* spell prepared. You can cast it without a spell slot a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. You can also use any spell slots you have to cast the spell.\n\n- **Rock Gnome.** You know the *Mending* and *Prestidigitation* cantrips. In addition, you can spend 10 minutes casting *Prestidigitation* to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from *Prestidigitation*; the device produces that effect whenever you or another creature takes a Bonus Action to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell’s ignite-extin-guish effect, you determine whether the device ignites or extinguishes fire; the device doesn’t do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a Utilize action."
           }
         ]
+      },
+      "fr": {
+        "creature_type": "Humanoïde",
+        "intro": "En tant que gnome, vous disposez des traits spéciaux suivants.",
+        "size": "P (petite, entre 90 cm et 1,20 m)",
+        "speed": "9 m",
+        "traits": [
+          {
+            "name": "Lignage gnome",
+            "text_md": "Vous appartenez à un lignage qui vous octroie des aptitudes surnaturelles. Choisissez l’une des options ci-après ; quelle que soit celle que vous choisissez, l’Intelligence, la Sagesse ou le Charisme est votre caractéristique d’incantation pour les sorts que vous lancez avec ce trait (décidez de la caractéristique lors de la sélection du lignage) :\n\n- **Gnome des forêts.** Vous connaissez le sort mineur *illusion mineure*. Le sort *communication avec les animaux* est en outre considéré pour vous comme toujours préparé. Vous pouvez le lancer sans emplacement de sort autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos long. Vous pouvez en outre dépenser les emplacements de sort adaptés dont vous disposez pour lancer ce sort.\n\n- **Gnome des roches.** Vous connaissez les sorts mineurs *prestidigitation* et *réparation*. Vous pouvez en outre consacrer 10 minutes à lancer *prestidigitation* pour créer un appareil mécanique de taille TP (CA 5, 1 pv) tel qu’un jouet, un allume-feu ou une boîte à musique. Lorsque vous créez l’appareil, vous déterminez sa fonction en choisissant un effet parmi ceux de *prestidigitation* ; l’appareil produit cet effet chaque fois que vous-même ou une autre créature entreprenez une action Bonus pour l’activer par simple contact. Lorsque l’effet choisi comporte des options, vous devez en choisir une pour l’appareil à sa création. Si vous choisissez l’effet « allumage-extinction » du sort, par exemple, vous devez déterminer si l’appareil allume ou éteint le feu ; il ne peut pas faire les deux. Vous pouvez avoir trois appareils actifs de ce type à la fois, et chacun tombe en morceaux 8 heures après sa création ou lorsque vous le démantelez par simple contact en entreprenant l’action Utilisation."
+          },
+          {
+            "name": "Ruse gnome",
+            "text_md": "Vous avez l’Avantage aux jets de sauvegarde d’Intelligence, de Sagesse et de Charisme."
+          },
+          {
+            "name": "Vision dans le noir",
+            "text_md": "Vous disposez de la Vision dans le noir sur 18 m."
+          }
+        ]
       }
     },
     "name": {
-      "en": "Gnome"
+      "en": "Gnome",
+      "fr": "Gnome"
     },
     "page": {
-      "en": 85
+      "en": 85,
+      "fr": 89
     },
     "refs": [
       "glossary_term/advantage",
@@ -246,7 +357,8 @@
     ],
     "section_id": "character-origins/character-species/gnome",
     "text_md": {
-      "en": "**Creature Type:** Humanoid\n\n**Size:** Small (about 3–4 feet tall)\n\n**Speed:** 30 feet\n\nAs a Gnome, you have these special traits.\n\n***Darkvision.*** You have Darkvision with a range of 60 feet.\n\n***Gnomish Cunning.*** You have Advantage on Intelligence, Wisdom, and Charisma saving throws.\n\n***Gnomish Lineage.*** You are part of a lineage that grants you supernatural abilities. Choose one of the following options; whichever one you choose, Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage):\n\n- **Forest Gnome.** You know the *Minor Illusion* cantrip. You also always have the *Speak with Animals* spell prepared. You can cast it without a spell slot a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. You can also use any spell slots you have to cast the spell.\n\n- **Rock Gnome.** You know the *Mending* and *Prestidigitation* cantrips. In addition, you can spend 10 minutes casting *Prestidigitation* to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from *Prestidigitation*; the device produces that effect whenever you or another creature takes a Bonus Action to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell’s ignite-extin-guish effect, you determine whether the device ignites or extinguishes fire; the device doesn’t do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a Utilize action."
+      "en": "**Creature Type:** Humanoid\n\n**Size:** Small (about 3–4 feet tall)\n\n**Speed:** 30 feet\n\nAs a Gnome, you have these special traits.\n\n***Darkvision.*** You have Darkvision with a range of 60 feet.\n\n***Gnomish Cunning.*** You have Advantage on Intelligence, Wisdom, and Charisma saving throws.\n\n***Gnomish Lineage.*** You are part of a lineage that grants you supernatural abilities. Choose one of the following options; whichever one you choose, Intelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the lineage):\n\n- **Forest Gnome.** You know the *Minor Illusion* cantrip. You also always have the *Speak with Animals* spell prepared. You can cast it without a spell slot a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest. You can also use any spell slots you have to cast the spell.\n\n- **Rock Gnome.** You know the *Mending* and *Prestidigitation* cantrips. In addition, you can spend 10 minutes casting *Prestidigitation* to create a Tiny clockwork device (AC 5, 1 HP), such as a toy, fire starter, or music box. When you create the device, you determine its function by choosing one effect from *Prestidigitation*; the device produces that effect whenever you or another creature takes a Bonus Action to activate it with a touch. If the chosen effect has options within it, you choose one of those options for the device when you create it. For example, if you choose the spell’s ignite-extin-guish effect, you determine whether the device ignites or extinguishes fire; the device doesn’t do both. You can have three such devices in existence at a time, and each falls apart 8 hours after its creation or when you dismantle it with a touch as a Utilize action.",
+      "fr": "**Type de créature :** Humanoïde\n\n**Catégorie de taille :** P (petite, entre 90 cm et 1,20 m)\n\n**Vitesse :** 9 m\n\nEn tant que gnome, vous disposez des traits spéciaux suivants.\n\n***Lignage gnome.*** Vous appartenez à un lignage qui vous octroie des aptitudes surnaturelles. Choisissez l’une des options ci-après ; quelle que soit celle que vous choisissez, l’Intelligence, la Sagesse ou le Charisme est votre caractéristique d’incantation pour les sorts que vous lancez avec ce trait (décidez de la caractéristique lors de la sélection du lignage) :\n\n- **Gnome des forêts.** Vous connaissez le sort mineur *illusion mineure*. Le sort *communication avec les animaux* est en outre considéré pour vous comme toujours préparé. Vous pouvez le lancer sans emplacement de sort autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos long. Vous pouvez en outre dépenser les emplacements de sort adaptés dont vous disposez pour lancer ce sort.\n\n- **Gnome des roches.** Vous connaissez les sorts mineurs *prestidigitation* et *réparation*. Vous pouvez en outre consacrer 10 minutes à lancer *prestidigitation* pour créer un appareil mécanique de taille TP (CA 5, 1 pv) tel qu’un jouet, un allume-feu ou une boîte à musique. Lorsque vous créez l’appareil, vous déterminez sa fonction en choisissant un effet parmi ceux de *prestidigitation* ; l’appareil produit cet effet chaque fois que vous-même ou une autre créature entreprenez une action Bonus pour l’activer par simple contact. Lorsque l’effet choisi comporte des options, vous devez en choisir une pour l’appareil à sa création. Si vous choisissez l’effet « allumage-extinction » du sort, par exemple, vous devez déterminer si l’appareil allume ou éteint le feu ; il ne peut pas faire les deux. Vous pouvez avoir trois appareils actifs de ce type à la fois, et chacun tombe en morceaux 8 heures après sa création ou lorsque vous le démantelez par simple contact en entreprenant l’action Utilisation.\n\n***Ruse gnome.*** Vous avez l’Avantage aux jets de sauvegarde d’Intelligence, de Sagesse et de Charisme.\n\n***Vision dans le noir.*** Vous disposez de la Vision dans le noir sur 18 m."
     },
     "type": "species"
   },
@@ -281,13 +393,35 @@
             "text_md": "You have Advantage on any ability check you make to end the Grappled condition. You also count as one size larger when determining your carrying capacity."
           }
         ]
+      },
+      "fr": {
+        "creature_type": "Humanoïde",
+        "intro": "En tant que goliath, vous disposez des traits spéciaux suivants.",
+        "size": "M (moyenne, entre 2,10 m et 2,40 m)",
+        "speed": "10,50 m",
+        "traits": [
+          {
+            "name": "Ascendance gigante",
+            "text_md": "Vous êtes un lointain descendant des géants. Choisissez l’un des bénéfices ci-après, une faveur surnaturelle liée à vos ancêtres ; vous pouvez recourir à ce bénéfice autant de fois que votre bonus de maîtrise et récupérez ce quota en terminant un Repos long :\n\n- **Brûlure ignée (géants du feu).** Lorsque vous touchez une cible avec un jet d’attaque et lui infligez des dégâts, vous pouvez infliger 1d10 dégâts de feu supplémentaires à cette cible.\n\n- **Endurance de la pierre (géants des pierres).** Lorsque vous subissez des dégâts, vous pouvez jouer votre Réaction pour lancer 1d12. Ajoutez votre modificateur de Constitution au résultat du dé et réduisez les dégâts de la somme obtenue.\n\n- **Froid mordant (géants du givre).** Lorsque vous touchez une cible avec un jet d’attaque et lui infligez des dégâts, vous pouvez infliger 1d6 dégâts de froid supplémentaires à cette cible et réduire sa vitesse de 3 m jusqu’au début de votre tour suivant.\n\n- **Renversement des coteaux (géants des collines).** Lorsque vous touchez une créature de taille G ou inférieure avec un jet d’attaque et lui infligez des dégâts, vous pouvez faire subir à cette cible l’état À terre.\n\n- **Saut des nuées (géants des nuages).** Par une action Bonus, vous pouvez vous téléporter magiquement d’un maximum de 9 m dans un espace inoccupé que vous voyez.\n\n- **Tonnerre des cieux (géants des tempêtes).** Lorsque vous subissez des dégâts de la part d’une créature dans un rayon de 18 m, vous pouvez jouer votre Réaction pour lui infliger 1d8 dégâts de tonnerre."
+          },
+          {
+            "name": "Forme de géant",
+            "text_md": "À partir du niveau de personnage 5, vous pouvez changer de catégorie de taille et devenir de taille G par une action Bonus, à condition que l’espace que vous occupez soit suffisamment vaste. Cette transformation dure 10 minutes ou jusqu’à ce que vous y mettiez un terme (pas d’action requise). Pour toute la durée, vous avez l’Avantage aux tests de Force et votre Vitesse augmente de 3 m. Une fois ce trait utilisé, vous devez terminer un Repos long pour pouvoir y recourir de nouveau."
+          },
+          {
+            "name": "Forte carrure",
+            "text_md": "Vous avez l’Avantage à tous les tests de caractéristique que vous effectuez pour mettre un terme à l’état Agrippé. Votre catégorie de taille est en outre considérée comme du cran immédiatement supérieur pour ce qui est de définir votre capacité de charge."
+          }
+        ]
       }
     },
     "name": {
-      "en": "Goliath"
+      "en": "Goliath",
+      "fr": "Goliath"
     },
     "page": {
-      "en": 85
+      "en": 85,
+      "fr": 89
     },
     "refs": [
       "condition/grappled",
@@ -307,7 +441,8 @@
     ],
     "section_id": "character-origins/character-species/goliath",
     "text_md": {
-      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 7–8 feet tall)\n\n**Speed:** 35 feet\n\nAs a Goliath, you have these special traits.\n\n***Giant Ancestry.*** You are descended from Giants. Choose one of the following benefits—a supernatural boon from your ancestry; you can use the chosen benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest:\n\n- **Cloud’s Jaunt (Cloud Giant).** As a Bonus Action, you magically teleport up to 30 feet to an unoccupied space you can see.\n\n- **Fire’s Burn (Fire Giant).** When you hit a target with an attack roll and deal damage to it, you can also deal 1d10 Fire damage to that target.\n\n- **Frost’s Chill (Frost Giant).** When you hit a target with an attack roll and deal damage to it, you can also deal 1d6 Cold damage to that target and reduce its Speed by 10 feet until the start of your next turn.\n\n- **Hill’s Tumble (Hill Giant).** When you hit a Large or smaller creature with an attack roll and deal damage to it, you can give that target the Prone condition.\n\n- **Stone’s Endurance (Stone Giant).** When you take damage, you can take a Reaction to roll 1d12. Add your Constitution modifier to the number rolled and reduce the damage by that total. **Storm’s Thunder (Storm Giant).** When you take damage from a creature within 60 feet of you, you can take a Reaction to deal 1d8 Thunder damage to that creature.\n\n***Large Form.*** Starting at character level 5, you can change your size to Large as a Bonus Action if you’re in a big enough space. This transformation lasts for 10 minutes or until you end it (no action required). For that duration, you have Advantage on Strength checks, and your Speed increases by 10 feet. Once you use this trait, you can’t use it again until you finish a Long Rest.\n\n***Powerful Build.*** You have Advantage on any ability check you make to end the Grappled condition. You also count as one size larger when determining your carrying capacity."
+      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 7–8 feet tall)\n\n**Speed:** 35 feet\n\nAs a Goliath, you have these special traits.\n\n***Giant Ancestry.*** You are descended from Giants. Choose one of the following benefits—a supernatural boon from your ancestry; you can use the chosen benefit a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Long Rest:\n\n- **Cloud’s Jaunt (Cloud Giant).** As a Bonus Action, you magically teleport up to 30 feet to an unoccupied space you can see.\n\n- **Fire’s Burn (Fire Giant).** When you hit a target with an attack roll and deal damage to it, you can also deal 1d10 Fire damage to that target.\n\n- **Frost’s Chill (Frost Giant).** When you hit a target with an attack roll and deal damage to it, you can also deal 1d6 Cold damage to that target and reduce its Speed by 10 feet until the start of your next turn.\n\n- **Hill’s Tumble (Hill Giant).** When you hit a Large or smaller creature with an attack roll and deal damage to it, you can give that target the Prone condition.\n\n- **Stone’s Endurance (Stone Giant).** When you take damage, you can take a Reaction to roll 1d12. Add your Constitution modifier to the number rolled and reduce the damage by that total. **Storm’s Thunder (Storm Giant).** When you take damage from a creature within 60 feet of you, you can take a Reaction to deal 1d8 Thunder damage to that creature.\n\n***Large Form.*** Starting at character level 5, you can change your size to Large as a Bonus Action if you’re in a big enough space. This transformation lasts for 10 minutes or until you end it (no action required). For that duration, you have Advantage on Strength checks, and your Speed increases by 10 feet. Once you use this trait, you can’t use it again until you finish a Long Rest.\n\n***Powerful Build.*** You have Advantage on any ability check you make to end the Grappled condition. You also count as one size larger when determining your carrying capacity.",
+      "fr": "**Type de créature :** Humanoïde\n\n**Catégorie de taille :** M (moyenne, entre 2,10 m et 2,40 m)\n\n**Vitesse :** 10,50 m\n\nEn tant que goliath, vous disposez des traits spéciaux suivants.\n\n***Ascendance gigante.*** Vous êtes un lointain descendant des géants. Choisissez l’un des bénéfices ci-après, une faveur surnaturelle liée à vos ancêtres ; vous pouvez recourir à ce bénéfice autant de fois que votre bonus de maîtrise et récupérez ce quota en terminant un Repos long :\n\n- **Brûlure ignée (géants du feu).** Lorsque vous touchez une cible avec un jet d’attaque et lui infligez des dégâts, vous pouvez infliger 1d10 dégâts de feu supplémentaires à cette cible.\n\n- **Endurance de la pierre (géants des pierres).** Lorsque vous subissez des dégâts, vous pouvez jouer votre Réaction pour lancer 1d12. Ajoutez votre modificateur de Constitution au résultat du dé et réduisez les dégâts de la somme obtenue.\n\n- **Froid mordant (géants du givre).** Lorsque vous touchez une cible avec un jet d’attaque et lui infligez des dégâts, vous pouvez infliger 1d6 dégâts de froid supplémentaires à cette cible et réduire sa vitesse de 3 m jusqu’au début de votre tour suivant.\n\n- **Renversement des coteaux (géants des collines).** Lorsque vous touchez une créature de taille G ou inférieure avec un jet d’attaque et lui infligez des dégâts, vous pouvez faire subir à cette cible l’état À terre.\n\n- **Saut des nuées (géants des nuages).** Par une action Bonus, vous pouvez vous téléporter magiquement d’un maximum de 9 m dans un espace inoccupé que vous voyez.\n\n- **Tonnerre des cieux (géants des tempêtes).** Lorsque vous subissez des dégâts de la part d’une créature dans un rayon de 18 m, vous pouvez jouer votre Réaction pour lui infliger 1d8 dégâts de tonnerre.\n\n***Forme de géant.*** À partir du niveau de personnage 5, vous pouvez changer de catégorie de taille et devenir de taille G par une action Bonus, à condition que l’espace que vous occupez soit suffisamment vaste. Cette transformation dure 10 minutes ou jusqu’à ce que vous y mettiez un terme (pas d’action requise). Pour toute la durée, vous avez l’Avantage aux tests de Force et votre Vitesse augmente de 3 m. Une fois ce trait utilisé, vous devez terminer un Repos long pour pouvoir y recourir de nouveau.\n\n***Forte carrure.*** Vous avez l’Avantage à tous les tests de caractéristique que vous effectuez pour mettre un terme à l’état Agrippé. Votre catégorie de taille est en outre considérée comme du cran immédiatement supérieur pour ce qui est de définir votre capacité de charge."
     },
     "type": "species"
   },
@@ -346,13 +481,39 @@
             "text_md": "You can take the Hide action even when you are obscured only by a creature that is at least one size larger than you."
           }
         ]
+      },
+      "fr": {
+        "creature_type": "Humanoïde",
+        "intro": "En tant que halfelin, vous disposez des traits spéciaux suivants.",
+        "size": "P (petite, entre 60 cm et 90 cm)",
+        "speed": "9 m",
+        "traits": [
+          {
+            "name": "Agilité halfeline",
+            "text_md": "Vous pouvez vous déplacer dans l’espace de toute créature d’une catégorie de taille supérieure à la vôtre, mais ne pouvez pas vous arrêter dans le même espace que celle-ci."
+          },
+          {
+            "name": "Brave",
+            "text_md": "Vous avez l’Avantage aux jets de sauvegarde visant à éviter l’état Effrayé ou à y mettre un terme."
+          },
+          {
+            "name": "Chance",
+            "text_md": "Lorsque vous obtenez un 1 au d20 d’un Test d20, vous pouvez relancer le dé, mais devez utiliser le nouveau résultat."
+          },
+          {
+            "name": "Discrétion naturelle",
+            "text_md": "Il vous suffit d’être dans l’ombre d’une créature dont la catégorie de taille est d’au moins un cran supérieure à la vôtre pour pouvoir entreprendre l’action Furtivité."
+          }
+        ]
       }
     },
     "name": {
-      "en": "Halfling"
+      "en": "Halfling",
+      "fr": "Halfelin"
     },
     "page": {
-      "en": 86
+      "en": 86,
+      "fr": 90
     },
     "refs": [
       "condition/frightened",
@@ -363,7 +524,8 @@
     ],
     "section_id": "character-origins/character-species/halfling",
     "text_md": {
-      "en": "**Creature Type:** Humanoid\n\n**Size:** Small (about 2–3 feet tall)\n\n**Speed:** 30 feet\n\nAs a Halfling, you have these special traits.\n\n***Brave.*** You have Advantage on saving throws you make to avoid or end the Frightened condition.\n\n***Halfling Nimbleness.*** You can move through the space of any creature that is a size larger than you, but you can’t stop in the same space.\n\n***Luck.*** When you roll a 1 on the d20 of a D20 Test, you can reroll the die, and you must use the new roll.\n\n***Naturally Stealthy.*** You can take the Hide action even when you are obscured only by a creature that is at least one size larger than you."
+      "en": "**Creature Type:** Humanoid\n\n**Size:** Small (about 2–3 feet tall)\n\n**Speed:** 30 feet\n\nAs a Halfling, you have these special traits.\n\n***Brave.*** You have Advantage on saving throws you make to avoid or end the Frightened condition.\n\n***Halfling Nimbleness.*** You can move through the space of any creature that is a size larger than you, but you can’t stop in the same space.\n\n***Luck.*** When you roll a 1 on the d20 of a D20 Test, you can reroll the die, and you must use the new roll.\n\n***Naturally Stealthy.*** You can take the Hide action even when you are obscured only by a creature that is at least one size larger than you.",
+      "fr": "**Type de créature :** Humanoïde\n\n**Catégorie de taille :** P (petite, entre 60 cm et 90 cm)\n\n**Vitesse :** 9 m\n\nEn tant que halfelin, vous disposez des traits spéciaux suivants.\n\n***Agilité halfeline.*** Vous pouvez vous déplacer dans l’espace de toute créature d’une catégorie de taille supérieure à la vôtre, mais ne pouvez pas vous arrêter dans le même espace que celle-ci.\n\n***Brave.*** Vous avez l’Avantage aux jets de sauvegarde visant à éviter l’état Effrayé ou à y mettre un terme.\n\n***Chance.*** Lorsque vous obtenez un 1 au d20 d’un Test d20, vous pouvez relancer le dé, mais devez utiliser le nouveau résultat.\n\n***Discrétion naturelle.*** Il vous suffit d’être dans l’ombre d’une créature dont la catégorie de taille est d’au moins un cran supérieure à la vôtre pour pouvoir entreprendre l’action Furtivité."
     },
     "type": "species"
   },
@@ -399,13 +561,35 @@
             "text_md": "You gain an Origin feat of your choice (see “Feats”). Skilled is recommended."
           }
         ]
+      },
+      "fr": {
+        "creature_type": "Humanoïde",
+        "intro": "En tant qu’humain, vous disposez des traits spéciaux suivants.",
+        "size": "M (moyenne, entre 1,20 m et 2,10 m) ou P (petite, de 60 cm à 1,20 m), à choisir lors de la sélection de l’espèce",
+        "speed": "9 m",
+        "traits": [
+          {
+            "name": "Compétent",
+            "text_md": "Vous recevez la maîtrise d’une compétence de votre choix."
+          },
+          {
+            "name": "Ingénieux",
+            "text_md": "Vous recevez l’Inspiration héroïque chaque fois que vous terminez un Repos long."
+          },
+          {
+            "name": "Polyvalent",
+            "text_md": "Vous recevez le don d’origines de votre choix (cf. « Dons »). Doué est recommandé."
+          }
+        ]
       }
     },
     "name": {
-      "en": "Human"
+      "en": "Human",
+      "fr": "Humain"
     },
     "page": {
-      "en": 86
+      "en": 86,
+      "fr": 90
     },
     "refs": [
       "glossary_term/creature-type",
@@ -414,7 +598,8 @@
     ],
     "section_id": "character-origins/character-species/human",
     "text_md": {
-      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 4–7 feet tall) or Small (about 2–4 feet tall), chosen when you select this species\n\n**Speed:** 30 feet\n\nAs a Human, you have these special traits.\n\n***Resourceful.*** You gain Heroic Inspiration whenever you finish a Long Rest.\n\n***Skillful.*** You gain proficiency in one skill of your choice.\n\n***Versatile.*** You gain an Origin feat of your choice (see “Feats”). Skilled is recommended."
+      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 4–7 feet tall) or Small (about 2–4 feet tall), chosen when you select this species\n\n**Speed:** 30 feet\n\nAs a Human, you have these special traits.\n\n***Resourceful.*** You gain Heroic Inspiration whenever you finish a Long Rest.\n\n***Skillful.*** You gain proficiency in one skill of your choice.\n\n***Versatile.*** You gain an Origin feat of your choice (see “Feats”). Skilled is recommended.",
+      "fr": "**Type de créature :** Humanoïde\n\n**Catégorie de taille :** M (moyenne, entre 1,20 m et 2,10 m) ou P (petite, de 60 cm à 1,20 m), à choisir lors de la sélection de l’espèce\n\n**Vitesse :** 9 m\n\nEn tant qu’humain, vous disposez des traits spéciaux suivants.\n\n***Compétent.*** Vous recevez la maîtrise d’une compétence de votre choix.\n\n***Ingénieux.*** Vous recevez l’Inspiration héroïque chaque fois que vous terminez un Repos long.\n\n***Polyvalent.*** Vous recevez le don d’origines de votre choix (cf. « Dons »). Doué est recommandé."
     },
     "type": "species"
   },
@@ -449,13 +634,35 @@
             "text_md": "When you are reduced to 0 Hit Points but not killed outright, you can drop to 1 Hit Point instead. Once you use this trait, you can’t do so again until you finish a Long Rest."
           }
         ]
+      },
+      "fr": {
+        "creature_type": "Humanoïde",
+        "intro": "En tant qu’orc, vous disposez des traits spéciaux suivants.",
+        "size": "M (moyenne, entre 1,80 m et 2,10 m)",
+        "speed": "9 m",
+        "traits": [
+          {
+            "name": "Acharnement",
+            "text_md": "Si vous tombez à 0 point de vie sans être tué sur le coup, vous pouvez en fait vous retrouver à 1 point de vie. Une fois ce trait utilisé, vous devez terminer un Repos long pour pouvoir y recourir de nouveau."
+          },
+          {
+            "name": "Poussée d’adrénaline",
+            "text_md": "Vous pouvez entreprendre l’action Pointe par une action Bonus. Quand vous faites ainsi, vous recevez un nombre de points de vie temporaires égal à votre bonus de maîtrise.\n\nVous pouvez recourir à ce trait autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos court ou long."
+          },
+          {
+            "name": "Vision dans le noir",
+            "text_md": "Vous disposez de la Vision dans le noir sur 36 m."
+          }
+        ]
       }
     },
     "name": {
-      "en": "Orc"
+      "en": "Orc",
+      "fr": "Orc"
     },
     "page": {
-      "en": 86
+      "en": 86,
+      "fr": 90
     },
     "refs": [
       "glossary_term/bonus-action",
@@ -464,11 +671,13 @@
       "glossary_term/dash",
       "glossary_term/hit-points",
       "glossary_term/long-rest",
+      "glossary_term/short-rest",
       "glossary_term/temporary-hit-points"
     ],
     "section_id": "character-origins/character-species/orc",
     "text_md": {
-      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 6–7 feet tall)\n\n**Speed:** 30 feet\n\nAs an Orc, you have these special traits.\n\n***Adrenaline Rush.*** You can take the Dash action as a Bonus Action. When you do so, you gain a number of Temporary Hit Points equal to your Proficiency Bonus.\n\nYou can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Short or Long Rest.\n\n***Darkvision.*** You have Darkvision with a range of 120 feet.\n\n***Relentless Endurance.*** When you are reduced to 0 Hit Points but not killed outright, you can drop to 1 Hit Point instead. Once you use this trait, you can’t do so again until you finish a Long Rest."
+      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 6–7 feet tall)\n\n**Speed:** 30 feet\n\nAs an Orc, you have these special traits.\n\n***Adrenaline Rush.*** You can take the Dash action as a Bonus Action. When you do so, you gain a number of Temporary Hit Points equal to your Proficiency Bonus.\n\nYou can use this trait a number of times equal to your Proficiency Bonus, and you regain all expended uses when you finish a Short or Long Rest.\n\n***Darkvision.*** You have Darkvision with a range of 120 feet.\n\n***Relentless Endurance.*** When you are reduced to 0 Hit Points but not killed outright, you can drop to 1 Hit Point instead. Once you use this trait, you can’t do so again until you finish a Long Rest.",
+      "fr": "**Type de créature :** Humanoïde\n\n**Catégorie de taille :** M (moyenne, entre 1,80 m et 2,10 m)\n\n**Vitesse :** 9 m\n\nEn tant qu’orc, vous disposez des traits spéciaux suivants.\n\n***Acharnement.*** Si vous tombez à 0 point de vie sans être tué sur le coup, vous pouvez en fait vous retrouver à 1 point de vie. Une fois ce trait utilisé, vous devez terminer un Repos long pour pouvoir y recourir de nouveau.\n\n***Poussée d’adrénaline.*** Vous pouvez entreprendre l’action Pointe par une action Bonus. Quand vous faites ainsi, vous recevez un nombre de points de vie temporaires égal à votre bonus de maîtrise.\n\nVous pouvez recourir à ce trait autant de fois que votre bonus de maîtrise, et récupérez ce quota en terminant un Repos court ou long.\n\n***Vision dans le noir.*** Vous disposez de la Vision dans le noir sur 36 m."
     },
     "type": "species"
   },
@@ -504,13 +713,35 @@
             "text_md": "You know the *Thaumaturgy* cantrip. When you cast it with this trait, the spell uses the same spellcasting ability you use for your Fiendish Legacy trait.\n\n**Fiendish Legacies**\n\n| Legacy | Level 1 | Level 3 | Level 5 |\n| --- | --- | --- | --- |\n| Abyssal | You have Resistance to Poison damage. You also know the *Poison Spray* cantrip. | Ray of Sickness | Hold Person |\n| Chthonic | You have Resistance to Necrotic damage. You also know the *Chill Touch* cantrip. | False Life | Ray of Enfeeblement |\n| Infernal | You have Resistance to Fire damage. You also know the *Fire Bolt* cantrip. | Hellish Rebuke | Darkness |"
           }
         ]
+      },
+      "fr": {
+        "creature_type": "Humanoïde",
+        "intro": "En tant que tieffelin, vous disposez des traits spéciaux suivants.",
+        "size": "M (moyenne, entre 1,20 m et 2,10 m) ou P (petite, de 90 cm à 1,20 m), à choisir lors de la sélection de l’espèce",
+        "speed": "9 m",
+        "traits": [
+          {
+            "name": "Héritage fiélon",
+            "text_md": "Votre héritage vous octroie des aptitudes surnaturelles. Choisissez un héritage dans la table Héritages fiélons. Vous recevez le bénéfice de niveau 1 de l’héritage choisi.\n\nLorsque vous atteignez les niveaux de personnage 3 et 5, vous apprenez un sort de niveau supérieur, comme indiqué sur la table. Ce sort est toujours considéré comme préparé pour vous. Vous pouvez le lancer une fois sans dépenser d’emplacement de sort et récupérez cette aptitude en terminant un Repos long. Vous pouvez également le lancer avec vos éventuels emplacements de sort de niveau adéquat.\n\nL’Intelligence, la Sagesse ou le Charisme est votre caractéristique d’incantation pour les sorts que vous lancez avec ce trait (décidez de la caractéristique lors de la sélection de l’héritage)."
+          },
+          {
+            "name": "Présence d’outre-monde",
+            "text_md": "Vous connaissez le sort mineur *thaumaturgie*. Lorsque vous le lancez avec ce trait, le sort utilise la même caractéristique d’incantation que celle du trait Héritage fiélon."
+          },
+          {
+            "name": "Vision dans le noir",
+            "text_md": "Vous disposez de la Vision dans le noir sur 18 m.\n\n**Héritages fiélons**\n\n| Héritage | Niveau 1 | Niveau 3 | Niveau 5 |\n| --- | --- | --- | --- |\n| Abyssal | Vous bénéficiez de la Résistance aux dégâts de poison. Vous connaissez en outre le sort mineur *bouffée de poison*. | rayon empoisonné | immobilisation de personne |\n| Chtonien | Vous bénéficiez de la Résistance aux dégâts nécrotiques. Vous connaissez en outre le sort mineur *contact glacial*. | simulacre de vie | rayon affaiblissant |\n| Infernal | Vous bénéficiez de la Résistance aux dégâts de feu. Vous connaissez en outre le sort mineur *trait de feu*. | représailles infernales | ténèbres |"
+          }
+        ]
       }
     },
     "name": {
-      "en": "Tiefling"
+      "en": "Tiefling",
+      "fr": "Tieffelin"
     },
     "page": {
-      "en": 86
+      "en": 86,
+      "fr": 91
     },
     "refs": [
       "glossary_term/creature-type",
@@ -530,7 +761,8 @@
     ],
     "section_id": "character-origins/character-species/tiefling",
     "text_md": {
-      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species\n\n**Speed:** 30 feet\n\nAs a Tiefling, you have the following special traits.\n\n***Darkvision.*** You have Darkvision with a range of 60 feet.\n\n***Fiendish Legacy.*** You are the recipient of a legacy that grants you supernatural abilities. Choose a legacy from the Fiendish Legacies table. You gain the level 1 benefit of the chosen legacy.\n\nWhen you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.\n\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the legacy).\n\n***Otherworldly Presence.*** You know the *Thaumaturgy* cantrip. When you cast it with this trait, the spell uses the same spellcasting ability you use for your Fiendish Legacy trait.\n\n**Fiendish Legacies**\n\n| Legacy | Level 1 | Level 3 | Level 5 |\n| --- | --- | --- | --- |\n| Abyssal | You have Resistance to Poison damage. You also know the *Poison Spray* cantrip. | Ray of Sickness | Hold Person |\n| Chthonic | You have Resistance to Necrotic damage. You also know the *Chill Touch* cantrip. | False Life | Ray of Enfeeblement |\n| Infernal | You have Resistance to Fire damage. You also know the *Fire Bolt* cantrip. | Hellish Rebuke | Darkness |"
+      "en": "**Creature Type:** Humanoid\n\n**Size:** Medium (about 4–7 feet tall) or Small (about 3–4 feet tall), chosen when you select this species\n\n**Speed:** 30 feet\n\nAs a Tiefling, you have the following special traits.\n\n***Darkvision.*** You have Darkvision with a range of 60 feet.\n\n***Fiendish Legacy.*** You are the recipient of a legacy that grants you supernatural abilities. Choose a legacy from the Fiendish Legacies table. You gain the level 1 benefit of the chosen legacy.\n\nWhen you reach character levels 3 and 5, you learn a higher-level spell, as shown on the table. You always have that spell prepared. You can cast it once without a spell slot, and you regain the ability to cast it in that way when you finish a Long Rest. You can also cast the spell using any spell slots you have of the appropriate level.\n\nIntelligence, Wisdom, or Charisma is your spellcasting ability for the spells you cast with this trait (choose the ability when you select the legacy).\n\n***Otherworldly Presence.*** You know the *Thaumaturgy* cantrip. When you cast it with this trait, the spell uses the same spellcasting ability you use for your Fiendish Legacy trait.\n\n**Fiendish Legacies**\n\n| Legacy | Level 1 | Level 3 | Level 5 |\n| --- | --- | --- | --- |\n| Abyssal | You have Resistance to Poison damage. You also know the *Poison Spray* cantrip. | Ray of Sickness | Hold Person |\n| Chthonic | You have Resistance to Necrotic damage. You also know the *Chill Touch* cantrip. | False Life | Ray of Enfeeblement |\n| Infernal | You have Resistance to Fire damage. You also know the *Fire Bolt* cantrip. | Hellish Rebuke | Darkness |",
+      "fr": "**Type de créature :** Humanoïde\n\n**Catégorie de taille :** M (moyenne, entre 1,20 m et 2,10 m) ou P (petite, de 90 cm à 1,20 m), à choisir lors de la sélection de l’espèce\n\n**Vitesse :** 9 m\n\nEn tant que tieffelin, vous disposez des traits spéciaux suivants.\n\n***Héritage fiélon.*** Votre héritage vous octroie des aptitudes surnaturelles. Choisissez un héritage dans la table Héritages fiélons. Vous recevez le bénéfice de niveau 1 de l’héritage choisi.\n\nLorsque vous atteignez les niveaux de personnage 3 et 5, vous apprenez un sort de niveau supérieur, comme indiqué sur la table. Ce sort est toujours considéré comme préparé pour vous. Vous pouvez le lancer une fois sans dépenser d’emplacement de sort et récupérez cette aptitude en terminant un Repos long. Vous pouvez également le lancer avec vos éventuels emplacements de sort de niveau adéquat.\n\nL’Intelligence, la Sagesse ou le Charisme est votre caractéristique d’incantation pour les sorts que vous lancez avec ce trait (décidez de la caractéristique lors de la sélection de l’héritage).\n\n***Présence d’outre-monde.*** Vous connaissez le sort mineur *thaumaturgie*. Lorsque vous le lancez avec ce trait, le sort utilise la même caractéristique d’incantation que celle du trait Héritage fiélon.\n\n***Vision dans le noir.*** Vous disposez de la Vision dans le noir sur 18 m.\n\n**Héritages fiélons**\n\n| Héritage | Niveau 1 | Niveau 3 | Niveau 5 |\n| --- | --- | --- | --- |\n| Abyssal | Vous bénéficiez de la Résistance aux dégâts de poison. Vous connaissez en outre le sort mineur *bouffée de poison*. | rayon empoisonné | immobilisation de personne |\n| Chtonien | Vous bénéficiez de la Résistance aux dégâts nécrotiques. Vous connaissez en outre le sort mineur *contact glacial*. | simulacre de vie | rayon affaiblissant |\n| Infernal | Vous bénéficiez de la Résistance aux dégâts de feu. Vous connaissez en outre le sort mineur *trait de feu*. | représailles infernales | ténèbres |"
     },
     "type": "species"
   }

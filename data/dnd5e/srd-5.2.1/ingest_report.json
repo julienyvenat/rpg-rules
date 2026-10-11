@@ -121,11 +121,1895 @@
     }
   },
   "errors": [],
+  "fr": {
+    "alignment": {
+      "assigned_by_signature_under": [
+        "Animals / Animals",
+        "Awakened Plants / Awakened Plants",
+        "Bugbears / Bugbears",
+        "Classes / Classes",
+        "Mephits / Mephits",
+        "Monsters A–Z / Monsters A–Z",
+        "Species Descriptions / Species Descriptions"
+      ],
+      "expected": 519,
+      "low_similarity": [
+        "character-origins/character-species/human : « Humain » (0.00)",
+        "equipment/lifestyle-expenses : « Train de vie » (0.14)",
+        "equipment/mounts-and-vehicles : « Montures et véhicules » (0.34)",
+        "playing-the-game/combat/ranged-attacks : « Attaques à distance » (0.00)"
+      ],
+      "matched": 519
+    },
+    "sections": 519,
+    "toc_entries": null,
+    "types": {
+      "background": {
+        "count": 4,
+        "errors": [],
+        "expected": 4,
+        "expected_source": "nombre d'entités EN du même type",
+        "warnings": []
+      },
+      "class": {
+        "count": 12,
+        "errors": [],
+        "expected": 12,
+        "expected_source": "nombre d'entités EN du même type",
+        "warnings": [
+          "class/barbare: libellé du tableau 'Bond agressif' lu comme 'Bond instinctif' (errata)"
+        ]
+      },
+      "condition": {
+        "count": 15,
+        "errors": [],
+        "expected": 15,
+        "expected_source": "nombre d'entités EN du même type",
+        "warnings": []
+      },
+      "equipment": {
+        "count": 188,
+        "errors": [],
+        "expected": 188,
+        "expected_source": "nombre d'entités EN du même type",
+        "per_category": {
+          "adventuring_gear": 82,
+          "ammunition": 5,
+          "armor": 13,
+          "mount": 8,
+          "ship": 7,
+          "tack_and_vehicle": 10,
+          "tool": 25,
+          "weapon": 38
+        },
+        "warnings": []
+      },
+      "feat": {
+        "count": 17,
+        "errors": [],
+        "expected": 17,
+        "expected_source": "nombre d'entités EN du même type",
+        "per_category": {
+          "epic_boon": 7,
+          "fighting_style": 4,
+          "general": 2,
+          "origin": 4
+        },
+        "warnings": []
+      },
+      "glossary_term": {
+        "count": 140,
+        "errors": [],
+        "expected": 140,
+        "expected_source": "nombre d'entités EN du même type",
+        "glossary_headings": 155,
+        "warnings": []
+      },
+      "magic_item": {
+        "count": 258,
+        "errors": [],
+        "expected": 258,
+        "expected_source": "nombre d'entités EN du même type",
+        "warnings": []
+      },
+      "monster": {
+        "count": 330,
+        "errors": [],
+        "expected": 330,
+        "expected_source": "nombre d'entités EN du même type",
+        "toc_leaves": 331,
+        "warnings": [
+          "monster/jeune-dragon-blanc: abilities.int.save = 2 dans le PDF, corrigé en -2 (errata)",
+          "entrée de sommaire « Soldats » : groupe sans stat block propre (errata)"
+        ]
+      },
+      "species": {
+        "count": 9,
+        "errors": [],
+        "expected": 9,
+        "expected_source": "nombre d'entités EN du même type",
+        "warnings": []
+      },
+      "spell": {
+        "count": 339,
+        "errors": [],
+        "expected": 339,
+        "expected_source": "nombre d'entités EN du même type",
+        "in_class_lists": 338,
+        "spell_list_sections": [
+          "classes/bard/bard-spell-list",
+          "classes/cleric/cleric-spell-list",
+          "classes/druid/druid-spell-list",
+          "classes/sorcerer/sorcerer-spell-list",
+          "classes/wizard/wizard-spell-list",
+          "classes/warlock/warlock-spell-list",
+          "classes/paladin/paladin-spell-list",
+          "classes/ranger/ranger-spell-list"
+        ],
+        "toc_entries_under_spell_descriptions": 0,
+        "warnings": [
+          "spell/epine-mentale: écart connu de la source avec les listes de classe ['classes']",
+          "spell/force-fantasmagorique: écart connu de la source avec les listes de classe ['missing']",
+          "spell/sphere-de-feu: écart connu de la source avec les listes de classe ['school']"
+        ]
+      },
+      "subclass": {
+        "count": 12,
+        "errors": [],
+        "expected": 12,
+        "expected_source": "nombre d'entités EN du même type",
+        "under_class": 12,
+        "warnings": []
+      }
+    }
+  },
+  "pairing": {
+    "by_type_and_method": {
+      "background": {
+        "données": 4
+      },
+      "class": {
+        "data": 12
+      },
+      "condition": {
+        "dictionnaire": 15
+      },
+      "equipment": {
+        "data": 151,
+        "empreinte": 17,
+        "errata": 18,
+        "élimination": 2
+      },
+      "feat": {
+        "data": 3,
+        "errata": 11,
+        "origine": 3
+      },
+      "glossary_term": {
+        "empreinte": 82,
+        "errata": 57,
+        "élimination": 1
+      },
+      "magic_item": {
+        "data": 32,
+        "empreinte": 187,
+        "errata": 34,
+        "élimination": 5
+      },
+      "monster": {
+        "data": 330
+      },
+      "species": {
+        "data": 5,
+        "empreinte": 4
+      },
+      "spell": {
+        "data": 339
+      },
+      "subclass": {
+        "classe": 12
+      }
+    },
+    "data_divergences": [
+      "equipment/entertainers-pack: weight_lb = 58.0 en FR et 58.5 en EN, écart connu de la source (errata)"
+    ],
+    "errors": [],
+    "manual_pairs": {
+      "equipment/acide": {
+        "en": "equipment/acid",
+        "proof": "EN p. 94 « Acid » ; FR p. 100 « Acide »"
+      },
+      "equipment/carquois": {
+        "en": "equipment/quiver",
+        "proof": "EN p. 99 « Quiver » ; FR p. 102 « Carquois »"
+      },
+      "equipment/carte": {
+        "en": "equipment/map",
+        "proof": "EN p. 98 « Map » ; FR p. 102 « Carte »"
+      },
+      "equipment/eau-benite": {
+        "en": "equipment/holy-water",
+        "proof": "EN p. 97 « Holy Water » ; FR p. 102 « Eau bénite »"
+      },
+      "equipment/etui-a-cartes-ou-a-parchemins": {
+        "en": "equipment/case-map-or-scroll",
+        "proof": "EN p. 96 « Case, Map or Scroll » ; FR p. 102 « Étui à cartes ou à parchemins »"
+      },
+      "equipment/etui-pour-carreaux-darbalete": {
+        "en": "equipment/case-crossbow-bolt",
+        "proof": "EN p. 96 « Case, Crossbow Bolt » ; FR p. 102 « Étui pour carreaux d’arbalète »"
+      },
+      "equipment/fiole": {
+        "en": "equipment/vial",
+        "proof": "EN p. 100 « Vial » ; FR p. 103 « Fiole »"
+      },
+      "equipment/focaliseur-arcanique": {
+        "en": "equipment/arcane-focus",
+        "proof": "EN p. 96 « Arcane Focus » ; FR p. 103 « Focaliseur arcanique »"
+      },
+      "equipment/focaliseur-druidique": {
+        "en": "equipment/druidic-focus",
+        "proof": "EN p. 97 « Druidic Focus » ; FR p. 103 « Focaliseur druidique »"
+      },
+      "equipment/munitions": {
+        "en": "equipment/ammunition",
+        "proof": "EN p. 94 « Ammunition » ; FR p. 104 « Munitions »"
+      },
+      "equipment/outils-de-cordonnier": {
+        "en": "equipment/cobblers-tools",
+        "proof": "EN p. 93 « Cobbler’s Tools » ; FR p. 99 « Outils de cordonnier »"
+      },
+      "equipment/outils-de-menuisier": {
+        "en": "equipment/woodcarvers-tools",
+        "proof": "EN p. 94 « Woodcarver’s Tools » ; FR p. 99 « Outils de menuisier »"
+      },
+      "equipment/outils-de-tanneur": {
+        "en": "equipment/leatherworkers-tools",
+        "proof": "EN p. 93 « Leatherworker’s Tools » ; FR p. 100 « Outils de tanneur »"
+      },
+      "equipment/outils-de-tisserand": {
+        "en": "equipment/weavers-tools",
+        "proof": "EN p. 94 « Weaver’s Tools » ; FR p. 100 « Outils de tisserand »"
+      },
+      "equipment/pelle": {
+        "en": "equipment/shovel",
+        "proof": "EN p. 99 « Shovel » ; FR p. 105 « Pelle »"
+      },
+      "equipment/pied-de-biche": {
+        "en": "equipment/crowbar",
+        "proof": "EN p. 97 « Crowbar » ; FR p. 105 « Pied-de-biche »"
+      },
+      "equipment/sac-a-dos": {
+        "en": "equipment/backpack",
+        "proof": "EN p. 96 « Backpack » ; FR p. 106 « Sac à dos »"
+      },
+      "equipment/symbole-sacre": {
+        "en": "equipment/holy-symbol",
+        "proof": "EN p. 97 « Holy Symbol » ; FR p. 106 « Symbole sacré »"
+      },
+      "feat/archerie": {
+        "en": "feat/archery",
+        "proof": "EN p. 87 « Archery » ; FR p. 93 « Archerie »"
+      },
+      "feat/armes-a-deux-mains": {
+        "en": "feat/great-weapon-fighting",
+        "proof": "EN p. 88 « Great Weapon Fighting » ; FR p. 93 « Armes à deux mains »"
+      },
+      "feat/combat-a-deux-armes": {
+        "en": "feat/two-weapon-fighting",
+        "proof": "EN p. 88 « Two-Weapon Fighting » ; FR p. 93 « Combat à deux armes »"
+      },
+      "feat/defense": {
+        "en": "feat/defense",
+        "proof": "EN p. 88 « Defense » ; FR p. 93 « Défense »"
+      },
+      "feat/faveur-dattaque-irresistible": {
+        "en": "feat/boon-of-irresistible-offense",
+        "proof": "EN p. 88 « Boon of Irresistible Offense » ; FR p. 93 « Faveur d’attaque irrésistible »"
+      },
+      "feat/faveur-de-deplacement-dimensionnel": {
+        "en": "feat/boon-of-dimensional-travel",
+        "proof": "EN p. 88 « Boon of Dimensional Travel » ; FR p. 93 « Faveur de déplacement dimensionnel »"
+      },
+      "feat/faveur-de-lesprit-nocturne": {
+        "en": "feat/boon-of-the-night-spirit",
+        "proof": "EN p. 88 « Boon of the Night Spirit » ; FR p. 93 « Faveur de l’esprit nocturne »"
+      },
+      "feat/faveur-de-memoire-magique": {
+        "en": "feat/boon-of-spell-recall",
+        "proof": "EN p. 88 « Boon of Spell Recall » ; FR p. 93 « Faveur de mémoire magique »"
+      },
+      "feat/faveur-de-prouesse-martiale": {
+        "en": "feat/boon-of-combat-prowess",
+        "proof": "EN p. 88 « Boon of Combat Prowess » ; FR p. 93 « Faveur de prouesse martiale »"
+      },
+      "feat/faveur-de-vision-lucide": {
+        "en": "feat/boon-of-truesight",
+        "proof": "EN p. 88 « Boon of Truesight » ; FR p. 94 « Faveur de Vision lucide »"
+      },
+      "feat/faveur-du-destin": {
+        "en": "feat/boon-of-fate",
+        "proof": "EN p. 88 « Boon of Fate » ; FR p. 94 « Faveur du destin »"
+      },
+      "glossary_term/abris": {
+        "en": "glossary_term/cover",
+        "proof": "EN p. 179 « Cover » ; FR p. 187 « Abris »"
+      },
+      "glossary_term/action": {
+        "en": "glossary_term/action",
+        "proof": "EN p. 176 « Action » ; FR p. 187 « Action »"
+      },
+      "glossary_term/alignement": {
+        "en": "glossary_term/alignment",
+        "proof": "EN p. 176 « Alignment » ; FR p. 188 « Alignement »"
+      },
+      "glossary_term/allie": {
+        "en": "glossary_term/ally",
+        "proof": "EN p. 176 « Ally » ; FR p. 188 « Allié »"
+      },
+      "glossary_term/amical": {
+        "en": "glossary_term/friendly",
+        "proof": "EN p. 182 « Friendly » ; FR p. 188 « Amical »"
+      },
+      "glossary_term/arme": {
+        "en": "glossary_term/weapon",
+        "proof": "EN p. 191 « Weapon » ; FR p. 188 « Arme »"
+      },
+      "glossary_term/arrondis-a-linferieur": {
+        "en": "glossary_term/round-down",
+        "proof": "EN p. 187 « Round Down » ; FR p. 188 « Arrondis à l’inférieur »"
+      },
+      "glossary_term/asphyxie": {
+        "en": "glossary_term/suffocation",
+        "proof": "EN p. 189 « Suffocation » ; FR p. 188 « Asphyxie »"
+      },
+      "glossary_term/attaque-darme": {
+        "en": "glossary_term/weapon-attack",
+        "proof": "EN p. 191 « Weapon Attack » ; FR p. 189 « Attaque d’arme »"
+      },
+      "glossary_term/attaque-de-sort": {
+        "en": "glossary_term/spell-attack",
+        "proof": "EN p. 188 « Spell Attack » ; FR p. 189 « Attaque de sort »"
+      },
+      "glossary_term/aventure": {
+        "en": "glossary_term/adventure",
+        "proof": "EN p. 176 « Adventure » ; FR p. 189 « Aventure »"
+      },
+      "glossary_term/campagne": {
+        "en": "glossary_term/campaign",
+        "proof": "EN p. 178 « Campaign » ; FR p. 190 « Campagne »"
+      },
+      "glossary_term/cat-de-taille": {
+        "en": "glossary_term/size",
+        "proof": "EN p. 188 « Size » ; FR p. 190 « Cat. de taille »"
+      },
+      "glossary_term/cible": {
+        "en": "glossary_term/target",
+        "proof": "EN p. 190 « Target » ; FR p. 190 « Cible »"
+      },
+      "glossary_term/competence": {
+        "en": "glossary_term/skill",
+        "proof": "EN p. 188 « Skill » ; FR p. 190 « Compétence »"
+      },
+      "glossary_term/danger": {
+        "en": "glossary_term/hazard",
+        "proof": "EN p. 182 « Hazard » ; FR p. 191 « Danger » : péril environnemental, renvois à asphyxie/chute/déshydratation/embrasement/malnutrition."
+      },
+      "glossary_term/degre-de-difficulte": {
+        "en": "glossary_term/difficulty-class",
+        "proof": "EN p. 181 « Difficulty Class » ; FR p. 191 « Degré de difficulté »"
+      },
+      "glossary_term/des-de-vie": {
+        "en": "glossary_term/hit-point-dice",
+        "proof": "EN p. 183 « Hit Point Dice » ; FR p. 191 « Dés de vie » : maximum de PV et dépense des dés pendant un repos court."
+      },
+      "glossary_term/deshydratation": {
+        "en": "glossary_term/dehydration",
+        "proof": "EN p. 181 « Dehydration » ; FR p. 191 « Déshydratation »"
+      },
+      "glossary_term/effet-magique": {
+        "en": "glossary_term/magical-effect",
+        "proof": "EN p. 185 « Magical Effect » ; FR p. 191 « Effet magique »"
+      },
+      "glossary_term/effets-simultanes": {
+        "en": "glossary_term/simultaneous-effects",
+        "proof": "EN p. 187 « Simultaneous Effects » ; FR p. 191 « Effets simultanés »"
+      },
+      "glossary_term/ennemi": {
+        "en": "glossary_term/enemy",
+        "proof": "EN p. 181 « Enemy » ; FR p. 192 « Ennemi »"
+      },
+      "glossary_term/espace-inoccupe": {
+        "en": "glossary_term/unoccupied-space",
+        "proof": "EN p. 191 « Unoccupied Space » ; FR p. 192 « Espace inoccupé »"
+      },
+      "glossary_term/espace-occupe": {
+        "en": "glossary_term/occupied-space",
+        "proof": "EN p. 185 « Occupied Space » ; FR p. 192 « Espace occupé »"
+      },
+      "glossary_term/facteur-de-puissance": {
+        "en": "glossary_term/challenge-rating",
+        "proof": "EN p. 178 « Challenge Rating » ; FR p. 193 « Facteur de puissance » : menace d'un monstre contre quatre personnages, renvoi aux rencontres de combat."
+      },
+      "glossary_term/fiche-de-personnage": {
+        "en": "glossary_term/character-sheet",
+        "proof": "EN p. 178 « Character Sheet » ; FR p. 193 « Fiche de personnage »"
+      },
+      "glossary_term/harmonisation": {
+        "en": "glossary_term/attunement",
+        "proof": "EN p. 177 « Attunement » ; FR p. 193 « Harmonisation »"
+      },
+      "glossary_term/illusions": {
+        "en": "glossary_term/illusions",
+        "proof": "EN p. 183 « Illusions » ; FR p. 193 « Illusions »"
+      },
+      "glossary_term/immunite": {
+        "en": "glossary_term/immunity",
+        "proof": "EN p. 183 « Immunity » ; FR p. 194 « Immunité »"
+      },
+      "glossary_term/indifferent": {
+        "en": "glossary_term/indifferent",
+        "proof": "EN p. 184 « Indifferent » ; FR p. 194 « Indifférent »"
+      },
+      "glossary_term/inspiration-heroique": {
+        "en": "glossary_term/heroic-inspiration",
+        "proof": "EN p. 183 « Heroic Inspiration » ; FR p. 194 « Inspiration héroïque »"
+      },
+      "glossary_term/jet-dattaque": {
+        "en": "glossary_term/attack-roll",
+        "proof": "EN p. 177 « Attack Roll » ; FR p. 195 « Jet d’attaque »"
+      },
+      "glossary_term/jet-de-degats": {
+        "en": "glossary_term/damage-roll",
+        "proof": "EN p. 180 « Damage Roll » ; FR p. 195 « Jet de dégâts »"
+      },
+      "glossary_term/jet-de-sauvegarde": {
+        "en": "glossary_term/saving-throw",
+        "proof": "EN p. 187 « Saving Throw » ; FR p. 195 « Jet de sauvegarde »"
+      },
+      "glossary_term/jet-de-sauvegarde-contre-la-mort": {
+        "en": "glossary_term/death-saving-throw",
+        "proof": "EN p. 181 « Death Saving Throw » ; FR p. 195 « Jet de sauvegarde contre la mort »"
+      },
+      "glossary_term/js": {
+        "en": "glossary_term/save",
+        "proof": "EN p. 187 « Save » ; FR p. 195 « JS »"
+      },
+      "glossary_term/maitrise": {
+        "en": "glossary_term/proficiency",
+        "proof": "EN p. 186 « Proficiency » ; FR p. 195 « Maîtrise »"
+      },
+      "glossary_term/malnutrition": {
+        "en": "glossary_term/malnutrition",
+        "proof": "EN p. 185 « Malnutrition » ; FR p. 196 « Malnutrition »"
+      },
+      "glossary_term/monstre": {
+        "en": "glossary_term/monster",
+        "proof": "EN p. 185 « Monster » ; FR p. 196 « Monstre »"
+      },
+      "glossary_term/objet": {
+        "en": "glossary_term/object",
+        "proof": "EN p. 185 « Object » ; FR p. 196 « Objet »"
+      },
+      "glossary_term/personnage-joueur": {
+        "en": "glossary_term/player-character",
+        "proof": "EN p. 186 « Player Character » ; FR p. 197 « Personnage-joueur »"
+      },
+      "glossary_term/personnage-non-joueur": {
+        "en": "glossary_term/nonplayer-character",
+        "proof": "EN p. 185 « Nonplayer Character » ; FR p. 197 « Personnage non-joueur »"
+      },
+      "glossary_term/points-de-vie": {
+        "en": "glossary_term/hit-points",
+        "proof": "EN p. 183 « Hit Points » ; FR p. 197 « Points de vie »"
+      },
+      "glossary_term/points-de-vie-temporaires": {
+        "en": "glossary_term/temporary-hit-points",
+        "proof": "EN p. 190 « Temporary Hit Points » ; FR p. 197 « Points de vie temporaires »"
+      },
+      "glossary_term/points-dexperience": {
+        "en": "glossary_term/experience-points",
+        "proof": "EN p. 182 « Experience Points » ; FR p. 197 « Points d’expérience »"
+      },
+      "glossary_term/rencontre": {
+        "en": "glossary_term/encounter",
+        "proof": "EN p. 181 « Encounter » ; FR p. 198 « Rencontre »"
+      },
+      "glossary_term/reptation": {
+        "en": "glossary_term/crawling",
+        "proof": "EN p. 179 « Crawling » ; FR p. 199 « Reptation » : coût de déplacement doublé (triplé en terrain difficile), renvoi à la vitesse. Nombres exprimés différemment entre langues."
+      },
+      "glossary_term/rituel": {
+        "en": "glossary_term/ritual",
+        "proof": "EN p. 187 « Ritual » ; FR p. 199 « Rituel »"
+      },
+      "glossary_term/saut-en-hauteur": {
+        "en": "glossary_term/high-jump",
+        "proof": "EN p. 183 « High Jump » ; FR p. 199 « Saut en hauteur »"
+      },
+      "glossary_term/soins": {
+        "en": "glossary_term/healing",
+        "proof": "EN p. 182 « Healing » ; FR p. 200 « Soins »"
+      },
+      "glossary_term/sort": {
+        "en": "glossary_term/spell",
+        "proof": "EN p. 188 « Spell » ; FR p. 200 « Sort »"
+      },
+      "glossary_term/sort-mineur": {
+        "en": "glossary_term/cantrip",
+        "proof": "EN p. 178 « Cantrip » ; FR p. 200 « Sort mineur »"
+      },
+      "glossary_term/stabilise": {
+        "en": "glossary_term/stable",
+        "proof": "EN p. 188 « Stable » ; FR p. 200 « Stabilisé »"
+      },
+      "glossary_term/teleportation": {
+        "en": "glossary_term/teleportation",
+        "proof": "EN p. 190 « Teleportation » ; FR p. 200 « Téléportation »"
+      },
+      "glossary_term/valeur-et-modificateur-de-caracteristique": {
+        "en": "glossary_term/ability-score-and-modifier",
+        "proof": "EN p. 176 « Ability Score and Modifier » ; FR p. 201 « Valeur et modificateur de caractéristique »"
+      },
+      "glossary_term/vol-stationnaire": {
+        "en": "glossary_term/hover",
+        "proof": "EN p. 183 « Hover » ; FR p. 202 « Vol stationnaire »"
+      },
+      "glossary_term/zone-deffet": {
+        "en": "glossary_term/area-of-effect",
+        "proof": "EN p. 177 « Area of Effect » ; FR p. 202 « Zone d’effet »"
+      },
+      "magic_item/amulette-dantidetection": {
+        "en": "magic_item/amulet-of-proof-against-detection-and-location",
+        "proof": "EN p. 209 « Amulet of Proof against Detection and Location » ; FR p. 220 « Amulette d’antidétection »"
+      },
+      "magic_item/amulette-de-sante": {
+        "en": "magic_item/amulet-of-health",
+        "proof": "EN p. 209 « Amulet of Health » ; FR p. 220 « Amulette de santé »"
+      },
+      "magic_item/anneau-de-feuille-morte": {
+        "en": "magic_item/ring-of-feather-falling",
+        "proof": "EN p. 238 « Ring of Feather Falling » ; FR p. 222 « Anneau de feuille morte »"
+      },
+      "magic_item/anneau-de-protection": {
+        "en": "magic_item/ring-of-protection",
+        "proof": "EN p. 238 « Ring of Protection » ; FR p. 222 « Anneau de protection »"
+      },
+      "magic_item/arme-1-2-ou-3": {
+        "en": "magic_item/weapon-1-2-or-3",
+        "proof": "EN p. 253 « Weapon, +1, +2, or +3 » ; FR p. 224 « Arme +1, +2 ou +3 »"
+      },
+      "magic_item/arme-brutale": {
+        "en": "magic_item/vicious-weapon",
+        "proof": "EN p. 250 « Vicious Weapon » ; FR p. 224 « Arme brutale »"
+      },
+      "magic_item/balai-volant": {
+        "en": "magic_item/broom-of-flying",
+        "proof": "EN p. 214 « Broom of Flying » ; FR p. 228 « Balai volant »"
+      },
+      "magic_item/bandeau-dintelligence": {
+        "en": "magic_item/headband-of-intellect",
+        "proof": "EN p. 225 « Headband of Intellect » ; FR p. 228 « Bandeau d’intelligence »"
+      },
+      "magic_item/baton-de-feu": {
+        "en": "magic_item/staff-of-fire",
+        "proof": "EN p. 245 « Staff of Fire » ; FR p. 229 « Bâton de feu »"
+      },
+      "magic_item/baton-de-givre": {
+        "en": "magic_item/staff-of-frost",
+        "proof": "EN p. 245 « Staff of Frost » ; FR p. 229 « Bâton de givre »"
+      },
+      "magic_item/bottes-ailees": {
+        "en": "magic_item/winged-boots",
+        "proof": "EN p. 253 « Winged Boots » ; FR p. 232 « Bottes ailées »"
+      },
+      "magic_item/bottes-elfiques": {
+        "en": "magic_item/boots-of-elvenkind",
+        "proof": "EN p. 213 « Boots of Elvenkind » ; FR p. 232 « Bottes elfiques »"
+      },
+      "magic_item/bracelets-darcher": {
+        "en": "magic_item/bracers-of-archery",
+        "proof": "EN p. 214 « Bracers of Archery » ; FR p. 234 « Bracelets d’archer »"
+      },
+      "magic_item/bracelets-de-defense": {
+        "en": "magic_item/bracers-of-defense",
+        "proof": "EN p. 214 « Bracers of Defense » ; FR p. 234 « Bracelets de défense »"
+      },
+      "magic_item/cape-de-protection": {
+        "en": "magic_item/cloak-of-protection",
+        "proof": "EN p. 216 « Cloak of Protection » ; FR p. 235 « Cape de protection »"
+      },
+      "magic_item/carquois-efficace": {
+        "en": "magic_item/efficient-quiver",
+        "proof": "EN p. 219 « Efficient Quiver » ; FR p. 236 « Carquois efficace »"
+      },
+      "magic_item/cube-de-force": {
+        "en": "magic_item/cube-of-force",
+        "proof": "EN p. 216 « Cube of Force » ; FR p. 239 « Cube de force »"
+      },
+      "magic_item/epee-aceree": {
+        "en": "magic_item/sword-of-sharpness",
+        "proof": "EN p. 248 « Sword of Sharpness » ; FR p. 240 « Épée acérée »"
+      },
+      "magic_item/epee-mordante": {
+        "en": "magic_item/sword-of-wounding",
+        "proof": "EN p. 248 « Sword of Wounding » ; FR p. 240 « Épée mordante »"
+      },
+      "magic_item/epee-voleuse-de-vie": {
+        "en": "magic_item/sword-of-life-stealing",
+        "proof": "EN p. 248 « Sword of Life Stealing » ; FR p. 240 « Épée voleuse de vie »"
+      },
+      "magic_item/manteau-de-resistance-aux-sorts": {
+        "en": "magic_item/mantle-of-spell-resistance",
+        "proof": "EN p. 229 « Mantle of Spell Resistance » ; FR p. 247 « Manteau de résistance aux sorts »"
+      },
+      "magic_item/manuel-de-vitalite": {
+        "en": "magic_item/manual-of-bodily-health",
+        "proof": "EN p. 229 « Manual of Bodily Health » ; FR p. 247 « Manuel de vitalité » (Constitution +2, EN p. 229 / FR p. 247)"
+      },
+      "magic_item/manuel-de-vivacite": {
+        "en": "magic_item/manual-of-quickness-of-action",
+        "proof": "EN p. 230 « Manual of Quickness of Action » ; FR p. 247 « Manuel de vivacité » (Dextérité +2)"
+      },
+      "magic_item/manuel-dexercices-physiques": {
+        "en": "magic_item/manual-of-gainful-exercise",
+        "proof": "EN p. 229 « Manual of Gainful Exercise » ; FR p. 247 « Manuel d’exercices physiques » (Force +2)"
+      },
+      "magic_item/marteau-volant-des-nains": {
+        "en": "magic_item/dwarven-thrower",
+        "proof": "EN p. 219 « Dwarven Thrower » ; FR p. 248 « Marteau volant des nains »"
+      },
+      "magic_item/masse-destructrice": {
+        "en": "magic_item/mace-of-smiting",
+        "proof": "EN p. 229 « Mace of Smiting » ; FR p. 248 « Masse destructrice »"
+      },
+      "magic_item/pierre-porte-bonheur": {
+        "en": "magic_item/stone-of-good-luck-luckstone",
+        "proof": "EN p. 248 « Stone of Good Luck (Luckstone) » ; FR p. 252 « Pierre porte-bonheur »"
+      },
+      "magic_item/projectile-1-2-ou-3": {
+        "en": "magic_item/ammunition-1-2-or-3",
+        "proof": "EN p. 209 « Ammunition, +1, +2, or +3 » ; FR p. 255 « Projectile +1, +2 ou +3 »"
+      },
+      "magic_item/traite-dautorite-et-dinfluence": {
+        "en": "magic_item/tome-of-leadership-and-influence",
+        "proof": "EN p. 249 « Tome of Leadership and Influence » ; FR p. 265 « Traité d’autorité et d’influence » (Charisme +2)"
+      },
+      "magic_item/traite-de-comprehension": {
+        "en": "magic_item/tome-of-understanding",
+        "proof": "EN p. 250 « Tome of Understanding » ; FR p. 266 « Traité de compréhension » (Sagesse +2, FR p. 266 / EN p. 250)"
+      },
+      "magic_item/traite-de-perspicacite": {
+        "en": "magic_item/tome-of-clear-thought",
+        "proof": "EN p. 249 « Tome of Clear Thought » ; FR p. 265 « Traité de perspicacité » (Intelligence +2, FR p. 265 / EN p. 249)"
+      },
+      "magic_item/tueuse-de-dragons": {
+        "en": "magic_item/dragon-slayer",
+        "proof": "EN p. 219 « Dragon Slayer » ; FR p. 266 « Tueuse de dragons »"
+      },
+      "magic_item/voleuse-de-vie": {
+        "en": "magic_item/nine-lives-stealer",
+        "proof": "EN p. 233 « Nine Lives Stealer » ; FR p. 266 « Voleuse de vie »"
+      },
+      "magic_item/yeux-de-lynx": {
+        "en": "magic_item/eyes-of-the-eagle",
+        "proof": "EN p. 221 « Eyes of the Eagle » ; FR p. 266 « Yeux de lynx »"
+      }
+    },
+    "pairs": 1324,
+    "weak_pairs": {
+      "equipment/antidote": {
+        "en": "equipment/antitoxin",
+        "method": "empreinte"
+      },
+      "equipment/billes": {
+        "en": "equipment/ball-bearings",
+        "method": "empreinte"
+      },
+      "equipment/boite-a-amadou": {
+        "en": "equipment/tinderbox",
+        "method": "empreinte"
+      },
+      "equipment/chausse-trappes": {
+        "en": "equipment/caltrops",
+        "method": "empreinte"
+      },
+      "equipment/cloche": {
+        "en": "equipment/bell",
+        "method": "élimination"
+      },
+      "equipment/coffre": {
+        "en": "equipment/chest",
+        "method": "élimination"
+      },
+      "equipment/corde": {
+        "en": "equipment/rope",
+        "method": "empreinte"
+      },
+      "equipment/ficelle": {
+        "en": "equipment/string",
+        "method": "empreinte"
+      },
+      "equipment/grappin": {
+        "en": "equipment/grappling-hook",
+        "method": "empreinte"
+      },
+      "equipment/lampe": {
+        "en": "equipment/lamp",
+        "method": "empreinte"
+      },
+      "equipment/loupe": {
+        "en": "equipment/magnifying-glass",
+        "method": "empreinte"
+      },
+      "equipment/palan": {
+        "en": "equipment/block-and-tackle",
+        "method": "empreinte"
+      },
+      "equipment/parchemin": {
+        "en": "equipment/parchment",
+        "method": "empreinte"
+      },
+      "equipment/parchemin-de-sort-1er-niveau": {
+        "en": "equipment/spell-scroll-level-1",
+        "method": "empreinte"
+      },
+      "equipment/piege-a-machoires": {
+        "en": "equipment/hunting-trap",
+        "method": "empreinte"
+      },
+      "equipment/pointes-en-fer": {
+        "en": "equipment/spikes-iron",
+        "method": "empreinte"
+      },
+      "equipment/poison-standard": {
+        "en": "equipment/poison-basic",
+        "method": "empreinte"
+      },
+      "equipment/sacoche": {
+        "en": "equipment/pouch",
+        "method": "empreinte"
+      },
+      "equipment/tenue-de-voyage": {
+        "en": "equipment/clothes-travelers",
+        "method": "empreinte"
+      },
+      "glossary_term/action-bonus": {
+        "en": "glossary_term/bonus-action",
+        "method": "empreinte"
+      },
+      "glossary_term/allonge": {
+        "en": "glossary_term/reach",
+        "method": "empreinte"
+      },
+      "glossary_term/armes-improvisees": {
+        "en": "glossary_term/improvised-weapons",
+        "method": "empreinte"
+      },
+      "glossary_term/assommer-une-creature": {
+        "en": "glossary_term/knocking-out-a-creature",
+        "method": "empreinte"
+      },
+      "glossary_term/attaque": {
+        "en": "glossary_term/attack",
+        "method": "empreinte"
+      },
+      "glossary_term/attaque-a-mains-nues": {
+        "en": "glossary_term/unarmed-strike",
+        "method": "empreinte"
+      },
+      "glossary_term/attaques-dopportunite": {
+        "en": "glossary_term/opportunity-attacks",
+        "method": "empreinte"
+      },
+      "glossary_term/attitude": {
+        "en": "glossary_term/attitude",
+        "method": "empreinte"
+      },
+      "glossary_term/avantage": {
+        "en": "glossary_term/advantage",
+        "method": "empreinte"
+      },
+      "glossary_term/bris-des-objets": {
+        "en": "glossary_term/breaking-objects",
+        "method": "empreinte"
+      },
+      "glossary_term/capacite-de-charge": {
+        "en": "glossary_term/carrying-capacity",
+        "method": "empreinte"
+      },
+      "glossary_term/chute": {
+        "en": "glossary_term/falling",
+        "method": "empreinte"
+      },
+      "glossary_term/classe-darmure": {
+        "en": "glossary_term/armor-class",
+        "method": "empreinte"
+      },
+      "glossary_term/concentration": {
+        "en": "glossary_term/concentration",
+        "method": "empreinte"
+      },
+      "glossary_term/cone": {
+        "en": "glossary_term/cone",
+        "method": "empreinte"
+      },
+      "glossary_term/coup-critique": {
+        "en": "glossary_term/critical-hit",
+        "method": "empreinte"
+      },
+      "glossary_term/creature": {
+        "en": "glossary_term/creature",
+        "method": "empreinte"
+      },
+      "glossary_term/cube": {
+        "en": "glossary_term/cube",
+        "method": "empreinte"
+      },
+      "glossary_term/cylindre": {
+        "en": "glossary_term/cylinder",
+        "method": "empreinte"
+      },
+      "glossary_term/degats": {
+        "en": "glossary_term/damage",
+        "method": "empreinte"
+      },
+      "glossary_term/desavantage": {
+        "en": "glossary_term/disadvantage",
+        "method": "empreinte"
+      },
+      "glossary_term/desengagement": {
+        "en": "glossary_term/disengage",
+        "method": "empreinte"
+      },
+      "glossary_term/emanation": {
+        "en": "glossary_term/emanation",
+        "method": "empreinte"
+      },
+      "glossary_term/embrasement": {
+        "en": "glossary_term/burning",
+        "method": "empreinte"
+      },
+      "glossary_term/en-peril": {
+        "en": "glossary_term/bloodied",
+        "method": "empreinte"
+      },
+      "glossary_term/escalade": {
+        "en": "glossary_term/climbing",
+        "method": "empreinte"
+      },
+      "glossary_term/esquive": {
+        "en": "glossary_term/dodge",
+        "method": "empreinte"
+      },
+      "glossary_term/etat": {
+        "en": "glossary_term/condition",
+        "method": "empreinte"
+      },
+      "glossary_term/etude": {
+        "en": "glossary_term/study",
+        "method": "empreinte"
+      },
+      "glossary_term/expertise": {
+        "en": "glossary_term/expertise",
+        "method": "empreinte"
+      },
+      "glossary_term/focaliseur-dincantation": {
+        "en": "glossary_term/spellcasting-focus",
+        "method": "empreinte"
+      },
+      "glossary_term/formation-aux-armures": {
+        "en": "glossary_term/armor-training",
+        "method": "empreinte"
+      },
+      "glossary_term/furtivite": {
+        "en": "glossary_term/hide",
+        "method": "empreinte"
+      },
+      "glossary_term/hostile": {
+        "en": "glossary_term/hostile",
+        "method": "élimination"
+      },
+      "glossary_term/influence": {
+        "en": "glossary_term/influence",
+        "method": "empreinte"
+      },
+      "glossary_term/initiative": {
+        "en": "glossary_term/initiative",
+        "method": "empreinte"
+      },
+      "glossary_term/intention": {
+        "en": "glossary_term/ready",
+        "method": "empreinte"
+      },
+      "glossary_term/ligne": {
+        "en": "glossary_term/line",
+        "method": "empreinte"
+      },
+      "glossary_term/lumiere-faible": {
+        "en": "glossary_term/dim-light",
+        "method": "empreinte"
+      },
+      "glossary_term/lumiere-vive": {
+        "en": "glossary_term/bright-light",
+        "method": "empreinte"
+      },
+      "glossary_term/lutte": {
+        "en": "glossary_term/grappling",
+        "method": "empreinte"
+      },
+      "glossary_term/magie": {
+        "en": "glossary_term/magic",
+        "method": "empreinte"
+      },
+      "glossary_term/maledictions": {
+        "en": "glossary_term/curses",
+        "method": "empreinte"
+      },
+      "glossary_term/metamorphes": {
+        "en": "glossary_term/shape-shifting",
+        "method": "empreinte"
+      },
+      "glossary_term/mort": {
+        "en": "glossary_term/dead",
+        "method": "empreinte"
+      },
+      "glossary_term/nage": {
+        "en": "glossary_term/swimming",
+        "method": "empreinte"
+      },
+      "glossary_term/observation": {
+        "en": "glossary_term/search",
+        "method": "empreinte"
+      },
+      "glossary_term/par-jour": {
+        "en": "glossary_term/per-day",
+        "method": "empreinte"
+      },
+      "glossary_term/perception-des-vibrations": {
+        "en": "glossary_term/tremorsense",
+        "method": "empreinte"
+      },
+      "glossary_term/perception-passive": {
+        "en": "glossary_term/passive-perception",
+        "method": "empreinte"
+      },
+      "glossary_term/pointe": {
+        "en": "glossary_term/dash",
+        "method": "empreinte"
+      },
+      "glossary_term/possession": {
+        "en": "glossary_term/possession",
+        "method": "empreinte"
+      },
+      "glossary_term/profil": {
+        "en": "glossary_term/stat-block",
+        "method": "empreinte"
+      },
+      "glossary_term/reaction": {
+        "en": "glossary_term/reaction",
+        "method": "empreinte"
+      },
+      "glossary_term/repos-court": {
+        "en": "glossary_term/short-rest",
+        "method": "empreinte"
+      },
+      "glossary_term/repos-long": {
+        "en": "glossary_term/long-rest",
+        "method": "empreinte"
+      },
+      "glossary_term/resistance": {
+        "en": "glossary_term/resistance",
+        "method": "empreinte"
+      },
+      "glossary_term/saut": {
+        "en": "glossary_term/jumping",
+        "method": "empreinte"
+      },
+      "glossary_term/saut-en-longueur": {
+        "en": "glossary_term/long-jump",
+        "method": "empreinte"
+      },
+      "glossary_term/seuil-de-degats": {
+        "en": "glossary_term/damage-threshold",
+        "method": "empreinte"
+      },
+      "glossary_term/soutien": {
+        "en": "glossary_term/help",
+        "method": "empreinte"
+      },
+      "glossary_term/sphere": {
+        "en": "glossary_term/sphere",
+        "method": "empreinte"
+      },
+      "glossary_term/surprise": {
+        "en": "glossary_term/surprise",
+        "method": "empreinte"
+      },
+      "glossary_term/telepathie": {
+        "en": "glossary_term/telepathy",
+        "method": "empreinte"
+      },
+      "glossary_term/tenebres": {
+        "en": "glossary_term/darkness",
+        "method": "empreinte"
+      },
+      "glossary_term/terrain-difficile": {
+        "en": "glossary_term/difficult-terrain",
+        "method": "empreinte"
+      },
+      "glossary_term/test-d20": {
+        "en": "glossary_term/d20-test",
+        "method": "empreinte"
+      },
+      "glossary_term/test-de-caracteristique": {
+        "en": "glossary_term/ability-check",
+        "method": "empreinte"
+      },
+      "glossary_term/type-de-creature": {
+        "en": "glossary_term/creature-type",
+        "method": "empreinte"
+      },
+      "glossary_term/types-de-degats": {
+        "en": "glossary_term/damage-types",
+        "method": "empreinte"
+      },
+      "glossary_term/utilisation": {
+        "en": "glossary_term/utilize",
+        "method": "empreinte"
+      },
+      "glossary_term/visibilite-nulle": {
+        "en": "glossary_term/heavily-obscured",
+        "method": "empreinte"
+      },
+      "glossary_term/visibilite-reduite": {
+        "en": "glossary_term/lightly-obscured",
+        "method": "empreinte"
+      },
+      "glossary_term/vision-aveugle": {
+        "en": "glossary_term/blindsight",
+        "method": "empreinte"
+      },
+      "glossary_term/vision-dans-le-noir": {
+        "en": "glossary_term/darkvision",
+        "method": "empreinte"
+      },
+      "glossary_term/vision-lucide": {
+        "en": "glossary_term/truesight",
+        "method": "empreinte"
+      },
+      "glossary_term/vitesse": {
+        "en": "glossary_term/speed",
+        "method": "empreinte"
+      },
+      "glossary_term/vitesse-de-fouissement": {
+        "en": "glossary_term/burrow-speed",
+        "method": "empreinte"
+      },
+      "glossary_term/vitesse-de-nage": {
+        "en": "glossary_term/swim-speed",
+        "method": "empreinte"
+      },
+      "glossary_term/vitesse-de-vol": {
+        "en": "glossary_term/fly-speed",
+        "method": "empreinte"
+      },
+      "glossary_term/vitesse-descalade": {
+        "en": "glossary_term/climb-speed",
+        "method": "empreinte"
+      },
+      "glossary_term/vol": {
+        "en": "glossary_term/flying",
+        "method": "empreinte"
+      },
+      "glossary_term/vulnerabilite": {
+        "en": "glossary_term/vulnerability",
+        "method": "empreinte"
+      },
+      "magic_item/amulette-de-bonne-sante": {
+        "en": "magic_item/periapt-of-health",
+        "method": "empreinte"
+      },
+      "magic_item/amulette-de-cicatrisation": {
+        "en": "magic_item/periapt-of-wound-closure",
+        "method": "empreinte"
+      },
+      "magic_item/amulette-de-protection-contre-le-poison": {
+        "en": "magic_item/periapt-of-proof-against-poison",
+        "method": "empreinte"
+      },
+      "magic_item/amulette-des-plans": {
+        "en": "magic_item/amulet-of-the-planes",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-daction-libre": {
+        "en": "magic_item/ring-of-free-action",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-barriere-mentale": {
+        "en": "magic_item/ring-of-mind-shielding",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-chaleur-constante": {
+        "en": "magic_item/ring-of-warmth",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-convocation-de-djinn": {
+        "en": "magic_item/ring-of-djinni-summoning",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-feu-detoiles": {
+        "en": "magic_item/ring-of-shooting-stars",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-maitrise-elementaire": {
+        "en": "magic_item/ring-of-elemental-command",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-marche-sur-leau": {
+        "en": "magic_item/ring-of-water-walking",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-nage": {
+        "en": "magic_item/ring-of-swimming",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-rayons-x": {
+        "en": "magic_item/ring-of-x-ray-vision",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-regeneration": {
+        "en": "magic_item/ring-of-regeneration",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-renvoi-des-sorts": {
+        "en": "magic_item/ring-of-spell-turning",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-resistance": {
+        "en": "magic_item/ring-of-resistance",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-saut": {
+        "en": "magic_item/ring-of-jumping",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-stockage-de-sorts": {
+        "en": "magic_item/ring-of-spell-storing",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-de-telekinesie": {
+        "en": "magic_item/ring-of-telekinesis",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-desquive-totale": {
+        "en": "magic_item/ring-of-evasion",
+        "method": "élimination"
+      },
+      "magic_item/anneau-dinfluence-animale": {
+        "en": "magic_item/ring-of-animal-influence",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-dinvisibilite": {
+        "en": "magic_item/ring-of-invisibility",
+        "method": "empreinte"
+      },
+      "magic_item/anneau-du-belier": {
+        "en": "magic_item/ring-of-the-ram",
+        "method": "empreinte"
+      },
+      "magic_item/arc-a-energie": {
+        "en": "magic_item/energy-bow",
+        "method": "empreinte"
+      },
+      "magic_item/arc-du-serment": {
+        "en": "magic_item/oathbow",
+        "method": "empreinte"
+      },
+      "magic_item/arme-ardente": {
+        "en": "magic_item/flame-tongue",
+        "method": "empreinte"
+      },
+      "magic_item/arme-vigilante": {
+        "en": "magic_item/weapon-of-warning",
+        "method": "empreinte"
+      },
+      "magic_item/armure-de-cuir-cloute-enchantee": {
+        "en": "magic_item/glamoured-studded-leather",
+        "method": "empreinte"
+      },
+      "magic_item/armure-de-mailles-elfique": {
+        "en": "magic_item/elven-chain",
+        "method": "élimination"
+      },
+      "magic_item/armure-de-mithral": {
+        "en": "magic_item/mithral-armor",
+        "method": "empreinte"
+      },
+      "magic_item/armure-de-resistance": {
+        "en": "magic_item/armor-of-resistance",
+        "method": "empreinte"
+      },
+      "magic_item/armure-de-vulnerabilite": {
+        "en": "magic_item/armor-of-vulnerability",
+        "method": "empreinte"
+      },
+      "magic_item/armure-decailles-de-dragon": {
+        "en": "magic_item/dragon-scale-mail",
+        "method": "empreinte"
+      },
+      "magic_item/armure-demoniaque": {
+        "en": "magic_item/demon-armor",
+        "method": "empreinte"
+      },
+      "magic_item/armure-dinvulnerabilite": {
+        "en": "magic_item/armor-of-invulnerability",
+        "method": "empreinte"
+      },
+      "magic_item/armure-en-adamantium": {
+        "en": "magic_item/adamantine-armor",
+        "method": "empreinte"
+      },
+      "magic_item/baguette-de-boules-de-feu": {
+        "en": "magic_item/wand-of-fireballs",
+        "method": "empreinte"
+      },
+      "magic_item/baguette-de-detection-de-la-magie": {
+        "en": "magic_item/wand-of-magic-detection",
+        "method": "empreinte"
+      },
+      "magic_item/baguette-de-detection-de-lennemi": {
+        "en": "magic_item/wand-of-enemy-detection",
+        "method": "élimination"
+      },
+      "magic_item/baguette-de-paralysie": {
+        "en": "magic_item/wand-of-paralysis",
+        "method": "empreinte"
+      },
+      "magic_item/baguette-de-projectiles-magiques": {
+        "en": "magic_item/wand-of-magic-missiles",
+        "method": "empreinte"
+      },
+      "magic_item/baguette-de-terreur": {
+        "en": "magic_item/wand-of-fear",
+        "method": "empreinte"
+      },
+      "magic_item/baguette-declairs": {
+        "en": "magic_item/wand-of-lightning-bolts",
+        "method": "empreinte"
+      },
+      "magic_item/baguette-des-entraves": {
+        "en": "magic_item/wand-of-binding",
+        "method": "empreinte"
+      },
+      "magic_item/baguette-des-merveilles": {
+        "en": "magic_item/wand-of-wonder",
+        "method": "empreinte"
+      },
+      "magic_item/baguette-des-secrets": {
+        "en": "magic_item/wand-of-secrets",
+        "method": "empreinte"
+      },
+      "magic_item/bateau-pliable": {
+        "en": "magic_item/folding-boat",
+        "method": "empreinte"
+      },
+      "magic_item/baton-de-lacrobate": {
+        "en": "magic_item/quarterstaff-of-the-acrobat",
+        "method": "empreinte"
+      },
+      "magic_item/baton-de-tonnerre-et-de-foudre": {
+        "en": "magic_item/staff-of-thunder-and-lightning",
+        "method": "empreinte"
+      },
+      "magic_item/baton-denvoutement": {
+        "en": "magic_item/staff-of-charming",
+        "method": "empreinte"
+      },
+      "magic_item/baton-du-grand-essaim": {
+        "en": "magic_item/staff-of-swarming-insects",
+        "method": "empreinte"
+      },
+      "magic_item/baton-percussif": {
+        "en": "magic_item/staff-of-striking",
+        "method": "empreinte"
+      },
+      "magic_item/bottes-de-levitation": {
+        "en": "magic_item/boots-of-levitation",
+        "method": "empreinte"
+      },
+      "magic_item/bottes-de-rapidite": {
+        "en": "magic_item/boots-of-speed",
+        "method": "empreinte"
+      },
+      "magic_item/bottes-de-sept-lieues": {
+        "en": "magic_item/boots-of-striding-and-springing",
+        "method": "empreinte"
+      },
+      "magic_item/bottes-des-terres-gelees": {
+        "en": "magic_item/boots-of-the-winterlands",
+        "method": "empreinte"
+      },
+      "magic_item/bouclier-anime": {
+        "en": "magic_item/animated-shield",
+        "method": "empreinte"
+      },
+      "magic_item/bouclier-antiprojectiles": {
+        "en": "magic_item/arrow-catching-shield",
+        "method": "empreinte"
+      },
+      "magic_item/bouclier-dattraction-des-projectiles": {
+        "en": "magic_item/shield-of-missile-attraction",
+        "method": "empreinte"
+      },
+      "magic_item/bouclier-du-hussard": {
+        "en": "magic_item/shield-of-the-cavalier",
+        "method": "empreinte"
+      },
+      "magic_item/bouclier-gardesort": {
+        "en": "magic_item/spellguard-shield",
+        "method": "empreinte"
+      },
+      "magic_item/bouclier-sentinelle": {
+        "en": "magic_item/sentinel-shield",
+        "method": "empreinte"
+      },
+      "magic_item/boule-de-cristal": {
+        "en": "magic_item/crystal-ball",
+        "method": "empreinte"
+      },
+      "magic_item/boule-de-cristal-de-lecture-des-pensees": {
+        "en": "magic_item/crystal-ball-of-mind-reading",
+        "method": "empreinte"
+      },
+      "magic_item/boule-de-cristal-de-telepathie": {
+        "en": "magic_item/crystal-ball-of-telepathy",
+        "method": "empreinte"
+      },
+      "magic_item/boule-de-cristal-de-vision-supreme": {
+        "en": "magic_item/crystal-ball-of-true-seeing",
+        "method": "empreinte"
+      },
+      "magic_item/bouteille-du-mauvais-genie": {
+        "en": "magic_item/efreeti-bottle",
+        "method": "empreinte"
+      },
+      "magic_item/brasero-de-controle-des-elementaires-du-feu": {
+        "en": "magic_item/brazier-of-commanding-fire-elementals",
+        "method": "empreinte"
+      },
+      "magic_item/broche-de-defense": {
+        "en": "magic_item/brooch-of-shielding",
+        "method": "empreinte"
+      },
+      "magic_item/cape-de-deplacement": {
+        "en": "magic_item/cloak-of-displacement",
+        "method": "empreinte"
+      },
+      "magic_item/cape-de-la-chauve-souris": {
+        "en": "magic_item/cloak-of-the-bat",
+        "method": "empreinte"
+      },
+      "magic_item/cape-de-la-raie-manta": {
+        "en": "magic_item/cloak-of-the-manta-ray",
+        "method": "empreinte"
+      },
+      "magic_item/cape-de-larachnide": {
+        "en": "magic_item/cloak-of-arachnida",
+        "method": "empreinte"
+      },
+      "magic_item/cape-de-vol": {
+        "en": "magic_item/wings-of-flying",
+        "method": "empreinte"
+      },
+      "magic_item/cape-dinvisibilite": {
+        "en": "magic_item/cloak-of-invisibility",
+        "method": "empreinte"
+      },
+      "magic_item/cape-du-prestidigitateur": {
+        "en": "magic_item/cape-of-the-mountebank",
+        "method": "empreinte"
+      },
+      "magic_item/cape-elfique": {
+        "en": "magic_item/cloak-of-elvenkind",
+        "method": "empreinte"
+      },
+      "magic_item/carafe-intarissable": {
+        "en": "magic_item/decanter-of-endless-water",
+        "method": "empreinte"
+      },
+      "magic_item/carillon-douverture": {
+        "en": "magic_item/chime-of-opening",
+        "method": "empreinte"
+      },
+      "magic_item/ceinturon-de-force-de-geant": {
+        "en": "magic_item/belt-of-giant-strength",
+        "method": "empreinte"
+      },
+      "magic_item/ceinturon-des-nains": {
+        "en": "magic_item/belt-of-dwarvenkind",
+        "method": "empreinte"
+      },
+      "magic_item/chapeau-de-deguisement": {
+        "en": "magic_item/hat-of-disguise",
+        "method": "empreinte"
+      },
+      "magic_item/chaussons-de-laraignee": {
+        "en": "magic_item/slippers-of-spider-climbing",
+        "method": "empreinte"
+      },
+      "magic_item/cierge-dinvocation": {
+        "en": "magic_item/candle-of-invocation",
+        "method": "empreinte"
+      },
+      "magic_item/cimeterre-de-celerite": {
+        "en": "magic_item/scimitar-of-speed",
+        "method": "empreinte"
+      },
+      "magic_item/colle-universelle": {
+        "en": "magic_item/sovereign-glue",
+        "method": "empreinte"
+      },
+      "magic_item/collier-dadaptation": {
+        "en": "magic_item/necklace-of-adaptation",
+        "method": "empreinte"
+      },
+      "magic_item/collier-de-boules-de-feu": {
+        "en": "magic_item/necklace-of-fireballs",
+        "method": "empreinte"
+      },
+      "magic_item/cor-de-devastation": {
+        "en": "magic_item/horn-of-blasting",
+        "method": "empreinte"
+      },
+      "magic_item/corde-dascension": {
+        "en": "magic_item/rope-of-climbing",
+        "method": "empreinte"
+      },
+      "magic_item/corde-denchevetrement": {
+        "en": "magic_item/rope-of-entanglement",
+        "method": "empreinte"
+      },
+      "magic_item/cube-des-plans": {
+        "en": "magic_item/cubic-gate",
+        "method": "empreinte"
+      },
+      "magic_item/dague-venimeuse": {
+        "en": "magic_item/dagger-of-venom",
+        "method": "empreinte"
+      },
+      "magic_item/diademe-de-destruction": {
+        "en": "magic_item/circlet-of-blasting",
+        "method": "empreinte"
+      },
+      "magic_item/elixir-de-jouvence": {
+        "en": "magic_item/potion-of-longevity",
+        "method": "empreinte"
+      },
+      "magic_item/elixir-de-sante": {
+        "en": "magic_item/elixir-of-health",
+        "method": "empreinte"
+      },
+      "magic_item/encensoir-de-controle-des-elementaires-de-lair": {
+        "en": "magic_item/censer-of-controlling-air-elementals",
+        "method": "empreinte"
+      },
+      "magic_item/epee-dansante": {
+        "en": "magic_item/dancing-sword",
+        "method": "empreinte"
+      },
+      "magic_item/epee-radieuse": {
+        "en": "magic_item/sun-blade",
+        "method": "empreinte"
+      },
+      "magic_item/epee-vorpale": {
+        "en": "magic_item/vorpal-sword",
+        "method": "empreinte"
+      },
+      "magic_item/eventail-enchante": {
+        "en": "magic_item/wind-fan",
+        "method": "empreinte"
+      },
+      "magic_item/fer-gele": {
+        "en": "magic_item/frost-brand",
+        "method": "empreinte"
+      },
+      "magic_item/fers-de-rapidite": {
+        "en": "magic_item/horseshoes-of-speed",
+        "method": "empreinte"
+      },
+      "magic_item/fers-du-zephyr": {
+        "en": "magic_item/horseshoes-of-a-zephyr",
+        "method": "empreinte"
+      },
+      "magic_item/flasque-de-fer": {
+        "en": "magic_item/iron-flask",
+        "method": "empreinte"
+      },
+      "magic_item/flute-des-egouts": {
+        "en": "magic_item/pipes-of-the-sewers",
+        "method": "empreinte"
+      },
+      "magic_item/flute-terrifiante": {
+        "en": "magic_item/pipes-of-haunting",
+        "method": "empreinte"
+      },
+      "magic_item/forteresse-instantanee": {
+        "en": "magic_item/instant-fortress",
+        "method": "empreinte"
+      },
+      "magic_item/gantelets-de-puissance-dogre": {
+        "en": "magic_item/gauntlets-of-ogre-power",
+        "method": "empreinte"
+      },
+      "magic_item/gants-de-chapardeur": {
+        "en": "magic_item/gloves-of-thievery",
+        "method": "empreinte"
+      },
+      "magic_item/gants-de-nage-et-descalade": {
+        "en": "magic_item/gloves-of-swimming-and-climbing",
+        "method": "empreinte"
+      },
+      "magic_item/gants-piegeurs-de-projectiles": {
+        "en": "magic_item/gloves-of-missile-snaring",
+        "method": "empreinte"
+      },
+      "magic_item/gardienne": {
+        "en": "magic_item/defender",
+        "method": "empreinte"
+      },
+      "magic_item/gemme-de-vision": {
+        "en": "magic_item/gem-of-seeing",
+        "method": "empreinte"
+      },
+      "magic_item/gemme-dillumination": {
+        "en": "magic_item/gem-of-brightness",
+        "method": "empreinte"
+      },
+      "magic_item/gemme-elementaire": {
+        "en": "magic_item/elemental-gem",
+        "method": "empreinte"
+      },
+      "magic_item/hache-du-berserker": {
+        "en": "magic_item/berserker-axe",
+        "method": "empreinte"
+      },
+      "magic_item/harnois-ethere": {
+        "en": "magic_item/plate-armor-of-etherealness",
+        "method": "empreinte"
+      },
+      "magic_item/havresac-magique": {
+        "en": "magic_item/handy-haversack",
+        "method": "empreinte"
+      },
+      "magic_item/heaume-de-comprehension-des-langues": {
+        "en": "magic_item/helm-of-comprehending-languages",
+        "method": "empreinte"
+      },
+      "magic_item/heaume-de-telepathie": {
+        "en": "magic_item/helm-of-telepathy",
+        "method": "empreinte"
+      },
+      "magic_item/heaume-de-teleportation": {
+        "en": "magic_item/helm-of-teleportation",
+        "method": "empreinte"
+      },
+      "magic_item/heaume-scintillant": {
+        "en": "magic_item/helm-of-brilliance",
+        "method": "empreinte"
+      },
+      "magic_item/huile-daffutage": {
+        "en": "magic_item/oil-of-sharpness",
+        "method": "élimination"
+      },
+      "magic_item/huile-dinsaisissabilite": {
+        "en": "magic_item/oil-of-slipperiness",
+        "method": "empreinte"
+      },
+      "magic_item/huile-etheree": {
+        "en": "magic_item/oil-of-etherealness",
+        "method": "empreinte"
+      },
+      "magic_item/jatte-de-controle-des-elementaires-de-leau": {
+        "en": "magic_item/bowl-of-commanding-water-elementals",
+        "method": "empreinte"
+      },
+      "magic_item/lame-porte-bonheur": {
+        "en": "magic_item/luck-blade",
+        "method": "empreinte"
+      },
+      "magic_item/lanterne-de-revelation": {
+        "en": "magic_item/lantern-of-revealing",
+        "method": "empreinte"
+      },
+      "magic_item/lentilles-de-nettete": {
+        "en": "magic_item/eyes-of-minute-seeing",
+        "method": "empreinte"
+      },
+      "magic_item/liens-de-fer": {
+        "en": "magic_item/iron-bands",
+        "method": "empreinte"
+      },
+      "magic_item/lunettes-du-nyctalope": {
+        "en": "magic_item/goggles-of-night",
+        "method": "empreinte"
+      },
+      "magic_item/manuel-des-golems": {
+        "en": "magic_item/manual-of-golems",
+        "method": "empreinte"
+      },
+      "magic_item/marteau-de-tonnerre": {
+        "en": "magic_item/hammer-of-thunderbolts",
+        "method": "empreinte"
+      },
+      "magic_item/masse-daneantissement": {
+        "en": "magic_item/mace-of-disruption",
+        "method": "empreinte"
+      },
+      "magic_item/masse-terrifiante": {
+        "en": "magic_item/mace-of-terror",
+        "method": "empreinte"
+      },
+      "magic_item/massue-tonnante": {
+        "en": "magic_item/thunderous-greatclub",
+        "method": "empreinte"
+      },
+      "magic_item/medaillon-des-pensees": {
+        "en": "magic_item/medallion-of-thoughts",
+        "method": "empreinte"
+      },
+      "magic_item/menottes-dimensionnelles": {
+        "en": "magic_item/dimensional-shackles",
+        "method": "empreinte"
+      },
+      "magic_item/miroir-demprisonnement": {
+        "en": "magic_item/mirror-of-life-trapping",
+        "method": "empreinte"
+      },
+      "magic_item/perle-de-force": {
+        "en": "magic_item/bead-of-force",
+        "method": "empreinte"
+      },
+      "magic_item/perle-de-thaumaturgie": {
+        "en": "magic_item/pearl-of-power",
+        "method": "empreinte"
+      },
+      "magic_item/philtre-damour": {
+        "en": "magic_item/philter-of-love",
+        "method": "empreinte"
+      },
+      "magic_item/pierre-de-controle-des-elementaires-de-la-terre": {
+        "en": "magic_item/stone-of-controlling-earth-elementals",
+        "method": "empreinte"
+      },
+      "magic_item/pierre-de-ioun": {
+        "en": "magic_item/ioun-stone",
+        "method": "empreinte"
+      },
+      "magic_item/pierres-messageres": {
+        "en": "magic_item/sending-stones",
+        "method": "empreinte"
+      },
+      "magic_item/pigments-merveilleux": {
+        "en": "magic_item/marvelous-pigments",
+        "method": "empreinte"
+      },
+      "magic_item/potion-dagrandissement": {
+        "en": "magic_item/potion-of-growth",
+        "method": "empreinte"
+      },
+      "magic_item/potion-damitie-avec-les-animaux": {
+        "en": "magic_item/potion-of-animal-friendship",
+        "method": "empreinte"
+      },
+      "magic_item/potion-de-clairvoyance": {
+        "en": "magic_item/potion-of-clairvoyance",
+        "method": "empreinte"
+      },
+      "magic_item/potion-de-diminution": {
+        "en": "magic_item/potion-of-diminution",
+        "method": "empreinte"
+      },
+      "magic_item/potion-de-forme-gazeuse": {
+        "en": "magic_item/potion-of-gaseous-form",
+        "method": "empreinte"
+      },
+      "magic_item/potion-de-lecture-des-pensees": {
+        "en": "magic_item/potion-of-mind-reading",
+        "method": "empreinte"
+      },
+      "magic_item/potion-de-resistance": {
+        "en": "magic_item/potion-of-resistance",
+        "method": "empreinte"
+      },
+      "magic_item/potion-de-respiration-aquatique": {
+        "en": "magic_item/potion-of-water-breathing",
+        "method": "empreinte"
+      },
+      "magic_item/potion-de-vitalite": {
+        "en": "magic_item/potion-of-vitality",
+        "method": "empreinte"
+      },
+      "magic_item/potion-de-vitesse": {
+        "en": "magic_item/potion-of-speed",
+        "method": "empreinte"
+      },
+      "magic_item/potion-de-vol": {
+        "en": "magic_item/potion-of-flying",
+        "method": "empreinte"
+      },
+      "magic_item/potion-dheroisme": {
+        "en": "magic_item/potion-of-heroism",
+        "method": "empreinte"
+      },
+      "magic_item/potion-dinvisibilite": {
+        "en": "magic_item/potion-of-invisibility",
+        "method": "empreinte"
+      },
+      "magic_item/potion-dinvulnerabilite": {
+        "en": "magic_item/potion-of-invulnerability",
+        "method": "empreinte"
+      },
+      "magic_item/potion-toxique": {
+        "en": "magic_item/potion-of-poison",
+        "method": "empreinte"
+      },
+      "magic_item/poudre-a-eternuer": {
+        "en": "magic_item/dust-of-sneezing-and-choking",
+        "method": "empreinte"
+      },
+      "magic_item/poudre-dessiccative": {
+        "en": "magic_item/dust-of-dryness",
+        "method": "empreinte"
+      },
+      "magic_item/poussiere-de-disparition": {
+        "en": "magic_item/dust-of-disappearance",
+        "method": "empreinte"
+      },
+      "magic_item/puits-des-mondes": {
+        "en": "magic_item/well-of-many-worlds",
+        "method": "empreinte"
+      },
+      "magic_item/puits-portable": {
+        "en": "magic_item/portable-hole",
+        "method": "empreinte"
+      },
+      "magic_item/regard-charmeur": {
+        "en": "magic_item/eyes-of-charming",
+        "method": "empreinte"
+      },
+      "magic_item/robe-aux-etoiles": {
+        "en": "magic_item/robe-of-stars",
+        "method": "empreinte"
+      },
+      "magic_item/robe-de-vision-totale": {
+        "en": "magic_item/robe-of-eyes",
+        "method": "empreinte"
+      },
+      "magic_item/robe-du-camelot": {
+        "en": "magic_item/robe-of-useful-items",
+        "method": "empreinte"
+      },
+      "magic_item/robe-prismatique": {
+        "en": "magic_item/robe-of-scintillating-colors",
+        "method": "empreinte"
+      },
+      "magic_item/sac-a-malices": {
+        "en": "magic_item/bag-of-tricks",
+        "method": "empreinte"
+      },
+      "magic_item/sac-de-haricots-magiques": {
+        "en": "magic_item/bag-of-beans",
+        "method": "empreinte"
+      },
+      "magic_item/sac-devoreur": {
+        "en": "magic_item/bag-of-devouring",
+        "method": "empreinte"
+      },
+      "magic_item/sac-sans-fond": {
+        "en": "magic_item/bag-of-holding",
+        "method": "empreinte"
+      },
+      "magic_item/scarabee-de-protection": {
+        "en": "magic_item/scarab-of-protection",
+        "method": "empreinte"
+      },
+      "magic_item/sceptre-dabsorption": {
+        "en": "magic_item/rod-of-absorption",
+        "method": "empreinte"
+      },
+      "magic_item/sceptre-de-puissance-seigneuriale": {
+        "en": "magic_item/rod-of-lordly-might",
+        "method": "empreinte"
+      },
+      "magic_item/sceptre-de-resurrection": {
+        "en": "magic_item/rod-of-resurrection",
+        "method": "empreinte"
+      },
+      "magic_item/sceptre-de-vigilance": {
+        "en": "magic_item/rod-of-alertness",
+        "method": "empreinte"
+      },
+      "magic_item/solvant-universel": {
+        "en": "magic_item/universal-solvent",
+        "method": "élimination"
+      },
+      "magic_item/sphere-dannihilation": {
+        "en": "magic_item/sphere-of-annihilation",
+        "method": "empreinte"
+      },
+      "magic_item/submersible-du-crabe": {
+        "en": "magic_item/apparatus-of-the-crab",
+        "method": "empreinte"
+      },
+      "magic_item/talisman-de-la-sphere": {
+        "en": "magic_item/talisman-of-the-sphere",
+        "method": "empreinte"
+      },
+      "magic_item/talisman-du-mal-absolu": {
+        "en": "magic_item/talisman-of-ultimate-evil",
+        "method": "empreinte"
+      },
+      "magic_item/tapis-volant": {
+        "en": "magic_item/carpet-of-flying",
+        "method": "empreinte"
+      },
+      "magic_item/tarot-fantasmagorique": {
+        "en": "magic_item/deck-of-illusions",
+        "method": "empreinte"
+      },
+      "magic_item/tarot-mysterieux": {
+        "en": "magic_item/mysterious-deck",
+        "method": "empreinte"
+      },
+      "magic_item/trident-de-domination-aquatique": {
+        "en": "magic_item/trident-of-fish-command",
+        "method": "empreinte"
+      },
+      "magic_item/tueuse-de-geants": {
+        "en": "magic_item/giant-slayer",
+        "method": "empreinte"
+      },
+      "magic_item/urne-fumigene": {
+        "en": "magic_item/eversmoking-bottle",
+        "method": "empreinte"
+      },
+      "species/drakeide": {
+        "en": "species/dragonborn",
+        "method": "empreinte"
+      },
+      "species/elfe": {
+        "en": "species/elf",
+        "method": "empreinte"
+      },
+      "species/humain": {
+        "en": "species/human",
+        "method": "empreinte"
+      },
+      "species/tieffelin": {
+        "en": "species/tiefling",
+        "method": "empreinte"
+      }
+    }
+  },
+  "refs": {
+    "entities": 1324,
+    "refs_both_differ": 94,
+    "refs_en_only": 567,
+    "refs_fr_only": 163,
+    "refs_identical": 688
+  },
   "warnings": [
     "spell: spell/flaming-sphere: écart connu de la source avec les listes de classe ['school']",
     "spell: spell/mind-spike: écart connu de la source avec les listes de classe ['classes']",
     "spell: spell/phantasmal-force: écart connu de la source avec les listes de classe ['missing']",
     "monster: monster/young-white-dragon: abilities.int.save = 2 dans le PDF, corrigé en -2 (errata)",
-    "monster: entrée de sommaire « Warriors » : groupe sans stat block propre (errata)"
+    "monster: entrée de sommaire « Warriors » : groupe sans stat block propre (errata)",
+    "fr/spell: spell/epine-mentale: écart connu de la source avec les listes de classe ['classes']",
+    "fr/spell: spell/force-fantasmagorique: écart connu de la source avec les listes de classe ['missing']",
+    "fr/spell: spell/sphere-de-feu: écart connu de la source avec les listes de classe ['school']",
+    "fr/monster: monster/jeune-dragon-blanc: abilities.int.save = 2 dans le PDF, corrigé en -2 (errata)",
+    "fr/monster: entrée de sommaire « Soldats » : groupe sans stat block propre (errata)",
+    "fr/class: class/barbare: libellé du tableau 'Bond agressif' lu comme 'Bond instinctif' (errata)"
   ]
 }

@@ -73,13 +73,57 @@
         ],
         "intro": "*Pursue Physical Excellence in Combat*\n\nA Champion focuses on the development of martial prowess in a relentless pursuit of victory. Champions combine rigorous training with physical excellence to deal devastating blows, withstand peril, and garner glory. Whether in athletic contests or bloody battle, Champions strive for the crown of the victor.",
         "title": "Fighter Subclass: Champion"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "improved-critical",
+            "level": 3,
+            "name": "Critique amélioré",
+            "text_md": "Vos jets d’attaque avec des armes et à mains nues obtiennent un Coup critique sur un résultat de 19 ou 20 sur le d20."
+          },
+          {
+            "feature_id": "remarkable-athlete",
+            "level": 3,
+            "name": "Athlète accompli",
+            "text_md": "Grâce à vos qualités athlétiques, vous avez l’Avantage aux jets d’Initiative et aux tests de Force (Athlétisme).\n\nDe plus, aussitôt après avoir obtenu un Coup critique, vous pouvez vous déplacer à concurrence de la moitié de votre Vitesse sans provoquer d’attaques d’Opportunité."
+          },
+          {
+            "feature_id": "additional-fighting-style",
+            "level": 7,
+            "name": "Style de combat supplémentaire",
+            "text_md": "Vous recevez un autre don de Style de combat de votre choix."
+          },
+          {
+            "feature_id": "heroic-warrior",
+            "level": 10,
+            "name": "Héros du champ d’honneur",
+            "text_md": "Le frisson des batailles vous porte vers la victoire. En combat, vous pouvez vous octroyer l’Inspiration héroïque chaque fois que vous commencez votre tour sans en disposer."
+          },
+          {
+            "feature_id": "superior-critical",
+            "level": 15,
+            "name": "Critique supérieur",
+            "text_md": "Vos jets d’attaque avec des armes et à mains nues obtiennent un Coup critique sur un résultat de 18, 19 ou 20 sur le d20."
+          },
+          {
+            "feature_id": "survivor",
+            "level": 18,
+            "name": "Survivant",
+            "text_md": "Vous atteignez le summum de l’endurance martiale, ce qui vous octroie ces bénéfices.\n\n***Trompe-la-mort.*** Vous avez l’Avantage aux jets de sauvegarde contre la mort. De plus, lorsque vous obtenez un jet de 18 ou 19 à un JS contre la mort, vous en retirez les mêmes bénéfices que si vous aviez obtenu un 20.\n\n***Résilience héroïque.*** Au début de chacun de vos tours, si vous êtes En péril et doté d’au moins 1 point de vie, vous récupérez un nombre de pv égal à 5 + votre modificateur de Constitution."
+          }
+        ],
+        "intro": "*Visez l’excellence physique au combat*\n\nUn Champion cherche à tirer le meilleur parti de ses qualités martiales au service obstiné de la victoire. Les Champions conjuguent entraînement draconien et condition physique d’exception pour asséner des coups dévastateurs et endurer les périls, et enfin en récolter les lauriers. Qu’ils s’engagent dans une épreuve purement physique ou une bataille sanguinaire, ils n’ont qu’un objectif : le triomphe.",
+        "title": "Sous-classe de Guerrier : Champion"
       }
     },
     "name": {
-      "en": "Champion"
+      "en": "Champion",
+      "fr": "Champion"
     },
     "page": {
-      "en": 49
+      "en": 49,
+      "fr": 58
     },
     "refs": [
       "glossary_term/advantage",
@@ -90,11 +134,13 @@
       "glossary_term/hit-points",
       "glossary_term/initiative",
       "glossary_term/opportunity-attacks",
+      "glossary_term/save",
       "glossary_term/speed"
     ],
     "section_id": "classes/fighter/fighter-subclass-champion",
     "text_md": {
-      "en": "*Pursue Physical Excellence in Combat*\n\nA Champion focuses on the development of martial prowess in a relentless pursuit of victory. Champions combine rigorous training with physical excellence to deal devastating blows, withstand peril, and garner glory. Whether in athletic contests or bloody battle, Champions strive for the crown of the victor.\n\n#### Level 3: Improved Critical\n\nYour attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20.\n\n#### Level 3: Remarkable Athlete\n\nThanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.\n\nIn addition, immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks.\n\n#### Level 7: Additional Fighting Style\n\nYou gain another Fighting Style feat of your choice.\n\n#### Level 10: Heroic Warrior\n\nThe thrill of battle drives you toward victory. During combat, you can give yourself Heroic Inspiration whenever you start your turn without it.\n\n#### Level 15: Superior Critical\n\nYour attack rolls with weapons and Unarmed Strikes can now score a Critical Hit on a roll of 18–20 on the d20.\n\n#### Level 18: Survivor\n\nYou attain the pinnacle of resilience in battle, giving you these benefits.\n\n***Defy Death.*** You have Advantage on Death Saving Throws. Moreover, when you roll 18–20 on a Death Saving Throw, you gain the benefit of rolling a 20 on it.\n\n***Heroic Rally.*** At the start of each of your turns, you regain Hit Points equal to 5 plus your Constitution modifier if you are Bloodied and have at least 1 Hit Point."
+      "en": "*Pursue Physical Excellence in Combat*\n\nA Champion focuses on the development of martial prowess in a relentless pursuit of victory. Champions combine rigorous training with physical excellence to deal devastating blows, withstand peril, and garner glory. Whether in athletic contests or bloody battle, Champions strive for the crown of the victor.\n\n#### Level 3: Improved Critical\n\nYour attack rolls with weapons and Unarmed Strikes can score a Critical Hit on a roll of 19 or 20 on the d20.\n\n#### Level 3: Remarkable Athlete\n\nThanks to your athleticism, you have Advantage on Initiative rolls and Strength (Athletics) checks.\n\nIn addition, immediately after you score a Critical Hit, you can move up to half your Speed without provoking Opportunity Attacks.\n\n#### Level 7: Additional Fighting Style\n\nYou gain another Fighting Style feat of your choice.\n\n#### Level 10: Heroic Warrior\n\nThe thrill of battle drives you toward victory. During combat, you can give yourself Heroic Inspiration whenever you start your turn without it.\n\n#### Level 15: Superior Critical\n\nYour attack rolls with weapons and Unarmed Strikes can now score a Critical Hit on a roll of 18–20 on the d20.\n\n#### Level 18: Survivor\n\nYou attain the pinnacle of resilience in battle, giving you these benefits.\n\n***Defy Death.*** You have Advantage on Death Saving Throws. Moreover, when you roll 18–20 on a Death Saving Throw, you gain the benefit of rolling a 20 on it.\n\n***Heroic Rally.*** At the start of each of your turns, you regain Hit Points equal to 5 plus your Constitution modifier if you are Bloodied and have at least 1 Hit Point.",
+      "fr": "*Visez l’excellence physique au combat*\n\nUn Champion cherche à tirer le meilleur parti de ses qualités martiales au service obstiné de la victoire. Les Champions conjuguent entraînement draconien et condition physique d’exception pour asséner des coups dévastateurs et endurer les périls, et enfin en récolter les lauriers. Qu’ils s’engagent dans une épreuve purement physique ou une bataille sanguinaire, ils n’ont qu’un objectif : le triomphe.\n\n#### Niveau 3 : Critique amélioré\n\nVos jets d’attaque avec des armes et à mains nues obtiennent un Coup critique sur un résultat de 19 ou 20 sur le d20.\n\n#### Niveau 3 : Athlète accompli\n\nGrâce à vos qualités athlétiques, vous avez l’Avantage aux jets d’Initiative et aux tests de Force (Athlétisme).\n\nDe plus, aussitôt après avoir obtenu un Coup critique, vous pouvez vous déplacer à concurrence de la moitié de votre Vitesse sans provoquer d’attaques d’Opportunité.\n\n#### Niveau 7 : Style de combat supplémentaire\n\nVous recevez un autre don de Style de combat de votre choix.\n\n#### Niveau 10 : Héros du champ d’honneur\n\nLe frisson des batailles vous porte vers la victoire. En combat, vous pouvez vous octroyer l’Inspiration héroïque chaque fois que vous commencez votre tour sans en disposer.\n\n#### Niveau 15 : Critique supérieur\n\nVos jets d’attaque avec des armes et à mains nues obtiennent un Coup critique sur un résultat de 18, 19 ou 20 sur le d20.\n\n#### Niveau 18 : Survivant\n\nVous atteignez le summum de l’endurance martiale, ce qui vous octroie ces bénéfices.\n\n***Trompe-la-mort.*** Vous avez l’Avantage aux jets de sauvegarde contre la mort. De plus, lorsque vous obtenez un jet de 18 ou 19 à un JS contre la mort, vous en retirez les mêmes bénéfices que si vous aviez obtenu un 20.\n\n***Résilience héroïque.*** Au début de chacun de vos tours, si vous êtes En péril et doté d’au moins 1 point de vie, vous récupérez un nombre de pv égal à 5 + votre modificateur de Constitution."
     },
     "type": "subclass"
   },
@@ -162,13 +208,51 @@
         ],
         "intro": "*Celebrate Connection to the Natural World*\n\nThe Circle of the Land comprises mystics and sages who safeguard ancient knowledge and rites. These Druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle’s wisest members preside as the chief priests of their communities.",
         "title": "Druid Subclass: Circle of the Land"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "circle-of-the-land-spells",
+            "level": 3,
+            "name": "Sorts du Cercle de la Terre",
+            "text_md": "Chaque fois que vous terminez un Repos long, choisissez un type d’environnement entre : aride, polaire, tempéré et tropical. Consultez parmi les tables ci-après celle qui correspond au type retenu ; les sorts énumérés pour votre niveau de druide et les niveaux inférieurs sont préparés en ce qui vous concerne.\n\n**Terres arides**\n\n| Niveau de Druide | Sorts de cercle |\n| --- | --- |\n| 3 | *flou*, *mains brûlantes*, *trait de feu* |\n| 5 | boule de feu |\n| 7 | flétrissement |\n| 9 | mur de pierre |\n\n**Terres polaires**\n\n| Niveau de Druide | Sorts de cercle |\n| --- | --- |\n| 3 | *immobilisation de personne*, *nappe de brouillard*, *rayon de givre* |\n| 5 | tempête de neige |\n| 7 | tempête de grêle |\n| 9 | cône de froid |\n\n**Terres tempérées**\n\n| Niveau de Druide | Sorts de cercle |\n| --- | --- |\n| 3 | *foulée brumeuse*, *poigne électrique*, *sommeil* |\n| 5 | éclair |\n| 7 | liberté de mouvement |\n| 9 | passage par les arbres |\n\n**Terres tropicales**\n\n| Niveau de Druide | Sorts de cercle |\n| --- | --- |\n| 3 | *aspersion acide*, *rayon empoisonné*, *toile d’araignée* |\n| 5 | nuage nauséabond |\n| 7 | métamorphose |\n| 9 | fléau d’insectes |"
+          },
+          {
+            "feature_id": "lands-aid",
+            "level": 3,
+            "name": "Aval de la terre",
+            "text_md": "Au prix de l’action Magie, vous pouvez dépenser une utilisation de Forme sauvage en choisissant un point dans un rayon de 18 m. Des fleurs nourricières et des ronces vampiriques se manifestent quelques instants dans une Sphère de 3 m de rayon centrée sur ce point. Chaque créature que vous choisissez dans la Sphère effectue un jet de sauvegarde de Constitution assorti de votre DD de sauvegarde des sorts, et subit 2d6 dégâts nécrotiques en cas d’échec, la moitié en cas de réussite. Une créature de votre choix dans cette zone récupère 2d6 points de vie.\n\nLes dégâts et les soins augmentent de 1d6 lorsque vous atteignez les niveaux 10 (3d6) et 14 (4d6) de Druide."
+          },
+          {
+            "feature_id": "natural-recovery",
+            "level": 6,
+            "name": "Ressourcement",
+            "text_md": "Vous pouvez lancer l’un des sorts du 1er niveau ou supérieur préparés par le biais de l’aptitude Sorts de cercle sans dépenser d’emplacement, après quoi il vous faut terminer un Repos long pour pouvoir le relancer ainsi.\n\nEn outre, quand vous terminez un Repos court, vous pouvez désigner des emplacements de sort dépensés que vous souhaitez récupérer. La somme des niveaux de ces emplacements dépensés ne doit pas excéder la moitié de votre niveau de Druide (arrondie au supérieur), et aucun d’eux ne doit être du 6e niveau ou supérieur. Exemple : si vous êtes Druide de niveau 6, vous pouvez récupérer un maximum de trois niveaux d’emplacements de sort. Vous pouvez ainsi récupérer un emplacement du 3e niveau, un emplacement du 2e et un du 1er, ou trois emplacements du 1er. Une fois que vous avez récupéré des emplacements par cette aptitude, vous devez terminer un Repos long pour pouvoir le refaire."
+          },
+          {
+            "feature_id": "natures-ward",
+            "level": 10,
+            "name": "Protégé de dame Nature",
+            "text_md": "Vous êtes immunisé contre l’état Empoisonné et bénéficiez de la Résistance contre les dégâts du type associé à votre choix d’environnement actuel pour l’aptitude Sorts de cercle, comme indiqué dans la table « Protégé de dame Nature ».\n\n**Protégé de dame Nature**\n\n| Environnement | Résistance | Environnement | Résistance |\n| --- | --- | --- | --- |\n| Aride | Feu | Tempéré | Foudre |\n| Polaire | Froid | Tropical | Poison |"
+          },
+          {
+            "feature_id": "natures-sanctuary",
+            "level": 14,
+            "name": "Sanctuaire de dame Nature",
+            "text_md": "Au prix de l’action Magie, vous pouvez dépenser une utilisation de Forme sauvage pour faire apparaître au sol des plantes grimpantes et arbres spectraux dans un Cube de 4,50 m, dans un rayon de 36 m de vous. Ces végétaux spectraux persistent pendant 1 minute, mais disparaissent prématurément si vous subissez l’état Neutralisé ou mourez. Vous et vos alliés bénéficiez d’un Abri partiel dans la zone et vos alliés reçoivent la Résistance que vous octroie actuellement Protégé de dame Nature tant qu’ils restent dans la zone.\n\nPar une action Bonus, vous pouvez déplacer au sol le Cube d’un maximum de 18 m, à condition qu’il reste dans un rayon de 36 m de vous."
+          }
+        ],
+        "intro": "*Glorifiez le lien avec le monde naturel*\n\nLe Cercle de la Terre accueille les mystes et les sages qui veillent sur les rites et savoirs ancestraux. Ces Druides se rassemblent dans des cercles sacrés faits d’arbres ou de menhirs pour se murmurer des secrets primitifs en langue druidique. Les membres les plus sagaces du cercle officient comme grands prêtres de leur communauté.",
+        "title": "Sous-classe de Druide : Cercle de la Terre"
       }
     },
     "name": {
-      "en": "Circle of the Land"
+      "en": "Circle of the Land",
+      "fr": "Cercle de la Terre"
     },
     "page": {
-      "en": 46
+      "en": 46,
+      "fr": 48
     },
     "refs": [
       "condition/incapacitated",
@@ -205,7 +289,8 @@
     ],
     "section_id": "classes/druid/druid-subclass-circle-of-the-land",
     "text_md": {
-      "en": "*Celebrate Connection to the Natural World*\n\nThe Circle of the Land comprises mystics and sages who safeguard ancient knowledge and rites. These Druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle’s wisest members preside as the chief priests of their communities.\n\n#### Level 3: Circle of the Land Spells\n\nWhenever you finish a Long Rest, choose one type of land: arid, polar, temperate, or tropical. Consult the table below that corresponds to the chosen type; you have the spells listed for your Druid level and lower prepared.\n\n**Arid Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | *Blur*, *Burning Hands*, *Fire Bolt* |\n| 5 | Fireball |\n| 7 | Blight |\n| 9 | Wall of Stone |\n\n**Polar Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | *Fog Cloud*, *Hold Person*, *Ray of Frost* |\n| 5 | Sleet Storm |\n| 7 | Ice Storm |\n| 9 | Cone of Cold |\n\n**Temperate Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | *Misty Step*, *Shocking Grasp*, *Sleep* |\n| 5 | Lightning Bolt |\n| 7 | Freedom of Movement |\n| 9 | Tree Stride |\n\n**Tropical Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | *Acid Splash*, *Ray of Sickness*, *Web* |\n| 5 | Stinking Cloud |\n| 7 | Polymorph |\n| 9 | Insect Plague |\n\n#### Level 3: Land’s Aid\n\nAs a Magic action, you can expend a use of your Wild Shape and choose a point within 60 feet of yourself. Vitality-giving flowers and life-draining thorns appear for a moment in a 10-foot-radius Sphere centered on that point. Each creature of your choice in the Sphere must make a Constitution saving throw against your spell save DC, taking 2d6 Necrotic damage on a failed save or half as much damage on a successful one. One creature of your choice in that area regains 2d6 Hit Points.\n\nThe damage and healing increase by 1d6 when you reach Druid levels 10 (3d6) and 14 (4d6).\n\n#### Level 6: Natural Recovery\n\nYou can cast one of the level 1+ spells that you have prepared from your Circle Spells feature without expending a spell slot, and you must finish a Long Rest before you do so again.\n\nIn addition, when you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your Druid level (round up), and none of them can be level 6+. For example, if you’re a level 6 Druid, you can recover up to three levels’ worth of spell slots. You can recover a level 3 spell slot, a level 2 and a level 1 spell slot, or three level 1 spell slots. Once you recover spell slots with this feature, you can’t do so again until you finish a Long Rest.\n\n#### Level 10: Nature’s Ward\n\nYou are immune to the Poisoned condition, and you have Resistance to a damage type associated with your current land choice in the Circle Spells feature, as shown in the Nature’s Ward table.\n\n**Nature’s Ward**\n\n| Land Type | Resistance | Land Type | Resistance |\n| --- | --- | --- | --- |\n| Arid | Fire | Temperate | Lightning |\n| Polar | Cold | Tropical | Poison |\n\n#### Level 14: Nature’s Sanctuary\n\nAs a Magic action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the Incapacitated condition or die. You and your allies have Half Cover while in that area, and your allies gain the current Resistance of your Nature’s Ward while there.\n\nAs a Bonus Action, you can move the Cube up to 60 feet to ground within 120 feet of yourself."
+      "en": "*Celebrate Connection to the Natural World*\n\nThe Circle of the Land comprises mystics and sages who safeguard ancient knowledge and rites. These Druids meet within sacred circles of trees or standing stones to whisper primal secrets in Druidic. The circle’s wisest members preside as the chief priests of their communities.\n\n#### Level 3: Circle of the Land Spells\n\nWhenever you finish a Long Rest, choose one type of land: arid, polar, temperate, or tropical. Consult the table below that corresponds to the chosen type; you have the spells listed for your Druid level and lower prepared.\n\n**Arid Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | *Blur*, *Burning Hands*, *Fire Bolt* |\n| 5 | Fireball |\n| 7 | Blight |\n| 9 | Wall of Stone |\n\n**Polar Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | *Fog Cloud*, *Hold Person*, *Ray of Frost* |\n| 5 | Sleet Storm |\n| 7 | Ice Storm |\n| 9 | Cone of Cold |\n\n**Temperate Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | *Misty Step*, *Shocking Grasp*, *Sleep* |\n| 5 | Lightning Bolt |\n| 7 | Freedom of Movement |\n| 9 | Tree Stride |\n\n**Tropical Land**\n\n| Druid Level | Circle Spells |\n| --- | --- |\n| 3 | *Acid Splash*, *Ray of Sickness*, *Web* |\n| 5 | Stinking Cloud |\n| 7 | Polymorph |\n| 9 | Insect Plague |\n\n#### Level 3: Land’s Aid\n\nAs a Magic action, you can expend a use of your Wild Shape and choose a point within 60 feet of yourself. Vitality-giving flowers and life-draining thorns appear for a moment in a 10-foot-radius Sphere centered on that point. Each creature of your choice in the Sphere must make a Constitution saving throw against your spell save DC, taking 2d6 Necrotic damage on a failed save or half as much damage on a successful one. One creature of your choice in that area regains 2d6 Hit Points.\n\nThe damage and healing increase by 1d6 when you reach Druid levels 10 (3d6) and 14 (4d6).\n\n#### Level 6: Natural Recovery\n\nYou can cast one of the level 1+ spells that you have prepared from your Circle Spells feature without expending a spell slot, and you must finish a Long Rest before you do so again.\n\nIn addition, when you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level that is equal to or less than half your Druid level (round up), and none of them can be level 6+. For example, if you’re a level 6 Druid, you can recover up to three levels’ worth of spell slots. You can recover a level 3 spell slot, a level 2 and a level 1 spell slot, or three level 1 spell slots. Once you recover spell slots with this feature, you can’t do so again until you finish a Long Rest.\n\n#### Level 10: Nature’s Ward\n\nYou are immune to the Poisoned condition, and you have Resistance to a damage type associated with your current land choice in the Circle Spells feature, as shown in the Nature’s Ward table.\n\n**Nature’s Ward**\n\n| Land Type | Resistance | Land Type | Resistance |\n| --- | --- | --- | --- |\n| Arid | Fire | Temperate | Lightning |\n| Polar | Cold | Tropical | Poison |\n\n#### Level 14: Nature’s Sanctuary\n\nAs a Magic action, you can expend a use of your Wild Shape and cause spectral trees and vines to appear in a 15-foot Cube on the ground within 120 feet of yourself. They last there for 1 minute or until you have the Incapacitated condition or die. You and your allies have Half Cover while in that area, and your allies gain the current Resistance of your Nature’s Ward while there.\n\nAs a Bonus Action, you can move the Cube up to 60 feet to ground within 120 feet of yourself.",
+      "fr": "*Glorifiez le lien avec le monde naturel*\n\nLe Cercle de la Terre accueille les mystes et les sages qui veillent sur les rites et savoirs ancestraux. Ces Druides se rassemblent dans des cercles sacrés faits d’arbres ou de menhirs pour se murmurer des secrets primitifs en langue druidique. Les membres les plus sagaces du cercle officient comme grands prêtres de leur communauté.\n\n#### Niveau 3 : Sorts du Cercle de la Terre\n\nChaque fois que vous terminez un Repos long, choisissez un type d’environnement entre : aride, polaire, tempéré et tropical. Consultez parmi les tables ci-après celle qui correspond au type retenu ; les sorts énumérés pour votre niveau de druide et les niveaux inférieurs sont préparés en ce qui vous concerne.\n\n**Terres arides**\n\n| Niveau de Druide | Sorts de cercle |\n| --- | --- |\n| 3 | *flou*, *mains brûlantes*, *trait de feu* |\n| 5 | boule de feu |\n| 7 | flétrissement |\n| 9 | mur de pierre |\n\n**Terres polaires**\n\n| Niveau de Druide | Sorts de cercle |\n| --- | --- |\n| 3 | *immobilisation de personne*, *nappe de brouillard*, *rayon de givre* |\n| 5 | tempête de neige |\n| 7 | tempête de grêle |\n| 9 | cône de froid |\n\n**Terres tempérées**\n\n| Niveau de Druide | Sorts de cercle |\n| --- | --- |\n| 3 | *foulée brumeuse*, *poigne électrique*, *sommeil* |\n| 5 | éclair |\n| 7 | liberté de mouvement |\n| 9 | passage par les arbres |\n\n**Terres tropicales**\n\n| Niveau de Druide | Sorts de cercle |\n| --- | --- |\n| 3 | *aspersion acide*, *rayon empoisonné*, *toile d’araignée* |\n| 5 | nuage nauséabond |\n| 7 | métamorphose |\n| 9 | fléau d’insectes |\n\n#### Niveau 3 : Aval de la terre\n\nAu prix de l’action Magie, vous pouvez dépenser une utilisation de Forme sauvage en choisissant un point dans un rayon de 18 m. Des fleurs nourricières et des ronces vampiriques se manifestent quelques instants dans une Sphère de 3 m de rayon centrée sur ce point. Chaque créature que vous choisissez dans la Sphère effectue un jet de sauvegarde de Constitution assorti de votre DD de sauvegarde des sorts, et subit 2d6 dégâts nécrotiques en cas d’échec, la moitié en cas de réussite. Une créature de votre choix dans cette zone récupère 2d6 points de vie.\n\nLes dégâts et les soins augmentent de 1d6 lorsque vous atteignez les niveaux 10 (3d6) et 14 (4d6) de Druide.\n\n#### Niveau 6 : Ressourcement\n\nVous pouvez lancer l’un des sorts du 1er niveau ou supérieur préparés par le biais de l’aptitude Sorts de cercle sans dépenser d’emplacement, après quoi il vous faut terminer un Repos long pour pouvoir le relancer ainsi.\n\nEn outre, quand vous terminez un Repos court, vous pouvez désigner des emplacements de sort dépensés que vous souhaitez récupérer. La somme des niveaux de ces emplacements dépensés ne doit pas excéder la moitié de votre niveau de Druide (arrondie au supérieur), et aucun d’eux ne doit être du 6e niveau ou supérieur. Exemple : si vous êtes Druide de niveau 6, vous pouvez récupérer un maximum de trois niveaux d’emplacements de sort. Vous pouvez ainsi récupérer un emplacement du 3e niveau, un emplacement du 2e et un du 1er, ou trois emplacements du 1er. Une fois que vous avez récupéré des emplacements par cette aptitude, vous devez terminer un Repos long pour pouvoir le refaire.\n\n#### Niveau 10 : Protégé de dame Nature\n\nVous êtes immunisé contre l’état Empoisonné et bénéficiez de la Résistance contre les dégâts du type associé à votre choix d’environnement actuel pour l’aptitude Sorts de cercle, comme indiqué dans la table « Protégé de dame Nature ».\n\n**Protégé de dame Nature**\n\n| Environnement | Résistance | Environnement | Résistance |\n| --- | --- | --- | --- |\n| Aride | Feu | Tempéré | Foudre |\n| Polaire | Froid | Tropical | Poison |\n\n#### Niveau 14 : Sanctuaire de dame Nature\n\nAu prix de l’action Magie, vous pouvez dépenser une utilisation de Forme sauvage pour faire apparaître au sol des plantes grimpantes et arbres spectraux dans un Cube de 4,50 m, dans un rayon de 36 m de vous. Ces végétaux spectraux persistent pendant 1 minute, mais disparaissent prématurément si vous subissez l’état Neutralisé ou mourez. Vous et vos alliés bénéficiez d’un Abri partiel dans la zone et vos alliés reçoivent la Résistance que vous octroie actuellement Protégé de dame Nature tant qu’ils restent dans la zone.\n\nPar une action Bonus, vous pouvez déplacer au sol le Cube d’un maximum de 18 m, à condition qu’il reste dans un rayon de 36 m de vous."
     },
     "type": "subclass"
   },
@@ -263,20 +348,54 @@
         ],
         "intro": "*Plumb the Depths of Magical Knowledge*\n\nBards of the College of Lore collect spells and secrets from diverse sources, such as scholarly tomes, mystical rites, and peasant tales. The college’s members gather in libraries and universities to share their lore with one another. They also meet at festivals or affairs of state, where they can expose corruption, unravel lies, and poke fun at self-important figures of authority.",
         "title": "Bard Subclass: College of Lore"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "bonus-proficiencies",
+            "level": 3,
+            "name": "Maîtrises supplémentaires",
+            "text_md": "Vous recevez la maîtrise de trois compétences, au choix."
+          },
+          {
+            "feature_id": "cutting-words",
+            "level": 3,
+            "name": "Mots cinglants",
+            "text_md": "Vous apprenez à déconcentrer, perturber et décourager autrui par votre sens surnaturel de la répartie. Lorsqu’une créature que vous voyez dans un rayon de 18 m effectue un jet de dégâts, ou bien réussit un test de caractéristique ou un jet d’attaque, vous pouvez jouer votre Réaction pour dépenser une utilisation de votre Inspiration bardique ; lancez votre dé d’Inspiration bardique que vous soustrayez au jet de la créature, afin de réduire les dégâts ou, éventuellement, de convertir sa réussite en échec."
+          },
+          {
+            "feature_id": "magical-discoveries",
+            "level": 6,
+            "name": "Découvertes magiques",
+            "text_md": "Vous apprenez deux sorts de votre choix. Chacun de ces sorts peut être issu de la liste du Clerc, du Druide ou du Magicien (ces listes se trouvent chacune dans la section de chaque classe correspondante). Chaque sort retenu doit être un sort mineur ou d’un niveau pour lequel vous disposez d’au moins un emplacement, comme indiqué dans la table Aptitudes du Barde.\n\nCes sorts sont toujours préparés en ce qui vous concerne. Chaque fois que vous gagnez un niveau de Barde, vous pouvez remplacer l’un des sorts par un autre sort remplissant ces conditions."
+          },
+          {
+            "feature_id": "peerless-skill",
+            "level": 14,
+            "name": "Compétence hors pair",
+            "text_md": "Lorsque vous effectuez un test de caractéristique ou un jet d’attaque et que vous le ratez, vous pouvez dépenser une utilisation d’Inspiration bardique ; lancez le dé d’Inspiration bardique et ajoutez-en le résultat au Test d20 concerné, ce qui peut convertir l’échec en réussite. En cas d’échec final, l’Inspiration bardique n’est pas dépensée."
+          }
+        ],
+        "intro": "*Sondez les profondeurs du savoir magique*\n\nLes Bardes du Collège du Savoir récoltent leurs sorts et secrets de sources aussi diverses que les tomes académiques, les rites mystiques et les contes paysans. Les membres du collège se réunissent au sein de bibliothèques et universités pour s’échanger leurs trésors de sapience. Ils se rencontrent aussi à l’occasion de festivals ou lors d’une réunion entre gens de pouvoir, où il leur est loisible de dénoncer la corruption, de démêler les mensonges et de railler ces figures d’autorité gonflées d’importance.",
+        "title": "Sous-classe de Barde : Collège du Savoir"
       }
     },
     "name": {
-      "en": "College of Lore"
+      "en": "College of Lore",
+      "fr": "Collège du Savoir"
     },
     "page": {
-      "en": 35
+      "en": 35,
+      "fr": 37
     },
     "refs": [
+      "glossary_term/d20-test",
       "glossary_term/reaction"
     ],
     "section_id": "classes/bard/bard-subclass-college-of-lore",
     "text_md": {
-      "en": "*Plumb the Depths of Magical Knowledge*\n\nBards of the College of Lore collect spells and secrets from diverse sources, such as scholarly tomes, mystical rites, and peasant tales. The college’s members gather in libraries and universities to share their lore with one another. They also meet at festivals or affairs of state, where they can expose corruption, unravel lies, and poke fun at self-important figures of authority.\n\n#### Level 3: Bonus Proficiencies\n\nYou gain proficiency with three skills of your choice.\n\n#### Level 3: Cutting Words\n\nYou learn to use your wit to supernaturally distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 60 feet of yourself makes a damage roll or succeeds on an ability check or attack roll, you can take a Reaction to expend one use of your Bardic Inspiration; roll your Bardic Inspiration die, and subtract the number rolled from the creature’s roll, reducing the damage or potentially turning the success into a failure.\n\n#### Level 6: Magical Discoveries\n\nYou learn two spells of your choice. These spells can come from the Cleric, Druid, or Wizard spell list or any combination thereof (see a class’s section for its spell list). A spell you choose must be a cantrip or a spell for which you have spell slots, as shown in the Bard Features table.\n\nYou always have the chosen spells prepared, and whenever you gain a Bard level, you can replace one of the spells with another spell that meets these requirements.\n\n#### Level 14: Peerless Skill\n\nWhen you make an ability check or attack roll and fail, you can expend one use of Bardic Inspiration; roll the Bardic Inspiration die, and add the number rolled to the d20, potentially turning a failure into a success. On a failure, the Bardic Inspiration isn’t expended."
+      "en": "*Plumb the Depths of Magical Knowledge*\n\nBards of the College of Lore collect spells and secrets from diverse sources, such as scholarly tomes, mystical rites, and peasant tales. The college’s members gather in libraries and universities to share their lore with one another. They also meet at festivals or affairs of state, where they can expose corruption, unravel lies, and poke fun at self-important figures of authority.\n\n#### Level 3: Bonus Proficiencies\n\nYou gain proficiency with three skills of your choice.\n\n#### Level 3: Cutting Words\n\nYou learn to use your wit to supernaturally distract, confuse, and otherwise sap the confidence and competence of others. When a creature that you can see within 60 feet of yourself makes a damage roll or succeeds on an ability check or attack roll, you can take a Reaction to expend one use of your Bardic Inspiration; roll your Bardic Inspiration die, and subtract the number rolled from the creature’s roll, reducing the damage or potentially turning the success into a failure.\n\n#### Level 6: Magical Discoveries\n\nYou learn two spells of your choice. These spells can come from the Cleric, Druid, or Wizard spell list or any combination thereof (see a class’s section for its spell list). A spell you choose must be a cantrip or a spell for which you have spell slots, as shown in the Bard Features table.\n\nYou always have the chosen spells prepared, and whenever you gain a Bard level, you can replace one of the spells with another spell that meets these requirements.\n\n#### Level 14: Peerless Skill\n\nWhen you make an ability check or attack roll and fail, you can expend one use of Bardic Inspiration; roll the Bardic Inspiration die, and add the number rolled to the d20, potentially turning a failure into a success. On a failure, the Bardic Inspiration isn’t expended.",
+      "fr": "*Sondez les profondeurs du savoir magique*\n\nLes Bardes du Collège du Savoir récoltent leurs sorts et secrets de sources aussi diverses que les tomes académiques, les rites mystiques et les contes paysans. Les membres du collège se réunissent au sein de bibliothèques et universités pour s’échanger leurs trésors de sapience. Ils se rencontrent aussi à l’occasion de festivals ou lors d’une réunion entre gens de pouvoir, où il leur est loisible de dénoncer la corruption, de démêler les mensonges et de railler ces figures d’autorité gonflées d’importance.\n\n#### Niveau 3 : Maîtrises supplémentaires\n\nVous recevez la maîtrise de trois compétences, au choix.\n\n#### Niveau 3 : Mots cinglants\n\nVous apprenez à déconcentrer, perturber et décourager autrui par votre sens surnaturel de la répartie. Lorsqu’une créature que vous voyez dans un rayon de 18 m effectue un jet de dégâts, ou bien réussit un test de caractéristique ou un jet d’attaque, vous pouvez jouer votre Réaction pour dépenser une utilisation de votre Inspiration bardique ; lancez votre dé d’Inspiration bardique que vous soustrayez au jet de la créature, afin de réduire les dégâts ou, éventuellement, de convertir sa réussite en échec.\n\n#### Niveau 6 : Découvertes magiques\n\nVous apprenez deux sorts de votre choix. Chacun de ces sorts peut être issu de la liste du Clerc, du Druide ou du Magicien (ces listes se trouvent chacune dans la section de chaque classe correspondante). Chaque sort retenu doit être un sort mineur ou d’un niveau pour lequel vous disposez d’au moins un emplacement, comme indiqué dans la table Aptitudes du Barde.\n\nCes sorts sont toujours préparés en ce qui vous concerne. Chaque fois que vous gagnez un niveau de Barde, vous pouvez remplacer l’un des sorts par un autre sort remplissant ces conditions.\n\n#### Niveau 14 : Compétence hors pair\n\nLorsque vous effectuez un test de caractéristique ou un jet d’attaque et que vous le ratez, vous pouvez dépenser une utilisation d’Inspiration bardique ; lancez le dé d’Inspiration bardique et ajoutez-en le résultat au Test d20 concerné, ce qui peut convertir l’échec en réussite. En cas d’échec final, l’Inspiration bardique n’est pas dépensée."
     },
     "type": "subclass"
   },
@@ -344,13 +463,51 @@
         ],
         "intro": "*Breathe the Magic of Dragons*\n\nYour innate magic comes from the gift of a dragon. Perhaps an ancient dragon facing death bequeathed some of its magical power to you or your ancestor. You might have absorbed magic from a site infused with dragons’ power. Or perhaps you handled a treasure taken from a dragon’s hoard that was steeped in draconic power. Or you might have a dragon for an ancestor.",
         "title": "Sorcerer Subclass: Draconic Sorcery"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "draconic-resilience",
+            "level": 3,
+            "name": "Résistance draconique",
+            "text_md": "La magie qui vous habite se manifeste sous la forme de traits propres à votre don draconique. Votre maximum de points de vie initial augmente de 3, puis de 1 chaque fois que vous gagnez un niveau supplémentaire d’Ensorceleur.\n\nCertaines parties de votre corps sont en outre couvertes d’écailles rappelant celles d’un dragon. Tant que vous ne portez pas d’armure, votre classe d’armure de base est égale à 10 + vos modificateurs de Dextérité et de Charisme."
+          },
+          {
+            "feature_id": "draconic-spells",
+            "level": 3,
+            "name": "Sorts draconiques",
+            "text_md": "Lorsque vous atteignez un niveau d’Ensorceleur spécifié dans la table « Sorts draconiques », les sorts qui y figurent sont toujours préparés pour vous.\n\n**Sorts draconiques**\n\n| Niveau d’Ensorceleur | Sorts |\n| --- | --- |\n| 3 | *injonction*, *modification d’apparence*, *orbe chromatique*, *souffle du dragon* |\n| 5 | *terreur*, *vol* |\n| 7 | *charme-monstre*, *œil du mage* |\n| 9 | *convocation de dragon*, *mythes et légendes* |"
+          },
+          {
+            "feature_id": "elemental-affinity",
+            "level": 6,
+            "name": "Affinité élémentaire",
+            "text_md": "Votre magie draconique présente une affinité avec un type de dégâts associé aux dragons. Choisissez l’un des types suivants : acide, feu, foudre, froid ou poison.\n\nVous avez la Résistance à ce type de dégâts, et lorsque vous lancez un sort qui inflige des dégâts de ce type, vous pouvez ajouter votre modificateur de Charisme à un jet de dégâts de ce sort."
+          },
+          {
+            "feature_id": "dragon-wings",
+            "level": 14,
+            "name": "Ailes draconiques",
+            "text_md": "Par une action Bonus, vous faites apparaître des ailes draconiques dans votre dos. Ces ailes persistent 1 heure ou jusqu’à ce que vous les révoquiez (pas d’action requise). Pour toute la durée, vous bénéficiez d’une Vitesse de vol de 18 m.\n\nUne fois cette aptitude utilisée, vous devez terminer un Repos long ou dépenser 3 points de Sorcellerie (pas d’action requise) pour en récupérer l’usage."
+          },
+          {
+            "feature_id": "dragon-companion",
+            "level": 18,
+            "name": "Compagnon draconique",
+            "text_md": "Vous pouvez lancer *convocation de dragon* sans composante matérielle. Vous pouvez aussi le lancer une fois sans dépenser d’emplacement de sort et récupérez cette aptitude en terminant un Repos long.\n\nChaque fois que vous commencez à lancer ce sort, vous pouvez en modifier l’incantation afin qu’elle ne nécessite pas la Concentration. Ce faisant, la durée du sort passe à 1 minute pour cette incantation."
+          }
+        ],
+        "intro": "*Respirez la magie des dragons*\n\nVotre magie innée est le cadeau d’un dragon. Il se peut qu’un dragon vénérable, sentant la mort arriver, vous ait légué, à vous-même ou à un ancêtre, une partie de son pouvoir magique. Vous pourriez aussi avoir absorbé de la magie en un lieu imprégné de puissance draconique. À moins que vous ayez manipulé par mégarde un trésor provenant de l’antre d’un dragon, nimbé de pouvoir draconique. Vous pouvez enfin avoir un dragon comme ancêtre.",
+        "title": "Sous-classe d’Ensorceleur : Sorcellerie draconique"
       }
     },
     "name": {
-      "en": "Draconic Sorcery"
+      "en": "Draconic Sorcery",
+      "fr": "Sorcellerie draconique"
     },
     "page": {
-      "en": 69
+      "en": 69,
+      "fr": 55
     },
     "refs": [
       "glossary_term/armor-class",
@@ -373,7 +530,8 @@
     ],
     "section_id": "classes/sorcerer/sorcerer-subclass-draconic-sorcery",
     "text_md": {
-      "en": "*Breathe the Magic of Dragons*\n\nYour innate magic comes from the gift of a dragon. Perhaps an ancient dragon facing death bequeathed some of its magical power to you or your ancestor. You might have absorbed magic from a site infused with dragons’ power. Or perhaps you handled a treasure taken from a dragon’s hoard that was steeped in draconic power. Or you might have a dragon for an ancestor.\n\n#### Level 3: Draconic Resilience\n\nThe magic in your body manifests physical traits of your draconic gift. Your Hit Point maximum increases by 3, and it increases by 1 whenever you gain another Sorcerer level.\n\nParts of you are also covered by dragon-like scales. While you aren’t wearing armor, your base Armor Class equals 10 plus your Dexterity and Charisma modifiers.\n\n#### Level 3: Draconic Spells\n\nWhen you reach a Sorcerer level specified in the Draconic Spells table, you thereafter always have the listed spells prepared.\n\n**Draconic Spells**\n\n| Sorcerer Level | Spells |\n| --- | --- |\n| 3 | *Alter Self*, *Chromatic Orb*, *Command*, *Dragon’s Breath* |\n| 5 | *Fear*, *Fly* |\n| 7 | *Arcane Eye*, *Charm Monster* |\n| 9 | *Legend Lore*, *Summon Dragon* |\n\n#### Level 6: Elemental Affinity\n\nYour draconic magic has an affinity with a damage type associated with dragons. Choose one of those types: Acid, Cold, Fire, Lightning, or Poison.\n\nYou have Resistance to that damage type, and when you cast a spell that deals damage of that type, you can add your Charisma modifier to one damage roll of that spell.\n\n#### Level 14: Dragon Wings\n\nAs a Bonus Action, you can cause draconic wings to appear on your back. The wings last for 1 hour or until you dismiss them (no action required). For the duration, you have a Fly Speed of 60 feet.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you spend 3 Sorcery Points (no action required) to restore your use of it.\n\n#### Level 18: Dragon Companion\n\nYou can cast *Summon Dragon* without a Material component. You can also cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest.\n\nWhenever you start casting the spell, you can modify it so that it doesn’t require Concentration. If you do so, the spell’s duration becomes 1 minute for that casting."
+      "en": "*Breathe the Magic of Dragons*\n\nYour innate magic comes from the gift of a dragon. Perhaps an ancient dragon facing death bequeathed some of its magical power to you or your ancestor. You might have absorbed magic from a site infused with dragons’ power. Or perhaps you handled a treasure taken from a dragon’s hoard that was steeped in draconic power. Or you might have a dragon for an ancestor.\n\n#### Level 3: Draconic Resilience\n\nThe magic in your body manifests physical traits of your draconic gift. Your Hit Point maximum increases by 3, and it increases by 1 whenever you gain another Sorcerer level.\n\nParts of you are also covered by dragon-like scales. While you aren’t wearing armor, your base Armor Class equals 10 plus your Dexterity and Charisma modifiers.\n\n#### Level 3: Draconic Spells\n\nWhen you reach a Sorcerer level specified in the Draconic Spells table, you thereafter always have the listed spells prepared.\n\n**Draconic Spells**\n\n| Sorcerer Level | Spells |\n| --- | --- |\n| 3 | *Alter Self*, *Chromatic Orb*, *Command*, *Dragon’s Breath* |\n| 5 | *Fear*, *Fly* |\n| 7 | *Arcane Eye*, *Charm Monster* |\n| 9 | *Legend Lore*, *Summon Dragon* |\n\n#### Level 6: Elemental Affinity\n\nYour draconic magic has an affinity with a damage type associated with dragons. Choose one of those types: Acid, Cold, Fire, Lightning, or Poison.\n\nYou have Resistance to that damage type, and when you cast a spell that deals damage of that type, you can add your Charisma modifier to one damage roll of that spell.\n\n#### Level 14: Dragon Wings\n\nAs a Bonus Action, you can cause draconic wings to appear on your back. The wings last for 1 hour or until you dismiss them (no action required). For the duration, you have a Fly Speed of 60 feet.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you spend 3 Sorcery Points (no action required) to restore your use of it.\n\n#### Level 18: Dragon Companion\n\nYou can cast *Summon Dragon* without a Material component. You can also cast it once without a spell slot, and you regain the ability to cast it in this way when you finish a Long Rest.\n\nWhenever you start casting the spell, you can modify it so that it doesn’t require Concentration. If you do so, the spell’s duration becomes 1 minute for that casting.",
+      "fr": "*Respirez la magie des dragons*\n\nVotre magie innée est le cadeau d’un dragon. Il se peut qu’un dragon vénérable, sentant la mort arriver, vous ait légué, à vous-même ou à un ancêtre, une partie de son pouvoir magique. Vous pourriez aussi avoir absorbé de la magie en un lieu imprégné de puissance draconique. À moins que vous ayez manipulé par mégarde un trésor provenant de l’antre d’un dragon, nimbé de pouvoir draconique. Vous pouvez enfin avoir un dragon comme ancêtre.\n\n#### Niveau 3 : Résistance draconique\n\nLa magie qui vous habite se manifeste sous la forme de traits propres à votre don draconique. Votre maximum de points de vie initial augmente de 3, puis de 1 chaque fois que vous gagnez un niveau supplémentaire d’Ensorceleur.\n\nCertaines parties de votre corps sont en outre couvertes d’écailles rappelant celles d’un dragon. Tant que vous ne portez pas d’armure, votre classe d’armure de base est égale à 10 + vos modificateurs de Dextérité et de Charisme.\n\n#### Niveau 3 : Sorts draconiques\n\nLorsque vous atteignez un niveau d’Ensorceleur spécifié dans la table « Sorts draconiques », les sorts qui y figurent sont toujours préparés pour vous.\n\n**Sorts draconiques**\n\n| Niveau d’Ensorceleur | Sorts |\n| --- | --- |\n| 3 | *injonction*, *modification d’apparence*, *orbe chromatique*, *souffle du dragon* |\n| 5 | *terreur*, *vol* |\n| 7 | *charme-monstre*, *œil du mage* |\n| 9 | *convocation de dragon*, *mythes et légendes* |\n\n#### Niveau 6 : Affinité élémentaire\n\nVotre magie draconique présente une affinité avec un type de dégâts associé aux dragons. Choisissez l’un des types suivants : acide, feu, foudre, froid ou poison.\n\nVous avez la Résistance à ce type de dégâts, et lorsque vous lancez un sort qui inflige des dégâts de ce type, vous pouvez ajouter votre modificateur de Charisme à un jet de dégâts de ce sort.\n\n#### Niveau 14 : Ailes draconiques\n\nPar une action Bonus, vous faites apparaître des ailes draconiques dans votre dos. Ces ailes persistent 1 heure ou jusqu’à ce que vous les révoquiez (pas d’action requise). Pour toute la durée, vous bénéficiez d’une Vitesse de vol de 18 m.\n\nUne fois cette aptitude utilisée, vous devez terminer un Repos long ou dépenser 3 points de Sorcellerie (pas d’action requise) pour en récupérer l’usage.\n\n#### Niveau 18 : Compagnon draconique\n\nVous pouvez lancer *convocation de dragon* sans composante matérielle. Vous pouvez aussi le lancer une fois sans dépenser d’emplacement de sort et récupérez cette aptitude en terminant un Repos long.\n\nChaque fois que vous commencez à lancer ce sort, vous pouvez en modifier l’incantation afin qu’elle ne nécessite pas la Concentration. Ce faisant, la durée du sort passe à 1 minute pour cette incantation."
     },
     "type": "subclass"
   },
@@ -441,22 +599,62 @@
         ],
         "intro": "*Create Explosive Elemental Effects*\n\nYour studies focus on magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid. Some Evokers find employment in military forces, serving as artillery to blast armies from afar. Others use their power to protect others, while some seek their own gain.",
         "title": "Wizard Subclass: Evoker"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "evocation-savant",
+            "level": 3,
+            "name": "Évocateur érudit",
+            "text_md": "Choisissez deux sorts de Magicien de l’école de l’Évocation, chacun du 2e niveau au maximum, et ajoutez-les gratuitement à votre grimoire.\n\nEn outre, chaque fois que vous recevez l’accès à un nouveau niveau d’emplacements de sort dans cette classe, vous pouvez ajouter gratuitement à votre grimoire un sort de Magicien de l’école de l’Évocation. Le sort choisi doit être d’un niveau pour lequel vous disposez d’emplacements de sort."
+          },
+          {
+            "feature_id": "potent-cantrip",
+            "level": 3,
+            "name": "Sort mineur appuyé",
+            "text_md": "Vos sorts mineurs restent redoutables pour les créatures qui croyaient s’y soustraire. Lorsque vous lancez un sort mineur sur une créature et que vous ratez votre jet d’attaque ou que la cible réussit son jet de sauvegarde, celle-ci subit la moitié des dégâts éventuels du sort mineur mais aucun effet supplémentaire de ce dernier."
+          },
+          {
+            "feature_id": "sculpt-spells",
+            "level": 6,
+            "name": "Façonneur de sorts",
+            "text_md": "Vous pouvez créer des niches protectrices au sein des zones d’effet de vos sorts d’évocation. Lorsque vous lancez un sort d’Évocation qui affecte d’autres créatures que vous voyez, vous pouvez en désigner un nombre n’excédant pas 1 + le niveau du sort. Les créatures choisies réussissent automatiquement leur jet de sauvegarde contre le sort et ne subissent aucun dégât si elles étaient censées les réduire de moitié en cas de réussite."
+          },
+          {
+            "feature_id": "empowered-evocation",
+            "level": 10,
+            "name": "Évocation améliorée",
+            "text_md": "Chaque fois que vous lancez un sort de Magicien de l’école de l’Évocation, vous pouvez ajouter votre modificateur d’Intelligence à un jet de dégâts de ce sort."
+          },
+          {
+            "feature_id": "overchannel",
+            "level": 14,
+            "name": "Surcharge magique",
+            "text_md": "Vous savez désormais augmenter la puissance de vos sorts. Lorsque vous lancez un sort de Magicien avec un emplacement de sort du 1er au 5e niveau et infligeant des dégâts, vous pouvez infliger le maximum de dégâts avec ce sort au tour où vous le lancez.\n\nLa première fois que vous procédez ainsi, vous ne subissez aucun effet indésirable. Si vous recourez de nouveau à cette aptitude avant d’avoir terminé un Repos long, vous subissez 2d12 dégâts nécrotiques pour chaque niveau de l’emplacement de sort, aussitôt après l’avoir lancé. Ces dégâts ne sont pas affectés par la Résistance et l’Immunité.\n\nChaque fois que vous réutilisez cette aptitude avant de terminer un Repos long, les dégâts nécrotiques par niveau de sort augmentent de 1d12."
+          }
+        ],
+        "intro": "*Créez des effets élémentaires détonants*\n\nVos études magiques ont essentiellement porté sur les effets élémentaires les plus puissants : gel intense, flammes ardentes, tonnerre roulant, crépitements de la foudre et corrosions de l’acide. Certains évocateurs œuvrent au service d’armées comme artilleurs spécialisés. D’autres utilisent leur pouvoir pour protéger autrui, tandis que d’autres encore cherchent avant tout à briller.",
+        "title": "Sous-classe de Magicien : Évocateur"
       }
     },
     "name": {
-      "en": "Evoker"
+      "en": "Evoker",
+      "fr": "Évocateur"
     },
     "page": {
-      "en": 82
+      "en": 82,
+      "fr": 64
     },
     "refs": [
+      "glossary_term/cantrip",
       "glossary_term/immunity",
       "glossary_term/long-rest",
       "glossary_term/resistance"
     ],
     "section_id": "classes/wizard/wizard-subclass-evoker",
     "text_md": {
-      "en": "*Create Explosive Elemental Effects*\n\nYour studies focus on magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid. Some Evokers find employment in military forces, serving as artillery to blast armies from afar. Others use their power to protect others, while some seek their own gain.\n\n#### Level 3: Evocation Savant\n\nChoose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.\n\nIn addition, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Evocation school to your spellbook for free. The chosen spell must be of a level for which you have spell slots.\n\n#### Level 3: Potent Cantrip\n\nYour damaging cantrips affect even creatures that avoid the brunt of the effect. When you cast a cantrip at a creature and you miss with the attack roll or the target succeeds on a saving throw against the cantrip, the target takes half the cantrip’s damage (if any) but suffers no additional effect from the cantrip.\n\n#### Level 6: Sculpt Spells\n\nYou can create pockets of relative safety within the effects of your evocations. When you cast an Evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 plus the spell’s level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.\n\n#### Level 10: Empowered Evocation\n\nWhenever you cast a Wizard spell from the Evocation school, you can add your Intelligence modifier to one damage roll of that spell.\n\n#### Level 14: Overchannel\n\nYou can increase the power of your spells. When you cast a Wizard spell with a spell slot of levels 1–5 that deals damage, you can deal maximum damage with that spell on the turn you cast it.\n\nThe first time you do so, you suffer no adverse effect. If you use this feature again before you finish a Long Rest, you take 2d12 Necrotic damage for each level of the spell slot immediately after you cast it. This damage ignores Resistance and Immunity.\n\nEach time you use this feature again before finishing a Long Rest, the Necrotic damage per spell level increases by 1d12."
+      "en": "*Create Explosive Elemental Effects*\n\nYour studies focus on magic that creates powerful elemental effects such as bitter cold, searing flame, rolling thunder, crackling lightning, and burning acid. Some Evokers find employment in military forces, serving as artillery to blast armies from afar. Others use their power to protect others, while some seek their own gain.\n\n#### Level 3: Evocation Savant\n\nChoose two Wizard spells from the Evocation school, each of which must be no higher than level 2, and add them to your spellbook for free.\n\nIn addition, whenever you gain access to a new level of spell slots in this class, you can add one Wizard spell from the Evocation school to your spellbook for free. The chosen spell must be of a level for which you have spell slots.\n\n#### Level 3: Potent Cantrip\n\nYour damaging cantrips affect even creatures that avoid the brunt of the effect. When you cast a cantrip at a creature and you miss with the attack roll or the target succeeds on a saving throw against the cantrip, the target takes half the cantrip’s damage (if any) but suffers no additional effect from the cantrip.\n\n#### Level 6: Sculpt Spells\n\nYou can create pockets of relative safety within the effects of your evocations. When you cast an Evocation spell that affects other creatures that you can see, you can choose a number of them equal to 1 plus the spell’s level. The chosen creatures automatically succeed on their saving throws against the spell, and they take no damage if they would normally take half damage on a successful save.\n\n#### Level 10: Empowered Evocation\n\nWhenever you cast a Wizard spell from the Evocation school, you can add your Intelligence modifier to one damage roll of that spell.\n\n#### Level 14: Overchannel\n\nYou can increase the power of your spells. When you cast a Wizard spell with a spell slot of levels 1–5 that deals damage, you can deal maximum damage with that spell on the turn you cast it.\n\nThe first time you do so, you suffer no adverse effect. If you use this feature again before you finish a Long Rest, you take 2d12 Necrotic damage for each level of the spell slot immediately after you cast it. This damage ignores Resistance and Immunity.\n\nEach time you use this feature again before finishing a Long Rest, the Necrotic damage per spell level increases by 1d12.",
+      "fr": "*Créez des effets élémentaires détonants*\n\nVos études magiques ont essentiellement porté sur les effets élémentaires les plus puissants : gel intense, flammes ardentes, tonnerre roulant, crépitements de la foudre et corrosions de l’acide. Certains évocateurs œuvrent au service d’armées comme artilleurs spécialisés. D’autres utilisent leur pouvoir pour protéger autrui, tandis que d’autres encore cherchent avant tout à briller.\n\n#### Niveau 3 : Évocateur érudit\n\nChoisissez deux sorts de Magicien de l’école de l’Évocation, chacun du 2e niveau au maximum, et ajoutez-les gratuitement à votre grimoire.\n\nEn outre, chaque fois que vous recevez l’accès à un nouveau niveau d’emplacements de sort dans cette classe, vous pouvez ajouter gratuitement à votre grimoire un sort de Magicien de l’école de l’Évocation. Le sort choisi doit être d’un niveau pour lequel vous disposez d’emplacements de sort.\n\n#### Niveau 3 : Sort mineur appuyé\n\nVos sorts mineurs restent redoutables pour les créatures qui croyaient s’y soustraire. Lorsque vous lancez un sort mineur sur une créature et que vous ratez votre jet d’attaque ou que la cible réussit son jet de sauvegarde, celle-ci subit la moitié des dégâts éventuels du sort mineur mais aucun effet supplémentaire de ce dernier.\n\n#### Niveau 6 : Façonneur de sorts\n\nVous pouvez créer des niches protectrices au sein des zones d’effet de vos sorts d’évocation. Lorsque vous lancez un sort d’Évocation qui affecte d’autres créatures que vous voyez, vous pouvez en désigner un nombre n’excédant pas 1 + le niveau du sort. Les créatures choisies réussissent automatiquement leur jet de sauvegarde contre le sort et ne subissent aucun dégât si elles étaient censées les réduire de moitié en cas de réussite.\n\n#### Niveau 10 : Évocation améliorée\n\nChaque fois que vous lancez un sort de Magicien de l’école de l’Évocation, vous pouvez ajouter votre modificateur d’Intelligence à un jet de dégâts de ce sort.\n\n#### Niveau 14 : Surcharge magique\n\nVous savez désormais augmenter la puissance de vos sorts. Lorsque vous lancez un sort de Magicien avec un emplacement de sort du 1er au 5e niveau et infligeant des dégâts, vous pouvez infliger le maximum de dégâts avec ce sort au tour où vous le lancez.\n\nLa première fois que vous procédez ainsi, vous ne subissez aucun effet indésirable. Si vous recourez de nouveau à cette aptitude avant d’avoir terminé un Repos long, vous subissez 2d12 dégâts nécrotiques pour chaque niveau de l’emplacement de sort, aussitôt après l’avoir lancé. Ces dégâts ne sont pas affectés par la Résistance et l’Immunité.\n\nChaque fois que vous réutilisez cette aptitude avant de terminer un Repos long, les dégâts nécrotiques par niveau de sort augmentent de 1d12."
     },
     "type": "subclass"
   },
@@ -524,19 +722,59 @@
         ],
         "intro": "*Make a Deal with the Lower Planes*\n\nYour pact draws on the Lower Planes, the realms of perdition. You might forge a bargain with a demon lord, an archdevil, or another fiend that is especially mighty. That patron’s aims are evil—the corruption or destruction of all things, ultimately including you—and your path is defined by the extent to which you strive against those aims.",
         "title": "Warlock Subclass: Fiend Patron"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "dark-ones-blessing",
+            "level": 3,
+            "name": "Bénédiction du ténébreux",
+            "text_md": "Lorsque vous réduisez un adversaire à 0 point de vie, vous recevez autant de points de vie temporaires que le total de votre modificateur de Charisme + votre niveau d’Occultiste (1 point de vie temporaire au minimum). Vous bénéficiez aussi de cette aptitude chaque fois qu’autrui réduit à 0 point de vie un adversaire dans un rayon de 3 m."
+          },
+          {
+            "feature_id": "fiend-spells",
+            "level": 3,
+            "name": "Sorts du Fiélon",
+            "text_md": "La magie de votre protecteur vous assure d’avoir certains sorts disponibles en permanence ; lorsque vous atteignez un niveau d’Occultiste spécifié dans la table « Sorts du Fiélon », les sorts qui y figurent sont toujours préparés pour vous.\n\n**Sorts du Fiélon**\n\n| Niveau d’Occultiste | Sorts |\n| --- | --- |\n| 3 | *injonction*, *mains brûlantes*, *rayon ardent*, *suggestion* |\n| 5 | *boule de feu*, *nuage nauséabond* |\n| 7 | *bouclier de feu*, *mur de feu* |\n| 9 | *fléau d’insectes*, *quête* |"
+          },
+          {
+            "feature_id": "dark-ones-own-luck",
+            "level": 6,
+            "name": "Chance du ténébreux",
+            "text_md": "Vous pouvez demander à votre protecteur fiélon qu’il modifie le destin en votre faveur. Lorsque vous effectuez un test de caractéristique ou un jet de sauvegarde, vous pouvez recourir à cette aptitude pour ajouter 1d10 à ce jet. Vous pouvez faire ainsi après avoir effectué le jet, mais avant qu’interviennent ses effets.\n\nVous pouvez recourir à cette aptitude un nombre de fois égal à votre modificateur de Charisme (une fois au minimum), mais vous ne pouvez pas l’utiliser plus d’une fois par jet. Vous récupérez ce quota en terminant un Repos long."
+          },
+          {
+            "feature_id": "fiendish-resilience",
+            "level": 10,
+            "name": "Résistance fiélonne",
+            "text_md": "Choisissez un type de dégâts, autre que Force, chaque fois que vous terminez un Repos court ou long. Vous avez la Résistance à ce type de dégâts jusqu’à ce que vous en choisissiez un autre avec cette aptitude."
+          },
+          {
+            "feature_id": "hurl-through-hell",
+            "level": 14,
+            "name": "Traversée des enfers",
+            "text_md": "Une fois par tour, quand vous touchez une créature avec un jet d’attaque, vous pouvez tenter de projeter instantanément la cible dans les Plans Inférieurs. La cible doit réussir un jet de sauvegarde de Charisme assorti de votre DD de sauvegarde des sorts, faute de quoi elle disparaît, précipitée dans un paysage de cauchemar. La cible subit 8d10 dégâts psychiques si elle n’est pas un Fiélon et l’état Neutralisé jusqu’à la fin de votre tour suivant, puis elle retourne dans l’espace qu’elle occupait précédemment ou dans l’espace inoccupé le plus proche.\n\nUne fois cette aptitude utilisée, vous devez terminer un Repos long ou dépenser un emplacement de sort de Magie de pacte (pas d’action requise) pour en récupérer l’usage."
+          }
+        ],
+        "intro": "*Concluez un accord avec les Plans Inférieurs*\n\nCe pacte vous permet de puiser dans les Plans Inférieurs, les royaumes de la perdition. Vous avez conclu un marché avec un seigneur démon, un archidiable ou autre fiélon particulièrement puissant. Les visées de ce protecteur sont maléfiques : corruption ou destruction de toute chose, y compris vous-même, et votre destin personnel peuvent vous opposer à ces mêmes objectifs.",
+        "title": "Sous-classe d’Occultiste : Protecteur Fiélon"
       }
     },
     "name": {
-      "en": "Fiend Patron"
+      "en": "Fiend Patron",
+      "fr": "Protecteur Fiélon"
     },
     "page": {
-      "en": 76
+      "en": 76,
+      "fr": 74
     },
     "refs": [
       "condition/incapacitated",
       "glossary_term/hit-points",
       "glossary_term/long-rest",
+      "glossary_term/magic",
       "glossary_term/resistance",
+      "glossary_term/short-rest",
       "glossary_term/temporary-hit-points",
       "spell/burning-hands",
       "spell/command",
@@ -551,7 +789,8 @@
     ],
     "section_id": "classes/warlock/warlock-subclass-fiend-patron",
     "text_md": {
-      "en": "*Make a Deal with the Lower Planes*\n\nYour pact draws on the Lower Planes, the realms of perdition. You might forge a bargain with a demon lord, an archdevil, or another fiend that is especially mighty. That patron’s aims are evil—the corruption or destruction of all things, ultimately including you—and your path is defined by the extent to which you strive against those aims.\n\n#### Level 3: Dark One’s Blessing\n\nWhen you reduce an enemy to 0 Hit Points, you gain Temporary Hit Points equal to your Charisma modifier plus your Warlock level (minimum of 1 Temporary Hit Point). You also gain this benefit if someone else reduces an enemy within 10 feet of you to 0 Hit Points.\n\n#### Level 3: Fiend Spells\n\nThe magic of your patron ensures you always have certain spells ready; when you reach a Warlock level specified in the Fiend Spells table, you thereafter always have the listed spells prepared.\n\n**Fiend Spells**\n\n| Warlock Level | Spells |\n| --- | --- |\n| 3 | *Burning Hands*, *Command*, *Scorching Ray*, *Suggestion* |\n| 5 | *Fireball*, *Stinking Cloud* |\n| 7 | *Fire Shield*, *Wall of Fire* |\n| 9 | *Geas*, *Insect Plague* |\n\n#### Level 6: Dark One’s Own Luck\n\nYou can call on your fiendish patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the roll but before any of the roll’s effects occur.\n\nYou can use this feature a number of times equal to your Charisma modifier (minimum of once), but you can use it no more than once per roll. You regain all expended uses when you finish a Long Rest.\n\n#### Level 10: Fiendish Resilience\n\nChoose one damage type, other than Force, whenever you finish a Short or Long Rest. You have Resistance to that damage type until you choose a different one with this feature.\n\n#### Level 14: Hurl Through Hell\n\nOnce per turn when you hit a creature with an attack roll, you can try to instantly transport the target through the Lower Planes. The target must succeed on a Charisma saving throw against your spell save DC, or the target disappears and hurtles through a nightmare landscape. The target takes 8d10 Psychic damage if it isn’t a Fiend, and it has the Incapacitated condition until the end of your next turn, when it returns to the space it previously occupied or the nearest unoccupied space.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a Pact Magic spell slot (no action required) to restore your use of it."
+      "en": "*Make a Deal with the Lower Planes*\n\nYour pact draws on the Lower Planes, the realms of perdition. You might forge a bargain with a demon lord, an archdevil, or another fiend that is especially mighty. That patron’s aims are evil—the corruption or destruction of all things, ultimately including you—and your path is defined by the extent to which you strive against those aims.\n\n#### Level 3: Dark One’s Blessing\n\nWhen you reduce an enemy to 0 Hit Points, you gain Temporary Hit Points equal to your Charisma modifier plus your Warlock level (minimum of 1 Temporary Hit Point). You also gain this benefit if someone else reduces an enemy within 10 feet of you to 0 Hit Points.\n\n#### Level 3: Fiend Spells\n\nThe magic of your patron ensures you always have certain spells ready; when you reach a Warlock level specified in the Fiend Spells table, you thereafter always have the listed spells prepared.\n\n**Fiend Spells**\n\n| Warlock Level | Spells |\n| --- | --- |\n| 3 | *Burning Hands*, *Command*, *Scorching Ray*, *Suggestion* |\n| 5 | *Fireball*, *Stinking Cloud* |\n| 7 | *Fire Shield*, *Wall of Fire* |\n| 9 | *Geas*, *Insect Plague* |\n\n#### Level 6: Dark One’s Own Luck\n\nYou can call on your fiendish patron to alter fate in your favor. When you make an ability check or a saving throw, you can use this feature to add 1d10 to your roll. You can do so after seeing the roll but before any of the roll’s effects occur.\n\nYou can use this feature a number of times equal to your Charisma modifier (minimum of once), but you can use it no more than once per roll. You regain all expended uses when you finish a Long Rest.\n\n#### Level 10: Fiendish Resilience\n\nChoose one damage type, other than Force, whenever you finish a Short or Long Rest. You have Resistance to that damage type until you choose a different one with this feature.\n\n#### Level 14: Hurl Through Hell\n\nOnce per turn when you hit a creature with an attack roll, you can try to instantly transport the target through the Lower Planes. The target must succeed on a Charisma saving throw against your spell save DC, or the target disappears and hurtles through a nightmare landscape. The target takes 8d10 Psychic damage if it isn’t a Fiend, and it has the Incapacitated condition until the end of your next turn, when it returns to the space it previously occupied or the nearest unoccupied space.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a Pact Magic spell slot (no action required) to restore your use of it.",
+      "fr": "*Concluez un accord avec les Plans Inférieurs*\n\nCe pacte vous permet de puiser dans les Plans Inférieurs, les royaumes de la perdition. Vous avez conclu un marché avec un seigneur démon, un archidiable ou autre fiélon particulièrement puissant. Les visées de ce protecteur sont maléfiques : corruption ou destruction de toute chose, y compris vous-même, et votre destin personnel peuvent vous opposer à ces mêmes objectifs.\n\n#### Niveau 3 : Bénédiction du ténébreux\n\nLorsque vous réduisez un adversaire à 0 point de vie, vous recevez autant de points de vie temporaires que le total de votre modificateur de Charisme + votre niveau d’Occultiste (1 point de vie temporaire au minimum). Vous bénéficiez aussi de cette aptitude chaque fois qu’autrui réduit à 0 point de vie un adversaire dans un rayon de 3 m.\n\n#### Niveau 3 : Sorts du Fiélon\n\nLa magie de votre protecteur vous assure d’avoir certains sorts disponibles en permanence ; lorsque vous atteignez un niveau d’Occultiste spécifié dans la table « Sorts du Fiélon », les sorts qui y figurent sont toujours préparés pour vous.\n\n**Sorts du Fiélon**\n\n| Niveau d’Occultiste | Sorts |\n| --- | --- |\n| 3 | *injonction*, *mains brûlantes*, *rayon ardent*, *suggestion* |\n| 5 | *boule de feu*, *nuage nauséabond* |\n| 7 | *bouclier de feu*, *mur de feu* |\n| 9 | *fléau d’insectes*, *quête* |\n\n#### Niveau 6 : Chance du ténébreux\n\nVous pouvez demander à votre protecteur fiélon qu’il modifie le destin en votre faveur. Lorsque vous effectuez un test de caractéristique ou un jet de sauvegarde, vous pouvez recourir à cette aptitude pour ajouter 1d10 à ce jet. Vous pouvez faire ainsi après avoir effectué le jet, mais avant qu’interviennent ses effets.\n\nVous pouvez recourir à cette aptitude un nombre de fois égal à votre modificateur de Charisme (une fois au minimum), mais vous ne pouvez pas l’utiliser plus d’une fois par jet. Vous récupérez ce quota en terminant un Repos long.\n\n#### Niveau 10 : Résistance fiélonne\n\nChoisissez un type de dégâts, autre que Force, chaque fois que vous terminez un Repos court ou long. Vous avez la Résistance à ce type de dégâts jusqu’à ce que vous en choisissiez un autre avec cette aptitude.\n\n#### Niveau 14 : Traversée des enfers\n\nUne fois par tour, quand vous touchez une créature avec un jet d’attaque, vous pouvez tenter de projeter instantanément la cible dans les Plans Inférieurs. La cible doit réussir un jet de sauvegarde de Charisme assorti de votre DD de sauvegarde des sorts, faute de quoi elle disparaît, précipitée dans un paysage de cauchemar. La cible subit 8d10 dégâts psychiques si elle n’est pas un Fiélon et l’état Neutralisé jusqu’à la fin de votre tour suivant, puis elle retourne dans l’espace qu’elle occupait précédemment ou dans l’espace inoccupé le plus proche.\n\nUne fois cette aptitude utilisée, vous devez terminer un Repos long ou dépenser un emplacement de sort de Magie de pacte (pas d’action requise) pour en récupérer l’usage."
     },
     "type": "subclass"
   },
@@ -619,13 +858,51 @@
         ],
         "intro": "*Protect Nature and People from Destruction*\n\nYou stalk prey in the wilds and elsewhere, using your abilities as a Hunter to protect nature and people everywhere from forces that would destroy them.",
         "title": "Ranger Subclass: Hunter"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "hunters-lore",
+            "level": 3,
+            "name": "Savoir du Chasseur",
+            "text_md": "Vous faites appel aux forces de la nature pour révéler les forces et faiblesses de votre proie. Lorsqu’une créature est marquée par votre *marque du chasseur*, vous savez si cette créature dispose d’Immunités, de Résistances ou de Vulnérabilités, et le cas échéant, vous en connaissez la teneur."
+          },
+          {
+            "feature_id": "hunters-prey",
+            "level": 3,
+            "name": "Proie du chasseur",
+            "text_md": "Vous recevez l’une des aptitudes suivantes au choix. Chaque fois que vous terminez un Repos court ou long, vous pouvez remplacer l’option choisie par l’autre.\n\n***Briseur de hordes.*** Une fois à chacun de vos tours quand vous effectuez une attaque avec arme, vous pouvez effectuer une nouvelle attaque avec la même arme contre une créature différente dans un rayon de 1,50 m de la cible initiale et à portée de cette arme, à condition de ne pas l’avoir déjà attaquée ce tour-ci.\n\n***Goût du sang.*** Votre ténacité vient à bout des ennemis les plus robustes. Lorsque vous touchez une créature avec une arme, celle-ci inflige 1d8 dégâts supplémentaires à la cible s’il lui manque des points de vie. Vous ne pouvez infliger ces dégâts supplémentaires qu’une seule fois par tour."
+          },
+          {
+            "feature_id": "defensive-tactics",
+            "level": 7,
+            "name": "Tactiques défensives",
+            "text_md": "Vous recevez l’une des aptitudes suivantes au choix. Chaque fois que vous terminez un Repos court ou long, vous pouvez remplacer l’option choisie par l’autre.\n\n***Cauchemar de la horde.*** Les attaques d’Opportunité contre vous subissent le Désavantage.\n\n***Défense contre les attaques multiples.*** Lorsqu’une créature vous touche avec un jet d’attaque, cette créature subit le Désavantage à tous ses autres jets d’attaque contre vous pendant ce tour."
+          },
+          {
+            "feature_id": "superior-hunters-prey",
+            "level": 11,
+            "name": "Proie du chasseur supérieure",
+            "text_md": "Une fois par tour, lorsque vous infligez des dégâts à une créature marquée par votre *marque du chasseur*, vous pouvez également infliger les dégâts supplémentaires de ce sort à une créature différente que vous voyez dans un rayon de 9 m de la première."
+          },
+          {
+            "feature_id": "superior-hunters-defense",
+            "level": 15,
+            "name": "Défense de chasseur supérieure",
+            "text_md": "Quand vous subissez des dégâts, vous pouvez jouer votre Réaction pour vous octroyer la Résistance aux éventuels autres dégâts du même type jusqu’à la fin de ce tour."
+          }
+        ],
+        "intro": "*Protégez la nature et les braves gens de la destruction*\n\nVous traquez des proies en pleine nature ou ailleurs, utilisant vos capacités de chasseur pour protéger la faune, la flore et les braves gens partout où menacent les forces de la destruction.",
+        "title": "Sous-classe de Rôdeur : Chasseur"
       }
     },
     "name": {
-      "en": "Hunter"
+      "en": "Hunter",
+      "fr": "Chasseur"
     },
     "page": {
-      "en": 61
+      "en": 61,
+      "fr": 83
     },
     "refs": [
       "glossary_term/disadvantage",
@@ -634,11 +911,13 @@
       "glossary_term/opportunity-attacks",
       "glossary_term/reaction",
       "glossary_term/resistance",
+      "glossary_term/short-rest",
       "spell/hunters-mark"
     ],
     "section_id": "classes/ranger/ranger-subclass-hunter",
     "text_md": {
-      "en": "*Protect Nature and People from Destruction*\n\nYou stalk prey in the wilds and elsewhere, using your abilities as a Hunter to protect nature and people everywhere from forces that would destroy them.\n\n#### Level 3: Hunter’s Lore\n\nYou can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your *Hunter’s Mark*, you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are.\n\n#### Level 3: Hunter’s Prey\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n***Colossus Slayer.*** Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it’s missing any of its Hit Points. You can deal this extra damage only once per turn.\n\n***Horde Breaker.*** Once on each of your turns when you make an attack with a weapon, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target, that is within the weapon’s range, and that you haven’t attacked this turn.\n\n#### Level 7: Defensive Tactics\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n***Escape the Horde.*** Opportunity Attacks have Disadvantage against you.\n\n***Multiattack Defense.*** When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn.\n\n#### Level 11: Superior Hunter’s Prey\n\nOnce per turn when you deal damage to a creature marked by your *Hunter’s Mark*, you can also deal that spell’s extra damage to a different creature that you can see within 30 feet of the first creature.\n\n#### Level 15: Superior Hunter’s Defense\n\nWhen you take damage, you can take a Reaction to give yourself Resistance to that damage and any other damage of the same type until the end of the current turn."
+      "en": "*Protect Nature and People from Destruction*\n\nYou stalk prey in the wilds and elsewhere, using your abilities as a Hunter to protect nature and people everywhere from forces that would destroy them.\n\n#### Level 3: Hunter’s Lore\n\nYou can call on the forces of nature to reveal certain strengths and weaknesses of your prey. While a creature is marked by your *Hunter’s Mark*, you know whether that creature has any Immunities, Resistances, or Vulnerabilities, and if the creature has any, you know what they are.\n\n#### Level 3: Hunter’s Prey\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n***Colossus Slayer.*** Your tenacity can wear down even the most resilient foes. When you hit a creature with a weapon, the weapon deals an extra 1d8 damage to the target if it’s missing any of its Hit Points. You can deal this extra damage only once per turn.\n\n***Horde Breaker.*** Once on each of your turns when you make an attack with a weapon, you can make another attack with the same weapon against a different creature that is within 5 feet of the original target, that is within the weapon’s range, and that you haven’t attacked this turn.\n\n#### Level 7: Defensive Tactics\n\nYou gain one of the following feature options of your choice. Whenever you finish a Short or Long Rest, you can replace the chosen option with the other one.\n\n***Escape the Horde.*** Opportunity Attacks have Disadvantage against you.\n\n***Multiattack Defense.*** When a creature hits you with an attack roll, that creature has Disadvantage on all other attack rolls against you this turn.\n\n#### Level 11: Superior Hunter’s Prey\n\nOnce per turn when you deal damage to a creature marked by your *Hunter’s Mark*, you can also deal that spell’s extra damage to a different creature that you can see within 30 feet of the first creature.\n\n#### Level 15: Superior Hunter’s Defense\n\nWhen you take damage, you can take a Reaction to give yourself Resistance to that damage and any other damage of the same type until the end of the current turn.",
+      "fr": "*Protégez la nature et les braves gens de la destruction*\n\nVous traquez des proies en pleine nature ou ailleurs, utilisant vos capacités de chasseur pour protéger la faune, la flore et les braves gens partout où menacent les forces de la destruction.\n\n#### Niveau 3 : Savoir du Chasseur\n\nVous faites appel aux forces de la nature pour révéler les forces et faiblesses de votre proie. Lorsqu’une créature est marquée par votre *marque du chasseur*, vous savez si cette créature dispose d’Immunités, de Résistances ou de Vulnérabilités, et le cas échéant, vous en connaissez la teneur.\n\n#### Niveau 3 : Proie du chasseur\n\nVous recevez l’une des aptitudes suivantes au choix. Chaque fois que vous terminez un Repos court ou long, vous pouvez remplacer l’option choisie par l’autre.\n\n***Briseur de hordes.*** Une fois à chacun de vos tours quand vous effectuez une attaque avec arme, vous pouvez effectuer une nouvelle attaque avec la même arme contre une créature différente dans un rayon de 1,50 m de la cible initiale et à portée de cette arme, à condition de ne pas l’avoir déjà attaquée ce tour-ci.\n\n***Goût du sang.*** Votre ténacité vient à bout des ennemis les plus robustes. Lorsque vous touchez une créature avec une arme, celle-ci inflige 1d8 dégâts supplémentaires à la cible s’il lui manque des points de vie. Vous ne pouvez infliger ces dégâts supplémentaires qu’une seule fois par tour.\n\n#### Niveau 7 : Tactiques défensives\n\nVous recevez l’une des aptitudes suivantes au choix. Chaque fois que vous terminez un Repos court ou long, vous pouvez remplacer l’option choisie par l’autre.\n\n***Cauchemar de la horde.*** Les attaques d’Opportunité contre vous subissent le Désavantage.\n\n***Défense contre les attaques multiples.*** Lorsqu’une créature vous touche avec un jet d’attaque, cette créature subit le Désavantage à tous ses autres jets d’attaque contre vous pendant ce tour.\n\n#### Niveau 11 : Proie du chasseur supérieure\n\nUne fois par tour, lorsque vous infligez des dégâts à une créature marquée par votre *marque du chasseur*, vous pouvez également infliger les dégâts supplémentaires de ce sort à une créature différente que vous voyez dans un rayon de 9 m de la première.\n\n#### Niveau 15 : Défense de chasseur supérieure\n\nQuand vous subissez des dégâts, vous pouvez jouer votre Réaction pour vous octroyer la Résistance aux éventuels autres dégâts du même type jusqu’à la fin de ce tour."
     },
     "type": "subclass"
   },
@@ -706,15 +985,54 @@
         ],
         "intro": "*Soothe the Hurts of the World*\n\nThe Life Domain focuses on the positive energy that helps sustain all life in the multiverse. Clerics who tap into this domain are masters of healing, using that life force to cure many hurts.\n\nExistence itself relies on the positive energy associated with this domain, so a Cleric of almost any religious tradition might choose it. This domain is particularly associated with agricultural deities, gods of healing or endurance, and gods of home and community. Religious orders of healing also seek the magic of this domain.",
         "title": "Cleric Subclass: Life Domain"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "disciple-of-life",
+            "level": 3,
+            "name": "Disciple de la Vie",
+            "text_md": "Lorsqu’un sort que vous lancez par un emplacement restitue des points de vie à une créature, celle-ci récupère des points de vie supplémentaires au tour où vous lancez le sort. Ces points de vie supplémentaires sont égaux à 2 plus le niveau de l’emplacement de sort."
+          },
+          {
+            "feature_id": "life-domain-spells",
+            "level": 3,
+            "name": "Sorts du Domaine de la Vie",
+            "text_md": "Votre lien au domaine divin veille à ce que certains de vos sorts soient toujours préparés. Lorsque vous atteignez un niveau de clerc spécifié dans la table Sorts du Domaine de la Vie, les sorts qui y figurent sont toujours préparés pour vous.\n\n**Sorts du Domaine de la Vie**\n\n| Niveau de Clerc | Sorts préparés |\n| --- | --- |\n| 3 | *aide*, *bénédiction*, *restauration partielle*, *soins* |\n| 5 | *mot de guérison de groupe*, *retour à la vie* |\n| 7 | *aura de vie*, *protection contre la mort* |\n| 9 | *restauration suprême*, *soins de groupe* |"
+          },
+          {
+            "feature_id": "preserve-life",
+            "level": 3,
+            "name": "Survivance",
+            "text_md": "Au prix de l’action Magie, vous présentez votre symbole sacré et dépensez une utilisation de Conduit divin pour libérer des énergies curatives qui restituent autant de points de vie que le quintuple de votre niveau de Clerc. Choisissez des créatures En péril dans un rayon de 9 m (vous pouvez vous inclure) et répartissez ces points de vie entre elles. Cette aptitude ne permet pas à une créature de dépasser la moitié de son maximum de points de vie."
+          },
+          {
+            "feature_id": "blessed-healer",
+            "level": 6,
+            "name": "Guérisseur béni",
+            "text_md": "Les sorts de guérison que vous lancez sur autrui vous soignent également. Aussitôt après avoir lancé par un emplacement un sort qui restitue des points de vie à une ou plusieurs créatures autres que vous, vous récupérez un nombre de points de vie égal à 2 plus le niveau de l’emplacement."
+          },
+          {
+            "feature_id": "supreme-healing",
+            "level": 17,
+            "name": "Guérison suprême",
+            "text_md": "Quand vous êtes censé lancer un ou plusieurs dés pour restituer des points de vie à une créature par le biais d’un sort ou d’un Conduit divin, ne lancez pas les dés pour les soins ; au lieu de cela, prenez la valeur maximale pour chaque dé. Au lieu de rendre 2d6 points de vie à une créature, par exemple, vous lui en restituez 12."
+          }
+        ],
+        "intro": "*Apaisez les peines de ce monde*\n\nLe Domaine de la Vie se concentre sur les énergies positives qui préservent toute vie à travers le multivers. Les Clercs qui puisent dans ce domaine excellent en guérison, en profitant de cette force vitale pour soigner de nombreuses blessures.\n\nL’existence même compte sur les énergies positives associées à ce domaine, si bien que tout Clerc, quelle que soit sa confession, peut le choisir. Ce domaine est grandement associé aux divinités agricoles, aux dieux de la guérison ou de l’endurance, du foyer et de la communauté. Les ordres religieux dévoués aux soins prisent aussi la magie de ce domaine.",
+        "title": "Sous-classe de Clerc : Domaine de la Vie"
       }
     },
     "name": {
-      "en": "Life Domain"
+      "en": "Life Domain",
+      "fr": "Domaine de la Vie"
     },
     "page": {
-      "en": 40
+      "en": 40,
+      "fr": 42
     },
     "refs": [
+      "glossary_term/bloodied",
       "glossary_term/hit-points",
       "glossary_term/magic",
       "spell/aid",
@@ -730,7 +1048,8 @@
     ],
     "section_id": "classes/cleric/cleric-subclass-life-domain",
     "text_md": {
-      "en": "*Soothe the Hurts of the World*\n\nThe Life Domain focuses on the positive energy that helps sustain all life in the multiverse. Clerics who tap into this domain are masters of healing, using that life force to cure many hurts.\n\nExistence itself relies on the positive energy associated with this domain, so a Cleric of almost any religious tradition might choose it. This domain is particularly associated with agricultural deities, gods of healing or endurance, and gods of home and community. Religious orders of healing also seek the magic of this domain.\n\n#### Level 3: Disciple of Life\n\nWhen a spell you cast with a spell slot restores Hit Points to a creature, that creature regains additional Hit Points on the turn you cast the spell. The additional Hit Points equal 2 plus the spell slot’s level.\n\n#### Level 3: Life Domain Spells\n\nYour connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Life Domain Spells table, you thereafter always have the listed spells prepared.\n\n**Life Domain Spells**\n\n| Cleric Level | Prepared Spells |\n| --- | --- |\n| 3 | *Aid*, *Bless*, *Cure Wound*s, *Lesser Restoration* |\n| 5 | *Mass Healing Word*, *Revivify* |\n| 7 | *Aura of Life*, *Death Ward* |\n| 9 | *Greater Restoration*, *Mass Cure Wounds* |\n\n#### Level 3: Preserve Life\n\nAs a Magic action, you present your Holy Symbol and expend a use of your Channel Divinity to evoke healing energy that can restore a number of Hit Points equal to five times your Cleric level. Choose Bloodied creatures within 30 feet of yourself (which can include you), and divide those Hit Points among them. This feature can restore a creature to no more than half its Hit Point maximum.\n\n#### Level 6: Blessed Healer\n\nThe healing spells you cast on others heal you as well. Immediately after you cast a spell with a spell slot that restores Hit Points to one or more creatures other than yourself, you regain Hit Points equal to 2 plus the spell slot’s level.\n\n#### Level 17: Supreme Healing\n\nWhen you would normally roll one or more dice to restore Hit Points to a creature with a spell or Channel Divinity, don’t roll those dice for the healing; instead use the highest number possible for each die. For example, instead of restoring 2d6 Hit Points to a creature with a spell, you restore 12."
+      "en": "*Soothe the Hurts of the World*\n\nThe Life Domain focuses on the positive energy that helps sustain all life in the multiverse. Clerics who tap into this domain are masters of healing, using that life force to cure many hurts.\n\nExistence itself relies on the positive energy associated with this domain, so a Cleric of almost any religious tradition might choose it. This domain is particularly associated with agricultural deities, gods of healing or endurance, and gods of home and community. Religious orders of healing also seek the magic of this domain.\n\n#### Level 3: Disciple of Life\n\nWhen a spell you cast with a spell slot restores Hit Points to a creature, that creature regains additional Hit Points on the turn you cast the spell. The additional Hit Points equal 2 plus the spell slot’s level.\n\n#### Level 3: Life Domain Spells\n\nYour connection to this divine domain ensures you always have certain spells ready. When you reach a Cleric level specified in the Life Domain Spells table, you thereafter always have the listed spells prepared.\n\n**Life Domain Spells**\n\n| Cleric Level | Prepared Spells |\n| --- | --- |\n| 3 | *Aid*, *Bless*, *Cure Wound*s, *Lesser Restoration* |\n| 5 | *Mass Healing Word*, *Revivify* |\n| 7 | *Aura of Life*, *Death Ward* |\n| 9 | *Greater Restoration*, *Mass Cure Wounds* |\n\n#### Level 3: Preserve Life\n\nAs a Magic action, you present your Holy Symbol and expend a use of your Channel Divinity to evoke healing energy that can restore a number of Hit Points equal to five times your Cleric level. Choose Bloodied creatures within 30 feet of yourself (which can include you), and divide those Hit Points among them. This feature can restore a creature to no more than half its Hit Point maximum.\n\n#### Level 6: Blessed Healer\n\nThe healing spells you cast on others heal you as well. Immediately after you cast a spell with a spell slot that restores Hit Points to one or more creatures other than yourself, you regain Hit Points equal to 2 plus the spell slot’s level.\n\n#### Level 17: Supreme Healing\n\nWhen you would normally roll one or more dice to restore Hit Points to a creature with a spell or Channel Divinity, don’t roll those dice for the healing; instead use the highest number possible for each die. For example, instead of restoring 2d6 Hit Points to a creature with a spell, you restore 12.",
+      "fr": "*Apaisez les peines de ce monde*\n\nLe Domaine de la Vie se concentre sur les énergies positives qui préservent toute vie à travers le multivers. Les Clercs qui puisent dans ce domaine excellent en guérison, en profitant de cette force vitale pour soigner de nombreuses blessures.\n\nL’existence même compte sur les énergies positives associées à ce domaine, si bien que tout Clerc, quelle que soit sa confession, peut le choisir. Ce domaine est grandement associé aux divinités agricoles, aux dieux de la guérison ou de l’endurance, du foyer et de la communauté. Les ordres religieux dévoués aux soins prisent aussi la magie de ce domaine.\n\n#### Niveau 3 : Disciple de la Vie\n\nLorsqu’un sort que vous lancez par un emplacement restitue des points de vie à une créature, celle-ci récupère des points de vie supplémentaires au tour où vous lancez le sort. Ces points de vie supplémentaires sont égaux à 2 plus le niveau de l’emplacement de sort.\n\n#### Niveau 3 : Sorts du Domaine de la Vie\n\nVotre lien au domaine divin veille à ce que certains de vos sorts soient toujours préparés. Lorsque vous atteignez un niveau de clerc spécifié dans la table Sorts du Domaine de la Vie, les sorts qui y figurent sont toujours préparés pour vous.\n\n**Sorts du Domaine de la Vie**\n\n| Niveau de Clerc | Sorts préparés |\n| --- | --- |\n| 3 | *aide*, *bénédiction*, *restauration partielle*, *soins* |\n| 5 | *mot de guérison de groupe*, *retour à la vie* |\n| 7 | *aura de vie*, *protection contre la mort* |\n| 9 | *restauration suprême*, *soins de groupe* |\n\n#### Niveau 3 : Survivance\n\nAu prix de l’action Magie, vous présentez votre symbole sacré et dépensez une utilisation de Conduit divin pour libérer des énergies curatives qui restituent autant de points de vie que le quintuple de votre niveau de Clerc. Choisissez des créatures En péril dans un rayon de 9 m (vous pouvez vous inclure) et répartissez ces points de vie entre elles. Cette aptitude ne permet pas à une créature de dépasser la moitié de son maximum de points de vie.\n\n#### Niveau 6 : Guérisseur béni\n\nLes sorts de guérison que vous lancez sur autrui vous soignent également. Aussitôt après avoir lancé par un emplacement un sort qui restitue des points de vie à une ou plusieurs créatures autres que vous, vous récupérez un nombre de points de vie égal à 2 plus le niveau de l’emplacement.\n\n#### Niveau 17 : Guérison suprême\n\nQuand vous êtes censé lancer un ou plusieurs dés pour restituer des points de vie à une créature par le biais d’un sort ou d’un Conduit divin, ne lancez pas les dés pour les soins ; au lieu de cela, prenez la valeur maximale pour chaque dé. Au lieu de rendre 2d6 points de vie à une créature, par exemple, vous lui en restituez 12."
     },
     "type": "subclass"
   },
@@ -798,13 +1117,51 @@
         ],
         "intro": "*Uphold the Ideals of Justice and Order*\n\nThe Oath of Devotion binds Paladins to the ideals of justice and order. These Paladins meet the archetype of the knight in shining armor. They hold themselves to the highest standards of conduct, and some—for better or worse—hold the rest of the world to the same standards.\n\nMany who swear this oath are devoted to gods of law and good and use their gods’ tenets as the measure of personal devotion. Others hold angels as their ideals and incorporate images of angelic wings into their helmets or coats of arms.\n\nThese paladins share the following tenets:\n\n- Let your word be your promise.\n\n- Protect the weak and never fear to act.\n\n- Let your honorable deeds be an example.",
         "title": "Paladin Subclass: Oath of Devotion"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "oath-of-devotion-spells",
+            "level": 3,
+            "name": "Sorts du Serment de Dévotion",
+            "text_md": "La magie de votre serment vous assure d’avoir certains sorts disponibles en permanence ; lorsque vous atteignez un niveau de Paladin spécifié dans la table « Sorts du Serment de Dévotion », les sorts qui y figurent sont toujours préparés pour vous.\n\n**Sorts du Serment de Dévotion**\n\n| Niveau de Paladin | Sorts |\n| --- | --- |\n| 3 | *bouclier de la foi*, *protection contre le mal et le bien* |\n| 5 | *aide*, *zone de vérité* |\n| 9 | *dissipation de la magie*, *lueur d’espoir* |\n| 13 | *gardien de la foi*, *liberté de mouvement* |\n| 17 | *colonne de flamme*, *communion* |"
+          },
+          {
+            "feature_id": "sacred-weapon",
+            "level": 3,
+            "name": "Arme sacrée",
+            "text_md": "Lorsque vous entreprenez l’action Attaque, vous pouvez dépenser une utilisation de votre Conduit divin pour imprégner d’énergie positive une arme de corps à corps que vous brandissez. Pendant 10 minutes ou jusqu’à ce que vous recouriez de nouveau à cette aptitude, vous ajoutez votre modificateur de Charisme aux jets d’attaque effectués avec cette arme (bonus minimum de +1), et chaque fois que vous touchez avec elle, vous décidez si elle inflige son type de dégâts normal ou des dégâts radiants.\n\nL’arme émet également une Lumière vive dans un rayon de 6 m, et une Lumière faible sur 6 m de plus.\n\nVous pouvez mettre fin à cet effet de façon anticipée (pas d’action requise). L’effet cesse également si vous cessez de porter l’arme."
+          },
+          {
+            "feature_id": "aura-of-devotion",
+            "level": 7,
+            "name": "Aura de dévotion",
+            "text_md": "Vous-même et vos alliés jouissez de l’Immunité contre l’état Charmé au sein de votre Aura de protection. Si un allié Charmé pénètre dans l’aura, cet état est réprimé sur cet allié tant qu’il s’y trouve."
+          },
+          {
+            "feature_id": "smite-of-protection",
+            "level": 15,
+            "name": "Châtiment de protection",
+            "text_md": "Votre châtiment magique rayonne désormais d’une énergie protectrice. Chaque fois que vous lancez *châtiment divin*, vous-même et vos alliés bénéficiez d’un Abri partiel dans votre Aura de protection. L’aura bénéficie de cette aptitude jusqu’au début de votre tour suivant."
+          },
+          {
+            "feature_id": "holy-nimbus",
+            "level": 20,
+            "name": "Nimbe sacré",
+            "text_md": "Par une action Bonus, votre Aura de protection est renforcée de puissance sacrée, ce qui octroie les bénéfices ci-après pendant 10 minutes ou jusqu’à ce que vous décidiez d’y mettre fin (pas d’action requise). Une fois que vous avez utilisé cette aptitude, vous devez terminer un Repos long pour pouvoir y recourir de nouveau. Vous pouvez également retrouver son usage en dépensant un emplacement de sort du 5e niveau (pas d’action requise).\n\n***Dégâts radiants.*** Chaque fois qu’un ennemi débute son tour dans l’aura, cette créature subit un total de dégâts radiants égal à votre modificateur de Charisme + votre bonus de maîtrise.\n\n***Lumière du soleil.*** L’aura est inondée d’une Lumière vive qui est la lumière du soleil.\n\n***Périmètre sacré.*** Vous bénéficiez de l’Avantage à tout jet de sauvegarde que vous contraint d’effectuer un Fiélon ou un Mort-vivant."
+          }
+        ],
+        "intro": "*Défendez les idéaux d’ordre et de justice*\n\nLe Serment de Dévotion lie les Paladins aux idéaux de justice et d’ordre. Ces Paladins sont la vivante incarnation du preux chevalier en armure rutilante. Ils respectent un code de conduite des plus rigoureux et certains, pour le meilleur ou le pire, imposent au reste du monde cette même rigueur.\n\nBeaucoup de ceux qui prêtent ce serment sont les fidèles serviteurs d’une divinité Loyale Bonne et mesurent leur propre dévotion à l’aune des préceptes de ce dieu. Certains considèrent les anges comme leur idéal et intègrent des images d’ailes angéliques à leur casque ou à leurs armoiries.\n\nCes Paladins partagent les préceptes suivants :\n\n- Faire en sorte que sa parole ait toujours valeur de promesse.\n\n- Veiller sur les faibles et ne jamais avoir peur d’agir.\n\n- Servir d’exemple en accomplissant des actes honorables.",
+        "title": "Sous-classe de Paladin : Serment de Dévotion"
       }
     },
     "name": {
-      "en": "Oath of Devotion"
+      "en": "Oath of Devotion",
+      "fr": "Serment de Dévotion"
     },
     "page": {
-      "en": 56
+      "en": 56,
+      "fr": 79
     },
     "refs": [
       "condition/charmed",
@@ -829,7 +1186,8 @@
     ],
     "section_id": "classes/paladin/paladin-subclass-oath-of-devotion",
     "text_md": {
-      "en": "*Uphold the Ideals of Justice and Order*\n\nThe Oath of Devotion binds Paladins to the ideals of justice and order. These Paladins meet the archetype of the knight in shining armor. They hold themselves to the highest standards of conduct, and some—for better or worse—hold the rest of the world to the same standards.\n\nMany who swear this oath are devoted to gods of law and good and use their gods’ tenets as the measure of personal devotion. Others hold angels as their ideals and incorporate images of angelic wings into their helmets or coats of arms.\n\nThese paladins share the following tenets:\n\n- Let your word be your promise.\n\n- Protect the weak and never fear to act.\n\n- Let your honorable deeds be an example.\n\n#### Level 3: Oath of Devotion Spells\n\nThe magic of your oath ensures you always have certain spells ready; when you reach a Paladin level specified in the Oath of Devotion Spells table, you thereafter always have the listed spells prepared.\n\n**Oath of Devotion Spells**\n\n| Paladin Level | Spells |\n| --- | --- |\n| 3 | *Protection from Evil and Good*, *Shield of Faith* |\n| 5 | *Aid*, *Zone of Truth* |\n| 9 | *Beacon of Hope*, *Dispel Magic* |\n| 13 | *Freedom of Movement*, *Guardian of Faith* |\n| 17 | *Commune*, *Flame Strike* |\n\n#### Level 3: Sacred Weapon\n\nWhen you take the Attack action, you can expend one use of your Channel Divinity to imbue one Melee weapon that you are holding with positive energy. For 10 minutes or until you use this feature again, you add your Charisma modifier to attack rolls you make with that weapon (minimum bonus of +1), and each time you hit with it, you cause it to deal its normal damage type or Radiant damage.\n\nThe weapon also emits Bright Light in a 20-foot radius and Dim Light 20 feet beyond that.\n\nYou can end this effect early (no action required). This effect also ends if you aren’t carrying the weapon.\n\n#### Level 7: Aura of Devotion\n\nYou and your allies have Immunity to the Charmed condition while in your Aura of Protection. If a Charmed ally enters the aura, that condition has no effect on that ally while there.\n\n#### Level 15: Smite of Protection\n\nYour magical smite now radiates protective energy. Whenever you cast *Divine Smite*, you and your allies have Half Cover while in your Aura of Protection. The aura has this benefit until the start of your next turn.\n\n#### Level 20: Holy Nimbus\n\nAs a Bonus Action, you can imbue your Aura of Protection with holy power, granting the benefits below for 10 minutes or until you end them (no action required). Once you use this feature, you can’t use it again until you finish a Long Rest. You can also restore your use of it by expending a level 5 spell slot (no action required).\n\n***Holy Ward.*** You have Advantage on any saving throw you are forced to make by a Fiend or an Undead.\n\n***Radiant Damage.*** Whenever an enemy starts its turn in the aura, that creature takes Radiant damage equal to your Charisma modifier plus your Proficiency Bonus.\n\n***Sunlight.*** The aura is filled with Bright Light that is sunlight."
+      "en": "*Uphold the Ideals of Justice and Order*\n\nThe Oath of Devotion binds Paladins to the ideals of justice and order. These Paladins meet the archetype of the knight in shining armor. They hold themselves to the highest standards of conduct, and some—for better or worse—hold the rest of the world to the same standards.\n\nMany who swear this oath are devoted to gods of law and good and use their gods’ tenets as the measure of personal devotion. Others hold angels as their ideals and incorporate images of angelic wings into their helmets or coats of arms.\n\nThese paladins share the following tenets:\n\n- Let your word be your promise.\n\n- Protect the weak and never fear to act.\n\n- Let your honorable deeds be an example.\n\n#### Level 3: Oath of Devotion Spells\n\nThe magic of your oath ensures you always have certain spells ready; when you reach a Paladin level specified in the Oath of Devotion Spells table, you thereafter always have the listed spells prepared.\n\n**Oath of Devotion Spells**\n\n| Paladin Level | Spells |\n| --- | --- |\n| 3 | *Protection from Evil and Good*, *Shield of Faith* |\n| 5 | *Aid*, *Zone of Truth* |\n| 9 | *Beacon of Hope*, *Dispel Magic* |\n| 13 | *Freedom of Movement*, *Guardian of Faith* |\n| 17 | *Commune*, *Flame Strike* |\n\n#### Level 3: Sacred Weapon\n\nWhen you take the Attack action, you can expend one use of your Channel Divinity to imbue one Melee weapon that you are holding with positive energy. For 10 minutes or until you use this feature again, you add your Charisma modifier to attack rolls you make with that weapon (minimum bonus of +1), and each time you hit with it, you cause it to deal its normal damage type or Radiant damage.\n\nThe weapon also emits Bright Light in a 20-foot radius and Dim Light 20 feet beyond that.\n\nYou can end this effect early (no action required). This effect also ends if you aren’t carrying the weapon.\n\n#### Level 7: Aura of Devotion\n\nYou and your allies have Immunity to the Charmed condition while in your Aura of Protection. If a Charmed ally enters the aura, that condition has no effect on that ally while there.\n\n#### Level 15: Smite of Protection\n\nYour magical smite now radiates protective energy. Whenever you cast *Divine Smite*, you and your allies have Half Cover while in your Aura of Protection. The aura has this benefit until the start of your next turn.\n\n#### Level 20: Holy Nimbus\n\nAs a Bonus Action, you can imbue your Aura of Protection with holy power, granting the benefits below for 10 minutes or until you end them (no action required). Once you use this feature, you can’t use it again until you finish a Long Rest. You can also restore your use of it by expending a level 5 spell slot (no action required).\n\n***Holy Ward.*** You have Advantage on any saving throw you are forced to make by a Fiend or an Undead.\n\n***Radiant Damage.*** Whenever an enemy starts its turn in the aura, that creature takes Radiant damage equal to your Charisma modifier plus your Proficiency Bonus.\n\n***Sunlight.*** The aura is filled with Bright Light that is sunlight.",
+      "fr": "*Défendez les idéaux d’ordre et de justice*\n\nLe Serment de Dévotion lie les Paladins aux idéaux de justice et d’ordre. Ces Paladins sont la vivante incarnation du preux chevalier en armure rutilante. Ils respectent un code de conduite des plus rigoureux et certains, pour le meilleur ou le pire, imposent au reste du monde cette même rigueur.\n\nBeaucoup de ceux qui prêtent ce serment sont les fidèles serviteurs d’une divinité Loyale Bonne et mesurent leur propre dévotion à l’aune des préceptes de ce dieu. Certains considèrent les anges comme leur idéal et intègrent des images d’ailes angéliques à leur casque ou à leurs armoiries.\n\nCes Paladins partagent les préceptes suivants :\n\n- Faire en sorte que sa parole ait toujours valeur de promesse.\n\n- Veiller sur les faibles et ne jamais avoir peur d’agir.\n\n- Servir d’exemple en accomplissant des actes honorables.\n\n#### Niveau 3 : Sorts du Serment de Dévotion\n\nLa magie de votre serment vous assure d’avoir certains sorts disponibles en permanence ; lorsque vous atteignez un niveau de Paladin spécifié dans la table « Sorts du Serment de Dévotion », les sorts qui y figurent sont toujours préparés pour vous.\n\n**Sorts du Serment de Dévotion**\n\n| Niveau de Paladin | Sorts |\n| --- | --- |\n| 3 | *bouclier de la foi*, *protection contre le mal et le bien* |\n| 5 | *aide*, *zone de vérité* |\n| 9 | *dissipation de la magie*, *lueur d’espoir* |\n| 13 | *gardien de la foi*, *liberté de mouvement* |\n| 17 | *colonne de flamme*, *communion* |\n\n#### Niveau 3 : Arme sacrée\n\nLorsque vous entreprenez l’action Attaque, vous pouvez dépenser une utilisation de votre Conduit divin pour imprégner d’énergie positive une arme de corps à corps que vous brandissez. Pendant 10 minutes ou jusqu’à ce que vous recouriez de nouveau à cette aptitude, vous ajoutez votre modificateur de Charisme aux jets d’attaque effectués avec cette arme (bonus minimum de +1), et chaque fois que vous touchez avec elle, vous décidez si elle inflige son type de dégâts normal ou des dégâts radiants.\n\nL’arme émet également une Lumière vive dans un rayon de 6 m, et une Lumière faible sur 6 m de plus.\n\nVous pouvez mettre fin à cet effet de façon anticipée (pas d’action requise). L’effet cesse également si vous cessez de porter l’arme.\n\n#### Niveau 7 : Aura de dévotion\n\nVous-même et vos alliés jouissez de l’Immunité contre l’état Charmé au sein de votre Aura de protection. Si un allié Charmé pénètre dans l’aura, cet état est réprimé sur cet allié tant qu’il s’y trouve.\n\n#### Niveau 15 : Châtiment de protection\n\nVotre châtiment magique rayonne désormais d’une énergie protectrice. Chaque fois que vous lancez *châtiment divin*, vous-même et vos alliés bénéficiez d’un Abri partiel dans votre Aura de protection. L’aura bénéficie de cette aptitude jusqu’au début de votre tour suivant.\n\n#### Niveau 20 : Nimbe sacré\n\nPar une action Bonus, votre Aura de protection est renforcée de puissance sacrée, ce qui octroie les bénéfices ci-après pendant 10 minutes ou jusqu’à ce que vous décidiez d’y mettre fin (pas d’action requise). Une fois que vous avez utilisé cette aptitude, vous devez terminer un Repos long pour pouvoir y recourir de nouveau. Vous pouvez également retrouver son usage en dépensant un emplacement de sort du 5e niveau (pas d’action requise).\n\n***Dégâts radiants.*** Chaque fois qu’un ennemi débute son tour dans l’aura, cette créature subit un total de dégâts radiants égal à votre modificateur de Charisme + votre bonus de maîtrise.\n\n***Lumière du soleil.*** L’aura est inondée d’une Lumière vive qui est la lumière du soleil.\n\n***Périmètre sacré.*** Vous bénéficiez de l’Avantage à tout jet de sauvegarde que vous contraint d’effectuer un Fiélon ou un Mort-vivant."
     },
     "type": "subclass"
   },
@@ -887,13 +1245,45 @@
         ],
         "intro": "*Channel Rage into Violent Fury*\n\nBarbarians who walk the Path of the Berserker direct their Rage primarily toward violence. Their path is one of untrammeled fury, and they thrill in the chaos of battle as they allow their Rage to seize and empower them.",
         "title": "Barbarian Subclass: Path of the Berserker"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "frenzy",
+            "level": 3,
+            "name": "Frénésie",
+            "text_md": "Si vous recourez à Témérité alors que votre Rage est active, vous infligez des dégâts supplémentaires à la première cible que vous touchez à votre tour avec une attaque basée sur la Force. Pour déterminer ces dégâts supplémentaires, lancez autant de d6 que votre bonus de Rage aux dégâts et faites-en la somme. Ces dégâts sont du même type que ceux de l’arme ou l’attaque à mains nues employée pour l’attaque."
+          },
+          {
+            "feature_id": "mindless-rage",
+            "level": 6,
+            "name": "Rage aveugle",
+            "text_md": "Vous avez l’Immunité contre les états Charmé et Effrayé tant que votre Rage est active. Si vous subissez déjà l’état Charmé ou Effrayé au moment où vous entrez en Rage, l’état en question prend fin sur vous."
+          },
+          {
+            "feature_id": "retaliation",
+            "level": 10,
+            "name": "Représailles",
+            "text_md": "Lorsque vous subissez des dégâts de la part d’une créature située dans un rayon de 1,50 m, vous pouvez jouer votre Réaction pour effectuer contre elle une attaque de corps à corps avec une arme ou à mains nues."
+          },
+          {
+            "feature_id": "intimidating-presence",
+            "level": 14,
+            "name": "Présence intimidante",
+            "text_md": "Par une action Bonus, vous pouvez inspirer la terreur chez autrui grâce à votre présence et votre puissance primale. Ce faisant, chaque créature de votre choix dans une Émanation de 9 m centrée sur vous effectue un jet de sauvegarde de Sagesse (DD 8 plus votre modificateur de Force et votre bonus de maîtrise). En cas d’échec, la créature subit l’état Effrayé pendant 1 minute. À la fin de chacun des tours d’une créature Effrayée, celle-ci réitère le JS et met un terme à l’effet sur elle-même en cas de réussite.\n\nUne fois cette aptitude utilisée, vous devez terminer un Repos long ou dépenser une utilisation de votre Rage (pas d’action requise) pour en récupérer l’usage."
+          }
+        ],
+        "intro": "*Convertissez la Rage en déchaînement de violence*\n\nLes Barbares qui empruntent la Voie du Berserker transforment l’essentiel de leur Rage en violence. C’est la voie de la fureur débridée, dans laquelle on se laisse dominer et animer par la Rage pour s’abandonner dans le chaos des batailles.",
+        "title": "Sous-classe de Barbare : Voie du Berserker"
       }
     },
     "name": {
-      "en": "Path of the Berserker"
+      "en": "Path of the Berserker",
+      "fr": "Voie du Berserker"
     },
     "page": {
-      "en": 30
+      "en": 30,
+      "fr": 32
     },
     "refs": [
       "condition/charmed",
@@ -903,11 +1293,13 @@
       "glossary_term/immunity",
       "glossary_term/long-rest",
       "glossary_term/reaction",
+      "glossary_term/save",
       "glossary_term/unarmed-strike"
     ],
     "section_id": "classes/barbarian/barbarian-subclass-path-of-the-berserker",
     "text_md": {
-      "en": "*Channel Rage into Violent Fury*\n\nBarbarians who walk the Path of the Berserker direct their Rage primarily toward violence. Their path is one of untrammeled fury, and they thrill in the chaos of battle as they allow their Rage to seize and empower them.\n\n#### Level 3: Frenzy\n\nIf you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s equal to your Rage Damage bonus, and add them together. The damage has the same type as the weapon or Unarmed Strike used for the attack.\n\n#### Level 6: Mindless Rage\n\nYou have Immunity to the Charmed and Frightened conditions while your Rage is active. If you’re Charmed or Frightened when you enter your Rage, the condition ends on you.\n\n#### Level 10: Retaliation\n\nWhen you take damage from a creature that is within 5 feet of you, you can take a Reaction to make one melee attack against that creature, using a weapon or an Unarmed Strike.\n\n#### Level 14: Intimidating Presence\n\nAs a Bonus Action, you can strike terror into others with your menacing presence and primal power. When you do so, each creature of your choice in a 30-foot Emanation originating from you must make a Wisdom saving throw (DC 8 plus your Strength modifier and Proficiency Bonus). On a failed save, a creature has the Frightened condition for 1 minute. At the end of each of the Frightened creature’s turns, the creature repeats the save, ending the effect on itself on a success.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a use of your Rage (no action required) to restore your use of it."
+      "en": "*Channel Rage into Violent Fury*\n\nBarbarians who walk the Path of the Berserker direct their Rage primarily toward violence. Their path is one of untrammeled fury, and they thrill in the chaos of battle as they allow their Rage to seize and empower them.\n\n#### Level 3: Frenzy\n\nIf you use Reckless Attack while your Rage is active, you deal extra damage to the first target you hit on your turn with a Strength-based attack. To determine the extra damage, roll a number of d6s equal to your Rage Damage bonus, and add them together. The damage has the same type as the weapon or Unarmed Strike used for the attack.\n\n#### Level 6: Mindless Rage\n\nYou have Immunity to the Charmed and Frightened conditions while your Rage is active. If you’re Charmed or Frightened when you enter your Rage, the condition ends on you.\n\n#### Level 10: Retaliation\n\nWhen you take damage from a creature that is within 5 feet of you, you can take a Reaction to make one melee attack against that creature, using a weapon or an Unarmed Strike.\n\n#### Level 14: Intimidating Presence\n\nAs a Bonus Action, you can strike terror into others with your menacing presence and primal power. When you do so, each creature of your choice in a 30-foot Emanation originating from you must make a Wisdom saving throw (DC 8 plus your Strength modifier and Proficiency Bonus). On a failed save, a creature has the Frightened condition for 1 minute. At the end of each of the Frightened creature’s turns, the creature repeats the save, ending the effect on itself on a success.\n\nOnce you use this feature, you can’t use it again until you finish a Long Rest unless you expend a use of your Rage (no action required) to restore your use of it.",
+      "fr": "*Convertissez la Rage en déchaînement de violence*\n\nLes Barbares qui empruntent la Voie du Berserker transforment l’essentiel de leur Rage en violence. C’est la voie de la fureur débridée, dans laquelle on se laisse dominer et animer par la Rage pour s’abandonner dans le chaos des batailles.\n\n#### Niveau 3 : Frénésie\n\nSi vous recourez à Témérité alors que votre Rage est active, vous infligez des dégâts supplémentaires à la première cible que vous touchez à votre tour avec une attaque basée sur la Force. Pour déterminer ces dégâts supplémentaires, lancez autant de d6 que votre bonus de Rage aux dégâts et faites-en la somme. Ces dégâts sont du même type que ceux de l’arme ou l’attaque à mains nues employée pour l’attaque.\n\n#### Niveau 6 : Rage aveugle\n\nVous avez l’Immunité contre les états Charmé et Effrayé tant que votre Rage est active. Si vous subissez déjà l’état Charmé ou Effrayé au moment où vous entrez en Rage, l’état en question prend fin sur vous.\n\n#### Niveau 10 : Représailles\n\nLorsque vous subissez des dégâts de la part d’une créature située dans un rayon de 1,50 m, vous pouvez jouer votre Réaction pour effectuer contre elle une attaque de corps à corps avec une arme ou à mains nues.\n\n#### Niveau 14 : Présence intimidante\n\nPar une action Bonus, vous pouvez inspirer la terreur chez autrui grâce à votre présence et votre puissance primale. Ce faisant, chaque créature de votre choix dans une Émanation de 9 m centrée sur vous effectue un jet de sauvegarde de Sagesse (DD 8 plus votre modificateur de Force et votre bonus de maîtrise). En cas d’échec, la créature subit l’état Effrayé pendant 1 minute. À la fin de chacun des tours d’une créature Effrayée, celle-ci réitère le JS et met un terme à l’effet sur elle-même en cas de réussite.\n\nUne fois cette aptitude utilisée, vous devez terminer un Repos long ou dépenser une utilisation de votre Rage (pas d’action requise) pour en récupérer l’usage."
     },
     "type": "subclass"
   },
@@ -975,13 +1367,51 @@
         ],
         "intro": "*Hunt for Treasure as a Classic Adventurer*\n\nA mix of burglar, treasure hunter, and explorer, you are the epitome of an adventurer. In addition to improving your agility and stealth, you gain abilities useful for delving into ruins and getting maximum benefit from the magic items you find there.",
         "title": "Rogue Subclass: Thief"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "fast-hands",
+            "level": 3,
+            "name": "Mains lestes",
+            "text_md": "Par une action Bonus, vous effectuez l’une des choses suivantes :\n\n***Escamotage.*** Effectuez un test de Dextérité (Escamotage) pour crocheter une serrure, désamorcer un piège avec les outils de voleur ou faire les poches.\n\n***Utilisation d’objet.*** Effectuez l’action Utilisation ou Magie pour utiliser un objet magique qui nécessite cette action."
+          },
+          {
+            "feature_id": "second-story-work",
+            "level": 3,
+            "name": "Monte-en-l’air",
+            "text_md": "Rompu à l’accès aux endroits difficiles, vous recevez les bénéfices ci-après.\n\n***Escaladeur.*** Vous recevez une Vitesse d’escalade égale à votre Vitesse.\n\n***Sauteur.*** Vous pouvez déterminer votre distance de saut en utilisant votre Dextérité plutôt que votre Force."
+          },
+          {
+            "feature_id": "supreme-sneak",
+            "level": 9,
+            "name": "Furtivité suprême",
+            "text_md": "Vous recevez l’option de Frappe malicieuse suivante.\n\n***Attaque furtive (coût : 1d6).*** Si vous jouissez de l’état Invisible consécutif à l’action Furtivité, l’attaque ne met pas fin à cet état à condition que vous terminiez le tour derrière un Abri supérieur ou un Abri total."
+          },
+          {
+            "feature_id": "use-magic-device",
+            "level": 13,
+            "name": "Utilisation d’objets magiques",
+            "text_md": "Vous avez appris à tirer le meilleur parti des objets magiques, ce qui vous octroie les bénéfices suivants.\n\n***Charges.*** Chaque fois que vous utilisez une propriété d’objet magique qui dépense des charges, lancez 1d6. Sur un résultat de 6, vous utilisez la propriété sans dépenser la moindre charge.\n\n***Harmonisation.*** Vous pouvez être harmonisé avec un maximum de quatre objets à la fois.\n\n***Parchemins.*** Vous pouvez utiliser n’importe quel *parchemin de sort*, en recourant à l’Intelligence comme caractéristique d’incantation pour le sort qui y est inscrit. Si ce sort est un sort mineur ou un sort du 1er niveau, vous le lancez à coup sûr. Si le parchemin contient un sort de niveau supérieur, vous devez au préalable réussir un test d’Intelligence (Arcanes) (DD 10 + le niveau du sort). En cas de réussite, vous lancez le sort inscrit sur le parchemin. En cas d’échec, le parchemin se désintègre."
+          },
+          {
+            "feature_id": "thiefs-reflexes",
+            "level": 17,
+            "name": "Réflexes de voleur",
+            "text_md": "Vous avez acquis l’art de tendre une embuscade et d’échapper au danger promptement. Vous pouvez jouer deux tours lors du premier round de chaque combat. Vous jouez votre premier tour à votre rang d’Initiative normal et votre deuxième tour à ce même rang moins 10."
+          }
+        ],
+        "intro": "*Chassez les trésors dans la peau de l’aventurier classique*\n\nMélange de cambrioleur, de chasseur de trésor et d’explorateur, vous êtes la parfaite incarnation de l’aventurier. En plus d’améliorer votre agilité et votre discrétion, vous recevez des aptitudes utiles pour l’exploration des ruines et tirer le meilleur parti des objets magiques que vous y trouvez.",
+        "title": "Sous-classe de Roublard : Voleur"
       }
     },
     "name": {
-      "en": "Thief"
+      "en": "Thief",
+      "fr": "Voleur"
     },
     "page": {
-      "en": 64
+      "en": 64,
+      "fr": 86
     },
     "refs": [
       "condition/invisible",
@@ -998,7 +1428,8 @@
     ],
     "section_id": "classes/rogue/rogue-subclass-thief",
     "text_md": {
-      "en": "*Hunt for Treasure as a Classic Adventurer*\n\nA mix of burglar, treasure hunter, and explorer, you are the epitome of an adventurer. In addition to improving your agility and stealth, you gain abilities useful for delving into ruins and getting maximum benefit from the magic items you find there.\n\n#### Level 3: Fast Hands\n\nAs a Bonus Action, you can do one of the following.\n\n***Sleight of Hand.*** Make a Dexterity (Sleight of Hand) check to pick a lock or disarm a trap with Thieves’ Tools or to pick a pocket.\n\n***Use an Object.*** Take the Utilize action, or take the Magic action to use a magic item that requires that action.\n\n#### Level 3: Second-Story Work\n\nYou’ve trained to get into especially hard-to-reach places, granting you these benefits.\n\n***Climber.*** You gain a Climb Speed equal to your Speed.\n\n***Jumper.*** You can determine your jump distance using your Dexterity rather than your Strength.\n\n#### Level 9: Supreme Sneak\n\nYou gain the following Cunning Strike option.\n\n***Stealth Attack (Cost: 1d6).*** If you have the Hide action’s Invisible condition, this attack doesn’t end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.\n\n#### Level 13: Use Magic Device\n\nYou’ve learned how to maximize use of magic items, granting you the following benefits.\n\n***Attunement.*** You can attune to up to four magic items at once.\n\n***Charges.*** Whenever you use a magic item property that expends charges, roll 1d6. On a roll of 6, you use the property without expending the charges.\n\n***Scrolls.*** You can use any *Spell Scroll*, using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell’s level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates.\n\n#### Level 17: Thief’s Reflexes\n\nYou are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10."
+      "en": "*Hunt for Treasure as a Classic Adventurer*\n\nA mix of burglar, treasure hunter, and explorer, you are the epitome of an adventurer. In addition to improving your agility and stealth, you gain abilities useful for delving into ruins and getting maximum benefit from the magic items you find there.\n\n#### Level 3: Fast Hands\n\nAs a Bonus Action, you can do one of the following.\n\n***Sleight of Hand.*** Make a Dexterity (Sleight of Hand) check to pick a lock or disarm a trap with Thieves’ Tools or to pick a pocket.\n\n***Use an Object.*** Take the Utilize action, or take the Magic action to use a magic item that requires that action.\n\n#### Level 3: Second-Story Work\n\nYou’ve trained to get into especially hard-to-reach places, granting you these benefits.\n\n***Climber.*** You gain a Climb Speed equal to your Speed.\n\n***Jumper.*** You can determine your jump distance using your Dexterity rather than your Strength.\n\n#### Level 9: Supreme Sneak\n\nYou gain the following Cunning Strike option.\n\n***Stealth Attack (Cost: 1d6).*** If you have the Hide action’s Invisible condition, this attack doesn’t end that condition on you if you end the turn behind Three-Quarters Cover or Total Cover.\n\n#### Level 13: Use Magic Device\n\nYou’ve learned how to maximize use of magic items, granting you the following benefits.\n\n***Attunement.*** You can attune to up to four magic items at once.\n\n***Charges.*** Whenever you use a magic item property that expends charges, roll 1d6. On a roll of 6, you use the property without expending the charges.\n\n***Scrolls.*** You can use any *Spell Scroll*, using Intelligence as your spellcasting ability for the spell. If the spell is a cantrip or a level 1 spell, you can cast it reliably. If the scroll contains a higher-level spell, you must first succeed on an Intelligence (Arcana) check (DC 10 plus the spell’s level). On a successful check, you cast the spell from the scroll. On a failed check, the scroll disintegrates.\n\n#### Level 17: Thief’s Reflexes\n\nYou are adept at laying ambushes and quickly escaping danger. You can take two turns during the first round of any combat. You take your first turn at your normal Initiative and your second turn at your Initiative minus 10.",
+      "fr": "*Chassez les trésors dans la peau de l’aventurier classique*\n\nMélange de cambrioleur, de chasseur de trésor et d’explorateur, vous êtes la parfaite incarnation de l’aventurier. En plus d’améliorer votre agilité et votre discrétion, vous recevez des aptitudes utiles pour l’exploration des ruines et tirer le meilleur parti des objets magiques que vous y trouvez.\n\n#### Niveau 3 : Mains lestes\n\nPar une action Bonus, vous effectuez l’une des choses suivantes :\n\n***Escamotage.*** Effectuez un test de Dextérité (Escamotage) pour crocheter une serrure, désamorcer un piège avec les outils de voleur ou faire les poches.\n\n***Utilisation d’objet.*** Effectuez l’action Utilisation ou Magie pour utiliser un objet magique qui nécessite cette action.\n\n#### Niveau 3 : Monte-en-l’air\n\nRompu à l’accès aux endroits difficiles, vous recevez les bénéfices ci-après.\n\n***Escaladeur.*** Vous recevez une Vitesse d’escalade égale à votre Vitesse.\n\n***Sauteur.*** Vous pouvez déterminer votre distance de saut en utilisant votre Dextérité plutôt que votre Force.\n\n#### Niveau 9 : Furtivité suprême\n\nVous recevez l’option de Frappe malicieuse suivante.\n\n***Attaque furtive (coût : 1d6).*** Si vous jouissez de l’état Invisible consécutif à l’action Furtivité, l’attaque ne met pas fin à cet état à condition que vous terminiez le tour derrière un Abri supérieur ou un Abri total.\n\n#### Niveau 13 : Utilisation d’objets magiques\n\nVous avez appris à tirer le meilleur parti des objets magiques, ce qui vous octroie les bénéfices suivants.\n\n***Charges.*** Chaque fois que vous utilisez une propriété d’objet magique qui dépense des charges, lancez 1d6. Sur un résultat de 6, vous utilisez la propriété sans dépenser la moindre charge.\n\n***Harmonisation.*** Vous pouvez être harmonisé avec un maximum de quatre objets à la fois.\n\n***Parchemins.*** Vous pouvez utiliser n’importe quel *parchemin de sort*, en recourant à l’Intelligence comme caractéristique d’incantation pour le sort qui y est inscrit. Si ce sort est un sort mineur ou un sort du 1er niveau, vous le lancez à coup sûr. Si le parchemin contient un sort de niveau supérieur, vous devez au préalable réussir un test d’Intelligence (Arcanes) (DD 10 + le niveau du sort). En cas de réussite, vous lancez le sort inscrit sur le parchemin. En cas d’échec, le parchemin se désintègre.\n\n#### Niveau 17 : Réflexes de voleur\n\nVous avez acquis l’art de tendre une embuscade et d’échapper au danger promptement. Vous pouvez jouer deux tours lors du premier round de chaque combat. Vous jouez votre premier tour à votre rang d’Initiative normal et votre deuxième tour à ce même rang moins 10."
     },
     "type": "subclass"
   },
@@ -1056,13 +1487,45 @@
         ],
         "intro": "*Master Unarmed Combat Techniques*\n\nWarriors of the Open Hand are masters of unarmed combat. They learn techniques to push and trip their opponents and manipulate their own energy to protect themselves from harm.",
         "title": "Monk Subclass: Warrior of the Open Hand"
+      },
+      "fr": {
+        "features": [
+          {
+            "feature_id": "open-hand-technique",
+            "level": 3,
+            "name": "Technique de la Paume",
+            "text_md": "Chaque fois que vous touchez une créature avec l’une des attaques octroyées par Déluge de coups, vous pouvez imposer l’un des effets suivants à cette cible.\n\n***Hésitation.*** La cible ne peut pas effectuer d’attaque d’Opportunité jusqu’au début de son tour suivant.\n\n***Bourrade.*** La cible doit réussir un jet de sauvegarde de Force sous peine d’être repoussée de vous d’un maximum de 4,50 m.\n\n***Renversement.*** La cible doit réussir un jet de sauvegarde de Dextérité sous peine de subir l’état À terre."
+          },
+          {
+            "feature_id": "wholeness-of-body",
+            "level": 6,
+            "name": "Plénitude physique",
+            "text_md": "Vous recevez l’aptitude de vous soigner. Par une action Bonus, vous pouvez lancer votre dé d’Arts martiaux. Vous récupérez autant de points de vie que le nombre obtenu plus votre modificateur de Sagesse (minimum de 1 point de vie récupéré).\n\nVous pouvez recourir à cette aptitude autant de fois que votre modificateur de Sagesse (minimum d’une fois) et récupérez ce quota en terminant un Repos long."
+          },
+          {
+            "feature_id": "fleet-step",
+            "level": 11,
+            "name": "Foulée preste",
+            "text_md": "Lorsque vous entreprenez une action Bonus autre que Porté par le vent, vous pouvez aussi recourir à Porté par le vent aussitôt après cette action Bonus."
+          },
+          {
+            "feature_id": "quivering-palm",
+            "level": 17,
+            "name": "Paume vibratoire",
+            "text_md": "Vous apprenez à produire des vibrations potentiellement mortelles dans le corps d’autrui. Lorsque vous touchez une créature avec une attaque à mains nues, vous pouvez dépenser 4 points de Credo pour déclencher ces vibrations imperceptibles, qui persistent autant de jours que votre niveau de Moine. Ces vibrations sont inoffensives jusqu’à ce que vous consacriez une action à y mettre fin. Par ailleurs, lorsque vous entreprenez l’action Attaque à votre tour, vous pouvez renoncer à l’une des attaques pour mettre un terme aux vibrations. Pour ce faire, vous et la cible devez vous trouver sur le même plan d’existence. Quand vous mettez fin aux vibrations, la cible effectue un jet de sauvegarde de Constitution, et subit 10d12 dégâts de force en cas d’échec, la moitié en cas de réussite.\n\nVous ne pouvez avoir qu’une créature à la fois sous l’effet de cette aptitude. Vous pouvez aussi mettre fin aux vibrations de façon inoffensive (pas d’action requise)."
+          }
+        ],
+        "intro": "*Maîtrisez les techniques du combat à mains nues*\n\nLes Moines du Credo de la Paume excellent au combat à mains nues. Ils apprennent à bousculer et faire tomber leurs adversaires et à manipuler leur propre énergie pour consolider leur corps.",
+        "title": "Sous-classe de Moine : Credo de la Paume"
       }
     },
     "name": {
-      "en": "Warrior of the Open Hand"
+      "en": "Warrior of the Open Hand",
+      "fr": "Credo de la Paume"
     },
     "page": {
-      "en": 52
+      "en": 52,
+      "fr": 67
     },
     "refs": [
       "condition/prone",
@@ -1075,7 +1538,8 @@
     ],
     "section_id": "classes/monk/monk-subclass-warrior-of-the-open-hand",
     "text_md": {
-      "en": "*Master Unarmed Combat Techniques*\n\nWarriors of the Open Hand are masters of unarmed combat. They learn techniques to push and trip their opponents and manipulate their own energy to protect themselves from harm.\n\n#### Level 3: Open Hand Technique\n\nWhenever you hit a creature with an attack granted by your Flurry of Blows, you can impose one of the following effects on that target.\n\n***Addle.*** The target can’t make Opportunity Attacks until the start of its next turn.\n\n***Push.*** The target must succeed on a Strength saving throw or be pushed up to 15 feet away from you.\n\n***Topple.*** The target must succeed on a Dexterity saving throw or have the Prone condition.\n\n#### Level 6: Wholeness of Body\n\nYou gain the ability to heal yourself. As a Bonus Action, you can roll your Martial Arts die. You regain a number of Hit Points equal to the number rolled plus your Wisdom modifier (minimum of 1 Hit Point regained).\n\nYou can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.\n\n#### Level 11: Fleet Step\n\nWhen you take a Bonus Action other than Step of the Wind, you can also use Step of the Wind immediately after that Bonus Action.\n\n#### Level 17: Quivering Palm\n\nYou gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an Unarmed Strike, you can expend 4 Focus Points to start these imperceptible vibrations, which last for a number of days equal to your Monk level. The vibrations are harmless unless you take an action to end them. Alternatively, when you take the Attack action on your turn, you can forgo one of the attacks to end the vibrations. To end them, you and the target must be on the same plane of existence. When you end them, the target must make a Constitution saving throw, taking 10d12 Force damage on a failed save or half as much damage on a successful one.\n\nYou can have only one creature under the effect of this feature at a time. You can end the vibrations harmlessly (no action required)."
+      "en": "*Master Unarmed Combat Techniques*\n\nWarriors of the Open Hand are masters of unarmed combat. They learn techniques to push and trip their opponents and manipulate their own energy to protect themselves from harm.\n\n#### Level 3: Open Hand Technique\n\nWhenever you hit a creature with an attack granted by your Flurry of Blows, you can impose one of the following effects on that target.\n\n***Addle.*** The target can’t make Opportunity Attacks until the start of its next turn.\n\n***Push.*** The target must succeed on a Strength saving throw or be pushed up to 15 feet away from you.\n\n***Topple.*** The target must succeed on a Dexterity saving throw or have the Prone condition.\n\n#### Level 6: Wholeness of Body\n\nYou gain the ability to heal yourself. As a Bonus Action, you can roll your Martial Arts die. You regain a number of Hit Points equal to the number rolled plus your Wisdom modifier (minimum of 1 Hit Point regained).\n\nYou can use this feature a number of times equal to your Wisdom modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.\n\n#### Level 11: Fleet Step\n\nWhen you take a Bonus Action other than Step of the Wind, you can also use Step of the Wind immediately after that Bonus Action.\n\n#### Level 17: Quivering Palm\n\nYou gain the ability to set up lethal vibrations in someone’s body. When you hit a creature with an Unarmed Strike, you can expend 4 Focus Points to start these imperceptible vibrations, which last for a number of days equal to your Monk level. The vibrations are harmless unless you take an action to end them. Alternatively, when you take the Attack action on your turn, you can forgo one of the attacks to end the vibrations. To end them, you and the target must be on the same plane of existence. When you end them, the target must make a Constitution saving throw, taking 10d12 Force damage on a failed save or half as much damage on a successful one.\n\nYou can have only one creature under the effect of this feature at a time. You can end the vibrations harmlessly (no action required).",
+      "fr": "*Maîtrisez les techniques du combat à mains nues*\n\nLes Moines du Credo de la Paume excellent au combat à mains nues. Ils apprennent à bousculer et faire tomber leurs adversaires et à manipuler leur propre énergie pour consolider leur corps.\n\n#### Niveau 3 : Technique de la Paume\n\nChaque fois que vous touchez une créature avec l’une des attaques octroyées par Déluge de coups, vous pouvez imposer l’un des effets suivants à cette cible.\n\n***Hésitation.*** La cible ne peut pas effectuer d’attaque d’Opportunité jusqu’au début de son tour suivant.\n\n***Bourrade.*** La cible doit réussir un jet de sauvegarde de Force sous peine d’être repoussée de vous d’un maximum de 4,50 m.\n\n***Renversement.*** La cible doit réussir un jet de sauvegarde de Dextérité sous peine de subir l’état À terre.\n\n#### Niveau 6 : Plénitude physique\n\nVous recevez l’aptitude de vous soigner. Par une action Bonus, vous pouvez lancer votre dé d’Arts martiaux. Vous récupérez autant de points de vie que le nombre obtenu plus votre modificateur de Sagesse (minimum de 1 point de vie récupéré).\n\nVous pouvez recourir à cette aptitude autant de fois que votre modificateur de Sagesse (minimum d’une fois) et récupérez ce quota en terminant un Repos long.\n\n#### Niveau 11 : Foulée preste\n\nLorsque vous entreprenez une action Bonus autre que Porté par le vent, vous pouvez aussi recourir à Porté par le vent aussitôt après cette action Bonus.\n\n#### Niveau 17 : Paume vibratoire\n\nVous apprenez à produire des vibrations potentiellement mortelles dans le corps d’autrui. Lorsque vous touchez une créature avec une attaque à mains nues, vous pouvez dépenser 4 points de Credo pour déclencher ces vibrations imperceptibles, qui persistent autant de jours que votre niveau de Moine. Ces vibrations sont inoffensives jusqu’à ce que vous consacriez une action à y mettre fin. Par ailleurs, lorsque vous entreprenez l’action Attaque à votre tour, vous pouvez renoncer à l’une des attaques pour mettre un terme aux vibrations. Pour ce faire, vous et la cible devez vous trouver sur le même plan d’existence. Quand vous mettez fin aux vibrations, la cible effectue un jet de sauvegarde de Constitution, et subit 10d12 dégâts de force en cas d’échec, la moitié en cas de réussite.\n\nVous ne pouvez avoir qu’une créature à la fois sous l’effet de cette aptitude. Vous pouvez aussi mettre fin aux vibrations de façon inoffensive (pas d’action requise)."
     },
     "type": "subclass"
   }
