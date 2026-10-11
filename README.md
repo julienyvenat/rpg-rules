@@ -69,7 +69,7 @@ docker compose config
 
 L'image utilise un utilisateur non privilégié ; la base est reconstruite dans `/tmp` depuis les JSON embarqués. Le compose est préparé pour un réseau Traefik externe, sans port publié. `.env.example` contient des valeurs de démonstration : domaine, réseau et configuration TLS du proxy doivent être fixés avant une mise en ligne. Aucun déploiement n'est lancé par ce dépôt.
 
-L'intégration AIGM (ticket 09) reste suspendue conformément à son instruction de refactorisation préalable.
+L'intégration dans AIGM (ticket 09) est abandonnée : AIGM est remplacé par les services de la plateforme, et rpg-gm-agents consommera le MCP.
 
 ## Licence du contenu et attribution
 
