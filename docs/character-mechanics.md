@@ -122,3 +122,62 @@ remplacer les blocages de données par la consommation des six capacités
 ci-dessus. Garder l'ancien adaptateur pour les fiches épinglées à 1.0.0.
 Aucune migration silencieuse ni modification de rpg-characters n'est réalisée
 par le générateur de rules.
+
+## Progression et multiclassage SRD — version 1.2.0
+
+`mechanics.rules.progression` et `progression_choices` structurent les niveaux
+1–20 : aptitudes de classe/sous-classe, prérequis de multiclassage et maîtrises
+réduites, choix, dons/augmentations, grimoire, sorts, expertise, invocations,
+métamagie et formes animales. Les déclarations portent les pages du PDF EN et
+les empreintes des PDF EN/FR restent attachées au catalogue. Les formes animales
+sont distillées hors runtime depuis les stat blocks Beast du SRD : CR et vol
+admis selon le niveau du druide, sans condition d'observation héritée de 2014.
+
+Les prérequis 13 s'appliquent aux classes existantes et à celle ajoutée, avec
+`all`/`any` explicites. Les HP sont maximaux au premier niveau du personnage,
+puis fixes avec Constitution rétroactive ; le bonus de maîtrise dépend du
+niveau total. Les emplacements multiclasse combinent les classes Spellcasting,
+en arrondissant séparément les demi-casters au supérieur ; Pact Magic reste
+séparé. Les sorts admis, préparations et caractéristiques d'incantation restent
+attribués au niveau de chaque classe. Extra Attack ne se cumule pas ; les attaques
+propres à l'arme de pacte sont identifiées séparément.
+
+Les fonctions pures `core/progression_transition.py` consomment un état serveur
+issu de la création validée. `progression_initial_state(rules, creation)` produit
+le niveau initial ; `validate_level_transition(rules, entities, state, request)`
+ajoute exactement un niveau de classe et contrôle ses groupes conditionnels,
+prérequis, budgets et remplacements. Une requête contient `class_ref`, `choices`,
+puis uniquement les champs accordés à ce niveau (`spells`, `subclass_ref`, `feat`,
+`invocations`, etc.). `replacements` décrit les substitutions facultatives,
+y compris Magic Initiate par index d'instance ; `class_ref` identifie sa source
+lorsque le don provient d'une invocation. L'état complet n'est jamais une entrée
+joueur. Les sorts/maîtrises/dons de toutes les classes servent aux exclusions et
+aux prérequis. Les dons d'invocations accordent réellement compétences, outils
+et sorts ; leur suppression retire ces avantages et ne peut laisser une
+expertise sans maîtrise.
+
+`validate_rest_transition` vérifie séparément les changements autorisés après
+repos court/long, sans ajouter de niveau, de don, ni de sort au grimoire. Le
+magicien peut changer une préparation au repos court à partir du niveau 5.
+Les budgets du Tome, des formes animales, de la maîtrise d'arme et des choix
+de sous-classe restent propres à leur source et à leur déclencheur.
+
+Les capacités `multiclass_progression_tables`, `progression_choice_domains` et
+`progression_transitions` désignent les données et ce périmètre de choix.
+Elles ne promettent pas l'exécution des effets arbitraires de combat :
+`spell_effect_execution`, `arbitrary_feat_effects`, `arbitrary_subclass_effects`
+et `complete_character_creation_validation` restent false.
+
+La version doit être demandée explicitement :
+`GET /api/v1/editions/dnd5e-srd-5.2.1/character-mechanics?version=1.2.0&lang=fr`
+ou `get_character_mechanics(edition, lang="fr", version="1.2.0")`.
+Les archives 1.0.0 et 1.1.0 conservent leurs octets et hashes ; générer une
+nouvelle version vérifie d'abord les anciennes archives et refuse toute dérive.
+Characters doit adopter explicitement la version/hash et ses propres validations
+avant de permettre la progression d'une fiche. Aucune migration silencieuse.
+
+La reconstruction EN→FR prépare le catalogue courant après EN, puis fige les
+archives seulement après l'appariement FR. Cela évite de conserver une projection
+FR vide dans une archive créée trop tôt, tout en préservant intégralement les
+archives déjà publiées. Les tests reconstruisent la séquence depuis les PDF et
+comparent tous les JSON versionnés octet par octet.

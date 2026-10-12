@@ -17,7 +17,7 @@ def catalog():
 def test_snapshot_determinism_and_pinned_source(catalog):
     stored=load_snapshot(DEFAULT_DATA/'dnd5e/srd-5.2.1/character_mechanics.json',EDITION)
     assert canonical(stored.payload)==canonical(catalog)
-    assert catalog['version']=='1.1.0'
+    assert catalog['version']=='1.2.0'
     legacy=load_snapshot(DEFAULT_DATA/'dnd5e/srd-5.2.1/character_mechanics_versions/1.0.0.json',EDITION)
     assert legacy.sha256=='9675b3eeb41f657c199a0bd12895b9371a57658d1d44d4cab669a0e455892335'
     assert catalog['source_hashes']['en']=='8974902d109d6e63672d7c490bde9ccf052410503d9cfa768237154fbc5e3d87'
@@ -25,7 +25,7 @@ def test_snapshot_determinism_and_pinned_source(catalog):
     altered['mechanics']['rules']['hp']['minimum_per_level']=0
     with pytest.raises(ValueError):validate_catalog(altered,EDITION)
     with pytest.raises(ValueError):validate_catalog(catalog,'another-edition')
-    with pytest.raises(ValueError):require_capability(catalog,'multiclass')
+    require_capability(catalog,'multiclass')
     with pytest.raises(ValueError):require_capability(catalog,'undefined')
     require_capability(catalog,'armor_class')
 

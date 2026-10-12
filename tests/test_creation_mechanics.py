@@ -193,7 +193,7 @@ def test_equipment_purchases_integer_prices_and_retail_units(creation):
 
 def test_legacy_version_remains_available_and_rest_mcp_agree(client):
     async def check():
-        for version in ('1.0.0','1.1.0'):
+        for version in ('1.0.0','1.1.0','1.2.0'):
             for lang in ('en','fr'):
                 rest=client.get(BASE+'/character-mechanics',params={'version':version,'lang':lang})
                 assert rest.status_code==200
@@ -201,9 +201,9 @@ def test_legacy_version_remains_available_and_rest_mcp_agree(client):
                 assert mcp.structured_content==rest.json()
                 data=rest.json()['data']
                 assert data['version']==version
-                assert ('creation' in data['mechanics']['rules'])==(version=='1.1.0')
+                assert ('creation' in data['mechanics']['rules'])==(version!='1.0.0')
         latest=client.get(BASE+'/character-mechanics').json()['data']
-        assert latest['version']=='1.1.0'
+        assert latest['version']=='1.2.0'
         assert client.get(BASE+'/character-mechanics?version=9.0.0').status_code==404
         assert client.get(BASE+'/character-mechanics?version=../1.0.0').status_code==422
     asyncio.run(check())

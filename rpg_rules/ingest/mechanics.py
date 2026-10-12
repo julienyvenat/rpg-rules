@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from copy import deepcopy
 
-CURRENT_VERSION='1.1.0'
+CURRENT_VERSION='1.2.0'
 
 from jsonschema import Draft202012Validator
 from rpg_rules.core.mechanics import KINDS, canonical, content_hash, validate_catalog, EDITION
@@ -87,6 +87,18 @@ def generate(edition_dir:Path,version=CURRENT_VERSION):
         capabilities.update({key:True for key in ('creation_languages','ability_score_generation',
             'starting_equipment_choices','spell_selection_level_one','origin_choices_level_one',
             'class_choices_level_one')})
+    if tuple(map(int, version.split('.'))) >= (1, 2, 0):
+        from .progression import generate_progression
+        from .progression_choices import generate_progression_choices, generate_wild_shapes
+        rules['progression'] = generate_progression(entities)
+        rules['progression_choices'] = generate_progression_choices(entities, rules['progression'])
+        all_entities = {entity.id: {'type': entity.type, 'data': entity.data} for entity in loaded.entities}
+        rules['progression_choices']['classes']['class/druid']['wild_shapes'] = generate_wild_shapes(all_entities)
+        capabilities.update({
+            'multiclass': True, 'multiclass_progression_tables': True,
+            'progression_choice_domains': True,
+            'progression_transitions': rules['progression_choices']['scope']['complete_progression_choice_validation'],
+        })
     catalog={'schema_version':'1','edition_id':EDITION,'version':version,'sha256':'0'*64,
              'source_hashes':{lang:SOURCES[lang]['sha256'] for lang in ('en','fr')},
              'capabilities':capabilities,'mechanics':{'rules':rules,'entities':entities},'labels':labels,'pages':pages}
@@ -94,24 +106,28 @@ def generate(edition_dir:Path,version=CURRENT_VERSION):
     return validate_catalog(catalog,EDITION)
 
 
-def write_snapshot(edition_dir:Path,version=CURRENT_VERSION):
+def write_snapshot(edition_dir:Path,version=CURRENT_VERSION, *, publish_archive=True):
     catalog=generate(edition_dir,version)
     archive=edition_dir/'character_mechanics_versions'
     archive.mkdir(exist_ok=True)
-    legacy=generate(edition_dir,'1.0.0')
-    legacy_path=archive/'1.0.0.json'
-    if legacy_path.exists() and content_hash(json.loads(legacy_path.read_bytes()))!=legacy['sha256']:
-        raise ValueError('Published legacy mechanics changed')
-    legacy_path.write_bytes(canonical(legacy)+b'\n')
-    version_path=archive/(version+'.json')
-    if version_path.exists() and content_hash(json.loads(version_path.read_bytes()))!=catalog['sha256']:
-        raise ValueError('Published mechanics version changed')
+    # Verify all previously published supported versions before any write.
+    # A new current version never silently regenerates an older archive.
+    catalogs = {}
+    for published in dict.fromkeys(('1.0.0', '1.1.0', version)):
+        candidate = catalog if published == version else generate(edition_dir, published)
+        version_path = archive / (published + '.json')
+        if version_path.exists() and content_hash(json.loads(version_path.read_bytes())) != candidate['sha256']:
+            raise ValueError('Published mechanics version changed')
+        catalogs[published] = candidate
     path=edition_dir/'character_mechanics.json'
     if path.exists():
         from rpg_rules.core.mechanics import load_snapshot
         old=load_snapshot(path,EDITION)
         if old.version==version and old.sha256!=catalog['sha256']:
             raise ValueError('Bump the mechanics version before changing a published snapshot')
-    version_path.write_bytes(canonical(catalog)+b'\n')
+    for published, candidate in catalogs.items():
+        version_path = archive / (published + '.json')
+        if publish_archive and not version_path.exists():
+            version_path.write_bytes(canonical(candidate) + b'\n')
     path.write_bytes(canonical(catalog)+b'\n')
     return {'version':version,'sha256':catalog['sha256'],'bytes':path.stat().st_size}
