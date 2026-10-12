@@ -1,8 +1,8 @@
 """Offline progression registry. Sources are printed EN SRD 5.2.1 pages.
 
 Tables and grants are compiled from reviewed structured entities, never prose
-at runtime. Choice-validation capability remains false until its full registry
-and acceptance matrix have been reviewed.
+at runtime. Persistent choices are validated by progression_transition; combat
+effect execution is outside that validator's scope.
 """
 from copy import deepcopy
 from .creation import CLASS_PAGES, INSTRUMENTS, SKILLS, selection
@@ -44,7 +44,7 @@ MULTICLASS_SLOTS = [
 def generate_progression(entities):
     result = {
         'scope': {'minimum_level': 1, 'maximum_level': 20, 'srd_only': True,
-                  'class_tables': True, 'choice_validation': False},
+                  'class_tables': True, 'choice_validation': True},
         'source': {'lang': 'en', 'pages': [23,24,25,26]},
         'hp': {'initial_character_level': 'maximum_die', 'subsequent_levels': 'half_die_plus_one',
                'constitution_retroactive': True, 'minimum_per_level': 1,

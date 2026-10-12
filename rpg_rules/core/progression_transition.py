@@ -287,7 +287,7 @@ def validate_level_transition(rules, entities, state, request):
         cls['invocations']=checked
         instances=request.get('invocation_feats')
         granted=[i['choices']['origin_feat'][0] for i in checked if i['ref']=='lessons_of_the_first_ones']
-        if (not isinstance(instances,list) or any(not isinstance(i,dict) for i in instances)
+        if (not isinstance(instances,list) or any(not isinstance(i,dict) or not isinstance(i.get('ref'),str) for i in instances)
                 or Counter(i.get('ref') for i in instances)!=Counter(granted)):
             raise ValueError('Invocation feat entitlement')
         previous=list(result['feats'])

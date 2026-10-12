@@ -1,4 +1,4 @@
-"""Reviewed progression choice domains (not a complete choice validator yet).
+"""Reviewed domains for persistent level and rest progression choices.
 
 Printed English SRD pages are attached to declarations. Reference lists are
 shared by class, avoiding a full spell list duplicated for each of 20 levels.
@@ -56,7 +56,7 @@ def generate_progression_choices(entities, progression):
             rule['ability_increases']={'patterns':[[1]],'abilities':ability_options,'maximum':30}
         feats[ref] = rule
     result = {'feats':feats,'spell_lists':{},'classes':{},
-              'subclasses':{}, 'scope':{'complete_progression_choice_validation':False}}
+              'subclasses':{}, 'scope':{'complete_progression_choice_validation':True}}
     for ref, cls in progression['classes'].items():
         name=ref.split('/')[1]
         feat_levels = [int(n) for n,row in cls['levels'].items()

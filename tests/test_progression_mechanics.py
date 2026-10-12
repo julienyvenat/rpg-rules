@@ -83,7 +83,7 @@ def test_choice_domains_keep_class_level_spell_access_and_real_feat_prerequisite
     from rpg_rules.ingest.progression_choices import generate_progression_choices
     catalog=generate(Path('data/dnd5e/srd-5.2.1'))
     domains=generate_progression_choices(catalog['mechanics']['entities'],registry)
-    assert domains['scope']['complete_progression_choice_validation'] is False
+    assert domains['scope']['complete_progression_choice_validation'] is True
     assert domains['classes']['class/fighter']['feat_grants_by_class_level'].keys()=={'4','6','8','12','14','16','19'}
     assert domains['classes']['class/rogue']['feat_grants_by_class_level'].keys()=={'4','8','10','12','16','19'}
     assert domains['classes']['class/ranger']['spells_by_class_level']['4']['maximum_spell_level']==1
@@ -612,3 +612,11 @@ def test_lessons_magic_initiate_replacement_at_any_character_level(transition_ru
     doubled=deepcopy(updated['spells']);doubled['prepared']=groups['prepared']['options'][1:2]
     with pytest.raises(ValueError):validate_level_transition(rules,entities,state,req|{'replacements':{
         'magic_initiate':[{'class_ref':ref,'index':0,'spells':doubled}]}})
+
+
+def test_invocation_feat_reference_must_be_string_before_entitlement_count(transition_rules):
+    from rpg_rules.core.progression_transition import validate_level_transition
+    rules,entities=transition_rules;state=fighter_state();domains=rules['progression_choices']
+    request={'class_ref':'class/warlock','choices':{},'spells':_spell_groups(domains,entities,'class/warlock',1,None,{},[]),
+        'invocations':[{'ref':'armor_of_shadows','choices':{}}],'invocation_feats':[{'ref':[]}]}
+    with pytest.raises(ValueError):validate_level_transition(rules,entities,state,request)
