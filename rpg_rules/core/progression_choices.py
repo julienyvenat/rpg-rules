@@ -106,7 +106,8 @@ def validate_invocations(registry, instances, *, class_level, known_warlock_cant
 
 
 def validate_spell_transition(domains, entities, class_ref, class_level, selected, *, previous=None,
-                              class_choices=None, extra_always_prepared=(), when='class_level'):
+                              class_choices=None, extra_always_prepared=(), when='class_level',
+                              subclass_ref=None, subclass_book_additions=()):
     """Class spell counts/access and replacement budgets, without global grants.
 
     Previous state and subclass always-prepared grants must come from the trusted
@@ -115,7 +116,7 @@ def validate_spell_transition(domains, entities, class_ref, class_level, selecte
     cls=domains['classes'].get(class_ref)
     if cls is None or type(class_level) is not int or str(class_level) not in cls['spells_by_class_level']:
         raise ValueError('Invalid spellcasting class level')
-    if when not in ('class_level','long_rest'):
+    if when not in ('class_level','long_rest','short_rest'):
         raise ValueError('Invalid spell change trigger')
     rule=cls['spells_by_class_level'][str(class_level)]
     names={'cantrips','prepared'} | ({'spellbook'} if class_ref=='class/wizard' else set())
@@ -147,6 +148,8 @@ def validate_spell_transition(domains, entities, class_ref, class_level, selecte
             new=set(chosen)
             change=rule['cantrip_replacement' if group=='cantrips' else 'prepared_replacement']
             replacements=change['count'] if change['when']==when else 0
+            if group=='prepared':
+                replacements=rule.get('prepared_replacement_by_trigger',{}).get(when,replacements)
             if replacements!='any' and len(old-new)>replacements:
                 raise ValueError('Spell replacement budget')
     if 'spellbook' in names:
@@ -156,8 +159,38 @@ def validate_spell_transition(domains, entities, class_ref, class_level, selecte
             raise ValueError('Invalid spellbook')
         old=set(previous['spellbook']) if previous else set()
         grants=rule['spellbook_grants'] if when=='class_level' else 0
-        if not old<=set(book) or len(set(book)-old)!=grants:
+        additions=list(subclass_book_additions)
+        if additions:
+            subclass=domains['subclasses'].get(subclass_ref,{})
+            grant=subclass.get('spellbook_grants_by_class_level',{}).get(str(class_level))
+            if when!='class_level' or grant is None:
+                raise ValueError('No subclass spellbook entitlement')
+            validate_domain(grant,additions,context={'granted':old})
+            if not set(additions)<=set(book):
+                raise ValueError('Subclass additions missing from spellbook')
+        if not old<=set(book) or len(set(book)-old-set(additions))!=grants:
             raise ValueError('Spellbook grant budget')
         if not set(selected['prepared'])<=set(book):
             raise ValueError('Prepared spells must belong to spellbook')
+    elif subclass_book_additions:
+        raise ValueError('Class has no spellbook')
     return deepcopy(selected)
+
+
+def validate_counted_transition(rule, selected, *, class_level, previous=(), when='class_level'):
+    """Exact final count plus removal budget; grants cannot hide replacements."""
+    if type(class_level) is not int or str(class_level) not in rule['counts_by_class_level']:
+        raise ValueError('Invalid class choice level')
+    if when not in ('class_level','long_rest','short_rest'):
+        raise ValueError('Invalid choice change trigger')
+    options=rule.get('options_by_class_level',{}).get(str(class_level),rule.get('options'))
+    result=validate_domain({'count':rule['counts_by_class_level'][str(class_level)],
+                            'options':options},selected)
+    if (not isinstance(previous,(list,tuple)) or any(not isinstance(ref,str) for ref in previous)
+            or len(set(previous))!=len(previous)):
+        raise ValueError('Invalid previous class choices')
+    replacement=rule['replacement']
+    budget=replacement['count'] if replacement['when']==when else 0
+    if budget!='any' and len(set(previous)-set(result))>budget:
+        raise ValueError('Class choice replacement budget')
+    return result

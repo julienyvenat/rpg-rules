@@ -11,6 +11,21 @@ SPELL_PAGES = dict(zip(['bard','cleric','druid','paladin','ranger','sorcerer','w
                       [32,36,42,54,58,65,71,78]))
 
 
+def generate_wild_shapes(entities):
+    """Distill monster stat blocks offline; no monster prose enters runtime."""
+    beasts={ref: {'challenge_rating':entity['data']['cr_value'],
+                  'fly_speed':entity['data']['speed']['fly'] or 0}
+            for ref,entity in entities.items()
+            if entity['type']=='monster' and entity['data']['creature_type']=='beast'
+            and entity['data']['cr_value']<=1}
+    return {'source':{'lang':'en','pages':[42]},
+            'options_by_class_level':{str(n):sorted(ref for ref,data in beasts.items()
+                if data['challenge_rating']<=(.25 if n<4 else .5 if n<8 else 1)
+                and (n>=8 or not data['fly_speed'])) for n in range(2,21)},
+            'counts_by_class_level':{str(n):4 if n<4 else 6 if n<8 else 8 for n in range(2,21)},
+            'replacement':{'count':1,'when':'long_rest'},'beasts':beasts}
+
+
 def generate_progression_choices(entities, progression):
     creation = generate_creation(entities)
     feats = {}
@@ -86,6 +101,8 @@ def generate_progression_choices(entities, progression):
                     spell_rule['spellbook_grants']=6 if n=='1' else 2
                     spell_rule['prepared_subset_of']='spellbook'
                     spell_rule['spellbook_additions_from_external_sources']='separate_verified_operation'
+                    if int(n)>=5:
+                        spell_rule['prepared_replacement_by_trigger']={'short_rest':1}
                 class_rule['spells_by_class_level'][n]=spell_rule
         # Additional choices explicitly mentioned in class prose, including
         # grants not represented as a second feature in the extracted tables.

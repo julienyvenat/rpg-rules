@@ -57,6 +57,13 @@ def generate_subclass_choices(entities, progression):
         'choices_by_class_level':{'3':{'land':selection(list(LAND_GRANTS),1,46,replacement_when='long_rest')}},
         'always_prepared_by_land':{name:{str(n):['spell/'+slug for slug in slugs]
                                       for n,slugs in grants.items()} for name,grants in LAND_GRANTS.items()}})
+    result['subclass/evoker']['spellbook_grants_by_class_level'] = {
+        str(level): selection([ref for ref, entity in entities.items()
+            if entity['type']=='spell' and 'wizard' in entity['data']['classes']
+            and entity['data']['school']=='evocation'
+            and 1<=entity['data']['level']<=(2 if level==3 else (level+1)//2)],
+            2 if level==3 else 1,82,exclude_granted=True)
+        for level in (3,5,7,9,11,13,15,17)}
     # Check every grant resolves in the SRD entity catalogue before publication.
     def check(value):
         if isinstance(value,dict):

@@ -208,3 +208,117 @@ def test_wizard_spellbook_additions_are_two_and_prepared_subset(domains):
     for bad in (chosen|{'spellbook':spells1[:9]},chosen|{'prepared':spells1[:4]+[spells1[10]]},
                 chosen|{'cantrips':cantrips[1:4]}):
         with pytest.raises(ValueError):validate_spell_transition(domains,entities,'class/wizard',2,bad,previous=previous)
+
+
+def test_wizard_short_rest_memorize_and_savant_entitlement(domains):
+    from rpg_rules.core.progression_choices import validate_spell_transition
+    entities=generate(Path('data/dnd5e/srd-5.2.1'))['mechanics']['entities']
+    spells=[r for r in domains['spell_lists']['class/wizard'] if entities[r]['data']['level']==1]
+    cantrips=[r for r in domains['spell_lists']['class/wizard'] if entities[r]['data']['level']==0]
+    old={'cantrips':cantrips[:4],'prepared':spells[:9],'spellbook':spells[:16]}
+    changed=old|{'prepared':spells[1:10]}
+    validate_spell_transition(domains,entities,'class/wizard',5,changed,previous=old,when='short_rest')
+    with pytest.raises(ValueError):
+        validate_spell_transition(domains,entities,'class/wizard',5,old|{'prepared':spells[2:11]},
+                                  previous=old,when='short_rest')
+    previous={'cantrips':cantrips[:3],'prepared':spells[:5],'spellbook':spells[:8]}
+    evocations=[r for r in domains['subclasses']['subclass/evoker']['spellbook_grants_by_class_level']['3']['options']
+                if r not in previous['spellbook']]
+    base=[r for r in spells if r not in previous['spellbook'] and r not in evocations[:2]][:2]
+    chosen={'cantrips':cantrips[:3],'prepared':spells[:6],
+            'spellbook':previous['spellbook']+base+evocations[:2]}
+    validate_spell_transition(domains,entities,'class/wizard',3,chosen,previous=previous,
+                              subclass_ref='subclass/evoker',subclass_book_additions=evocations[:2])
+    for ref,additions in (('subclass/champion',evocations[:2]),('subclass/evoker',base),
+                          ('subclass/evoker',evocations[:1])):
+        with pytest.raises(ValueError):
+            validate_spell_transition(domains,entities,'class/wizard',3,chosen,previous=previous,
+                                      subclass_ref=ref,subclass_book_additions=additions)
+
+
+def test_wild_shapes_offline_beast_domain_and_rest_budget():
+    from rpg_rules.core.models import load_edition
+    from rpg_rules.ingest.progression_choices import generate_wild_shapes
+    from rpg_rules.core.progression_choices import validate_counted_transition
+    source=load_edition(Path('data/dnd5e/srd-5.2.1'))
+    rule=generate_wild_shapes({e.id:{'type':e.type,'data':e.data} for e in source.entities})
+    assert 'monster/wolf' in rule['options_by_class_level']['2']
+    assert 'monster/eagle' not in rule['options_by_class_level']['2']
+    assert 'monster/eagle' in rule['options_by_class_level']['8']
+    assert 'monster/dire-wolf' not in rule['options_by_class_level']['4']
+    assert 'monster/dire-wolf' in rule['options_by_class_level']['8']
+    options=rule['options_by_class_level']['2']
+    old=options[:4]
+    validate_counted_transition(rule,old,class_level=2)
+    validate_counted_transition(rule,options[1:5],class_level=2,previous=old,when='long_rest')
+    for selected,when in ((options[1:5],'class_level'),(options[2:6],'long_rest'),
+                           (old[:3],'long_rest'),(old[:3]+['monster/eagle'],'long_rest')):
+        with pytest.raises(ValueError):
+            validate_counted_transition(rule,selected,class_level=2,previous=old,when=when)
+
+
+@pytest.fixture(scope='module')
+def transition_rules():
+    from rpg_rules.ingest.progression_choices import generate_progression_choices,generate_wild_shapes
+    from rpg_rules.core.models import load_edition
+    catalog=generate(Path('data/dnd5e/srd-5.2.1'))
+    entities=catalog['mechanics']['entities'];rules=catalog['mechanics']['rules']
+    rules['progression']=generate_progression(entities)
+    rules['progression_choices']=generate_progression_choices(entities,rules['progression'])
+    rules['progression_choices']['classes']['class/druid']['wild_shapes']=generate_wild_shapes(
+        {e.id:{'type':e.type,'data':e.data} for e in load_edition(Path('data/dnd5e/srd-5.2.1')).entities})
+    return rules,entities
+
+
+def fighter_state():
+    return {'class_levels':['class/fighter'],'abilities':abilities(), 'subclasses':{},
+            'classes':{'class/fighter':{'choices':{'fighting_style':['feat/defense']},
+                'spells':{},'additional':{},'subclass_choices':{},
+                'weapon_mastery':['equipment/longsword','equipment/shortsword','equipment/spear']}},
+            'feats':[],'skill_proficiencies':['athletics','acrobatics'], 'expertise':[],
+            'languages':['common'],'species_ref':'species/human','origin_spells':[]}
+
+
+def test_transition_only_one_new_level_and_authoritative_feat_budget(transition_rules):
+    from rpg_rules.core.progression_transition import validate_level_transition
+    rules,entities=transition_rules
+    state=fighter_state()
+    def request(level):
+        count=rules['progression_choices']['classes']['class/fighter']['weapon_mastery']['counts_by_class_level'][str(level)]
+        options=rules['progression_choices']['classes']['class/fighter']['weapon_mastery']['options']
+        return {'class_ref':'class/fighter','choices':{},'weapon_mastery':options[:count]}
+    # Changing existing mastery while gaining a level is a rest operation.
+    second=request(2)|{'weapon_mastery':state['classes']['class/fighter']['weapon_mastery']}
+    state=validate_level_transition(rules,entities,state,second)
+    third=request(3)|{'subclass_ref':'subclass/champion','weapon_mastery':second['weapon_mastery']}
+    state=validate_level_transition(rules,entities,state,third)
+    fourth=request(4)|{'weapon_mastery':second['weapon_mastery']+['equipment/club'],
+                       'feat':feat('feat/ability-score-improvement',{'strength':2})}
+    result=validate_level_transition(rules,entities,state,fourth)
+    assert result['abilities']['strength']==15
+    assert result['summary']['proficiency_bonus']==2
+    assert result['summary']['validation']['progression_choices_validated'] is True
+    assert state['abilities']['strength']==13
+    for bad in (fourth|{'abilities':abilities(strength=30)},fourth|{'feat':feat('feat/ability-score-improvement',{'strength':3})},
+                fourth|{'class_ref':'class/not-real'},third|{'feat':fourth['feat']}):
+        with pytest.raises(ValueError):validate_level_transition(rules,entities,state,bad)
+
+
+def test_multiclass_transition_reduced_grants_and_existing_state_retained(transition_rules):
+    from rpg_rules.core.progression_transition import validate_level_transition
+    rules,entities=transition_rules
+    state=fighter_state()
+    request={'class_ref':'class/rogue','choices':{'multiclass_skill':['stealth'],
+             'expertise':['athletics','stealth'],'language':['elvish']},
+             'weapon_mastery':['equipment/dagger','equipment/shortbow']}
+    result=validate_level_transition(rules,entities,state,request)
+    assert result['classes']['class/fighter']==state['classes']['class/fighter']
+    assert result['summary']['hit_dice']=={'10':1,'8':1}
+    assert result['expertise']==['athletics','stealth']
+    assert result['skill_proficiencies']==['acrobatics','athletics','stealth']
+    assert result['summary']['multiclass_grants']['class/rogue']['armor_training']==['light']
+    for bad in (request|{'choices':request['choices']|{'skills':['history']}},
+                request|{'choices':request['choices']|{'expertise':['history','stealth']}}):
+        with pytest.raises(ValueError):validate_level_transition(rules,entities,state,bad)
+    with pytest.raises(ValueError):
+        validate_level_transition(rules,entities,state|{'abilities':abilities(dexterity=12)},request)
