@@ -1,0 +1,105 @@
+"""Pure bounded checks for individual progression domains.
+
+Callers must validate the authority and grants in the whole transition. These
+helpers do not approve a character or a complete class progression on their own.
+"""
+from copy import deepcopy
+from .choices import validate_selection, validate_feat_instances
+
+ABILITIES = ('strength','dexterity','constitution','intelligence','wisdom','charisma')
+
+
+def validate_domain(rule, selected, *, context=None):
+    context = context or {}
+    result = validate_selection(rule, selected, context=context)
+    for flag, source in (('exclude_already_expertise','expertise'),('exclude_existing_feats','feats')):
+        if rule.get(flag):
+            if source not in context or set(result)&set(context[source]):
+                raise ValueError('Missing or conflicting choice context')
+    if 'maximum_spell_level' in rule:
+        maximum = rule['maximum_spell_level']
+        if isinstance(maximum,str):maximum=context.get(maximum)
+        entities=context.get('entities')
+        if type(maximum) is not int or entities is None:
+            raise ValueError('Missing spell level context')
+        for ref in result:
+            entity=entities.get(ref)
+            if (not entity or entity['type']!='spell' or entity['data']['level']>maximum
+                    or (entity['data']['level']==0 and not rule.get('allow_cantrips'))):
+                raise ValueError('Spell outside class level domain')
+    return result
+
+
+def validate_feat_grant(domains, instance, *, total_level, abilities, features, previous=()):
+    """Validate one entitled feat grant; entitlement/budget belongs to caller."""
+    if type(total_level) is not int or not 1<=total_level<=20:
+        raise ValueError('Invalid total level')
+    if (not isinstance(abilities,dict) or set(abilities)!=set(ABILITIES)
+            or any(type(score) is not int or not 1<=score<=30 for score in abilities.values())):
+        raise ValueError('Invalid abilities')
+    if not isinstance(instance,dict) or set(instance)!={'ref','increases','choices','spells'}:
+        raise ValueError('Invalid feat instance')
+    ref=instance['ref']
+    if not isinstance(ref,str) or ref not in domains['feats']:
+        raise ValueError('Unknown feat')
+    rule=domains['feats'][ref]
+    if total_level<rule['minimum_total_level'] or not set(rule['requires_features'])<=set(features):
+        raise ValueError('Feat prerequisite')
+    prereq=rule.get('prerequisite_abilities')
+    if prereq:
+        meets=[abilities[a]>=prereq['minimum'] for a in prereq['abilities']]
+        if not (all(meets) if prereq['operator']=='all' else any(meets)):
+            raise ValueError('Feat ability prerequisite')
+    duplicates=[old for old in previous if old['ref']==ref]
+    if duplicates and not rule['repeatable']:
+        raise ValueError('Unrepeatable feat')
+    increases=instance['increases']
+    if not isinstance(increases,dict) or any(type(v) is not int for v in increases.values()):
+        raise ValueError('Invalid feat increase')
+    increase_rule=rule['ability_increases']
+    if increase_rule is None:
+        if increases:raise ValueError('Feat does not grant an ability increase')
+    elif (sorted(increases.values()) not in [sorted(p) for p in increase_rule['patterns']]
+            or not set(increases)<=set(increase_rule['abilities'])
+            or any(abilities[a]+v>increase_rule['maximum'] for a,v in increases.items())):
+        raise ValueError('Feat increase budget or maximum')
+    if rule['category']=='origin':
+        origin={'feats':{r:d['choices'] for r,d in domains['feats'].items() if d['category']=='origin'}}
+        validate_feat_instances(origin,[{k:old[k] for k in ('ref','choices','spells')} for old in duplicates]+[
+            {k:instance[k] for k in ('ref','choices','spells')}])
+    elif instance['choices']!={} or instance['spells']!={}:
+        raise ValueError('Feat has no persistent choice group')
+    return deepcopy(instance)
+
+
+def validate_invocations(registry, instances, *, class_level, known_warlock_cantrips, prepared):
+    """Validate final invocation instances, prerequisites and exact table count.
+
+    Replacements vs the previous state are a separate transition check.
+    """
+    if type(class_level) is not int or str(class_level) not in registry['counts_by_class_level']:
+        raise ValueError('Invalid Warlock level')
+    if (not isinstance(instances,list) or len(instances)!=registry['counts_by_class_level'][str(class_level)]
+            or len(instances)>20):raise ValueError('Invocation count')
+    names=[]
+    for instance in instances:
+        if not isinstance(instance,dict) or set(instance)!={'ref','choices'} or not isinstance(instance['ref'],str):
+            raise ValueError('Invalid invocation instance')
+        names.append(instance['ref'])
+    context={'known_warlock_cantrips':known_warlock_cantrips,'prepared':prepared}
+    seen={}
+    for instance in instances:
+        name=instance['ref'];rule=registry['options'].get(name)
+        if (rule is None or class_level<rule['minimum_class_level']
+                or not set(rule['requires_invocations'])<=set(names)):
+            raise ValueError('Invocation prerequisite')
+        choices=instance['choices']
+        if not isinstance(choices,dict) or set(choices)!=set(rule['choices']):
+            raise ValueError('Missing or unknown invocation choice')
+        checked={key:validate_domain(selection,choices[key],context=context)
+                 for key,selection in rule['choices'].items()}
+        unique=checked[rule['repeat_distinct_by']][0] if rule.get('repeat_distinct_by') else None
+        if name in seen and (not rule['repeatable'] or unique in seen[name]):
+            raise ValueError('Invocation repetition')
+        seen.setdefault(name,set()).add(unique)
+    return deepcopy(instances)

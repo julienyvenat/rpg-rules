@@ -76,3 +76,103 @@ def test_hp_pb_dice_extra_attack_and_asi_occurrences(registry):
         with pytest.raises(ValueError):progression_summary(registry,invalid,abilities())
     with pytest.raises(ValueError):progression_summary(registry,['class/fighter'],abilities(strength=True))
     with pytest.raises(ValueError):progression_summary(registry,['class/fighter']*3,abilities())
+
+
+def test_choice_domains_keep_class_level_spell_access_and_real_feat_prerequisites(registry):
+    from rpg_rules.ingest.progression_choices import generate_progression_choices
+    catalog=generate(Path('data/dnd5e/srd-5.2.1'))
+    domains=generate_progression_choices(catalog['mechanics']['entities'],registry)
+    assert domains['scope']['complete_progression_choice_validation'] is False
+    assert domains['classes']['class/fighter']['feat_grants_by_class_level'].keys()=={'4','6','8','12','14','16','19'}
+    assert domains['classes']['class/rogue']['feat_grants_by_class_level'].keys()=={'4','8','10','12','16','19'}
+    assert domains['classes']['class/ranger']['spells_by_class_level']['4']['maximum_spell_level']==1
+    assert domains['classes']['class/sorcerer']['spells_by_class_level']['3']['maximum_spell_level']==2
+    assert domains['classes']['class/bard']['additional_choices_by_class_level'].keys()=={'2','9'}
+    assert domains['classes']['class/ranger']['additional_choices_by_class_level']['2']['expertise']['count']==1
+    assert domains['feats']['feat/grappler']['prerequisite_abilities']['operator']=='any'
+    assert domains['feats']['feat/boon-of-spell-recall']['requires_features']==['spellcasting']
+    assert domains['feats']['feat/boon-of-spell-recall']['ability_increases']['abilities']==['intelligence','wisdom','charisma']
+    assert domains['feats']['feat/magic-initiate']['spell_replacement']['count']==1
+    assert domains['classes']['class/wizard']['spells_by_class_level']['2']['spellbook_grants']==2
+
+
+def test_advanced_choice_domains_source_edges(registry):
+    from rpg_rules.ingest.progression_choices import generate_progression_choices
+    catalog=generate(Path('data/dnd5e/srd-5.2.1'))
+    domains=generate_progression_choices(catalog['mechanics']['entities'],registry)
+    wizard=domains['classes']['class/wizard']['additional_choices_by_class_level']
+    assert 'spell/magic-missile' in wizard['18']['spell_mastery_1']['options']
+    assert 'spell/shield' not in wizard['18']['spell_mastery_1']['options'] # Reaction
+    assert wizard['20']['signature_spells']['count']==2
+    assert domains['classes']['class/paladin']['additional_choices_by_class_level']['2']['fighting_style']['options'][-1]
+    assert domains['classes']['class/sorcerer']['metamagic']['counts_by_class_level']['17']==6
+    assert domains['subclasses']['subclass/hunter']['choices_by_class_level'].keys()=={'3','7'}
+    assert domains['subclasses']['subclass/draconic-sorcery']['always_prepared_by_class_level']['9']==[
+        'spell/legend-lore','spell/summon-dragon']
+    assert domains['subclasses']['subclass/circle-of-the-land']['always_prepared_by_land']['arid']['3']==[
+        'spell/blur','spell/burning-hands','spell/fire-bolt']
+    inv=domains['classes']['class/warlock']['invocations']
+    assert len(inv['options'])==28
+    assert inv['options']['devouring_blade']['requires_invocations']==['thirsting_blade']
+    assert inv['options']['lessons_of_the_first_ones']['repeat_distinct_by']=='origin_feat'
+    assert 'spell/guidance' not in inv['options']['agonizing_blast']['choices']['cantrip']['options']
+    assert 'spell/true-strike' in inv['options']['agonizing_blast']['choices']['cantrip']['options']
+    assert 'spell/poison-spray' in inv['options']['repelling_blast']['choices']['cantrip']['options']
+    assert 'spell/true-strike' not in inv['options']['eldritch_spear']['choices']['cantrip']['options']
+    assert inv['arcanum']['grants_by_class_level'].keys()=={'11','13','15','17'}
+
+
+@pytest.fixture
+def domains(registry):
+    from rpg_rules.ingest.progression_choices import generate_progression_choices
+    catalog=generate(Path('data/dnd5e/srd-5.2.1'))
+    return generate_progression_choices(catalog['mechanics']['entities'],registry)
+
+
+def feat(ref, increases=None):
+    return {'ref':ref,'increases':increases or {},'choices':{},'spells':{}}
+
+
+def test_adversarial_feat_budget_prerequisites_and_repetition(domains):
+    from rpg_rules.core.progression_choices import validate_feat_grant
+    def check(instance, **changes):
+        ctx={'total_level':4,'abilities':abilities(),'features':[],'previous':[]}|changes
+        return validate_feat_grant(domains,instance,**ctx)
+    check(feat('feat/ability-score-improvement',{'strength':2}))
+    check(feat('feat/grappler',{'dexterity':1}),abilities=abilities(strength=8))
+    for instance,changes in ((feat('feat/grappler',{'strength':1}),{'abilities':abilities(strength=12,dexterity=12)}),
+            (feat('feat/ability-score-improvement',{'strength':3}),{}),
+            (feat('feat/ability-score-improvement',{'strength':2}),{'abilities':abilities(strength=19)}),
+            (feat('feat/ability-score-improvement',{'strength':True}),{}),
+            (feat('feat/boon-of-spell-recall',{'intelligence':1}),{'total_level':19,'features':['pact-magic']}),
+            (feat('feat/grappler',{'strength':1}),{'previous':[feat('feat/grappler',{'strength':1})]})):
+        with pytest.raises(ValueError):check(instance,**changes)
+    check(feat('feat/boon-of-spell-recall',{'intelligence':1}),total_level=19,features=['spellcasting'])
+
+
+def test_adversarial_invocation_count_dependencies_and_known_cantrips(domains):
+    from rpg_rules.core.progression_choices import validate_invocations
+    registry=domains['classes']['class/warlock']['invocations']
+    def check(instances,level=2):
+        return validate_invocations(registry,instances,class_level=level,
+                 known_warlock_cantrips=['spell/eldritch-blast'],prepared=['spell/hex'])
+    armor={'ref':'armor_of_shadows','choices':{}}
+    mind={'ref':'eldritch_mind','choices':{}}
+    agonizing={'ref':'agonizing_blast','choices':{'cantrip':['spell/eldritch-blast']}}
+    check([armor,mind,agonizing])
+    for instances in ([armor,mind], [armor,armor,mind],
+            [armor,mind,{'ref':'thirsting_blade','choices':{}}],
+            [armor,mind,{'ref':'agonizing_blast','choices':{'cantrip':['spell/fire-bolt']}}],
+            [armor,agonizing,agonizing]):
+        with pytest.raises(ValueError):check(instances)
+    with pytest.raises(ValueError):check([armor,mind,agonizing],level=True)
+
+
+def test_dynamic_domain_context_is_required(domains):
+    from rpg_rules.core.progression_choices import validate_domain
+    rule=domains['classes']['class/bard']['additional_choices_by_class_level']['2']['expertise']
+    with pytest.raises(ValueError):validate_domain(rule,['arcana','history'],context={'skill_proficiencies':['arcana','history']})
+    with pytest.raises(ValueError):validate_domain(rule,['arcana','history'],context={
+        'skill_proficiencies':['arcana','history'],'expertise':['arcana']})
+    assert validate_domain(rule,['arcana','history'],context={
+        'skill_proficiencies':['arcana','history'],'expertise':[]})==['arcana','history']
