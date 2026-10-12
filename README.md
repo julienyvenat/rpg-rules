@@ -91,7 +91,7 @@ depuis un répertoire contenant uniquement les données en lecture seule :
 ```
 
 Il vérifie SQLite/FTS dans un répertoire temporaire, REST, MCP HTTP, les assets
-web et les catalogues 1.0.0/1.1.0/1.2.0. Il nécessite l'accès aux dépendances pip
+web et les catalogues 1.0.0/1.1.0/1.2.0/1.3.0. Il nécessite l'accès aux dépendances pip
 (cache ou index). Ce contrôle ne valide pas la construction de l'image, les
 permissions du conteneur, son HEALTHCHECK Docker ou Traefik ; ces vérifications
 restent à exécuter avec un moteur Docker autorisé.
@@ -106,11 +106,15 @@ Le contenu de `data/` provient du System Reference Document 5.2.1, publié sous 
 
 Modifications : le texte a été restructuré en données (JSON) par rpg-rules, c'est-à-dire réorganisé en sections et en entités structurées. Les PDF sources ne sont pas versionnés dans ce dépôt.
 
-Le catalogue mécanique SRD est disponible en version **1.2.0** :
+Le catalogue mécanique SRD est disponible en version **1.3.0** :
 langues, caractéristiques, lots/achats d'équipement, sorts, lignées et choix de
-classe/origine structurés, progression et multiclassage. REST
+classe/origine structurés, progression et multiclassage, compteurs de jeu et
+récupération après repos. REST
 `/api/v1/editions/{edition}/character-mechanics` et MCP
 `get_character_mechanics` acceptent une version explicite ; sans version, le
-dernier catalogue est servi. **1.0.0 et 1.1.0 restent disponibles** pour les
+dernier catalogue est servi. **1.0.0, 1.1.0 et 1.2.0 restent disponibles** pour les
 adaptateurs existants. Voir
 [le contrat et la procédure d'adoption par characters](docs/character-mechanics.md).
+
+Le [contrat d’état de jeu](docs/game-state.md) détaille les ressources couvertes,
+les preuves serveur des repos et les effets explicitement refusés.

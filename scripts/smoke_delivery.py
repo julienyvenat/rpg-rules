@@ -51,10 +51,10 @@ def check_service(base: str) -> None:
     assert entity["data"]["id"] == "spell/fireball"
     assert entity["license"] == "CC-BY-4.0" and entity["attribution"]
     assert get(f"/api/v1/search?q=fireball&edition={EDITION}")["total"] > 0
-    for version in ("1.0.0", "1.1.0", "1.2.0"):
+    for version in ("1.0.0", "1.1.0", "1.2.0", "1.3.0"):
         assert get(api + f"/character-mechanics?version={version}")["data"]["version"] == version
-    mechanics = get(api + "/character-mechanics?version=1.2.0&lang=fr")
-    assert get(api + "/character-mechanics")["data"]["version"] == "1.2.0"
+    mechanics = get(api + "/character-mechanics?version=1.3.0&lang=fr")
+    assert get(api + "/character-mechanics")["data"]["version"] == "1.3.0"
     schema = get("/api/openapi.json")
     assert api.replace(EDITION, "{edition}") + "/character-mechanics" in schema["paths"]
     for path, marker in (
@@ -73,7 +73,7 @@ def check_service(base: str) -> None:
     assert {tool["name"] for tool in rpc("tools/list", {})["tools"]} == TOOLS
     for name, arguments, expected in (
         ("get_entity", {"edition": EDITION, "type": "spell", "slug_or_name": "boule de feu", "lang": "fr"}, entity),
-        ("get_character_mechanics", {"edition": EDITION, "version": "1.2.0", "lang": "fr"}, mechanics),
+        ("get_character_mechanics", {"edition": EDITION, "version": "1.3.0", "lang": "fr"}, mechanics),
     ):
         result = rpc("tools/call", {"name": name, "arguments": arguments})
         assert not result.get("isError"), result
@@ -136,7 +136,7 @@ def main() -> None:
                         time.sleep(0.2)
                 check_service(base)
                 assert db.is_file() and not list(app.rglob("*.sqlite*"))
-                print("PASS: installed wheel, Docker CLI, read-only data, temporary SQLite/FTS, REST/MCP, catalogue 1.2.0 and web assets", flush=True)
+                print("PASS: installed wheel, Docker CLI, read-only data, temporary SQLite/FTS, REST/MCP, catalogue 1.3.0 and web assets", flush=True)
         except Exception:
             print((root / "server.log").read_text(), file=sys.stderr)
             raise

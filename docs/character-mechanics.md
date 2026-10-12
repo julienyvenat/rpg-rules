@@ -181,3 +181,12 @@ archives seulement après l'appariement FR. Cela évite de conserver une project
 FR vide dans une archive créée trop tôt, tout en préservant intégralement les
 archives déjà publiées. Les tests reconstruisent la séquence depuis les PDF et
 comparent tous les JSON versionnés octet par octet.
+
+## État de jeu SRD — version 1.3.0
+
+`mechanics.rules.game_state` ajoute les repos, dépenses de dés de vie,
+conséquences de l'épuisement et ressources actives explicitement déclarées.
+Les archives 1.0.0/1.1.0/1.2.0 sont conservées sans modification.
+Voir le [contrat d'état de jeu et ses limites](game-state.md).
+Les opérations sur les compteurs exigent des preuves serveur, un historique
+persistant et une protection contre les doubles récupérations côté characters.
