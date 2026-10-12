@@ -190,3 +190,8 @@ Les archives 1.0.0/1.1.0/1.2.0 sont conservées sans modification.
 Voir le [contrat d'état de jeu et ses limites](game-state.md).
 Les opérations sur les compteurs exigent des preuves serveur, un historique
 persistant et une protection contre les doubles récupérations côté characters.
+
+### Correctif de provenance 1.3.1
+
+Favored Enemy cite désormais la page EN 58 (description, recharge et table).
+La page 57 de l'archive 1.3.0 reste immuable ; aucun comportement ne change.

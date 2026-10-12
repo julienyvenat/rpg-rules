@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 from copy import deepcopy
 
-CURRENT_VERSION='1.3.0'
+CURRENT_VERSION='1.3.1'
 
 from jsonschema import Draft202012Validator
 from rpg_rules.core.mechanics import KINDS, canonical, content_hash, validate_catalog, EDITION
@@ -101,7 +101,7 @@ def generate(edition_dir:Path,version=CURRENT_VERSION):
         })
     if tuple(map(int, version.split('.'))) >= (1, 3, 0):
         from .game_state import generate_game_state
-        rules['game_state'] = generate_game_state(entities)
+        rules['game_state'] = generate_game_state(entities, version)
         capabilities.update({'game_state_counters': True, 'rest_recovery': True,
                              'hit_dice_spending': True, 'exhaustion_levels': True,
                              'active_class_resources': True, 'complete_resource_coverage': False})
@@ -119,7 +119,7 @@ def write_snapshot(edition_dir:Path,version=CURRENT_VERSION, *, publish_archive=
     # Verify all previously published supported versions before any write.
     # A new current version never silently regenerates an older archive.
     catalogs = {}
-    for published in dict.fromkeys(('1.0.0', '1.1.0', *(['1.2.0'] if tuple(map(int, version.split('.'))) >= (1, 2, 0) else []), version)):
+    for published in dict.fromkeys(('1.0.0', '1.1.0', *(['1.2.0'] if tuple(map(int, version.split('.'))) >= (1, 2, 0) else []), *(['1.3.0'] if tuple(map(int, version.split('.'))) >= (1, 3, 0) else []), version)):
         candidate = catalog if published == version else generate(edition_dir, published)
         version_path = archive / (published + '.json')
         if version_path.exists() and content_hash(json.loads(version_path.read_bytes())) != candidate['sha256']:

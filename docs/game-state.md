@@ -1,7 +1,7 @@
-# Persistent game counters (catalogue 1.3.0)
+# Persistent game counters (catalogue 1.3.1)
 
-`get_character_mechanics(edition, lang, version="1.3.0")` and
-`GET /api/v1/editions/{edition}/character-mechanics?version=1.3.0` expose
+`get_character_mechanics(edition, lang, version="1.3.1")` and
+`GET /api/v1/editions/{edition}/character-mechanics?version=1.3.1` expose
 `mechanics.rules.game_state`. REST/MCP projection changes labels and page
 references only; catalogue hash covers the language-neutral mechanics.
 
@@ -79,3 +79,8 @@ allows another die choice after each roll, records exhaustion causes, validates
 feature preconditions, separates slot pools, and reconciles counters after
 progression or rollback. HP at zero does not become conscious from Temporary HP;
 healing and condition removal remain distinct operations.
+
+Version 1.3.1 corrects Favored Enemy provenance to printed EN page 58, which
+contains its uses, recharge and progression table. Version 1.3.0 cited page 57
+(class traits); its published bytes and hash remain unchanged. This patch changes
+no counter behavior. All earlier catalogues remain explicitly available.

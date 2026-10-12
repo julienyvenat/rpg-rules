@@ -15,7 +15,7 @@ ROOT = DEFAULT_DATA/'dnd5e/srd-5.2.1'
 
 @pytest.fixture(scope='module')
 def catalog():
-    return generate(ROOT, '1.3.0')
+    return generate(ROOT, '1.3.1')
 
 
 def evidence(kind='long', **updates):
@@ -33,8 +33,8 @@ def test_publication_preserves_all_archives(catalog, tmp_path):
     target = tmp_path/'srd'
     shutil.copytree(ROOT,target)
     before = {version:(target/'character_mechanics_versions'/f'{version}.json').read_bytes()
-              for version in ('1.0.0','1.1.0','1.2.0')}
-    write_snapshot(target,'1.3.0')
+              for version in ('1.0.0','1.1.0','1.2.0','1.3.0')}
+    write_snapshot(target,'1.3.1')
     for version, raw in before.items():
         assert (target/'character_mechanics_versions'/f'{version}.json').read_bytes() == raw
         assert canonical(generate(ROOT,version)) == canonical(load_snapshot(
@@ -152,12 +152,33 @@ def test_versioned_rest_and_mcp_transport(client):
     from tests.test_core_api import BASE
 
     async def check():
-        for version in ('1.2.0','1.3.0'):
+        for version in ('1.2.0','1.3.0','1.3.1'):
             for lang in ('en','fr'):
                 payload = client.get(BASE+'/character-mechanics', params={'version':version,'lang':lang}).json()
                 assert payload['data']['version'] == version
-                assert ('game_state' in payload['data']['mechanics']['rules']) == (version=='1.3.0')
+                assert ('game_state' in payload['data']['mechanics']['rules']) == (version in ('1.3.0','1.3.1'))
                 result = await client.app.state.mcp.call_tool('get_character_mechanics',{
                     'edition':EDITION,'version':version,'lang':lang})
                 assert result.structured_content == payload
     asyncio.run(check())
+
+
+def test_favored_enemy_provenance_patch_preserves_published_130(catalog):
+    from copy import deepcopy
+    import pymupdf
+    from pathlib import Path
+    old = generate(ROOT, '1.3.0')
+    assert old['sha256'] == '547d03933cd0611915b3084dbab1609a856fe6bc756fb55af4d35ad37b560e58'
+    patched = deepcopy(old['mechanics'])
+    resource = patched['rules']['game_state']['resources']['class/ranger/favored_enemy']
+    assert resource['source']['pages'] == [57]
+    resource['source']['pages'] = [58]
+    assert patched == catalog['mechanics']
+    path = Path(__file__).resolve().parents[1]/'sources/SRD_CC_v5.2.1.pdf'
+    if not path.exists():
+        pytest.skip('Pinned SRD PDF unavailable')
+    with pymupdf.open(path) as document:
+        text = ' '.join(document[57].get_text().replace('-\n','').split())
+    assert 'Level 1: Favored Enemy' in text
+    assert 'You can cast it twice without expending a spell slot' in text
+    assert 'you regain all expended uses of this ability when you finish a Long Rest' in text

@@ -6,7 +6,7 @@ def source(*pages):
     return {'lang': 'en', 'pages': list(pages)}
 
 
-def generate_game_state(entities):
+def generate_game_state(entities, version='1.3.1'):
     result = {
         'schema_version': '1',
         'scope': {
@@ -97,7 +97,7 @@ def generate_game_state(entities):
     add('monk', 'focus_points', 2, table('monk','focus_points'), [50], 'all', cost=0)
     add('paladin', 'lay_on_hands', 1, {'kind':'class_level_multiple','multiplier':5}, [53,54], cost=0)
     add('paladin', 'channel_divinity', 3, table('paladin','channel_divinity'), [53,54], 1)
-    add('ranger', 'favored_enemy', 1, table('ranger','favored_enemy'), [57],
+    add('ranger', 'favored_enemy', 1, table('ranger','favored_enemy'), [57] if version == '1.3.0' else [58],
         preconditions=['hunters_mark_only'])
     add('ranger', 'tireless', 10, ability('wisdom'), [59])
     add('ranger', 'natures_veil', 14, ability('wisdom'), [59])

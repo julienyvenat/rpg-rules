@@ -203,7 +203,7 @@ def test_legacy_version_remains_available_and_rest_mcp_agree(client):
                 assert data['version']==version
                 assert ('creation' in data['mechanics']['rules'])==(version!='1.0.0')
         latest=client.get(BASE+'/character-mechanics').json()['data']
-        assert latest['version']=='1.3.0'
+        assert latest['version']=='1.3.1'
         assert client.get(BASE+'/character-mechanics?version=9.0.0').status_code==404
         assert client.get(BASE+'/character-mechanics?version=../1.0.0').status_code==422
     asyncio.run(check())
