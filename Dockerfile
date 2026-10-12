@@ -1,9 +1,14 @@
-FROM python:3.10-slim
-ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
-WORKDIR /app
+FROM python:3.10-slim AS builder
+WORKDIR /build
 COPY pyproject.toml README.md ./
 COPY rpg_rules ./rpg_rules
-RUN pip install . && useradd --create-home --uid 10001 rules
+RUN pip wheel --no-deps --wheel-dir /wheels .
+
+FROM python:3.10-slim AS runtime
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1
+WORKDIR /app
+COPY --from=builder /wheels /wheels
+RUN pip install /wheels/*.whl && rm -rf /wheels && useradd --create-home --uid 10001 rules
 COPY data ./data
 USER rules
 EXPOSE 8000

@@ -46,7 +46,7 @@ Les réponses portent `lang`, `license` et `attribution`. `lang=en` (défaut) ou
 
 `/healthz` vérifie la vie du service. Les erreurs utilisent `{error: {code, message, details}, request_id}`. Les logs sont en JSON UTC sur stderr, sans valeurs d'entrée ; `X-Request-ID` permet la corrélation. Les erreurs métier MCP sont signalées avec `isError=true` et conservent l'attribution.
 
-MCP streamable HTTP : `/mcp`. Six outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`. Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
+MCP streamable HTTP : `/mcp`. Sept outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`, `get_character_mechanics`. Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
 
 Web : `/`, `/{edition}`, `/{edition}/s/{section_id}`, `/{edition}/{type}`, `/{edition}/{type}/{slug}` et `/search`. La bascule de langue conserve la page et les filtres. Les assets sont servis depuis `/static/`, notamment htmx 2.0.8 avec sa licence ; aucun CDN n'est requis par les pages.
 
@@ -69,7 +69,32 @@ docker run --rm -p 127.0.0.1:8000:8000 --read-only --tmpfs /tmp:mode=1777,size=2
 docker compose config
 ```
 
-L'image utilise un utilisateur non privilégié ; la base est reconstruite dans `/tmp` depuis les JSON embarqués. Le compose est préparé pour un réseau Traefik externe, sans port publié. `.env.example` contient des valeurs de démonstration : domaine, réseau et configuration TLS du proxy doivent être fixés avant une mise en ligne. Aucun déploiement n'est lancé par ce dépôt.
+L'image construit un wheel puis l'installe dans une étape runtime sans copie du
+code source. Elle utilise un utilisateur non privilégié ; la base est
+reconstruite dans `/tmp` depuis les JSON embarqués dans `/app/data`. Le compose
+est préparé pour un réseau Traefik externe, sans port publié. `.env.example`
+contient des valeurs de démonstration : domaine, réseau et configuration TLS du
+proxy doivent être fixés avant une mise en ligne. Aucun déploiement n'est lancé
+par ce dépôt.
+
+Hors checkout, le wheel contient le code et les assets web ; les JSON restent
+un dossier séparé. Indiquer leurs chemins et celui d'une base accessible en
+écriture : `rpg-rules serve --data /chemin/data --db /tmp/rules.sqlite` (mêmes
+options pour `build-db` et `mcp`).
+
+Sans moteur Docker, un smoke test installe le wheel et ses dépendances dans un
+environnement temporaire isolé, puis lance les mêmes arguments CLI que l'image
+depuis un répertoire contenant uniquement les données en lecture seule :
+
+```sh
+.venv/bin/python scripts/smoke_delivery.py
+```
+
+Il vérifie SQLite/FTS dans un répertoire temporaire, REST, MCP HTTP, les assets
+web et les catalogues 1.0.0/1.1.0/1.2.0. Il nécessite l'accès aux dépendances pip
+(cache ou index). Ce contrôle ne valide pas la construction de l'image, les
+permissions du conteneur, son HEALTHCHECK Docker ou Traefik ; ces vérifications
+restent à exécuter avec un moteur Docker autorisé.
 
 L'intégration dans AIGM (ticket 09) est abandonnée : AIGM est remplacé par les services de la plateforme, et rpg-gm-agents consommera le MCP.
 
@@ -81,8 +106,11 @@ Le contenu de `data/` provient du System Reference Document 5.2.1, publié sous 
 
 Modifications : le texte a été restructuré en données (JSON) par rpg-rules, c'est-à-dire réorganisé en sections et en entités structurées. Les PDF sources ne sont pas versionnés dans ce dépôt.
 
-Le catalogue mécanique de création SRD est disponible en version **1.1.0** :
+Le catalogue mécanique SRD est disponible en version **1.2.0** :
 langues, caractéristiques, lots/achats d'équipement, sorts, lignées et choix de
-classe/origine structurés. REST et MCP acceptent une version explicite ; **1.0.0
-reste disponible** pour les adaptateurs existants. Voir
+classe/origine structurés, progression et multiclassage. REST
+`/api/v1/editions/{edition}/character-mechanics` et MCP
+`get_character_mechanics` acceptent une version explicite ; sans version, le
+dernier catalogue est servi. **1.0.0 et 1.1.0 restent disponibles** pour les
+adaptateurs existants. Voir
 [le contrat et la procédure d'adoption par characters](docs/character-mechanics.md).
