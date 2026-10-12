@@ -176,3 +176,35 @@ def test_dynamic_domain_context_is_required(domains):
         'skill_proficiencies':['arcana','history'],'expertise':['arcana']})
     assert validate_domain(rule,['arcana','history'],context={
         'skill_proficiencies':['arcana','history'],'expertise':[]})==['arcana','history']
+
+
+def test_spell_transition_limits_are_per_class_not_global_slots(domains):
+    from rpg_rules.core.progression_choices import validate_spell_transition
+    entities=generate(Path('data/dnd5e/srd-5.2.1'))['mechanics']['entities']
+    ref='class/ranger'
+    options=[r for r in domains['spell_lists'][ref] if entities[r]['data']['level']==1 and r!='spell/hunters-mark']
+    previous={'cantrips':[],'prepared':options[:4]}
+    selected={'cantrips':[],'prepared':options[:5]}
+    assert validate_spell_transition(domains,entities,ref,4,selected,previous=previous)==selected
+    leveltwo=next(r for r in domains['spell_lists'][ref] if entities[r]['data']['level']==2)
+    with pytest.raises(ValueError):validate_spell_transition(domains,entities,ref,4,
+            {'cantrips':[],'prepared':options[:4]+[leveltwo]},previous=previous)
+    with pytest.raises(ValueError):validate_spell_transition(domains,entities,ref,4,
+            {'cantrips':[],'prepared':options[1:6]},previous=previous) # Ranger replacement needs rest
+    validate_spell_transition(domains,entities,ref,4,{'cantrips':[],'prepared':options[1:6]},
+                             previous=previous,when='long_rest')
+    with pytest.raises(ValueError):validate_spell_transition(domains,entities,ref,4,
+            {'cantrips':[],'prepared':options[2:7]},previous=previous,when='long_rest')
+
+
+def test_wizard_spellbook_additions_are_two_and_prepared_subset(domains):
+    from rpg_rules.core.progression_choices import validate_spell_transition
+    entities=generate(Path('data/dnd5e/srd-5.2.1'))['mechanics']['entities']
+    cantrips=[r for r in domains['spell_lists']['class/wizard'] if entities[r]['data']['level']==0]
+    spells1=[r for r in domains['spell_lists']['class/wizard'] if entities[r]['data']['level']==1]
+    previous={'cantrips':cantrips[:3],'prepared':spells1[:4],'spellbook':spells1[:6]}
+    chosen={'cantrips':cantrips[:3],'prepared':spells1[:5],'spellbook':spells1[:8]}
+    validate_spell_transition(domains,entities,'class/wizard',2,chosen,previous=previous)
+    for bad in (chosen|{'spellbook':spells1[:9]},chosen|{'prepared':spells1[:4]+[spells1[10]]},
+                chosen|{'cantrips':cantrips[1:4]}):
+        with pytest.raises(ValueError):validate_spell_transition(domains,entities,'class/wizard',2,bad,previous=previous)

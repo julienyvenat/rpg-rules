@@ -103,3 +103,61 @@ def validate_invocations(registry, instances, *, class_level, known_warlock_cant
             raise ValueError('Invocation repetition')
         seen.setdefault(name,set()).add(unique)
     return deepcopy(instances)
+
+
+def validate_spell_transition(domains, entities, class_ref, class_level, selected, *, previous=None,
+                              class_choices=None, extra_always_prepared=(), when='class_level'):
+    """Class spell counts/access and replacement budgets, without global grants.
+
+    Previous state and subclass always-prepared grants must come from the trusted
+    caller's validated state. Wizard subclass book grants need their own check.
+    """
+    cls=domains['classes'].get(class_ref)
+    if cls is None or type(class_level) is not int or str(class_level) not in cls['spells_by_class_level']:
+        raise ValueError('Invalid spellcasting class level')
+    if when not in ('class_level','long_rest'):
+        raise ValueError('Invalid spell change trigger')
+    rule=cls['spells_by_class_level'][str(class_level)]
+    names={'cantrips','prepared'} | ({'spellbook'} if class_ref=='class/wizard' else set())
+    if not isinstance(selected,dict) or set(selected)!=names:
+        raise ValueError('Missing or unknown spell group')
+    if previous is not None and (not isinstance(previous,dict) or set(previous)!=names):
+        raise ValueError('Invalid previous spell groups')
+    if previous is None and class_level!=1:
+        raise ValueError('Previous class spell state required')
+    class_choices=class_choices or {}
+    lists=rule.get('prepared_lists',[rule['list_ref']])
+    prepared_options={ref for list_ref in lists for ref in domains['spell_lists'][list_ref]
+                      if 1<=entities[ref]['data']['level']<=rule['maximum_spell_level']}
+    cantrip_options={ref for ref in domains['spell_lists'][rule['list_ref']] if entities[ref]['data']['level']==0}
+    always=set(rule['always_prepared'])|set(extra_always_prepared)
+    prepared_options-=always
+    count=rule['cantrips']
+    for key,bonus in rule.get('cantrip_bonus_by_choice',{}).items():
+        if class_choices.get(key) not in bonus:
+            raise ValueError('Missing order choice')
+        count+=bonus[class_choices[key]]
+    for group,expected,options in (('cantrips',count,cantrip_options),('prepared',rule['prepared'],prepared_options)):
+        chosen=selected[group]
+        if (not isinstance(chosen,list) or len(chosen)!=expected or any(not isinstance(ref,str) for ref in chosen)
+                or len(chosen)!=len(set(chosen)) or not set(chosen)<=options):
+            raise ValueError('Invalid class spell count or access')
+        if previous is not None:
+            old=set(previous[group])-(always if group=='prepared' else set())
+            new=set(chosen)
+            change=rule['cantrip_replacement' if group=='cantrips' else 'prepared_replacement']
+            replacements=change['count'] if change['when']==when else 0
+            if replacements!='any' and len(old-new)>replacements:
+                raise ValueError('Spell replacement budget')
+    if 'spellbook' in names:
+        book=selected['spellbook']
+        if (not isinstance(book,list) or len(book)>300 or any(not isinstance(ref,str) for ref in book)
+                or len(book)!=len(set(book)) or not set(book)<=prepared_options|always):
+            raise ValueError('Invalid spellbook')
+        old=set(previous['spellbook']) if previous else set()
+        grants=rule['spellbook_grants'] if when=='class_level' else 0
+        if not old<=set(book) or len(set(book)-old)!=grants:
+            raise ValueError('Spellbook grant budget')
+        if not set(selected['prepared'])<=set(book):
+            raise ValueError('Prepared spells must belong to spellbook')
+    return deepcopy(selected)
