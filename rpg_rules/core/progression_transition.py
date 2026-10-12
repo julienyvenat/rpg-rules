@@ -18,7 +18,8 @@ def progression_initial_state(rules, creation):
     ref=creation['class_ref']
     choices=deepcopy(creation['class_choices'])
     cls={'choices':choices,'spells':{key:value for key,value in creation['spells'].items()
-                                   if key!='always_prepared'},'additional':{},'subclass_choices':{}}
+                                   if key!='always_prepared'},'additional':{},'subclass_choices':{},
+         'always_prepared':creation['spells'].get('always_prepared',[])}
     if 'weapon_mastery' in choices:cls['weapon_mastery']=choices['weapon_mastery']
     if ref=='class/warlock':
         name=choices['invocation'][0]
@@ -26,7 +27,7 @@ def progression_initial_state(rules, creation):
         if name=='pact_of_the_tome':
             invocation['choices']={'cantrips':choices['tome_cantrips'],'rituals':choices['tome_rituals']}
         cls['invocations']=[invocation];cls['invocation_feats']=[]
-    return deepcopy({'class_levels':[ref],'abilities':creation['abilities'],'subclasses':{},'classes':{ref:cls},
+    state=deepcopy({'class_levels':[ref],'abilities':creation['abilities'],'subclasses':{},'classes':{ref:cls},
                      'feats':[dict(instance,increases={}) for instance in creation['feats']],
                      'skill_proficiencies':creation['skill_proficiencies'],
                      'creation_skill_proficiencies':creation['skill_proficiencies'],
@@ -36,6 +37,12 @@ def progression_initial_state(rules, creation):
                      'species_spells':creation['origin_spells'],
                      'species_ref':creation['species_ref'],'origin_spells':creation['origin_spells']+
                      [spell for instance in creation['feats'] for group in instance['spells'].values() for spell in group]})
+    state['summary']=progression_summary(rules['progression'],state['class_levels'],state['abilities'],
+        species_hp_per_level=rules['species_effects'].get(state['species_ref'],{}).get('hp_per_level',0))
+    state['summary']['pact_weapon_attack_count']=1
+    state['summary']['validation']={'scope':'validated_creation_initial_state','progression_choices_validated':True,
+                                    'combat_effects_validated':False,'armor_class_requires_choose_one_formula':True}
+    return state
 
 
 def _identity(value):
@@ -126,18 +133,27 @@ def _replace_level_choices(domains,state,ref,cls_rule,cls,old,level,replacements
         if not isinstance(swaps,list) or not swaps or len(swaps)>3:raise ValueError('Invalid feat replacement')
         seen=set()
         for swap in swaps:
-            if not isinstance(swap,dict) or set(swap)!={'index','spells'} or type(swap['index']) is not int:
+            if (not isinstance(swap,dict) or set(swap) not in ({'index','spells'},{'class_ref','index','spells'})
+                    or type(swap['index']) is not int):
                 raise ValueError('Invalid feat replacement')
+            source=swap.get('class_ref')
+            if 'class_ref' in swap and not isinstance(source,str):
+                raise ValueError('Invalid invocation feat source')
+            if source is not None and (not isinstance(source,str) or source not in state['classes']
+                                       or 'invocation_feats' not in state['classes'][source]):
+                raise ValueError('Invalid invocation feat source')
+            instances=state['feats'] if source is None else state['classes'][source]['invocation_feats']
             index=swap['index']
-            if index in seen or not 0<=index<len(state['feats']):raise ValueError('Invalid feat replacement index')
-            seen.add(index);previous=state['feats'][index]
+            identity=(source,index)
+            if identity in seen or not 0<=index<len(instances):raise ValueError('Invalid feat replacement index')
+            seen.add(identity);previous=instances[index]
             if previous['ref']!='feat/magic-initiate':raise ValueError('Feat cannot replace spells')
             instance=dict(previous,spells=swap['spells'])
             validate_feat_grant(domains,instance,total_level=len(state['class_levels']),
-                abilities=state['abilities'],features=[],previous=state['feats'][:index]+state['feats'][index+1:])
+                abilities=state['abilities'],features=[],previous=instances[:index]+instances[index+1:])
             if sum(len(set(previous['spells'][key])-set(instance['spells'][key])) for key in previous['spells'])>1:
                 raise ValueError('Magic Initiate replacement budget')
-            state['feats'][index]=instance
+            instances[index]=instance
         state['origin_spells']=state.get('species_spells',[])+[
             spell for instance in state['feats'] for group in instance['spells'].values() for spell in group]
 
@@ -146,6 +162,8 @@ def validate_level_transition(rules, entities, state, request):
     """Append exactly one class level. Previous state is trusted server storage."""
     if not isinstance(request,dict) or not isinstance(request.get('class_ref'),str):
         raise ValueError('Invalid level request')
+    if 'spells' in request and not isinstance(request['spells'],dict):
+        raise ValueError('Invalid spell groups')
     registry=rules['progression'];domains=rules['progression_choices']
     ref=request['class_ref']
     if ref not in registry['classes'] or len(state['class_levels'])>=20:
@@ -269,12 +287,14 @@ def validate_level_transition(rules, entities, state, request):
         cls['invocations']=checked
         instances=request.get('invocation_feats')
         granted=[i['choices']['origin_feat'][0] for i in checked if i['ref']=='lessons_of_the_first_ones']
-        if not isinstance(instances,list) or Counter(i.get('ref') for i in instances if isinstance(i,dict))!=Counter(granted):
+        if (not isinstance(instances,list) or any(not isinstance(i,dict) for i in instances)
+                or Counter(i.get('ref') for i in instances)!=Counter(granted)):
             raise ValueError('Invocation feat entitlement')
         previous=list(result['feats'])
+        authorized_instances=deepcopy(cls.get('invocation_feats',[]))
         cls['invocation_feats']=[]
         for instance in instances:
-            retained=next((i for i in (old or {}).get('invocation_feats',[]) if i['ref']==instance.get('ref')),None)
+            retained=next((i for i in authorized_instances if i['ref']==instance.get('ref')),None)
             if retained is not None and retained!=instance:
                 raise ValueError('Retained invocation feat choices cannot change')
             if domains['feats'][instance['ref']]['category']!='origin':raise ValueError('Invocation feat domain')
@@ -307,9 +327,12 @@ def validate_level_transition(rules, entities, state, request):
                 (set(instance['choices']['proficiencies'])&set(rules['creation']['skills'])))
     if set(request)!=expected:raise ValueError('Missing or inactive transition field')
     _apply_feat_proficiencies(rules,result)
-    if ref=='class/warlock':
-        validate_invocations(cls_rule['invocations'],cls['invocations'],class_level=level,
-            known_warlock_cantrips=cls['spells']['cantrips'],prepared=_prepared_spells(result))
+    if ref=='class/warlock' or 'magic_initiate' in request.get('replacements',{}):
+        warlock=result['classes'].get('class/warlock')
+        if warlock:
+            validate_invocations(domains['classes']['class/warlock']['invocations'],warlock['invocations'],
+                class_level=result['class_levels'].count('class/warlock'),
+                known_warlock_cantrips=warlock['spells']['cantrips'],prepared=_prepared_spells(result))
     # Automatic class capstones are not elective ability grants.
     capstone=rules['class_effects'].get(ref,{})
     if capstone.get('capstone_level')==level:
@@ -334,6 +357,7 @@ def validate_level_transition(rules, entities, state, request):
 def validate_rest_transition(rules, entities, state, request):
     """Rest-authorized replacements only; never award a level, feat or book grant."""
     if (not isinstance(request,dict) or set(request)!={'class_ref','when','changes'}
+            or not isinstance(request['class_ref'],str)
             or request['when'] not in ('short_rest','long_rest')
             or request['class_ref'] not in state['classes']
             or not isinstance(request['changes'],dict) or not request['changes']):

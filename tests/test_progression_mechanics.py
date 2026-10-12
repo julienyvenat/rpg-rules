@@ -567,3 +567,48 @@ def test_druidic_is_automatic_reduced_multiclass_tools_are_not_initial_tools(tra
            {'primal_order':['warden']},['spell/speak-with-animals'])})
     assert 'druidic' in result['languages']
     assert 'equipment/herbalism-kit' not in result['tool_proficiencies']
+
+
+def test_transition_malformed_payloads_raise_validation_errors(transition_rules):
+    from rpg_rules.core.progression_transition import validate_level_transition,validate_rest_transition
+    rules,entities=transition_rules;state=fighter_state()
+    for request in ({'class_ref':'class/wizard','choices':{},'spells':[]},
+                    {'class_ref':[],'choices':{}},{'class_ref':'class/fighter','choices':[]},
+                    {'class_ref':'class/fighter','choices':{},'weapon_mastery':[None]}):
+        with pytest.raises(ValueError):validate_level_transition(rules,entities,state,request)
+    for request in ({'class_ref':[],'when':'long_rest','changes':{}},
+                    {'class_ref':'class/fighter','when':'long_rest','changes':[]},
+                    {'class_ref':'class/fighter','when':'long_rest','changes':{'weapon_mastery':{}}}):
+        with pytest.raises(ValueError):validate_rest_transition(rules,entities,state,request)
+
+
+def test_lessons_magic_initiate_replacement_at_any_character_level(transition_rules):
+    from rpg_rules.core.progression_transition import validate_level_transition
+    rules,entities=transition_rules;domains=rules['progression_choices'];ref='class/warlock'
+    groups=rules['creation']['feats']['feat/magic-initiate']['spells_by_list']['wizard']
+    instance={'ref':'feat/magic-initiate','choices':{'spell_list':['wizard'],'spellcasting_ability':['intelligence']},
+              'spells':{key:rule['options'][:rule['count']] for key,rule in groups.items()},'increases':{}}
+    invocations=[{'ref':'armor_of_shadows','choices':{}},{'ref':'eldritch_mind','choices':{}},
+                 {'ref':'lessons_of_the_first_ones','choices':{'origin_feat':['feat/magic-initiate']}}]
+    spells=_spell_groups(domains,entities,ref,2,None,{},[])
+    state=fighter_state();state.update(class_levels=[ref]*2,classes={ref:{'choices':{},'spells':spells,
+        'additional':{},'subclass_choices':{},'invocations':invocations,'invocation_feats':[instance]}})
+    updated=deepcopy(instance);updated['spells']['cantrips']=groups['cantrips']['options'][1:3]
+    swap={'magic_initiate':[{'class_ref':ref,'index':0,'spells':updated['spells']}]}
+    always=domains['subclasses']['subclass/fiend-patron']['always_prepared_by_class_level']['3']
+    req={'class_ref':ref,'choices':{},'spells':_spell_groups(domains,entities,ref,3,spells,{},always),
+         'subclass_ref':'subclass/fiend-patron','invocations':invocations,'invocation_feats':[updated]}
+    with pytest.raises(ValueError):validate_level_transition(rules,entities,state,req)
+    result=validate_level_transition(rules,entities,state,req|{'replacements':swap})
+    assert result['classes'][ref]['invocation_feats']==[updated]
+    assert set(updated['spells']['cantrips'])<=set(result['origin_spells'])
+    # Gaining Fighter level one also entitles a replacement from the existing
+    # invocation feat without allowing any unrelated Warlock choice change.
+    req={'class_ref':'class/fighter','choices':{'fighting_style':['feat/defense']},
+         'weapon_mastery':['equipment/club','equipment/dagger','equipment/longsword'],'replacements':swap}
+    result=validate_level_transition(rules,entities,state,req)
+    assert result['classes'][ref]['invocation_feats']==[updated]
+    assert result['classes'][ref]['invocations']==invocations
+    doubled=deepcopy(updated['spells']);doubled['prepared']=groups['prepared']['options'][1:2]
+    with pytest.raises(ValueError):validate_level_transition(rules,entities,state,req|{'replacements':{
+        'magic_initiate':[{'class_ref':ref,'index':0,'spells':doubled}]}})
