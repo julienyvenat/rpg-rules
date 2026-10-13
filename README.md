@@ -71,11 +71,35 @@ docker compose config
 
 L'image construit un wheel puis l'installe dans une étape runtime sans copie du
 code source. Elle utilise un utilisateur non privilégié ; la base est
-reconstruite dans `/tmp` depuis les JSON embarqués dans `/app/data`. Le compose
-est préparé pour un réseau Traefik externe, sans port publié. `.env.example`
-contient des valeurs de démonstration : domaine, réseau et configuration TLS du
-proxy doivent être fixés avant une mise en ligne. Aucun déploiement n'est lancé
-par ce dépôt.
+reconstruite dans `/tmp` depuis les JSON embarqués dans `/app/data`. Le compose utilise un réseau Traefik externe et publie l'accès local sur
+`127.0.0.1:8765` par défaut. Copier `.env.example` vers `.env` puis adapter le
+nom de domaine, le réseau, les entrypoints et le resolver TLS du Traefik existant.
+
+```sh
+docker compose -p rpg-rules config --quiet
+docker compose -p rpg-rules up -d --build --wait
+curl http://127.0.0.1:8765/healthz
+```
+
+`RULES_BIND_ADDRESS` et `RULES_LOCAL_PORT` contrôlent l'écoute directe locale.
+Les routes Traefik utilisent le domaine `RULES_HOST` : HTTP redirige vers HTTPS,
+et `TRAEFIK_CERTRESOLVER` demande le certificat au resolver déjà configuré.
+`TRAEFIK_HTTP_ENTRYPOINT` / `TRAEFIK_HTTPS_ENTRYPOINT` doivent correspondre aux
+noms du proxy (par exemple `web` / `web-secure`). Le réseau Docker doit déjà exister.
+L'origine HTTPS du domaine est autorisée explicitement pour MCP ; les autres
+origines restent refusées. Hors Compose, `RULES_ALLOWED_ORIGINS` configure cette
+liste, comme `RULES_ALLOWED_HOSTS` pour les hôtes.
+
+Déploiement de cet hôte : domaine `rules.jdr.yvenat.eu`, réseau `net-multimedia`,
+entrypoints `web` / `web-secure`, resolver `default`. L'accès local est
+`http://127.0.0.1:8765`, l'interface publique `https://rules.jdr.yvenat.eu` et MCP
+`https://rules.jdr.yvenat.eu/mcp`. Le DNS public doit pointer vers l'entrée du
+Traefik existant ; DNS et authentification en amont sont gérés par l'administrateur.
+Les variables de déploiement réelles restent dans `.env`, non versionné.
+
+Si l'appartenance au groupe Docker vient d'être ajoutée, ouvrir une nouvelle
+session ou exécuter les commandes Docker via `sg docker -c 'docker compose ...'`.
+Aucune modification des permissions du socket n'est nécessaire.
 
 Hors checkout, le wheel contient le code et les assets web ; les JSON restent
 un dossier séparé. Indiquer leurs chemins et celui d'une base accessible en

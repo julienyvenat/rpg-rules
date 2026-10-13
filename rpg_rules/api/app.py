@@ -31,9 +31,11 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
     mcp = create_mcp(repo)
     allowed_hosts = ["localhost", "localhost:*", "127.0.0.1", "127.0.0.1:*", "[::1]", "[::1]:*"]
     allowed_hosts.extend(h.strip() for h in os.environ.get("RULES_ALLOWED_HOSTS", "").split(",") if h.strip())
+    allowed_origins = ["http://localhost:*", "http://127.0.0.1:*"]
+    allowed_origins.extend(origin.strip() for origin in os.environ.get("RULES_ALLOWED_ORIGINS", "").split(",") if origin.strip())
     mcp_app = mcp.streamable_http_app(json_response=True, stateless_http=True,
         transport_security=TransportSecuritySettings(enable_dns_rebinding_protection=True, allowed_hosts=allowed_hosts,
-            allowed_origins=["http://localhost:*", "http://127.0.0.1:*"]))
+            allowed_origins=allowed_origins))
 
     @asynccontextmanager
     async def lifespan(app):

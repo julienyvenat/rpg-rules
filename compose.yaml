@@ -10,16 +10,27 @@ services:
       - no-new-privileges:true
     cap_drop:
       - ALL
+    ports:
+      - "${RULES_BIND_ADDRESS:-127.0.0.1}:${RULES_LOCAL_PORT:-8765}:8000"
     environment:
       RULES_ALLOWED_HOSTS: ${RULES_HOST:-rules.example.test},${RULES_HOST:-rules.example.test}:*
+      RULES_ALLOWED_ORIGINS: https://${RULES_HOST:-rules.example.test},https://${RULES_HOST:-rules.example.test}:*
     networks:
       - proxy
     labels:
       traefik.enable: "true"
       traefik.docker.network: ${TRAEFIK_NETWORK:-proxy}
       traefik.http.routers.rpg-rules.rule: Host(`${RULES_HOST:-rules.example.test}`)
-      traefik.http.routers.rpg-rules.entrypoints: websecure
+      traefik.http.routers.rpg-rules.entrypoints: ${TRAEFIK_HTTPS_ENTRYPOINT:-websecure}
       traefik.http.routers.rpg-rules.tls: "true"
+      traefik.http.routers.rpg-rules.tls.certresolver: ${TRAEFIK_CERTRESOLVER:-default}
+      traefik.http.routers.rpg-rules.service: rpg-rules
+      traefik.http.routers.rpg-rules-http.rule: Host(`${RULES_HOST:-rules.example.test}`)
+      traefik.http.routers.rpg-rules-http.entrypoints: ${TRAEFIK_HTTP_ENTRYPOINT:-web}
+      traefik.http.routers.rpg-rules-http.middlewares: rpg-rules-https
+      traefik.http.routers.rpg-rules-http.service: rpg-rules
+      traefik.http.middlewares.rpg-rules-https.redirectscheme.scheme: https
+      traefik.http.middlewares.rpg-rules-https.redirectscheme.permanent: "true"
       traefik.http.services.rpg-rules.loadbalancer.server.port: "8000"
 networks:
   proxy:
