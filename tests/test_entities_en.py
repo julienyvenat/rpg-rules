@@ -420,7 +420,7 @@ def test_models_loader(edition_dir, entities):
 
 # --- Échec d'import : rapport écrit avant l'erreur, comparaison complète des errata ------------------
 
-def test_failed_ingest_writes_report_first(tmp_path, monkeypatch):
+def test_failed_ingest_writes_report_first(en_pdf, tmp_path, monkeypatch):
     spell_errata = {k: dict(v) for k, v in build.SPELL_LIST_DISCREPANCIES["en"].items()}
     spell_errata["spell/mind-spike"]["fields"] = ["classes", "school"]
     monster_errata = dict(build.MONSTER_ERRATA["en"])
