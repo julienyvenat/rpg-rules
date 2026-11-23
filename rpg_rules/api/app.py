@@ -137,6 +137,12 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
                             version:str|None=Query(None,pattern=r'^\d+\.\d+\.\d+$')):
         return repo.character_mechanics(edition,lang,version)
 
+    @app.get('/api/v1/editions/{edition}/check-rules',
+             description='Table revue compétence → caractéristique des tests de caractéristique, avec empreinte sha256 épinglée par rpg-characters.')
+    def check_rules(edition: str, lang: Literal['en', 'fr'] = 'en'):
+        from rpg_rules.core.checks import check_rules
+        return check_rules(repo, edition, lang)
+
     @app.get("/api/v1/editions/{edition}/sections")
     def sections(edition: str, lang: Literal["en", "fr"] = "en"):
         return repo.sections(edition, lang)
