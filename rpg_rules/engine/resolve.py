@@ -42,12 +42,49 @@ class Engine:
                                           for key, b in VOCABULARY["bricks"].items()},
                                "stacking_modes": {key: texts[lang] for key, texts in VOCABULARY["stacking_modes"].items()}}}
         data["rules"] = {key: self.rule(edition, package, f"rule:{key}", lang) for key in package["rules"]}
+        if "languages" in data:
+            data["languages"] = {key: texts[lang] for key, texts in package["languages"].items()}
+        if "monsters" in data:
+            # Profils et recettes par monstre : GET …/resolution/monsters/{slug} (outil MCP get_monster_rules).
+            data["monsters"] = {"count": len(package["monsters"]), "ids": sorted(package["monsters"])}
+            statuses = {}
+            for recipe in package["recipes"].values():
+                statuses[recipe["status"]] = statuses.get(recipe["status"], 0) + 1
+            data["recipes"] = {"count": len(package["recipes"]), "by_status": dict(sorted(statuses.items()))}
+        return self.repo.bundle(data, edition, lang)
+
+    def monster(self, edition, monster, lang="en", version=None):
+        """Profil de règles d'un monstre (RM-17 à RM-20) : défenses, langues, usages limités et recettes."""
+        lang = language(lang) or "en"
+        package = self.package(edition, version)
+        monster_id = monster if monster.startswith("monster/") else "monster/" + monster
+        profile = package.get("monsters", {}).get(monster_id)
+        if profile is None:
+            raise NotFound("No rules profile for this monster")
+        languages = package["languages"]
+        spoken = profile["languages"]
+        data = {"id": monster_id, "catalog": {"version": package["version"], "sha256": package["sha256"]},
+                **profile, "name": profile["name"][lang],
+                "languages": {**spoken, "text": spoken["text"][lang],
+                              "labels": {key: languages[key][lang] for key in [*spoken["speaks"], *spoken["understands"]]}},
+                "recipes": [{"id": rid, **{k: v for k, v in package["recipes"][rid].items() if k != "text_ref"},
+                             "name": package["recipes"][rid]["name"][lang]} for rid in profile["recipes"]],
+                "rules": [self.rule(edition, package, f"rule:{key}", lang) for key in ("limited_usage",) if key in package["rules"]]}
         return self.repo.bundle(data, edition, lang)
 
     def rule(self, edition, package, ref, lang):
         """Texte d'une règle citée, dans la langue demandée, avec sa provenance."""
+        if ref.startswith("recipe:"):
+            recipe = package["recipes"][ref[7:]]
+            where = recipe["text_ref"]
+            text_lang = lang if where["index"][lang] is not None else "en"
+            entity = self.repo.get_entity(edition, *where["entity"].split("/", 1), text_lang)["data"]
+            entry = entity["localized"][where["section"]][where["index"][text_lang]]
+            return {"ref": ref, "title": f"{entity['name']} — {entry['name']}", "page": entity["page"], "text_md": entry["text_md"]}
         if ref.startswith("rule:"):
             rule = package["rules"][ref[5:]]
+            if "entity" in rule:
+                return {**self.rule(edition, package, rule["entity"], lang), "ref": ref}
             if "section" in rule:
                 section = self.repo.get_section(edition, rule["section"], lang)["data"]
                 return {"ref": ref, "section": rule["section"], "title": section["title"], "page": section["page"], "text_md": section["body_md"]}
@@ -70,17 +107,18 @@ class Engine:
         package = self.package(edition, request.catalog_version)
         creatures = {creature.id: creature for creature in request.context.creatures}
         action = request.action
-        involved = [r.creature for r in action.rollers] + ([action.target] if action.target else [])
-        unencoded = sorted({condition_ref(c.id) for cid in involved if cid in creatures for c in creatures[cid].conditions}
-                           - set(package["encoded_conditions"]))
+
+        def gate(involved):
+            unencoded = sorted({condition_ref(c.id) for cid in involved if cid in creatures for c in creatures[cid].conditions}
+                               - set(package["encoded_conditions"]))
+            return self.referral("condition_not_encoded", unencoded, conditions=unencoded) if unencoded else None
+
         if action.kind not in package["actions"]:
             result = self.referral("unsupported_action", kind=action.kind)
         elif request.context.house_rules:
             result = self.referral("house_rules_not_supported")
-        elif unencoded:
-            result = self.referral("condition_not_encoded", unencoded, conditions=unencoded)
         else:
-            result = KERNELS[package["kernel"]["id"]](package).resolve(request, creatures)
+            result = KERNELS[package["kernel"]["id"]](package).resolve(request, creatures, gate)
         if result["outcome"] == "gm_referral":
             result["referral"]["rules"] = [self.rule(edition, package, ref, lang) for ref in result["referral"]["rules"]]
         envelope = {"contract_version": CONTRACT_VERSION, "edition": edition, "system": package["system_id"],

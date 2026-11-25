@@ -1,5 +1,5 @@
 {
-  "vocabulary_version": "1",
+  "vocabulary_version": "2",
   "stacking_modes": {
     "longest_duration": {"en": "Not cumulative: keep the longest remaining duration", "fr": "Non cumulable : on garde la durée restante la plus longue"},
     "levels": {"en": "Cumulative by levels up to a declared maximum", "fr": "Cumul par niveaux jusqu’à un maximum déclaré"},
@@ -10,6 +10,12 @@
       "en": "Result of one D20 Test", "fr": "Résultat d’un test d20"},
     "outcome.group_check": {"type": "outcome", "params": ["ability", "skill", "target", "members", "successes", "required", "success"],
       "en": "Result of a group check", "fr": "Résultat d’un jet de groupe"},
+    "outcome.zone": {"type": "outcome", "params": ["shape", "size_feet", "width_feet", "feet_per_cell", "coverage_threshold", "in_range", "range_feet", "touched", "unplaced", "cells"],
+      "en": "Creatures touched by an area of effect, and whether its point of origin is within range", "fr": "Créatures touchées par une zone d’effet, et point d’origine à portée ou non"},
+    "outcome.damage": {"type": "outcome", "params": ["creature", "source", "recipe", "result", "critical", "components", "total", "hit_points"],
+      "en": "Damage taken by one creature, after half damage, Immunity, Resistance and Vulnerability", "fr": "Dégâts subis par une créature, après moitié, immunité, résistance et vulnérabilité"},
+    "outcome.healing": {"type": "outcome", "params": ["creature", "source", "recipe", "components", "total", "hit_points"],
+      "en": "Hit Points regained by one creature", "fr": "Points de vie récupérés par une créature"},
 
     "effect.roll_mode": {"type": "effect", "params": ["applies_to", "mode", "abilities", "scope", "range"],
       "en": "Advantage or Disadvantage on some D20 Tests made by the creature (scope=self) or against it (scope=against)",
@@ -51,6 +57,13 @@
 
     "damage.roll": {"type": "damage", "params": ["dice", "bonus", "damage_type", "on_success", "per_slot_level"], "en": "Damage dealt", "fr": "Dégâts infligés"},
     "healing.roll": {"type": "healing", "params": ["dice", "bonus", "per_slot_level"], "en": "Hit Points restored", "fr": "Points de vie rendus"},
-    "zone.shape": {"type": "zone", "params": ["shape", "size_feet", "origin"], "en": "Area of effect (sphere, cube, cone, line, cylinder, emanation)", "fr": "Zone d’effet (sphère, cube, cône, ligne, cylindre, émanation)"}
+    "zone.shape": {"type": "zone", "params": ["shape", "size_feet", "width_feet", "origin"], "en": "Area of effect (sphere, cube, cone, line, cylinder, emanation)", "fr": "Zone d’effet (sphère, cube, cône, ligne, cylindre, émanation)"},
+
+    "usage.limit": {"type": "usage", "params": ["kind", "die", "min", "uses", "uses_in_lair", "rest"],
+      "en": "Limited usage (Recharge X–Y, X/Day, per rest); the table keeps the counters", "fr": "Usage limité (recharge X–Y, X/jour, par repos) ; la table tient les compteurs"},
+    "usage.consume": {"type": "usage", "params": ["creature", "recipe", "usage"],
+      "en": "A limited use was spent: the table updates its counter", "fr": "Un usage limité a été dépensé : la table met à jour son compteur"},
+    "usage.recharge": {"type": "usage", "params": ["creature", "recipe", "dice", "roll", "min", "recharged"],
+      "en": "Result of a recharge roll", "fr": "Résultat d’un jet de recharge"}
   }
 }

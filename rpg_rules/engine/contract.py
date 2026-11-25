@@ -24,6 +24,12 @@ class ActiveCondition(Strict):
     source: str | None = Field(None, max_length=120)
 
 
+class HitPoints(Strict):
+    current: int = Field(ge=0, le=100000)
+    max: int = Field(ge=1, le=100000)
+    temp: int = Field(0, ge=0, le=100000)
+
+
 class Creature(BaseModel):
     """Extrait de fiche ou de stat block. Les champs non listés sont acceptés mais pas interprétés."""
     model_config = ConfigDict(extra="allow", strict=True)
@@ -38,6 +44,20 @@ class Creature(BaseModel):
     skill_proficiencies: list[str] = Field(default_factory=list, max_length=60)
     skill_expertise: list[str] = Field(default_factory=list, max_length=60)
     armor_class: int | None = Field(None, ge=0, le=100)
+    stat_block: str | None = Field(None, max_length=200)
+    size_cells: int | None = Field(None, ge=1, le=20)
+    saving_throws: dict[str, int] | None = None
+    hit_points: HitPoints | None = None
+    damage_resistances: list[str] = Field(default_factory=list, max_length=20)
+    damage_immunities: list[str] = Field(default_factory=list, max_length=20)
+    damage_vulnerabilities: list[str] = Field(default_factory=list, max_length=20)
+    condition_immunities: list[str] = Field(default_factory=list, max_length=30)
+
+
+class Grid(Strict):
+    """Grille de la carte, comme la table la décrit : longueur d'une case et unité."""
+    distance_per_cell: float = Field(gt=0, le=1000)
+    unit: Literal["ft", "m"] = "ft"
 
 
 class Context(Strict):
@@ -47,6 +67,7 @@ class Context(Strict):
     clock_seconds: int | None = Field(None, ge=0)
     creatures: list[Creature] = Field(min_length=1, max_length=500)
     house_rules: list[dict] = Field(default_factory=list, max_length=200)
+    grid: Grid | None = None
 
     @model_validator(mode="after")
     def unique_ids(self):
@@ -69,6 +90,39 @@ class Roller(Strict):
     bonuses: list[Bonus] = Field(default_factory=list, max_length=20)
 
 
+DICE = r"^[1-9]\d{0,2}d([2-9]|[1-9]\d|100)$"
+
+
+class Area(Strict):
+    """Zone d'effet : forme et taille (sauf si la recette les fixe) et placement (origine, direction ou créature d'origine)."""
+    shape: str | None = Field(None, max_length=40)
+    size_feet: float | None = Field(None, gt=0, le=10000)
+    width_feet: float | None = Field(None, gt=0, le=1000)
+    origin: Position | None = None
+    direction: Position | None = None
+    origin_creature: str | None = Field(None, max_length=120)
+
+
+class Check(Strict):
+    """Jet demandé par l'effet : sauvegarde des cibles contre un DD, ou attaque du lanceur contre la CA de chaque cible."""
+    test: Literal["saving_throw", "attack_roll"]
+    ability: str | None = Field(None, max_length=20)
+    dc: int | str | None = None
+    bonus: int | None = Field(None, ge=-100, le=100)
+    on_success: Literal["none", "half"] = "none"
+
+
+class DamagePart(Strict):
+    dice: str | None = Field(None, pattern=DICE)
+    bonus: int = Field(0, ge=-1000, le=1000)
+    damage_type: str = Field(min_length=1, max_length=40)
+
+
+class HealingPart(Strict):
+    dice: str | None = Field(None, pattern=DICE)
+    bonus: int = Field(0, ge=-1000, le=1000)
+
+
 class Action(Strict):
     kind: str = Field(min_length=1, max_length=60)
     label: str | None = Field(None, max_length=200)
@@ -81,6 +135,17 @@ class Action(Strict):
     advantage: list[str] = Field(default_factory=list, max_length=20)
     disadvantage: list[str] = Field(default_factory=list, max_length=20)
     bonuses: list[Bonus] = Field(default_factory=list, max_length=20)
+    user: str | None = Field(None, max_length=120)
+    targets: list[str] | None = Field(None, max_length=500)
+    area: Area | None = None
+    range_feet: float | None = Field(None, ge=0, le=100000)
+    check: Check | None = None
+    damage: list[DamagePart] = Field(default_factory=list, max_length=10)
+    healing: list[HealingPart] = Field(default_factory=list, max_length=10)
+    critical: bool = False
+    recipe: str | None = Field(None, max_length=300)
+    recipes: list[str] = Field(default_factory=list, max_length=20)
+    include_cells: bool = False
 
     @field_validator("rollers", mode="before")
     @classmethod
@@ -96,8 +161,16 @@ class Action(Strict):
 
 
 class Roll(Strict):
-    id: str = Field(min_length=1, max_length=200)
-    dice: list[int] = Field(min_length=1, max_length=20)
+    """Dés obtenus : chaque dé (`dice`), ou seulement leur somme (`total`) pour les dégâts et soins lancés en vrais dés."""
+    id: str = Field(min_length=1, max_length=400)
+    dice: list[int] | None = Field(None, min_length=1, max_length=200)
+    total: int | None = Field(None, ge=0, le=100000)
+
+    @model_validator(mode="after")
+    def dice_or_total(self):
+        if (self.dice is None) == (self.total is None):
+            raise ValueError("Give either dice or total")
+        return self
 
 
 class ResolveRequest(Strict):
