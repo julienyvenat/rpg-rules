@@ -46,7 +46,7 @@ Les réponses portent `lang`, `license` et `attribution`. `lang=en` (défaut) ou
 
 `/healthz` vérifie la vie du service. Les erreurs utilisent `{error: {code, message, details}, request_id}`. Les logs sont en JSON UTC sur stderr, sans valeurs d'entrée ; `X-Request-ID` permet la corrélation. Les erreurs métier MCP sont signalées avec `isError=true` et conservent l'attribution.
 
-MCP streamable HTTP : `/mcp`. Sept outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`, `get_character_mechanics`. Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
+MCP streamable HTTP : `/mcp`. Huit outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`, `get_character_mechanics`, `get_check_rules`. Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
 
 Web : `/`, `/{edition}`, `/{edition}/s/{section_id}`, `/{edition}/{type}`, `/{edition}/{type}/{slug}` et `/search`. La bascule de langue conserve la page et les filtres. Les assets sont servis depuis `/static/`, notamment htmx 2.0.8 avec sa licence ; aucun CDN n'est requis par les pages.
 
@@ -142,3 +142,14 @@ adaptateurs existants. Voir
 
 Le [contrat d’état de jeu](docs/game-state.md) détaille les ressources couvertes,
 les preuves serveur des repos et les effets explicitement refusés.
+
+## Tests de caractéristique (lot 2 JDR 4.0, FP-8)
+
+`GET /api/v1/editions/dnd5e-srd-5.2.1/check-rules?lang=fr` et l'outil MCP
+`get_check_rules` publient la table revue compétence → caractéristique du SRD
+5.2.1, les noms localisés et une empreinte `sha256`. rpg-characters épingle cette
+empreinte (`CHECK_RULES_SHA256`) pour calculer le modificateur des jets de
+compétence ; `rpg_rules.core.checks.d20_test` fixe le total d'un d20 (face tirée
+par le serveur ou saisie depuis un vrai dé, plus le modificateur). Modifier la
+table exige une nouvelle revue et la mise à jour de l'empreinte des deux côtés.
+
