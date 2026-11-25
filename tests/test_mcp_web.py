@@ -12,7 +12,8 @@ def test_api_mcp_same_data(client):
     async def check():
         server = client.app.state.mcp
         tools = await server.list_tools()
-        assert {t.name for t in tools} == {"list_editions", "search_rules", "get_section", "get_entity", "query_entities", "list_entity_types", "get_character_mechanics", "get_check_rules"}
+        assert {t.name for t in tools} == {"list_editions", "search_rules", "get_section", "get_entity", "query_entities", "list_entity_types", "get_character_mechanics",
+                                            "get_resolution_catalog", "resolve_action", "get_check_rules"}
         for typ, slug in (("spell", "fireball"), ("monster", "wolf"), ("magic_item", "amulet-of-health"), ("class", "monk")):
             for lang in ("en", "fr"):
                 result = await server.call_tool("get_entity", {"type": typ, "slug_or_name": slug, "edition": EDITION, "lang": lang})
@@ -92,7 +93,7 @@ def test_stdio_protocol(tmp_path):
             async with ClientSession(reader, writer) as session:
                 await session.initialize()
                 tools = await session.list_tools()
-                assert len(tools.tools) == 8
+                assert len(tools.tools) == 10
                 result = await session.call_tool("get_entity", {"type": "monster", "slug_or_name": "LOUP", "lang": "fr"})
                 assert result.structured_content["data"]["id"] == "monster/wolf"
                 assert result.structured_content["license"] == "CC-BY-4.0"

@@ -86,7 +86,7 @@ def _mcp(args):
     build_database(args.data, args.db)
     repo = Repository(args.db)
     try:
-        create_mcp(repo).run(transport="stdio")
+        create_mcp(repo, args.data).run(transport="stdio")
     finally:
         repo.close()
     return 0
