@@ -28,6 +28,19 @@ révision `N` de la surcouche ; le paquet effectif s'appelle
 version du paquet est rejouée sur les suivantes seulement si elle reste
 exécutable (mêmes contrôles), sinon la recette du paquet s'applique.
 
+## Cibles traduisibles
+
+`condition/<id>` (états), `activity/<id>` (durées hors combat),
+`monster/<monstre>/<action>` (actions de monstres, lot 5) et `spell/<id>`
+(sorts, paquet 1.3.0 et suivants). On ne propose que la partie mécanique :
+nom, texte, source et fiche du sort (`spell` : niveau, composantes, durée,
+concentration) restent ceux du paquet. Une recette de sort garde les
+marqueurs `spell_save_dc`, `spell_attack` et `spellcasting_modifier`, que la
+fiche du lanceur remplace au lancement ; elle doit être exécutable telle
+quelle par `cast_spell` (jet cohérent avec les effets, au moins un effet,
+`higher_levels` sur un sort de niveau 1+ et `cantrip_upgrade` sur un sort
+mineur, états connus du paquet), sinon 422.
+
 ## Préparation, jamais en partie (RM-30)
 
 `resolve` ne lit que les traductions validées et n'écrit rien. La préparation

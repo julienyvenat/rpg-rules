@@ -20,6 +20,7 @@ from rpg_rules.api.app import create_app
 from rpg_rules.core.identity import SecuritySettings
 from .test_core_api import EDITION, service_db
 from .test_resolution import creature, request
+from .test_spells import GOBLINS, WIZARD, cast
 
 BASE = f"/api/v1/editions/{EDITION}"
 # Dernier paquet scellé : les traductions se posent en surcouche de celui-ci (version <paquet>+tr.N).
@@ -29,6 +30,10 @@ UI = "http://localhost:8765"
 HUB = "http://localhost:9000"
 SEARCH = {"kind": "estimate_duration", "activity": {"type": "search"}}
 POISONED_CHECK = {"kind": "ability_check", "ability": "str", "dc": 10, "rollers": ["pc-1"]}
+ACID_4D4 = {"brick": "damage.roll", "dice": {"count": 4, "faces": 4}, "damage_type": "acid"}
+ACID_ARROW = {"check": {"test": "attack_roll", "kind": "ranged", "bonus": "spell_attack"}, "range": {"kind": "feet", "feet": 90},
+              "targets": {"count": 1}, "on_hit": [ACID_4D4],
+              "higher_levels": {"base_level": 2, "applies_to": "on_hit", "dice_per_level": [{"count": 1, "faces": 4, "part": 0}]}}
 LIGHTER_POISON = {"stacking": {"mode": "longest_duration"},
                   "effects": [{"brick": "effect.roll_mode", "mode": "disadvantage", "scope": "self", "applies_to": ["attack_roll"]}]}
 
@@ -167,7 +172,13 @@ def test_invalid_recipes_are_refused_and_never_stored(app_client, keys):
                    {"stacking": {"mode": "longest_duration"}, "unknown": 1}):
         propose(app_client, keys, "condition/poisoned", recipe, status=422)
     propose(app_client, keys, "activity/search", {"seconds": 60, "variants": {"a": 1}}, status=422)
-    propose(app_client, keys, "spell/fireball", {"area": {"brick": "zone.shape"}}, status=422)  # sorts : pas de recette du paquet à remplacer
+    for recipe in ({"area": {"brick": "zone.shape"}},  # pas une zone
+                   {"check": {"test": "attack_roll", "bonus": 7}, "on_hit": [ACID_4D4]},  # bonus figé au lieu de celui du lanceur
+                   {"check": {"test": "saving_throw", "ability": "dex", "dc": "spell_save_dc", "on_success": "half"}, "on_hit": [ACID_4D4]},
+                   {**ACID_ARROW, "higher_levels": {"base_level": 1, "applies_to": "on_hit", "dice_per_level": [{"count": 1, "faces": 4, "part": 0}]}},
+                   {**ACID_ARROW, "higher_levels": {"base_level": 2, "applies_to": "on_hit", "dice_per_level": [{"count": 1, "faces": 4, "part": 3}]}},
+                   {**ACID_ARROW, "on_failure_conditions": [{"brick": "effect.apply_condition", "condition": "condition/doomed"}]}):
+        propose(app_client, keys, "spell/acid-arrow", recipe, status=422)
     propose(app_client, keys, "condition/doomed", {"stacking": {"mode": "longest_duration"}}, status=404)
     propose(app_client, keys, "Condition/Poisoned", {"stacking": {"mode": "longest_duration"}}, status=422)
     assert app_client.get(BASE + "/translations").json()["total"] == 0
@@ -201,20 +212,21 @@ def test_write_permissions(app_client, keys):
 
 def test_preparation_queue_before_play(app_client, keys):
     """RM-30 : la préparation d'un univers met dans la file ce qui n'est pas validé ; la résolution ne le fait jamais."""
-    targets = ["condition/poisoned", "activity/search", "activity/conversation", "condition/doomed", "spell/fireball"]
+    targets = ["condition/poisoned", "activity/search", "activity/conversation", "condition/doomed", "spell/fireball", "spell/acid-arrow"]
     resolve(app_client, request(SEARCH))
     assert app_client.get(BASE + "/translations", params={"status": "requested"}).json()["total"] == 0
     assert app_client.post(BASE + "/translations/requests", json={"targets": targets}).status_code == 401
     queued = app_client.post(BASE + "/translations/requests", headers=auth(keys("service/codex")),
                              json={"targets": targets, "origin": "universe/demo"})
     assert queued.status_code == 200, queued.text
-    assert queued.json()["data"] == {"queued": ["activity/conversation", "activity/search"], "already_requested": [],
-                                     "validated": ["condition/poisoned"], "pending": [], "unknown": ["condition/doomed"],
-                                     "untranslatable": ["spell/fireball"]}
+    # Depuis le paquet 1.3.0 (lot 4), les sorts ont une recette : un sort proposé par la grammaire entre dans la file.
+    assert queued.json()["data"] == {"queued": ["activity/conversation", "activity/search", "spell/acid-arrow"], "already_requested": [],
+                                     "validated": ["condition/poisoned", "spell/fireball"], "pending": [],
+                                     "unknown": ["condition/doomed"], "untranslatable": []}
     again = app_client.post(BASE + "/translations/requests", headers=auth(keys("service/codex")), json={"targets": ["activity/search"]})
     assert again.json()["data"]["already_requested"] == ["activity/search"]
     requested = app_client.get(BASE + "/translations", params={"status": "requested"}).json()
-    assert [r["target"] for r in requested["items"]] == ["activity/conversation", "activity/search"]
+    assert [r["target"] for r in requested["items"]] == ["activity/conversation", "activity/search", "spell/acid-arrow"]
     assert requested["items"][0]["requested_by"] == "service/codex" and requested["items"][0]["origin"] == "universe/demo"
     propose(app_client, keys, "activity/search", {"seconds": 600})
     status = app_client.get(BASE + "/translations/status", params={"targets": "activity/search,activity/conversation,condition/doomed"}).json()["data"]
@@ -419,3 +431,19 @@ def test_house_rule_modes_and_checks(app_client):
                   [house(mode="add")], [house(target="condition/marked")],
                   [house(target="spell/fireball", recipe={})]):
         resolve(app_client, request(POISONED_CHECK, creature("pc-1"), house_rules=rules), status=422)
+
+
+def test_validated_spell_translation_is_cast(app_client, keys):
+    """Lot 4 + lot 7 : un sort proposé par la grammaire renvoie au MJ ; la traduction validée par le gardien s'exécute."""
+    arrow = cast("acid-arrow", "wiz", WIZARD, GOBLINS[0], targets=["gob-0"], slot_level=3)
+    before = resolve(app_client, arrow)
+    assert before["outcome"] == "gm_referral" and before["referral"]["reason"] == "recipe_not_validated"
+    proposal = propose(app_client, keys, "spell/acid-arrow", ACID_ARROW)["data"]
+    assert resolve(app_client, arrow)["outcome"] == "gm_referral"  # proposée seulement : rien ne change (RM-27)
+    decide(app_client, keys, proposal["id"], "validate")
+    after = resolve(app_client, arrow)
+    assert after["catalog"]["version"] == f"{V}+tr.1" and after["outcome"] == "roll_required"
+    [attack] = after["rolls"]
+    assert attack["test"] == "attack_roll" and attack["modifier"] == 7
+    [damage] = resolve(app_client, {**arrow, "rolls": [{"id": attack["id"], "dice": [15]}]})["rolls"]
+    assert damage["dice"] == {"count": 5, "faces": 4, "keep": "sum"} and damage["damage_type"] == "acid"  # niveau 3 : 4d4 + 1d4
