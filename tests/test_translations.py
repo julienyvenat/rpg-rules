@@ -29,6 +29,7 @@ UI = "http://localhost:8765"
 HUB = "http://localhost:9000"
 SEARCH = {"kind": "estimate_duration", "activity": {"type": "search"}}
 POISONED_CHECK = {"kind": "ability_check", "ability": "str", "dc": 10, "rollers": ["pc-1"]}
+FROST = {"brick": "damage.roll", "dice": {"count": 1, "faces": 8}, "damage_type": "cold"}
 LIGHTER_POISON = {"stacking": {"mode": "longest_duration"},
                   "effects": [{"brick": "effect.roll_mode", "mode": "disadvantage", "scope": "self", "applies_to": ["attack_roll"]}]}
 
@@ -132,6 +133,30 @@ def test_ai_proposal_runs_only_after_guardian_validation(app_client, keys):
         ("proposed", "service/gm-agents", None), ("validated", "user/julien", 1)]
 
 
+def test_spell_translation_runs_after_validation(app_client, keys):
+    """Lot 4 + lot 7 : un sort « proposé » par la grammaire se traduit comme une action de monstre ; le niveau,
+    les composantes et la durée du sort restent ceux du paquet."""
+    from .test_spells import GOBLINS, WIZARD, cast
+    ray = cast("ray-of-frost", "wiz", WIZARD, GOBLINS[0], targets=["gob-0"])
+    assert resolve(app_client, ray)["referral"]["reason"] == "recipe_not_validated"
+    recipe = {"check": {"test": "attack_roll", "kind": "ranged", "bonus": "spell_attack"}, "targets": {"count": 1},
+              "range": {"kind": "feet", "feet": 60}, "on_hit": [FROST],
+              "cantrip_upgrade": {"applies_to": "on_hit", "part": 0, "dice_by_level": {"1": 1, "5": 2, "11": 3, "17": 4}},
+              "spell": {"level": 9}}  # descriptif : ignoré, repris du paquet
+    proposal = propose(app_client, keys, "spell/ray-of-frost", recipe)["data"]
+    assert "spell" not in proposal["recipe"]
+    decide(app_client, keys, proposal["id"], "validate")
+    [attack] = resolve(app_client, ray)["rolls"]
+    assert attack["test"] == "attack_roll" and attack["modifier"] == 7
+    hit = [{"id": attack["id"], "dice": [15]}]
+    [damage] = resolve(app_client, {**ray, "rolls": hit})["rolls"]
+    assert damage["dice"] == {"count": 2, "faces": 8, "keep": "sum"}  # sort mineur au niveau 9 : 2d8
+    done = resolve(app_client, {**ray, "rolls": [*hit, {"id": damage["id"], "dice": [3, 5]}]})
+    assert done["catalog"]["version"] == V + "+tr.1"
+    cast_brick = next(e for e in done["effects"] if e["brick"] == "spell.cast")
+    assert cast_brick["slot_level"] == 0 and not [e for e in done["effects"] if e["brick"] == "resource.spend"]
+
+
 def test_condition_translation_correction_revocation_and_pinning(app_client, keys):
     base = resolve(app_client, request(POISONED_CHECK, creature("pc-1", conditions=[{"id": "poisoned"}])))
     assert base["rolls"][0]["mode"] == "disadvantage"
@@ -167,7 +192,14 @@ def test_invalid_recipes_are_refused_and_never_stored(app_client, keys):
                    {"stacking": {"mode": "longest_duration"}, "unknown": 1}):
         propose(app_client, keys, "condition/poisoned", recipe, status=422)
     propose(app_client, keys, "activity/search", {"seconds": 60, "variants": {"a": 1}}, status=422)
-    propose(app_client, keys, "spell/fireball", {"area": {"brick": "zone.shape"}}, status=422)  # sorts : pas de recette du paquet à remplacer
+    propose(app_client, keys, "spell/fireball", {"area": {"brick": "zone.shape"}}, status=422)
+    for recipe in ({"check": {"test": "saving_throw", "ability": "dex", "dc": "spell_save_dc", "on_success": "pending"}},  # ébauche
+                   {"check": {"test": "attack_roll", "bonus": 7}, "on_hit": [FROST]},  # bonus figé au lieu de la fiche du lanceur
+                   {"check": {"test": "attack_roll", "bonus": "spell_attack"}, "on_failure": [FROST]},  # dégâts hors du jet
+                   {"targets": {"count": 1}},  # aucun effet
+                   {"check": {"test": "attack_roll", "bonus": "spell_attack"}, "on_hit": [FROST],
+                    "cantrip_upgrade": {"applies_to": "on_hit", "part": 1, "dice_by_level": {"1": 1}}}):
+        propose(app_client, keys, "spell/ray-of-frost", recipe, status=422)
     propose(app_client, keys, "condition/doomed", {"stacking": {"mode": "longest_duration"}}, status=404)
     propose(app_client, keys, "Condition/Poisoned", {"stacking": {"mode": "longest_duration"}}, status=422)
     assert app_client.get(BASE + "/translations").json()["total"] == 0
@@ -201,20 +233,20 @@ def test_write_permissions(app_client, keys):
 
 def test_preparation_queue_before_play(app_client, keys):
     """RM-30 : la préparation d'un univers met dans la file ce qui n'est pas validé ; la résolution ne le fait jamais."""
-    targets = ["condition/poisoned", "activity/search", "activity/conversation", "condition/doomed", "spell/fireball"]
+    targets = ["condition/poisoned", "activity/search", "activity/conversation", "condition/doomed", "spell/fireball", "spell/ray-of-frost"]
     resolve(app_client, request(SEARCH))
     assert app_client.get(BASE + "/translations", params={"status": "requested"}).json()["total"] == 0
     assert app_client.post(BASE + "/translations/requests", json={"targets": targets}).status_code == 401
     queued = app_client.post(BASE + "/translations/requests", headers=auth(keys("service/codex")),
                              json={"targets": targets, "origin": "universe/demo"})
     assert queued.status_code == 200, queued.text
-    assert queued.json()["data"] == {"queued": ["activity/conversation", "activity/search"], "already_requested": [],
-                                     "validated": ["condition/poisoned"], "pending": [], "unknown": ["condition/doomed"],
-                                     "untranslatable": ["spell/fireball"]}
+    assert queued.json()["data"] == {"queued": ["activity/conversation", "activity/search", "spell/ray-of-frost"], "already_requested": [],
+                                     "validated": ["condition/poisoned", "spell/fireball"], "pending": [], "unknown": ["condition/doomed"],
+                                     "untranslatable": []}
     again = app_client.post(BASE + "/translations/requests", headers=auth(keys("service/codex")), json={"targets": ["activity/search"]})
     assert again.json()["data"]["already_requested"] == ["activity/search"]
     requested = app_client.get(BASE + "/translations", params={"status": "requested"}).json()
-    assert [r["target"] for r in requested["items"]] == ["activity/conversation", "activity/search"]
+    assert [r["target"] for r in requested["items"]] == ["activity/conversation", "activity/search", "spell/ray-of-frost"]
     assert requested["items"][0]["requested_by"] == "service/codex" and requested["items"][0]["origin"] == "universe/demo"
     propose(app_client, keys, "activity/search", {"seconds": 600})
     status = app_client.get(BASE + "/translations/status", params={"targets": "activity/search,activity/conversation,condition/doomed"}).json()["data"]

@@ -7,7 +7,6 @@ acceptées. Le moteur de résolution ne voit qu'un paquet effectif ; il ne sait 
 """
 from __future__ import annotations
 
-import copy
 import hashlib
 import re
 from typing import Literal
@@ -15,7 +14,7 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from .conditions import ConditionBook
-from .package import VOCABULARY, Included, Stacking, Text, canonical, check_bricks
+from .package import Included, Stacking, Text, canonical, check_bricks
 
 TARGET = re.compile(r"^(condition|activity|spell|monster)/[a-z0-9]+(?:[_-][a-z0-9]+)*(?:/[a-z0-9]+(?:[_-][a-z0-9]+)*)?$")
 MAX_RECIPE_BYTES = 64*1024
@@ -114,8 +113,83 @@ class MonsterActionBody(Strict):
     gm_notes: Text | None = None
 
 
+class SpellRoll(Roll):
+    bonus: int | Literal["spellcasting_modifier"] = 0
+
+
+class SpellCheck(Strict):
+    """DD et bonus d'attaque viennent de la fiche du lanceur : la recette porte `spell_save_dc` / `spell_attack`."""
+    test: Literal["attack_roll", "saving_throw"]
+    kind: Literal["melee", "ranged"] | None = None
+    bonus: Literal["spell_attack"] | None = None
+    ability: Literal["str", "dex", "con", "int", "wis", "cha"] | None = None
+    dc: Literal["spell_save_dc"] | None = None
+    on_success: Literal["half", "none"] | None = None
+
+
+class DicePerLevel(Strict):
+    part: int = Field(ge=0, le=9)
+    count: int = Field(ge=1, le=20)
+    faces: Literal[4, 6, 8, 10, 12, 20, 100]
+
+
+class HigherLevels(Strict):
+    base_level: int = Field(ge=1, le=9)
+    applies_to: Literal["on_hit", "on_failure", "healing"] | None = None
+    dice_per_level: list[DicePerLevel] | None = Field(None, min_length=1, max_length=5)
+    targets_per_level: int | None = Field(None, ge=1, le=10)
+
+
+class CantripUpgrade(Strict):
+    applies_to: Literal["on_hit", "on_failure", "healing"]
+    part: int = Field(ge=0, le=9)
+    dice_by_level: dict[str, int] = Field(min_length=1, max_length=20)
+
+
+class RepeatSave(Strict):
+    brick: Literal["end.repeat_save"]
+    ability: Literal["str", "dex", "con", "int", "wis", "cha"]
+    dc: Literal["spell_save_dc"]
+    when: Literal["turn_start", "turn_end"]
+
+
+class ConditionOnFailure(Strict):
+    brick: Literal["effect.apply_condition"]
+    condition: str = Field(max_length=100)
+    end_triggers: list[RepeatSave] | None = Field(None, max_length=5)
+
+
+class SpellRange(Reach):
+    kind: Literal["feet", "self", "touch"]
+
+
+class SpellArea(Area):
+    height_feet: int | None = Field(None, ge=1, le=10000)
+
+
+class SpellTargets(Count):
+    creature_type: str | None = Field(None, max_length=40)
+
+
+class SpellBody(Strict):
+    """Partie mécanique d'une recette de sort (lot 4) ; `spell` (niveau, composantes, durée…), nom et texte restent
+    ceux du paquet."""
+    check: SpellCheck | None = None
+    targets: SpellTargets | None = None
+    range: SpellRange | None = None
+    area: SpellArea | None = None
+    ignores_cover: bool | None = None
+    on_hit: list[SpellRoll] = Field(default_factory=list, max_length=10)
+    on_failure: list[SpellRoll] = Field(default_factory=list, max_length=10)
+    healing: list[SpellRoll] = Field(default_factory=list, max_length=10)
+    on_failure_conditions: list[ConditionOnFailure] = Field(default_factory=list, max_length=10)
+    higher_levels: HigherLevels | None = None
+    cantrip_upgrade: CantripUpgrade | None = None
+    gm_notes: list[str] | None = Field(None, max_length=20)
+
+
 # Champs descriptifs d'une recette du paquet : jamais proposés, toujours repris de la base.
-DESCRIPTIVE = ("activation", "name", "source", "text_ref")
+DESCRIPTIVE = ("activation", "name", "source", "text_ref", "spell")
 PROVENANCE = ("status", "author", "validator", "history", "house_rule", "unparsed")
 
 
@@ -138,6 +212,36 @@ def check_monster_action(package, body):
     usage = body.get("usage")
     if usage and (usage["kind"] == "recharge") != ("die" in usage and "min" in usage) or usage and (usage["kind"] == "per_day") != ("uses" in usage):
         raise ValueError("Invalid usage")
+    executable(package, list(nested_bricks(body)))
+
+
+def check_spell(package, body):
+    check = body.get("check")
+    if check and check["test"] == "attack_roll" and (check.get("bonus") is None or {"ability", "dc", "on_success"} & set(check)):
+        raise ValueError("A spell attack needs spell_attack only")
+    if check and check["test"] == "saving_throw" and ("bonus" in check or "kind" in check or not {"ability", "dc", "on_success"} <= set(check)):
+        raise ValueError("A saving throw needs ability, dc and on_success")
+    if check is None and (body["on_hit"] or body["on_failure"] or body["on_failure_conditions"]) \
+            or check and (check["test"] == "attack_roll" and (body["on_failure"] or body["on_failure_conditions"])
+                          or check["test"] == "saving_throw" and body["on_hit"]):
+        raise ValueError("Effects do not match the check")
+    if not (body["on_hit"] or body["on_failure"] or body["healing"] or body["on_failure_conditions"]):
+        raise ValueError("A spell recipe needs an effect")
+    if any(r["brick"] != "damage.roll" or r.get("damage_type") not in package["damage"]["types"] for r in body["on_hit"] + body["on_failure"]) \
+            or any(r["brick"] != "healing.roll" or "damage_type" in r for r in body["healing"]):
+        raise ValueError("Invalid damage or healing roll")
+    if any(c["condition"] not in package.get("conditions", {}) for c in body["on_failure_conditions"]):
+        raise ValueError("Unknown condition")
+    if "area" in body and body["area"]["shape"] not in package["zones"]["shapes"]:
+        raise ValueError("Unknown area shape")
+    higher, upgrade = body.get("higher_levels"), body.get("cantrip_upgrade")
+    if higher and ("dice_per_level" in higher) == ("targets_per_level" in higher) \
+            or higher and "dice_per_level" in higher and any(p["part"] >= len(body.get(higher.get("applies_to"), [])) for p in higher["dice_per_level"]) \
+            or higher and "targets_per_level" in higher and "targets" not in body:
+        raise ValueError("Invalid higher levels")
+    if upgrade and (upgrade["part"] >= len(body[upgrade["applies_to"]]) or "1" not in upgrade["dice_by_level"]
+                    or any(not k.isdigit() or not 1 <= int(k) <= 20 or not 1 <= v <= 20 for k, v in upgrade["dice_by_level"].items())):
+        raise ValueError("Invalid cantrip upgrade")
     executable(package, list(nested_bricks(body)))
 
 
@@ -236,15 +340,8 @@ def check_recipe(package, target, recipe):
             body = MonsterActionBody.model_validate({k: v for k, v in recipe.items() if k not in DESCRIPTIVE}).model_dump(exclude_none=True)
             check_monster_action(package, body)
         else:
-            body = copy.deepcopy(recipe)
-            for key in PROVENANCE + DESCRIPTIVE:
-                body.pop(key, None)
-            bricks = list(nested_bricks(body))
-            for brick in bricks:
-                spec = VOCABULARY["bricks"].get(brick["brick"]) if isinstance(brick.get("brick"), str) else None
-                if spec is None or not set(brick) - {"brick"} <= set(spec["params"]):
-                    raise ValueError("Invalid brick in recipe")
-            executable(package, bricks)
+            body = SpellBody.model_validate({k: v for k, v in recipe.items() if k not in DESCRIPTIVE}).model_dump(exclude_none=True)
+            check_spell(package, body)
     except ValidationError as exc:
         raise ValueError("Invalid recipe") from exc
     return body

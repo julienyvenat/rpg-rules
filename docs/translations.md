@@ -19,6 +19,13 @@ Chaque proposition garde son historique : auteur (sub du jeton), agent et
 modèle, date, version de base du paquet, validateur, note, recette proposée et
 recette validée si le gardien l'a corrigée, révision de surcouche (RM-29).
 
+Cibles traduisibles : états, activités, actions de monstres (lot 5) et sorts
+(lot 4, paquet 1.3.0+). Une recette de sort suit un schéma strict : jet
+(`spell_attack` ou sauvegarde à `spell_save_dc`), dégâts, soins
+(`spellcasting_modifier` possible), états posés sur un échec, montée en niveau
+et amélioration des sorts mineurs. Les champs descriptifs (`spell` : niveau,
+composantes, durée ; nom, source, texte) sont toujours repris du paquet.
+
 ## Surcouche et version (RM-4)
 
 Le paquet scellé n'est jamais modifié. Chaque validation ou retrait crée une
