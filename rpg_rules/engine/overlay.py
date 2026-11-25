@@ -55,6 +55,92 @@ class ActivityBody(Strict):
     rules: list[str] = Field(default_factory=list, max_length=10)
 
 
+class Dice(Strict):
+    count: int = Field(ge=1, le=100)
+    faces: Literal[4, 6, 8, 10, 12, 20, 100]
+
+
+class Roll(Strict):
+    brick: Literal["damage.roll", "healing.roll"]
+    dice: Dice | None = None
+    bonus: int = Field(0, ge=-100, le=1000)
+    damage_type: str | None = Field(None, max_length=40)
+
+
+class Check(Strict):
+    test: Literal["attack_roll", "saving_throw"]
+    bonus: int | None = Field(None, ge=-20, le=50)
+    ability: Literal["str", "dex", "con", "int", "wis", "cha"] | None = None
+    dc: int | None = Field(None, ge=1, le=40)
+    on_success: Literal["half", "none"] | None = None
+
+
+class Reach(Strict):
+    kind: Literal["reach", "feet", "self"]
+    feet: int | None = Field(None, ge=0, le=100000)
+    long_feet: int | None = Field(None, ge=0, le=100000)
+    reach_feet: int | None = Field(None, ge=0, le=1000)
+
+
+class Area(Strict):
+    shape: str = Field(max_length=40)
+    size_feet: int = Field(ge=1, le=10000)
+    width_feet: int | None = Field(None, ge=1, le=1000)
+
+
+class Usage(Strict):
+    brick: Literal["usage.limit"]
+    kind: Literal["recharge", "per_day"]
+    die: Dice | None = None
+    min: int | None = Field(None, ge=1, le=100)
+    uses: int | None = Field(None, ge=1, le=100)
+
+
+class Count(Strict):
+    count: int = Field(ge=1, le=100)
+
+
+class MonsterActionBody(Strict):
+    """Partie mécanique d'une action de monstre (lot 5) ; nom, source et texte restent ceux du paquet."""
+    check: Check | None = None
+    targets: Count | None = None
+    range: Reach | None = None
+    area: Area | None = None
+    usage: Usage | None = None
+    restriction: str | None = Field(None, max_length=400)
+    on_hit: list[Roll] = Field(default_factory=list, max_length=10)
+    on_failure: list[Roll] = Field(default_factory=list, max_length=10)
+    healing: list[Roll] = Field(default_factory=list, max_length=10)
+    gm_notes: Text | None = None
+
+
+# Champs descriptifs d'une recette du paquet : jamais proposés, toujours repris de la base.
+DESCRIPTIVE = ("activation", "name", "source", "text_ref")
+PROVENANCE = ("status", "author", "validator", "history", "house_rule", "unparsed")
+
+
+def check_monster_action(package, body):
+    check = body.get("check")
+    if check is None:
+        raise ValueError("A monster action needs a check")
+    if check["test"] == "attack_roll" and (check.get("bonus") is None or {"ability", "dc", "on_success"} & set(check)):
+        raise ValueError("An attack needs a bonus only")
+    if check["test"] == "saving_throw" and (check.get("bonus") is not None or not {"ability", "dc", "on_success"} <= set(check)):
+        raise ValueError("A saving throw needs ability, dc and on_success")
+    if check["test"] == "attack_roll" and body["on_failure"] or check["test"] == "saving_throw" and body["on_hit"]:
+        raise ValueError("Damage does not match the check")
+    rolls = body["on_hit"] + body["on_failure"]
+    if any(r["brick"] != "damage.roll" or r.get("damage_type") not in package["damage"]["types"] for r in rolls) \
+            or any(r["brick"] != "healing.roll" or "damage_type" in r for r in body["healing"]):
+        raise ValueError("Invalid damage or healing roll")
+    if "area" in body and body["area"]["shape"] not in package["zones"]["shapes"]:
+        raise ValueError("Unknown area shape")
+    usage = body.get("usage")
+    if usage and (usage["kind"] == "recharge") != ("die" in usage and "min" in usage) or usage and (usage["kind"] == "per_day") != ("uses" in usage):
+        raise ValueError("Invalid usage")
+    executable(package, list(nested_bricks(body)))
+
+
 class HouseRule(Strict):
     """Règle maison transmise par la table dans `context.house_rules` (stockée et validée dans rpg-codex)."""
     id: str = Field(min_length=1, max_length=200)
@@ -84,8 +170,9 @@ def section(package, target):
     if kind == "activity":
         activities = (package.get("time") or {}).get("activities")
         return (activities, target.split("/", 1)[1]) if activities is not None else None
-    # Sorts (lot 4) et actions de monstres (lot 5) : recettes du paquet, quand il en a.
-    return (package["recipes"], target) if "recipes" in package else None
+    # Sorts (lot 4) et actions de monstres (lot 5) : recettes du paquet, quand il en a pour ce type de règle.
+    recipes = package.get("recipes") or {}
+    return (recipes, target) if any(key.startswith(kind + "/") for key in recipes) else None
 
 
 def current(package, target):
@@ -145,9 +232,12 @@ def check_recipe(package, target, recipe):
                 raise ValueError("Invalid variant duration")
             if any(not ref.startswith("rule:") or ref[5:] not in package["rules"] for ref in body["rules"]):
                 raise ValueError("Unknown rule reference")
+        elif kind == "monster":
+            body = MonsterActionBody.model_validate({k: v for k, v in recipe.items() if k not in DESCRIPTIVE}).model_dump(exclude_none=True)
+            check_monster_action(package, body)
         else:
             body = copy.deepcopy(recipe)
-            for key in ("status", "author", "validator", "history"):
+            for key in PROVENANCE + DESCRIPTIVE:
                 body.pop(key, None)
             bricks = list(nested_bricks(body))
             for brick in bricks:
@@ -180,7 +270,8 @@ def place(package, target, body, meta):
         package["time"] = time
     else:
         package["recipes"] = dict(package["recipes"])
-        package["recipes"][target] = {**body, **meta}
+        base = package["recipes"].get(target) or {}
+        package["recipes"][target] = {**{k: base[k] for k in DESCRIPTIVE if k in base}, **body, **meta}
 
 
 def check_references(package, targets):
@@ -260,9 +351,11 @@ def with_house_rules(package, raw_rules):
         base = found[0].get(found[1])
         if rule.mode == "add" and base is not None or rule.mode != "add" and base is None:
             raise ValueError("House rule mode does not match the base rule")
+        if rule.mode == "add" and kind_of(rule.target) not in ("condition", "activity"):
+            raise ValueError("Only conditions and activities can be added by a house rule")
         recipe = rule.recipe
         if rule.mode == "extend":
-            recipe = merge({k: v for k, v in base.items() if k not in ("status", "author", "validator", "history")}, recipe)
+            recipe = merge({k: v for k, v in base.items() if k not in PROVENANCE + DESCRIPTIVE}, recipe)
         body = check_recipe(effective, rule.target, recipe)
         meta = provenance(base, "validated", f"house_rule:{rule.id}", rule.validator or "gm", (rule.validated_at or "")[:10],
                           package["version"])
