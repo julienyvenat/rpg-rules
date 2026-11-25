@@ -62,7 +62,7 @@ class EffectsMixin:
     # Zones -------------------------------------------------------------------------------------------------
 
     def feet_per_cell(self, grid):
-        params = self.package["zones"]
+        params = self.package.get("zones") or {"default_cell_feet": 5, "meters_per_foot": 0.3}
         if grid is None:
             return params["default_cell_feet"]
         return grid.distance_per_cell if grid.unit == "ft" else grid.distance_per_cell / params["meters_per_foot"]
@@ -99,6 +99,14 @@ class EffectsMixin:
                           geometry.get("width_ratio", 1.0), rect)
         return {"shape": shape, "size_feet": size, "width_feet": width if geometry["geometry"] == "line" else None,
                 "feet_per_cell": cell, "zone": zone, "excluded": excluded}
+
+    def distance_feet(self, one, other, grid):
+        """Distance entre deux emprises, en pieds : cases d'écart (Chebyshev) + 1, comme les cases adjacentes à 5 pieds."""
+        a, b = self.view(one), self.view(other)
+        gaps = [max(0, b.position.x - (a.position.x + a.size_cells), a.position.x - (b.position.x + b.size_cells)),
+                max(0, b.position.y - (a.position.y + a.size_cells), a.position.y - (b.position.y + b.size_cells)),
+                max(0, abs(a.position.z - b.position.z) - 1)]
+        return (max(gaps) + 1) * self.feet_per_cell(grid)
 
     def in_range(self, placed, range_feet, user, creatures):
         """Point visé à portée du lanceur (ZE-9) : distance de l'origine à l'emprise du lanceur ; None si inconnu."""
@@ -144,14 +152,19 @@ class EffectsMixin:
             raise ValueError("Roll total out of range")
         return roll.total, None
 
-    def d20_spec(self, rid, creature, test, ability, target, modifier, breakdown, advantage, disadvantage, rules):
+    def d20_spec(self, rid, creature, test, ability, target, modifier, breakdown, advantage, disadvantage, rules, adjust):
+        advantage, disadvantage = unique(advantage, adjust["advantage"]), unique(disadvantage, adjust["disadvantage"])
         mode = self.mode(advantage, disadvantage)
         return {"id": rid, "creature": creature, "test": test, "ability": ability, "skill": None, "target": target,
                 "mode": mode, "advantage_sources": advantage, "disadvantage_sources": disadvantage, "dice": self.dice(mode),
                 "modifier": modifier, "modifier_breakdown": breakdown,
-                "rules": rules + (self.rules["advantage"] if mode != "normal" else [])}
+                "automatic": "fail" if adjust["auto_fail"] else None, "automatic_sources": adjust["auto_fail"],
+                "critical_sources": adjust["critical"],
+                "rules": unique(rules, self.rules["advantage"] if mode != "normal" else [], adjust["from_conditions"])}
 
     def check_d20(self, roll, spec):
+        if spec["automatic"]:
+            return self.evaluate(spec, None)
         if roll.dice is None or len(roll.dice) != spec["dice"]["count"] or any(not 1 <= d <= spec["dice"]["faces"] for d in roll.dice):
             raise ValueError("Roll does not match the required dice")
         return self.evaluate(spec, roll.dice)
@@ -331,37 +344,44 @@ class EffectsMixin:
         supplied = {roll.id: roll for roll in request.rolls}
         views = {cid: self.view(creatures[cid]) for cid in targets}
         missing, checks = [], []
+        grid = context.grid
         if check and check["test"] == "saving_throw":
             if check["ability"] not in self.package["abilities"]:
                 raise ValueError("Unknown ability")
             target = self.target(SimpleNamespace(dc=check["dc"], target=None, ac=None), "saving_throw", creatures)
             for cid in targets:
-                roller = rollers.get(cid) or SimpleNamespace(creature=cid, modifier=None, advantage=[], disadvantage=[], bonuses=[])
+                roller = rollers.get(cid) or SimpleNamespace(creature=cid, modifier=None, advantage=[], disadvantage=[], bonuses=[], facts={})
+                adjust = self.adjustments("saving_throw", check["ability"], creatures[cid], None, {**action.facts, **roller.facts}, grid)
+                missing.extend(adjust["missing"])
                 modifier, breakdown = self.modifier(roller, views[cid], "saving_throw",
-                                                    SimpleNamespace(ability=check["ability"], skill=None, bonuses=[]), missing)
+                                                    SimpleNamespace(ability=check["ability"], skill=None, bonuses=[]), missing,
+                                                    adjust["modifiers"])
                 checks.append(self.d20_spec(f"saving_throw:{cid}", cid, "saving_throw", check["ability"], target, modifier, breakdown,
                                             unique(action.advantage, roller.advantage), unique(action.disadvantage, roller.disadvantage),
-                                            unique(self.rules["d20_test"], self.rules["saving_throw"], self.rules_for("saving_throw_damage"))))
+                                            unique(self.rules["d20_test"], self.rules["saving_throw"], self.rules_for("saving_throw_damage")), adjust))
         elif check and check["test"] == "attack_roll":
             for cid in targets:
-                roller = rollers.get(cid) or SimpleNamespace(advantage=[], disadvantage=[], bonuses=[])
+                roller = rollers.get(cid) or SimpleNamespace(advantage=[], disadvantage=[], bonuses=[], facts={})
+                adjust = self.adjustments("attack_roll", check.get("ability"), creatures.get(user), creatures[cid],
+                                          {**action.facts, **roller.facts}, grid)
+                missing.extend(adjust["missing"])
                 ac = views[cid].armor_class
                 if ac is None:
                     missing.append(f"context.creatures[{cid}].armor_class")
                 breakdown = [{"source": "recipe" if recipe_id else "declared", "value": check["bonus"]}]
-                breakdown += [{"source": b.source, "value": b.value} for b in [*action.bonuses, *roller.bonuses]]
+                breakdown += [{"source": b.source, "value": b.value} for b in [*action.bonuses, *roller.bonuses]] + adjust["modifiers"]
                 checks.append(self.d20_spec(f"attack_roll:{cid}", user, "attack_roll", check.get("ability"),
                                             {"kind": "ac", "value": ac, "creature": cid}, sum(b["value"] for b in breakdown),
                                             breakdown, unique(action.advantage, roller.advantage),
                                             unique(action.disadvantage, roller.disadvantage),
-                                            unique(self.rules["d20_test"], self.rules["attack_roll"])))
+                                            unique(self.rules["d20_test"], self.rules["attack_roll"]), adjust))
         if missing:
-            return {"outcome": "gm_referral", "referral": {"reason": "insufficient_context", "missing": missing, "rules": source_rules}}
+            return {"outcome": "gm_referral", "referral": {"reason": "insufficient_context", "missing": unique(missing), "rules": source_rules}}
         attack = check and check["test"] == "attack_roll"
         damage_specs = {}
         if recipe["damage"] and not attack:
             damage_specs[None] = self.damage_specs(recipe["damage"], "damage", user, action.critical)
-        possible = {s["id"] for s in checks} | {s["id"] for specs in damage_specs.values() for s in specs}
+        possible = {s["id"] for s in checks if not s["automatic"]} | {s["id"] for specs in damage_specs.values() for s in specs}
         if attack:
             for cid in targets:
                 possible |= {s["id"] for crit in (False, True) for s in self.damage_specs(recipe["damage"], f"damage:{cid}", user, crit)}
@@ -369,8 +389,9 @@ class EffectsMixin:
         possible |= {s["id"] for s in healing_specs}
         if set(supplied) - possible:
             raise ValueError("Unexpected roll id")
-        results = {spec["id"]: self.check_d20(supplied[spec["id"]], spec) for spec in checks if spec["id"] in supplied}
-        pending = [spec for spec in checks if spec["id"] not in supplied]
+        results = {spec["id"]: self.check_d20(supplied.get(spec["id"]), spec) for spec in checks
+                   if spec["id"] in supplied or spec["automatic"]}
+        pending = [spec for spec in checks if spec["id"] not in results]
         outcome_of = {}
         if check and check["test"] == "saving_throw":
             for cid in targets:

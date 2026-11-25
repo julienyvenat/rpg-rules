@@ -1,4 +1,4 @@
-"""Construction du paquet de résolution D&D 5.2.1 1.1.0 (lots 3 et 5) à partir du paquet 1.0.0 et des blocs de stats.
+"""Construction du paquet de résolution D&D 5.2.1 1.2.0 (lots 3 et 5) à partir du paquet 1.1.0 (lots 2 et 6) et des blocs de stats.
 
 Le paquet produit n'est pas scellé : `scripts/build_resolution_package.py` l'écrit puis `scripts/seal_resolution.py`
 calcule son empreinte. Un test vérifie que le paquet publié est bien celui que ce module reconstruit.
@@ -9,7 +9,8 @@ import copy
 
 from .monster_rules import LANGUAGES, build
 
-VERSION = "1.1.0"
+VERSION = "1.2.0"
+BASE = "1.1.0"
 AUTHOR = "rpg-rules statblock grammar (lot 5)"
 DATE = "2026-11-25"
 SECTION = "playing-the-game/damage-and-healing/"
@@ -24,7 +25,7 @@ SHAPES = {"cone": ({"geometry": "cone", "width_ratio": 1}, "Cône"), "cube": ({"
 def build_package(base, monster_entities):
     package = copy.deepcopy(base)
     package.pop("sha256", None)
-    package.update(version=VERSION, vocabulary_version="2")
+    package.update(version=VERSION, vocabulary_version="3")
     package["actions"] += ["area_of_effect", "damage", "healing", "recipe", "recharge"]
     package["bricks"]["executable"] += ["outcome.zone", "outcome.damage", "outcome.healing", "damage.roll", "healing.roll",
                                         "zone.shape", "usage.limit", "usage.consume", "usage.recharge"]

@@ -81,7 +81,7 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
     def get_monster_rules(monster: str, edition: str | None = None, lang: str = "en", version: str | None = None) -> dict[str, Any]:
         return invoke(engine.monster, edition or repo.default_edition(), monster, lang, version)
 
-    @server.tool(description="Résoudre une action sans mémoire : ability_check, saving_throw, attack_roll, group_check, area_of_effect (créatures touchées), damage, healing, recipe (action de monstre) ou recharge. Envoyer tout le contexte (créatures, positions, états, phase) et, aux appels suivants, les dés obtenus. Réponse : roll_required, effects ou gm_referral. Aucun dé n'est lancé par rpg-rules ; mêmes entrées, même réponse.")
+    @server.tool(description="Résoudre une action sans mémoire : tests d20 (ability_check, saving_throw, attack_roll, group_check), zones, dégâts et soins (area_of_effect, damage, healing), actions de monstres (recipe, recharge), états (apply_condition, remove_condition, condition_event, describe_conditions, expire_conditions) et temps (convert_duration, estimate_duration). Envoyer tout le contexte (créatures, positions, états actifs, phase, round, horloge) et, aux appels suivants, les dés obtenus. Réponse : roll_required, effects ou gm_referral. Aucun dé n'est lancé par rpg-rules ; mêmes entrées, même réponse.")
     def resolve_action(request: dict, edition: str | None = None, lang: str = "en") -> dict[str, Any]:
         return invoke(engine.resolve, edition or repo.default_edition(), request, lang)
 

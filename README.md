@@ -40,7 +40,7 @@ data/dnd5e/srd-5.2.1/ingest_report.json      décomptes et contrôles de l'impor
 
 ## API, MCP et web
 
-API : `/api/v1/systems`, `/api/v1/editions`, `/api/v1/editions/{edition}/sections`, `/api/v1/editions/{edition}/entity-types`, `/api/v1/editions/{edition}/entities`, `/api/v1/search`, et pour le moteur de résolution `GET /api/v1/editions/{edition}/resolution`, `GET /api/v1/editions/{edition}/resolution/monsters/{slug}` (profil de règles d'un monstre : défenses, langues, usages limités, recettes) et `POST /api/v1/editions/{edition}/resolve` (tests d20, zones d'effet, dégâts, soins, actions de monstres, recharges ; voir `docs/resolution-contract.md`). Documentation : `/api/docs`, schéma : `/api/openapi.json`.
+API : `/api/v1/systems`, `/api/v1/editions`, `/api/v1/editions/{edition}/sections`, `/api/v1/editions/{edition}/entity-types`, `/api/v1/editions/{edition}/entities`, `/api/v1/search`, et pour le moteur de résolution `GET /api/v1/editions/{edition}/resolution`, `GET /api/v1/editions/{edition}/resolution/monsters/{slug}` (profil de règles d'un monstre : défenses, langues, usages limités, recettes) et `POST /api/v1/editions/{edition}/resolve` (tests d20, états, temps, zones d'effet, dégâts, soins, actions de monstres, recharges ; voir `docs/resolution-contract.md`). Documentation : `/api/docs`, schéma : `/api/openapi.json`.
 
 Les réponses portent `lang`, `license` et `attribution`. `lang=en` (défaut) ou `lang=fr` sélectionne la langue. Les réponses unitaires et collections bornées utilisent `data` ; les listes paginées et recherches utilisent `items`, `total`, `limit` (1–200) et `offset`. Les filtres sont décrits par `entity-types[].filters` et OpenAPI. Exemple : `/api/v1/editions/dnd5e-srd-5.2.1/entities?type=spell&level=3&class=wizard&lang=fr`.
 
@@ -148,7 +148,11 @@ Le [contrat de résolution](docs/resolution-contract.md) décrit le moteur sans
 mémoire et sans tirage de dés : requête avec tout le contexte, réponses
 `roll_required`, `effects` ou `gm_referral`, paquet de système D&D 5.2.1 versionné
 (**1.0.0** : tests d20, avantage/désavantage, sauvegardes, attaques, jet de
-groupe, échelle des DD) et vocabulaire de briques.
+groupe, échelle des DD ; **1.1.0** : les 15 états du SRD en briques, déclencheurs
+de fin, cumul, états inclus, conversion des durées en secondes de jeu, durées
+d’activités et expirations ; **1.2.0** : dégâts, soins, défenses, zones
+d'effet, monstres en recettes, usages limités et langues) et vocabulaire de
+briques.
 
 Le [contrat d’état de jeu](docs/game-state.md) détaille les ressources couvertes,
 les preuves serveur des repos et les effets explicitement refusés.

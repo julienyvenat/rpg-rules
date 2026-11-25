@@ -18,10 +18,24 @@ class Position(Strict):
     z: float = 0
 
 
+class EndTrigger(BaseModel):
+    """Déclencheur de fin en brique (`end.*`) ; ses paramètres sont validés par le moteur d'états."""
+    model_config = ConfigDict(extra="allow", strict=True)
+    brick: str = Field(min_length=1, max_length=60)
+
+
 class ActiveCondition(Strict):
+    """État actif tel que la table le conserve : renvoyé tel quel par `apply_condition` (RM-2, la table reste la source de vérité)."""
     id: str = Field(min_length=1, max_length=120)
     level: int | None = Field(None, ge=1, le=100)
     source: str | None = Field(None, max_length=120)
+    instance: str | None = Field(None, max_length=400)
+    parent: str | None = Field(None, max_length=400)
+    applied_at: int | None = Field(None, ge=0)
+    applied_round: int | None = Field(None, ge=0)
+    applied_turn: str | None = Field(None, max_length=120)
+    expires_at: int | None = Field(None, ge=0)
+    end_triggers: list[EndTrigger] = Field(default_factory=list, max_length=20)
 
 
 class HitPoints(Strict):
@@ -88,6 +102,7 @@ class Roller(Strict):
     advantage: list[str] = Field(default_factory=list, max_length=20)
     disadvantage: list[str] = Field(default_factory=list, max_length=20)
     bonuses: list[Bonus] = Field(default_factory=list, max_length=20)
+    facts: dict[str, bool] = Field(default_factory=dict, max_length=20)
 
 
 DICE = r"^[1-9]\d{0,2}d([2-9]|[1-9]\d|100)$"
@@ -123,6 +138,30 @@ class HealingPart(Strict):
     bonus: int = Field(0, ge=-1000, le=1000)
 
 
+class Event(Strict):
+    """Événement signalé par la table (RM-8) : début/fin de tour, concentration rompue, repos, dégâts subis, relevé…"""
+    type: str = Field(min_length=1, max_length=60)
+    creature: str | None = Field(None, max_length=120)
+    rest: Literal["short", "long"] | None = None
+
+
+class Duration(Strict):
+    """Durée à convertir en secondes de jeu (RM-21) : quantité et unité, ou durée d'un sort du catalogue."""
+    amount: int | None = Field(None, ge=0, le=100000)
+    unit: str | None = Field(None, max_length=30)
+    spell: str | None = Field(None, max_length=120)
+
+
+class Activity(Strict):
+    """Activité hors combat dont on estime la durée (RM-22)."""
+    type: str = Field(min_length=1, max_length=60)
+    variant: str | None = Field(None, max_length=60)
+    pace: str | None = Field(None, max_length=20)
+    distance_feet: float | None = Field(None, ge=0, le=1e7)
+    distance_miles: float | None = Field(None, ge=0, le=1e5)
+    count: int = Field(1, ge=1, le=1000)
+
+
 class Action(Strict):
     kind: str = Field(min_length=1, max_length=60)
     label: str | None = Field(None, max_length=200)
@@ -146,6 +185,14 @@ class Action(Strict):
     recipe: str | None = Field(None, max_length=300)
     recipes: list[str] = Field(default_factory=list, max_length=20)
     include_cells: bool = False
+    facts: dict[str, bool] = Field(default_factory=dict, max_length=20)
+    condition: str | None = Field(None, max_length=120)
+    level: int | None = Field(None, ge=1, le=100)
+    source: str | None = Field(None, max_length=120)
+    end_triggers: list[EndTrigger] = Field(default_factory=list, max_length=20)
+    event: Event | None = None
+    duration: Duration | None = None
+    activity: Activity | None = None
 
     @field_validator("rollers", mode="before")
     @classmethod

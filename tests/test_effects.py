@@ -13,7 +13,7 @@ from rpg_rules.engine.package import load_packages
 from rpg_rules.ingest.monster_rules import parse_action, parse_languages, parse_usage
 from rpg_rules.ingest.resolution_package import build_package
 from .test_core_api import EDITION, client, repo, service_db
-from .test_resolution import PACKAGE_1_1_0, creature, resolve
+from .test_resolution import PACKAGE_1_2_0, creature, resolve
 
 BREATH = "monster/adult-red-dragon/fire-breath"
 REND = "monster/adult-red-dragon/rend"
@@ -46,7 +46,7 @@ def by_brick(effects, brick):
 def test_dragon_breath_cone_save_half_and_defenses(client):
     """Acceptation : cône + sauvegarde de Dex + dégâts, moitié si réussite, résistances et immunités appliquées."""
     first = resolve(client, BREATH_BODY)["data"]
-    assert first["outcome"] == "roll_required" and first["catalog"] == {"version": "1.1.0", "sha256": PACKAGE_1_1_0}
+    assert first["outcome"] == "roll_required" and first["catalog"] == {"version": "1.2.0", "sha256": PACKAGE_1_2_0}
     rolls = {r["id"]: r for r in first["rolls"]}
     assert set(rolls) == {"saving_throw:pc-1", "saving_throw:pc-2", "saving_throw:imp", "saving_throw:troll", "damage:0"}
     assert rolls["saving_throw:pc-1"]["target"] == {"kind": "dc", "value": 21} and rolls["saving_throw:pc-1"]["modifier"] == 2 + 2
@@ -241,10 +241,11 @@ def test_unvalidated_recipes_and_conditions_are_referred(client):
                                            "area": {"origin": {"x": 3, "y": 0}}}})["data"]
     assert proposed["referral"]["status"] == "proposed" and proposed["referral"]["proposal"]["check"]["dc"] == 14
     assert "Speed is 0" in proposed["referral"]["proposal"]["unparsed"]
-    prone = placed("pc-1", 5, 1, conditions=[{"id": "prone"}])
-    blocked = resolve(client, {"context": ctx(DRAGON, prone), "action": BREATH_ACTION})["data"]
-    assert blocked["referral"]["reason"] == "condition_not_encoded" and blocked["referral"]["conditions"] == ["condition/prone"]
-    missing = resolve(client, {"context": ctx(DRAGON, prone), "action": {**BREATH_ACTION, "area": None}})["data"]
+    hexed = placed("pc-1", 5, 1, conditions=[{"id": "hexed"}])
+    blocked = resolve(client, {"context": ctx(DRAGON, hexed), "action": BREATH_ACTION})["data"]
+    assert blocked["referral"]["reason"] == "condition_not_encoded" and blocked["referral"]["conditions"] == ["condition/hexed"]
+    assert blocked["referral"]["statuses"] == {"condition/hexed": "text_only"}
+    missing = resolve(client, {"context": ctx(DRAGON, hexed), "action": {**BREATH_ACTION, "area": None}})["data"]
     assert missing["referral"]["reason"] == "insufficient_context" and missing["referral"]["missing"] == ["action.area"]
 
 
@@ -274,7 +275,7 @@ def test_monster_profile_languages_and_parity(client):
     """Langues exposées en REST et MCP (RM-20), avec défenses, usages limités et recettes."""
     url = f"/api/v1/editions/{EDITION}/resolution/monsters/adult-red-dragon"
     fr = client.get(url, params={"lang": "fr"}).json()["data"]
-    assert fr["name"] == "Dragon rouge adulte" and fr["catalog"]["version"] == "1.1.0"
+    assert fr["name"] == "Dragon rouge adulte" and fr["catalog"]["version"] == "1.2.0"
     assert fr["languages"]["speaks"] == ["common", "draconic"] and fr["languages"]["labels"] == {"common": "Commun", "draconic": "Draconique"}
     assert fr["languages"]["text"] == "commun, draconique" and fr["damage_immunities"] == ["fire"]
     assert {u["kind"] for u in fr["usages"]} == {"recharge", "per_day"}
@@ -335,15 +336,16 @@ def test_statblock_grammar():
     assert rider["unparsed"].startswith("If the target") and rider["range"] == {"kind": "feet", "feet": 60}
 
 
-def test_package_1_1_0_is_reproducible_and_sealed():
-    base = json.loads((DEFAULT_DATA / "dnd5e/srd-5.2.1/resolution_versions/1.0.0.json").read_text(encoding="utf-8"))
+def test_package_1_2_0_is_reproducible_and_sealed():
+    base = json.loads((DEFAULT_DATA / "dnd5e/srd-5.2.1/resolution_versions/1.1.0.json").read_text(encoding="utf-8"))
     monsters = json.loads((DEFAULT_DATA / "dnd5e/srd-5.2.1/entities/monster.json").read_text(encoding="utf-8"))
-    package = load_packages(DEFAULT_DATA)[EDITION]["1.1.0"]
-    assert package["sha256"] == PACKAGE_1_1_0
-    assert {k: v for k, v in package.items() if k != "sha256"} == build_package(base, monsters)
+    published = json.loads((DEFAULT_DATA / "dnd5e/srd-5.2.1/resolution_versions/1.2.0.json").read_text(encoding="utf-8"))
+    package = load_packages(DEFAULT_DATA)[EDITION]["1.2.0"]
+    assert package["sha256"] == published["sha256"] == PACKAGE_1_2_0
+    assert {k: v for k, v in published.items() if k != "sha256"} == build_package(base, monsters)
     assert package["zones"]["coverage_threshold"] == 0.4 and set(package["zones"]["shapes"]) == {"cone", "cube", "cylinder", "emanation", "line", "sphere"}
     breath = package["recipes"][BREATH]
-    assert breath["status"] == "validated" and breath["history"][0]["version"] == "1.1.0"
+    assert breath["status"] == "validated" and breath["history"][0]["version"] == "1.2.0"
     assert {r["status"] for r in package["recipes"].values()} == {"validated", "proposed", "text_only"}
 
 
@@ -356,3 +358,23 @@ def test_breath_latency(repo):
         engine.resolve(EDITION, copy.deepcopy(body))
         timings.append(perf_counter() - started)
     assert median(timings) < 0.2
+
+
+def test_conditions_apply_to_effect_checks(client):
+    """Lots 2 et 3 ensemble : un état traduit agit sur les sauvegardes et attaques d'une recette (pas de renvoi au MJ)."""
+    paralyzed = placed("pc-1", 5, 1, save_proficiencies=["dex"], conditions=[{"id": "paralyzed", "source": "ghoul"}])
+    body = {"context": ctx(DRAGON, paralyzed), "action": BREATH_ACTION}
+    first = resolve(client, body)["data"]
+    assert first["outcome"] == "roll_required" and [r["id"] for r in first["rolls"]] == ["damage:0"]
+    done = resolve(client, {**body, "rolls": [{"id": "damage:0", "total": 60}]})["data"]
+    save = by_brick(done["effects"], "outcome.d20_test")["pc-1"]
+    assert save["automatic"] == "fail" and save["automatic_sources"] == ["condition/paralyzed"] and save["dice"] == []
+    assert by_brick(done["effects"], "outcome.damage")["pc-1"]["total"] == 60
+    resolve(client, {**body, "rolls": [{"id": "saving_throw:pc-1", "dice": [20]}, {"id": "damage:0", "total": 60}]}, status=422)
+
+    prone = placed("pc-1", 3, 0, armor_class=15, conditions=[{"id": "prone"}])
+    rend = {"kind": "recipe", "recipe": REND, "user": "dragon", "targets": ["pc-1"]}
+    near = resolve(client, {"context": ctx(DRAGON, prone), "action": rend})["data"]["rolls"][0]
+    assert near["mode"] == "advantage" and near["advantage_sources"] == ["condition/prone"] and "condition/prone" in near["rules"]
+    far = resolve(client, {"context": ctx(DRAGON, {**prone, "position": {"x": 6, "y": 0}}), "action": rend})["data"]["rolls"][0]
+    assert far["mode"] == "disadvantage" and far["disadvantage_sources"] == ["condition/prone"]
