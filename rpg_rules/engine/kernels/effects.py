@@ -29,7 +29,7 @@ def normalize(recipe):
 
 
 class EffectsMixin:
-    EFFECT_KINDS = ("area_of_effect", "damage", "healing", "recipe", "recharge")
+    EFFECT_KINDS = ("area_of_effect", "damage", "healing", "recipe", "recharge", "cast_spell")
 
     # Créatures et stat blocks ------------------------------------------------------------------------------
 
@@ -235,11 +235,15 @@ class EffectsMixin:
             return self.resolve_area(request, creatures)
         if action.kind == "recharge":
             return self.resolve_recharge(request, creatures, gate)
+        if action.kind == "cast_spell":
+            return self.resolve_cast(request, creatures, gate)
         if action.kind == "recipe":
             recipe_id = action.recipe
             if recipe_id not in self.package.get("recipes", {}):
                 raise ValueError("Unknown recipe")
             recipe = self.package["recipes"][recipe_id]
+            if recipe.get("activation") == "spell":
+                raise ValueError("Spells are cast with cast_spell")
             if action.user not in creatures:
                 raise ValueError("Recipe needs a known user")
             self.owned(recipe_id, recipe, action.user, creatures)

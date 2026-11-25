@@ -87,6 +87,8 @@ class Engine:
         if ref.startswith("recipe:"):
             recipe = package["recipes"][ref[7:]]
             where = recipe["text_ref"]
+            if "section" not in where:
+                return {**self.rule(edition, package, where["entity"], lang), "ref": ref}
             text_lang = lang if where["index"][lang] is not None else "en"
             entity = self.repo.get_entity(edition, *where["entity"].split("/", 1), text_lang)["data"]
             entry = entity["localized"][where["section"]][where["index"][text_lang]]

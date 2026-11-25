@@ -44,6 +44,38 @@ class HitPoints(Strict):
     temp: int = Field(0, ge=0, le=100000)
 
 
+class ClassLevel(Strict):
+    # `class` est réservé en Python : l'alias est aussi utilisé à la sérialisation, que le moteur revalide.
+    model_config = ConfigDict(extra="forbid", strict=True, serialize_by_alias=True)
+    class_: str = Field(alias="class", min_length=1, max_length=60)
+    level: int = Field(ge=1, le=30)
+
+
+class PactSlots(Strict):
+    """Emplacements de magie de pacte restants ; le niveau se déduit du niveau d'occultiste s'il est absent."""
+    remaining: int = Field(ge=0, le=20)
+    level: int | None = Field(None, ge=1, le=9)
+
+
+class FreeCast(Strict):
+    """Lancement sans emplacement accordé par une capacité (don, espèce, manifestation…) ; `remaining` absent = à volonté."""
+    spell: str = Field(min_length=1, max_length=120)
+    source: str = Field(min_length=1, max_length=200)
+    remaining: int | None = Field(None, ge=0, le=100)
+
+
+class Item(Strict):
+    """Objet de l'inventaire, tel que la fiche le décrit (RM-16)."""
+    id: str = Field(min_length=1, max_length=120)
+    ref: str | None = Field(None, max_length=200)
+    name: str | None = Field(None, max_length=200)
+    quantity: int = Field(1, ge=0, le=100000)
+    value_gp: float | None = Field(None, ge=0, le=1e9)
+    component_for: list[str] = Field(default_factory=list, max_length=50)
+    focus: bool = False
+    held: bool | None = None
+
+
 class Creature(BaseModel):
     """Extrait de fiche ou de stat block. Les champs non listés sont acceptés mais pas interprétés."""
     model_config = ConfigDict(extra="allow", strict=True)
@@ -66,6 +98,20 @@ class Creature(BaseModel):
     damage_immunities: list[str] = Field(default_factory=list, max_length=20)
     damage_vulnerabilities: list[str] = Field(default_factory=list, max_length=20)
     condition_immunities: list[str] = Field(default_factory=list, max_length=30)
+    # Contexte de lanceur de sorts (lot 4, RM-14 à RM-16), envoyé par la fiche.
+    level: int | None = Field(None, ge=1, le=30)
+    classes: list[ClassLevel] = Field(default_factory=list, max_length=12)
+    spellcasting_ability: str | None = Field(None, max_length=20)
+    spell_save_dc: int | None = Field(None, ge=0, le=50)
+    spell_attack_bonus: int | None = Field(None, ge=-20, le=40)
+    spell_slots: dict[str, int] | None = None
+    pact_slots: PactSlots | None = None
+    invocations: list[str] = Field(default_factory=list, max_length=30)
+    free_casts: list[FreeCast] = Field(default_factory=list, max_length=50)
+    prepared_spells: list[str] | None = Field(None, max_length=500)
+    inventory: list[Item] | None = Field(None, max_length=1000)
+    free_hands: int | None = Field(None, ge=0, le=10)
+    concentrating_on: str | None = Field(None, max_length=200)
 
 
 class Grid(Strict):
@@ -193,6 +239,13 @@ class Action(Strict):
     event: Event | None = None
     duration: Duration | None = None
     activity: Activity | None = None
+    spell: str | None = Field(None, max_length=120)
+    slot_level: int | None = Field(None, ge=0, le=20)
+    resource: Literal["spell_slot", "pact_slot", "free"] | None = None
+    casting_class: str | None = Field(None, max_length=60)
+    ritual: bool = False
+    preview: bool = False
+    confirm_consumption: bool = False
 
     @field_validator("rollers", mode="before")
     @classmethod
