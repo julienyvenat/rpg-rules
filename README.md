@@ -90,12 +90,16 @@ L'origine HTTPS du domaine est autorisée explicitement pour MCP ; les autres
 origines restent refusées. Hors Compose, `RULES_ALLOWED_ORIGINS` configure cette
 liste, comme `RULES_ALLOWED_HOSTS` pour les hôtes.
 
-Déploiement de cet hôte : domaine `rules.jdr.yvenat.eu`, réseau `net-multimedia`,
-entrypoints `web` / `web-secure`, resolver `default`. L'accès local est
+Déploiement actuel de la plateforme : domaine `rules.jdr.yvenat.eu`, réseau
+dédié `proxy-rpg` (test : réseau propre au projet), noms Traefik préfixés par
+projet via le Compose racine. L'ancien déploiement autonome utilisait
+`net-multimedia` ; ne pas réutiliser cette configuration pour la plateforme.
+Entrypoints `web` / `web-secure`, resolver `default`. L'accès local est
 `http://127.0.0.1:8765`, l'interface publique `https://rules.jdr.yvenat.eu` et MCP
 `https://rules.jdr.yvenat.eu/mcp`. Le DNS public doit pointer vers l'entrée du
 Traefik existant ; DNS et authentification en amont sont gérés par l'administrateur.
-Les variables de déploiement réelles restent dans `.env`, non versionné.
+Les variables de production de la plateforme restent dans `.env.production`
+du dépôt racine, non versionné. Le Compose autonome utilise son propre `.env`.
 
 Si l'appartenance au groupe Docker vient d'être ajoutée, ouvrir une nouvelle
 session ou exécuter les commandes Docker via `sg docker -c 'docker compose ...'`.
