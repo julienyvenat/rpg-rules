@@ -13,7 +13,7 @@ from rpg_rules.engine.package import load_packages
 from rpg_rules.ingest.monster_rules import parse_action, parse_languages, parse_usage
 from rpg_rules.ingest.resolution_package import build_package
 from .test_core_api import EDITION, client, repo, service_db
-from .test_resolution import PACKAGE_1_2_0, creature, resolve
+from .test_resolution import PACKAGE_1_2_0, PACKAGE_1_3_0, creature, resolve
 
 BREATH = "monster/adult-red-dragon/fire-breath"
 REND = "monster/adult-red-dragon/rend"
@@ -46,7 +46,7 @@ def by_brick(effects, brick):
 def test_dragon_breath_cone_save_half_and_defenses(client):
     """Acceptation : cône + sauvegarde de Dex + dégâts, moitié si réussite, résistances et immunités appliquées."""
     first = resolve(client, BREATH_BODY)["data"]
-    assert first["outcome"] == "roll_required" and first["catalog"] == {"version": "1.2.0", "sha256": PACKAGE_1_2_0}
+    assert first["outcome"] == "roll_required" and first["catalog"] == {"version": "1.3.0", "sha256": PACKAGE_1_3_0}
     rolls = {r["id"]: r for r in first["rolls"]}
     assert set(rolls) == {"saving_throw:pc-1", "saving_throw:pc-2", "saving_throw:imp", "saving_throw:troll", "damage:0"}
     assert rolls["saving_throw:pc-1"]["target"] == {"kind": "dc", "value": 21} and rolls["saving_throw:pc-1"]["modifier"] == 2 + 2
@@ -275,7 +275,7 @@ def test_monster_profile_languages_and_parity(client):
     """Langues exposées en REST et MCP (RM-20), avec défenses, usages limités et recettes."""
     url = f"/api/v1/editions/{EDITION}/resolution/monsters/adult-red-dragon"
     fr = client.get(url, params={"lang": "fr"}).json()["data"]
-    assert fr["name"] == "Dragon rouge adulte" and fr["catalog"]["version"] == "1.2.0"
+    assert fr["name"] == "Dragon rouge adulte" and fr["catalog"]["version"] == "1.3.0"
     assert fr["languages"]["speaks"] == ["common", "draconic"] and fr["languages"]["labels"] == {"common": "Commun", "draconic": "Draconique"}
     assert fr["languages"]["text"] == "commun, draconique" and fr["damage_immunities"] == ["fire"]
     assert {u["kind"] for u in fr["usages"]} == {"recharge", "per_day"}

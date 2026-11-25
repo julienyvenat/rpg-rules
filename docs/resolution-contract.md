@@ -1,4 +1,4 @@
-# Contrat de résolution (v1) — moteur de règles, lots 0 à 3, 5 et 6
+# Contrat de résolution (v1) — moteur de règles, lots 0 à 6
 
 Source : CDC « Moteur de règles exploitable par des routines » v1.0 (validé le
 25/11/2026). Ce document fixe le contrat entre les appelants (rpg-table,
@@ -6,7 +6,8 @@ rpg-characters, MJ IA via rpg-gm-agents) et rpg-rules. Exigences couvertes :
 RM-1 à RM-5, RM-24, le vocabulaire initial de RM-6 à RM-12, les états
 (RM-6 à RM-11, lot 2), le temps (RM-21 à RM-23, lot 6) et le statut des
 règles (RM-27). Les lots 3 et 5
-(dégâts, soins, zones, monstres : RM-13, RM-17 à RM-20) sont décrits à la fin.
+(dégâts, soins, zones, monstres : RM-13, RM-17 à RM-20) puis le lot 4 (sorts :
+RM-12 à RM-16) sont décrits à la fin.
 
 ## Principes
 
@@ -324,7 +325,7 @@ normal, 9 h en lent), `short_rest`, `long_rest`, `ritual_casting_extra`, `don_ar
 Leur statut est `proposed`, et elles restent renvoyées au MJ avec
 `suggested_seconds` tant que le gardien des règles ne les a pas validées.
 
-## Vocabulaire de briques (v3)
+## Vocabulaire de briques (v4)
 
 Le vocabulaire est commun à tous les systèmes et défini dans
 `rpg_rules/engine/vocabulary.json`. Chaque paquet déclare les briques qu'il
@@ -339,6 +340,7 @@ mais pas encore produites.
 | `damage` / `healing` / `zone` | `damage.roll`, `healing.roll`, `zone.shape` (exécutables en 1.2.0) |
 | `outcome` (1.2.0) | `outcome.zone`, `outcome.damage`, `outcome.healing` |
 | `usage` (1.2.0) | `usage.limit`, `usage.consume`, `usage.recharge` |
+| `spell` / `resource` (1.3.0) | `spell.preview`, `spell.confirmation`, `spell.refusal`, `spell.cast`, `resource.spend`, `item.consume` |
 | `time` | `time.duration`, `time.estimate` |
 
 Les modes de cumul (RM-9) sont `longest_duration`, `levels` et `strongest`.
@@ -350,11 +352,12 @@ déclencheurs de fin, d'un mode de cumul et d'états inclus (voir « États »).
 
 - `contract_version` (`"1"`) : forme de la requête et de la réponse. Un
   changement incompatible crée une version 2.
-- `vocabulary_version` (`"3"` depuis les lots 3 et 5) : liste des briques, faits
+- `vocabulary_version` (`"4"` depuis le lot 4) : liste des briques, faits
   situationnels et statuts de règle. La v2 (lot 2) ajoute `effect.death`, le
   type `time` et les paramètres `when`/`relation` ; la v3 ajoute les briques
-  de zone, de dégâts, de soins et d'usage. Elle reste compatible avec les
-  paquets en v1 et v2 (`compatible_versions`). On ajoute une brique seulement quand
+  de zone, de dégâts, de soins et d'usage ; la v4 (lot 4) les briques de sort
+  et de ressource. Elle reste compatible avec les paquets en v1 à v3
+  (`compatible_versions`). On ajoute une brique seulement quand
   plusieurs règles en ont besoin (CDC §11).
 - `catalog.version` et `catalog.sha256` : paquet de système utilisé, présent
   dans chaque réponse.
@@ -517,3 +520,93 @@ sorts (lot 4) :
 
   Le catalogue liste les libellés des langues et le nombre de monstres et de
   recettes par statut, sans les embarquer.
+
+## Lot 4 : sorts en recettes (paquet 1.3.0)
+
+Le paquet **1.3.0** reprend 1.2.0 à l'identique et ajoute l'action
+`cast_spell`, les paramètres de lancement (`spellcasting`) et une recette par
+sort du SRD (339). Il est reconstruit par `rpg_rules/ingest/spell_package.py`
+(`scripts/build_spell_package.py`, puis `scripts/seal_resolution.py`) ; un test
+vérifie que le paquet publié est exactement celui que ce code produit.
+
+### Recettes de sorts (RM-12, RM-15, RM-27)
+
+Une grammaire stricte, sans IA, lit le texte EN de chaque sort : zone, cibles,
+sauvegarde ou attaque de sort, dégâts (moitié en cas de réussite), soins, état
+posé sur un échec avec sa sauvegarde répétée, montée en niveau (dés ou cibles
+par niveau au-dessus du minimum) et amélioration des sorts mineurs. Les dés
+reconnus doivent correspondre aux données du sort. Toute phrase non reconnue
+qui porte un terme de règle laisse la recette en `proposed` (reste dans
+`unparsed`) ; sans mécanique, `text_only`. En 1.3.0 : 14 sorts `validated`
+(Boule de feu, Trait de feu, Immobilisation de personne, Soins…), 29
+`proposed`, 296 `text_only`. Le DD (`spell_save_dc`), le bonus d'attaque
+(`spell_attack`) et le modificateur de soins (`spellcasting_modifier`) ne
+sont pas figés dans la recette : ils viennent de la fiche du lanceur.
+
+### Lancer un sort
+
+```json
+{"kind": "cast_spell", "spell": "fireball", "user": "wiz",
+ "slot_level": 5, "resource": null, "casting_class": null, "ritual": false,
+ "preview": false, "confirm_consumption": false,
+ "area": {"origin": {"x": 11, "y": 0}}}
+```
+
+La fiche du lanceur envoie son contexte dans la créature `user` :
+`level`, `classes` (`[{"class": "class/wizard", "level": 9}]`),
+`spellcasting_ability`, `spell_save_dc` et `spell_attack_bonus` (facultatifs,
+sinon 8 + maîtrise + modificateur), `spell_slots` restants par niveau
+(`{"3": 2}`), `pact_slots` (`{"remaining": 2, "level": 3}`, niveau déduit du
+niveau d'occultiste s'il manque), `invocations`, `free_casts` (lancements
+sans emplacement accordés par un don ou une espèce, `remaining` absent = à
+volonté), `prepared_spells`, `inventory`, `free_hands`, `concentrating_on`.
+rpg-rules ne décompte rien : il émet les briques que la fiche applique.
+
+Allers-retours (RM-5) :
+
+1. Sans cibles ni zone (ou avec `preview: true`) : `spell.preview` — coût
+   retenu et autres options, composantes vérifiées, DD et bonus d'attaque,
+   jet, zone ou nombre de cibles, dés au niveau choisi, `upgrade`
+   (`{"from": ["8d6"], "to": ["10d6"]}` ou `targets_from`/`targets_to`),
+   concentration et durée en secondes.
+2. Si une composante est consommée : `spell.confirmation` avec les
+   `item.consume` prévus. Le joueur confirme, la table renvoie la même
+   action avec `confirm_consumption: true`.
+3. Avec cibles ou zone : le sort s'exécute comme une recette de monstre
+   (lot 3) — jets requis, puis effets. Les effets commencent par
+   `spell.cast`, `effect.breaks_concentration` (concentration précédente),
+   `resource.spend` et `item.consume`. Un état posé sur un échec reçoit les
+   déclencheurs `end.repeat_save`, `end.concentration` et `end.duration`.
+
+Un sort dont la recette n'est pas validée renvoie au MJ
+(`recipe_not_validated`) avec son texte, l'aperçu et les briques de coût
+(`referral.cast`) : le MJ tranche l'effet, la fiche dépense quand même la
+ressource.
+
+### Coût réel (RM-14)
+
+Ordre de choix : rituel demandé (`ritual: true`, sorts rituels seulement,
++10 minutes), sort mineur (aucun coût), lancement sans emplacement
+(manifestations occultes du SRD — `free_casts` du paquet, avec la classe, le
+niveau minimal, `self_only` et la précondition — ou `free_casts` de la fiche),
+puis emplacement de pacte ou emplacement de sort du plus bas niveau
+disponible. `slot_level` et `resource` imposent un choix. Un sort lancé par
+une manifestation utilise la caractéristique et le focaliseur de la classe
+qui l'accorde. Refus motivés (`spell.refusal`) : `no_spell_slot`,
+`no_free_cast`, `slot_below_spell_level`, `not_prepared`, `not_a_ritual`,
+`self_only`.
+
+### Composantes (RM-16)
+
+- **V** : refus `verbal_component` si un état actif porte `effect.cannot_speak`.
+- **S** : refus `somatic_component` si `free_hands` vaut 0, sauf si la main
+  tient le focaliseur ou la composante d'un sort à composante M.
+- **M** sans coût : sacoche à composantes ou focaliseur de la classe
+  (`spellcasting.focus`), sinon refus `material_component`. Un objet marqué
+  `focus` mais non identifié renvoie au MJ (`focus_unidentified`).
+- **M** coûteuse ou consommée : objet désigné par la fiche
+  (`component_for`) ou reconnu par son nom (mots-clés EN/FR) avec une valeur
+  suffisante. Plusieurs candidats ou une valeur inconnue : renvoi au MJ
+  (`material_unidentified`). Une composante consommée demande confirmation.
+- Inventaire ou `free_hands` absents : la composante figure dans
+  `unverified`, sans bloquer.

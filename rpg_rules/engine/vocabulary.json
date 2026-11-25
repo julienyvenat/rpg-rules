@@ -1,6 +1,6 @@
 {
-  "vocabulary_version": "3",
-  "compatible_versions": ["1", "2", "3"],
+  "vocabulary_version": "4",
+  "compatible_versions": ["1", "2", "3", "4"],
   "stacking_modes": {
     "longest_duration": {"en": "Not cumulative: keep the longest remaining duration", "fr": "Non cumulable : on garde la durée restante la plus longue"},
     "levels": {"en": "Cumulative by levels up to a declared maximum", "fr": "Cumul par niveaux jusqu’à un maximum déclaré"},
@@ -38,7 +38,7 @@
     "effect.cannot_target": {"type": "effect", "params": ["target", "with"], "en": "Cannot target a given creature (e.g. the charmer) with attacks or harmful effects", "fr": "Ne peut pas cibler une créature donnée (ex. celle qui charme) avec des attaques ou effets nuisibles"},
     "effect.movement_restriction": {"type": "effect", "params": ["toward_source", "crawl_only", "moved_by_source"], "en": "Restricts how the creature moves", "fr": "Restreint les déplacements de la créature"},
     "effect.critical_on_hit": {"type": "effect", "params": ["within_feet"], "en": "Hits against the creature are Critical Hits within a distance", "fr": "Les coups qui touchent la créature à une distance donnée sont des coups critiques"},
-    "effect.breaks_concentration": {"type": "effect", "params": ["creature"], "en": "Breaks the creature's concentration", "fr": "Rompt la concentration de la créature"},
+    "effect.breaks_concentration": {"type": "effect", "params": ["creature", "ended"], "en": "Breaks the creature's concentration", "fr": "Rompt la concentration de la créature"},
     "effect.drop_held": {"type": "effect", "params": ["creature"], "en": "Drops whatever it is holding", "fr": "Lâche ce qu’elle tient"},
     "effect.unaware": {"type": "effect", "params": [], "en": "Unaware of its surroundings", "fr": "N’a pas conscience de son environnement"},
     "effect.damage_resistance": {"type": "effect", "params": ["damage_types"], "en": "Resistance to damage types", "fr": "Résistance à des types de dégâts"},
@@ -63,6 +63,12 @@
     "time.estimate": {"type": "time", "params": ["activity", "seconds", "elapsed_seconds", "count"], "en": "Estimated game time of an out-of-combat activity", "fr": "Durée de jeu estimée d’une activité hors combat"},
     "usage.limit": {"type": "usage", "params": ["kind", "die", "min", "uses", "uses_in_lair", "rest"], "en": "Limited usage (Recharge X–Y, X/Day, per rest); the table keeps the counters", "fr": "Usage limité (recharge X–Y, X/jour, par repos) ; la table tient les compteurs"},
     "usage.consume": {"type": "usage", "params": ["creature", "recipe", "usage"], "en": "A limited use was spent: the table updates its counter", "fr": "Un usage limité a été dépensé : la table met à jour son compteur"},
-    "usage.recharge": {"type": "usage", "params": ["creature", "recipe", "dice", "roll", "min", "recharged"], "en": "Result of a recharge roll", "fr": "Résultat d’un jet de recharge"}
+    "usage.recharge": {"type": "usage", "params": ["creature", "recipe", "dice", "roll", "min", "recharged"], "en": "Result of a recharge roll", "fr": "Résultat d’un jet de recharge"},
+    "spell.preview": {"type": "spell", "params": ["creature", "spell", "status", "level", "slot_level", "cost", "options", "components", "concentration", "duration", "range", "dc", "attack_bonus", "check", "area", "targets", "on_failure", "on_hit", "healing", "conditions", "upgrade", "gm_notes"], "en": "Preview of a spell before it is cast: real cost, components, save DC or attack bonus, upcast effect", "fr": "Aperçu d’un sort avant validation : coût réel, composantes, DD ou bonus d’attaque, effet augmenté"},
+    "spell.confirmation": {"type": "spell", "params": ["creature", "spell", "consume", "confirm_with"], "en": "A component will be consumed: ask the player, then resend with confirm_consumption", "fr": "Une composante sera consommée : demander au joueur, puis renvoyer avec confirm_consumption"},
+    "spell.refusal": {"type": "spell", "params": ["creature", "spell", "reason", "options", "slot_level", "cost", "components", "conditions"], "en": "The spell cannot be cast with this context, with the reason", "fr": "Le sort ne peut pas être lancé dans ce contexte, avec la raison"},
+    "spell.cast": {"type": "spell", "params": ["creature", "spell", "slot_level", "concentration", "duration"], "en": "The spell is cast (duration and concentration to track)", "fr": "Le sort est lancé (durée et concentration à suivre)"},
+    "resource.spend": {"type": "resource", "params": ["creature", "resource", "slot_level", "source"], "en": "Spend a spell slot, a Pact Magic slot or a limited free cast; the sheet keeps the counters", "fr": "Dépenser un emplacement de sort, de pacte ou un lancement gratuit limité ; la fiche tient les compteurs"},
+    "item.consume": {"type": "resource", "params": ["creature", "item", "quantity", "spell"], "en": "An inventory item is consumed (after the player's confirmation)", "fr": "Un objet de l’inventaire est consommé (après confirmation du joueur)"}
   }
 }

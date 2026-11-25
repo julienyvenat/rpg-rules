@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from ..conditions import ConditionBook
 from .effects import EffectsMixin
+from .spells import SpellsMixin
 
 
 def unique(*groups):
@@ -12,7 +13,7 @@ def unique(*groups):
     return seen
 
 
-class D20Kernel(EffectsMixin):
+class D20Kernel(SpellsMixin, EffectsMixin):
     def __init__(self, package):
         self.package = package
         self.params = package["kernel"]["params"]

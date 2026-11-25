@@ -37,6 +37,7 @@ class Package(BaseModel):
     languages: dict[str, dict[Literal["en", "fr"], str]] | None = None
     monsters: dict[str, dict] | None = None
     recipes: dict[str, dict] | None = None
+    spellcasting: dict | None = None
 
 
 class Text(BaseModel):
@@ -103,7 +104,8 @@ def check_recipes(package):
     for recipe in (package.get("recipes") or {}).values():
         if recipe["status"] not in ("text_only", "proposed", "validated", "rejected"):
             raise ValueError("Unknown recipe status")
-        bricks = [*recipe.get("on_hit", []), *recipe.get("on_failure", []), *recipe.get("healing", [])]
+        bricks = [*recipe.get("on_hit", []), *recipe.get("on_failure", []), *recipe.get("healing", []),
+                  *recipe.get("on_failure_conditions", [])]
         bricks += [recipe["usage"]] if "usage" in recipe else []
         if any(b["brick"] not in VOCABULARY["bricks"] for b in bricks):
             raise ValueError("Unknown brick in recipe")
