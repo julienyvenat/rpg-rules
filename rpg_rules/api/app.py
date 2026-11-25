@@ -146,6 +146,12 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
                            version: str | None = Query(None, pattern=r"^\d+\.\d+\.\d+$")):
         return engine.catalog(edition, lang, version)
 
+    @app.get("/api/v1/editions/{edition}/resolution/monsters/{monster:path}",
+             description="Profil de règles d'un monstre : immunités, résistances, vulnérabilités, langues, usages limités et recettes d'actions.")
+    def resolution_monster(edition: str, monster: str, lang: Literal["en", "fr"] = "en",
+                           version: str | None = Query(None, pattern=r"^\d+\.\d+\.\d+$")):
+        return engine.monster(edition, monster, lang, version)
+
     @app.post("/api/v1/editions/{edition}/resolve",
               description="Résolution sans mémoire et sans tirage : roll_required, effects ou gm_referral. Voir docs/resolution-contract.md.")
     def resolve(edition: str, request: ResolveRequest, lang: Literal["en", "fr"] = "en"):

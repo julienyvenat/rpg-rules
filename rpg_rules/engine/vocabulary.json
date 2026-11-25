@@ -1,6 +1,6 @@
 {
-  "vocabulary_version": "2",
-  "compatible_versions": ["1", "2"],
+  "vocabulary_version": "3",
+  "compatible_versions": ["1", "2", "3"],
   "stacking_modes": {
     "longest_duration": {"en": "Not cumulative: keep the longest remaining duration", "fr": "Non cumulable : on garde la durée restante la plus longue"},
     "levels": {"en": "Cumulative by levels up to a declared maximum", "fr": "Cumul par niveaux jusqu’à un maximum déclaré"},
@@ -25,6 +25,9 @@
   "bricks": {
     "outcome.d20_test": {"type": "outcome", "params": ["creature", "test", "ability", "skill", "target", "kept", "dice", "modifier", "total", "success", "natural", "critical", "automatic", "critical_sources"], "en": "Result of one D20 Test", "fr": "Résultat d’un test d20"},
     "outcome.group_check": {"type": "outcome", "params": ["ability", "skill", "target", "members", "successes", "required", "success"], "en": "Result of a group check", "fr": "Résultat d’un jet de groupe"},
+    "outcome.zone": {"type": "outcome", "params": ["shape", "size_feet", "width_feet", "feet_per_cell", "coverage_threshold", "in_range", "range_feet", "touched", "unplaced", "cells"], "en": "Creatures touched by an area of effect, and whether its point of origin is within range", "fr": "Créatures touchées par une zone d’effet, et point d’origine à portée ou non"},
+    "outcome.damage": {"type": "outcome", "params": ["creature", "source", "recipe", "result", "critical", "components", "total", "hit_points"], "en": "Damage taken by one creature, after half damage, Immunity, Resistance and Vulnerability", "fr": "Dégâts subis par une créature, après moitié, immunité, résistance et vulnérabilité"},
+    "outcome.healing": {"type": "outcome", "params": ["creature", "source", "recipe", "components", "total", "hit_points"], "en": "Hit Points regained by one creature", "fr": "Points de vie récupérés par une créature"},
     "effect.roll_mode": {"type": "effect", "params": ["applies_to", "mode", "abilities", "scope", "range", "relation", "when"], "en": "Advantage or Disadvantage on some D20 Tests made by the creature (scope=self) or against it (scope=against)", "fr": "Avantage ou désavantage sur certains tests d20 de la créature (scope=self) ou contre elle (scope=against)"},
     "effect.d20_modifier": {"type": "effect", "params": ["applies_to", "value", "per_level"], "en": "Flat bonus or penalty to some D20 Tests", "fr": "Bonus ou malus fixe à certains tests d20"},
     "effect.auto_fail": {"type": "effect", "params": ["applies_to", "abilities", "when"], "en": "Automatically fails some saving throws or checks", "fr": "Échoue automatiquement certains jets de sauvegarde ou tests"},
@@ -55,8 +58,11 @@
     "end.event": {"type": "end_trigger", "params": ["event", "requires_movement"], "en": "Ends when an event occurs (e.g. takes damage)", "fr": "Prend fin à la survenue d’un événement (ex. subit des dégâts)"},
     "damage.roll": {"type": "damage", "params": ["dice", "bonus", "damage_type", "on_success", "per_slot_level"], "en": "Damage dealt", "fr": "Dégâts infligés"},
     "healing.roll": {"type": "healing", "params": ["dice", "bonus", "per_slot_level"], "en": "Hit Points restored", "fr": "Points de vie rendus"},
-    "zone.shape": {"type": "zone", "params": ["shape", "size_feet", "origin"], "en": "Area of effect (sphere, cube, cone, line, cylinder, emanation)", "fr": "Zone d’effet (sphère, cube, cône, ligne, cylindre, émanation)"},
+    "zone.shape": {"type": "zone", "params": ["shape", "size_feet", "width_feet", "origin"], "en": "Area of effect (sphere, cube, cone, line, cylinder, emanation)", "fr": "Zone d’effet (sphère, cube, cône, ligne, cylindre, émanation)"},
     "time.duration": {"type": "time", "params": ["amount", "unit", "seconds", "rounds", "kind", "concentration", "up_to"], "en": "A rule duration converted to game seconds", "fr": "Durée d’une règle convertie en secondes de jeu"},
-    "time.estimate": {"type": "time", "params": ["activity", "seconds", "elapsed_seconds", "count"], "en": "Estimated game time of an out-of-combat activity", "fr": "Durée de jeu estimée d’une activité hors combat"}
+    "time.estimate": {"type": "time", "params": ["activity", "seconds", "elapsed_seconds", "count"], "en": "Estimated game time of an out-of-combat activity", "fr": "Durée de jeu estimée d’une activité hors combat"},
+    "usage.limit": {"type": "usage", "params": ["kind", "die", "min", "uses", "uses_in_lair", "rest"], "en": "Limited usage (Recharge X–Y, X/Day, per rest); the table keeps the counters", "fr": "Usage limité (recharge X–Y, X/jour, par repos) ; la table tient les compteurs"},
+    "usage.consume": {"type": "usage", "params": ["creature", "recipe", "usage"], "en": "A limited use was spent: the table updates its counter", "fr": "Un usage limité a été dépensé : la table met à jour son compteur"},
+    "usage.recharge": {"type": "usage", "params": ["creature", "recipe", "dice", "roll", "min", "recharged"], "en": "Result of a recharge roll", "fr": "Résultat d’un jet de recharge"}
   }
 }

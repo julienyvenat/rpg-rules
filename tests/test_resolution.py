@@ -17,6 +17,7 @@ from .test_core_api import EDITION, client, repo, service_db
 URL = f"/api/v1/editions/{EDITION}/resolve"
 PACKAGE_1_0_0 = "a6dade3937670483d42b017b13e38981f354010cddb89b599233c46bccd0fdd7"
 PACKAGE_1_1_0 = "99859fc8a158f7509a484d05398a78b2c7de944b31f76c81f61b48f3b15f1910"
+PACKAGE_1_2_0 = "e42afcf917cf081919a471455c6ec092744fa4be937ba109cc461c8a6578afbd"
 
 
 def creature(cid, **extra):
@@ -41,7 +42,7 @@ def resolve(client, body, lang="en", status=200):
 
 def test_dex_save_with_disadvantage_requires_then_concludes(client):
     first = resolve(client, DEX_SAVE)["data"]
-    assert first["outcome"] == "roll_required" and first["catalog"] == {"version": "1.1.0", "sha256": PACKAGE_1_1_0}
+    assert first["outcome"] == "roll_required" and first["catalog"] == {"version": "1.2.0", "sha256": PACKAGE_1_2_0}
     pinned = resolve(client, {**DEX_SAVE, "catalog_version": "1.0.0"})["data"]
     assert pinned["catalog"] == {"version": "1.0.0", "sha256": PACKAGE_1_0_0} and pinned["rolls"] == first["rolls"]
     [roll] = first["rolls"]
@@ -182,7 +183,7 @@ def test_package_integrity(client):
     assert package["sha256"] == PACKAGE_1_0_0 == content_hash(package)
     assert set(package["bricks"]["executable"]) <= set(VOCABULARY["bricks"])
     types = {brick["type"] for brick in VOCABULARY["bricks"].values()}
-    assert types == {"outcome", "effect", "end_trigger", "damage", "healing", "zone", "time"}
+    assert types == {"outcome", "effect", "end_trigger", "damage", "healing", "zone", "usage", "time"}
     assert set(VOCABULARY["stacking_modes"]) == {"longest_duration", "levels", "strongest"}
     catalog = client.get(f"/api/v1/editions/{EDITION}/resolution", params={"version": "1.0.0"}).json()
     assert catalog["license"] == "CC-BY-4.0" and catalog["data"]["kernel"]["id"] == "d20"

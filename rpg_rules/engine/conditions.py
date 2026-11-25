@@ -181,9 +181,6 @@ class ConditionBook:
         """Effets des états du lanceur (scope=self) et de la cible (scope=against) sur un test d20."""
         out = {"advantage": [], "disadvantage": [], "auto_fail": [], "modifiers": [], "critical": [], "missing": []}
         facts = dict(facts)
-        if "attacker_within_5ft" not in facts and target is not None and roller.position and target.position:
-            a, b = roller.position, target.position
-            facts["attacker_within_5ft"] = max(abs(a.x - b.x), abs(a.y - b.y), abs(a.z - b.z)) <= 5
 
         def holds(conditions):
             known = {name: facts.get(name, FACTS[name]["default"]) for name in conditions}

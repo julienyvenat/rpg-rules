@@ -85,7 +85,7 @@ def test_unconscious_d20_effects(client):
     assert wis["outcome"] == "roll_required"
 
     attack = {"kind": "attack_roll", "rollers": [{"creature": "orc", "modifier": 5}], "target": "pc-1"}
-    near = {"id": "orc", "position": {"x": 5, "y": 5}}
+    near = {"id": "orc", "position": {"x": 1, "y": 1}}  # positions en cases de 5 pieds, comme les jetons
     pending = act(client, attack, sleeper, near)["rolls"][0]
     assert pending["mode"] == "advantage" and set(pending["advantage_sources"]) == {"condition/unconscious", "condition/prone"}
     assert pending["critical_sources"] == ["condition/unconscious"]
@@ -94,7 +94,7 @@ def test_unconscious_d20_effects(client):
     miss = act(client, attack, sleeper, near, rolls=[{"id": "attack_roll:orc", "dice": [2, 3]}])["effects"][0]
     assert miss["success"] is False and miss["critical"] is False
 
-    far = act(client, attack, sleeper, {"id": "orc", "position": {"x": 30, "y": 0}})["rolls"][0]
+    far = act(client, attack, sleeper, {"id": "orc", "position": {"x": 6, "y": 0}})["rolls"][0]
     assert far["mode"] == "normal" and far["disadvantage_sources"] == ["condition/prone"] and far["critical_sources"] == []
     unknown = act(client, attack, creature("pc-1", conditions=[{"id": "unconscious"}], armor_class=12), {"id": "orc"})
     assert unknown["outcome"] == "gm_referral" and unknown["referral"]["missing"] == ["action.facts.attacker_within_5ft"]
@@ -531,13 +531,14 @@ def test_rest_and_mcp_answer_identically_lots_2_6(client):
 
 def test_catalog_exposes_recipes_time_and_statuses(client):
     data = client.get(f"/api/v1/editions/{EDITION}/resolution", params={"lang": "fr"}).json()["data"]
-    assert data["version"] == "1.1.0" and len(data["encoded_conditions"]) == 15
+    assert data["version"] == "1.2.0" and len(data["encoded_conditions"]) == 15
     assert data["conditions"]["condition/petrified"]["gm_notes"].startswith("Changé en matière")
     assert data["vocabulary"]["rule_statuses"]["validated"] == "Validée"
     assert data["vocabulary"]["facts"]["attacker_within_5ft"]["computed"] is True
     assert data["time"]["units"]["round"]["seconds"] == 6 and data["rules"]["round"]["text_md"]
     assert all(data["vocabulary"]["bricks"][b]["executable"] for b in ("effect.roll_mode", "end.repeat_save", "time.estimate"))
-    assert data["vocabulary"]["bricks"]["damage.roll"]["executable"] is False
+    assert data["vocabulary"]["bricks"]["damage.roll"]["executable"] is True
+    assert client.get(f"/api/v1/editions/{EDITION}/resolution", params={"version": "1.1.0"}).json()["data"]["vocabulary"]["bricks"]["damage.roll"]["executable"] is False
     old = client.get(f"/api/v1/editions/{EDITION}/resolution", params={"version": "1.0.0"}).json()["data"]
     assert "conditions" not in old and old["encoded_conditions"] == []
     assert resolve(client, {**request({"kind": "apply_condition", "target": "pc-1", "condition": "prone"}), "catalog_version": "1.0.0"})[

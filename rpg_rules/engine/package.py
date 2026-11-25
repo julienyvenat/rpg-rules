@@ -8,7 +8,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
-MAX_BYTES = 1024*1024
+MAX_BYTES = 8*1024*1024
 VOCABULARY = json.loads((Path(__file__).with_name("vocabulary.json")).read_text(encoding="utf-8"))
 
 
@@ -32,6 +32,11 @@ class Package(BaseModel):
     labels: dict[str, dict[Literal["en", "fr"], str]]
     conditions: dict[str, dict] = Field(default_factory=dict)
     time: dict | None = None
+    damage: dict | None = None
+    zones: dict | None = None
+    languages: dict[str, dict[Literal["en", "fr"], str]] | None = None
+    monsters: dict[str, dict] | None = None
+    recipes: dict[str, dict] | None = None
 
 
 class Text(BaseModel):
@@ -88,6 +93,31 @@ def content_hash(package):
     return hashlib.sha256(canonical({k: v for k, v in package.items() if k != "sha256"})).hexdigest()
 
 
+def check_recipes(package):
+    """Recettes (RM-17, RM-27) : statut connu, briques du vocabulaire, types de dégâts et formes déclarés par le paquet."""
+    from .zones import GEOMETRIES
+    shapes = (package.get("zones") or {}).get("shapes", {})
+    if any(spec.get("geometry") not in GEOMETRIES for spec in shapes.values()):
+        raise ValueError("Unknown zone geometry in resolution package")
+    types = set((package.get("damage") or {}).get("types", []))
+    for recipe in (package.get("recipes") or {}).values():
+        if recipe["status"] not in ("text_only", "proposed", "validated", "rejected"):
+            raise ValueError("Unknown recipe status")
+        bricks = [*recipe.get("on_hit", []), *recipe.get("on_failure", []), *recipe.get("healing", [])]
+        bricks += [recipe["usage"]] if "usage" in recipe else []
+        if any(b["brick"] not in VOCABULARY["bricks"] for b in bricks):
+            raise ValueError("Unknown brick in recipe")
+        if any(b["brick"] == "damage.roll" and b["damage_type"] not in types for b in bricks):
+            raise ValueError("Unknown damage type in recipe")
+        if "area" in recipe and recipe["area"]["shape"] not in shapes:
+            raise ValueError("Unknown zone shape in recipe")
+    for profile in (package.get("monsters") or {}).values():
+        if any(rid not in package["recipes"] for rid in profile["recipes"]):
+            raise ValueError("Unknown recipe in monster profile")
+        if any(key not in package["languages"] for key in profile["languages"]["speaks"] + profile["languages"]["understands"]):
+            raise ValueError("Unknown language in monster profile")
+
+
 def check_bricks(bricks, kind):
     for brick in bricks:
         spec = VOCABULARY["bricks"].get(brick["brick"])
@@ -122,6 +152,7 @@ def validate_package(value, edition_id):
         raise ValueError("Unknown brick in resolution package")
     if "conditions" in package:
         package["conditions"] = validate_conditions(package)
+    check_recipes(package)
     return package
 
 

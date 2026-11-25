@@ -40,13 +40,13 @@ data/dnd5e/srd-5.2.1/ingest_report.json      décomptes et contrôles de l'impor
 
 ## API, MCP et web
 
-API : `/api/v1/systems`, `/api/v1/editions`, `/api/v1/editions/{edition}/sections`, `/api/v1/editions/{edition}/entity-types`, `/api/v1/editions/{edition}/entities`, `/api/v1/search`, et pour le moteur de résolution `GET /api/v1/editions/{edition}/resolution` et `POST /api/v1/editions/{edition}/resolve`. Documentation : `/api/docs`, schéma : `/api/openapi.json`.
+API : `/api/v1/systems`, `/api/v1/editions`, `/api/v1/editions/{edition}/sections`, `/api/v1/editions/{edition}/entity-types`, `/api/v1/editions/{edition}/entities`, `/api/v1/search`, et pour le moteur de résolution `GET /api/v1/editions/{edition}/resolution`, `GET /api/v1/editions/{edition}/resolution/monsters/{slug}` (profil de règles d'un monstre : défenses, langues, usages limités, recettes) et `POST /api/v1/editions/{edition}/resolve` (tests d20, états, temps, zones d'effet, dégâts, soins, actions de monstres, recharges ; voir `docs/resolution-contract.md`). Documentation : `/api/docs`, schéma : `/api/openapi.json`.
 
 Les réponses portent `lang`, `license` et `attribution`. `lang=en` (défaut) ou `lang=fr` sélectionne la langue. Les réponses unitaires et collections bornées utilisent `data` ; les listes paginées et recherches utilisent `items`, `total`, `limit` (1–200) et `offset`. Les filtres sont décrits par `entity-types[].filters` et OpenAPI. Exemple : `/api/v1/editions/dnd5e-srd-5.2.1/entities?type=spell&level=3&class=wizard&lang=fr`.
 
 `/healthz` vérifie la vie du service. Les erreurs utilisent `{error: {code, message, details}, request_id}`. Les logs sont en JSON UTC sur stderr, sans valeurs d'entrée ; `X-Request-ID` permet la corrélation. Les erreurs métier MCP sont signalées avec `isError=true` et conservent l'attribution.
 
-MCP streamable HTTP : `/mcp`. Dix outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`, `get_character_mechanics`, `get_resolution_catalog`, `resolve_action`, `get_check_rules`. Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
+MCP streamable HTTP : `/mcp`. Onze outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`, `get_character_mechanics`, `get_resolution_catalog`, `resolve_action`, `get_monster_rules`, `get_check_rules`. Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
 
 Web : `/`, `/{edition}`, `/{edition}/s/{section_id}`, `/{edition}/{type}`, `/{edition}/{type}/{slug}` et `/search`. La bascule de langue conserve la page et les filtres. Les assets sont servis depuis `/static/`, notamment htmx 2.0.8 avec sa licence ; aucun CDN n'est requis par les pages.
 
@@ -150,7 +150,9 @@ mémoire et sans tirage de dés : requête avec tout le contexte, réponses
 (**1.0.0** : tests d20, avantage/désavantage, sauvegardes, attaques, jet de
 groupe, échelle des DD ; **1.1.0** : les 15 états du SRD en briques, déclencheurs
 de fin, cumul, états inclus, conversion des durées en secondes de jeu, durées
-d’activités et expirations) et vocabulaire de briques.
+d’activités et expirations ; **1.2.0** : dégâts, soins, défenses, zones
+d'effet, monstres en recettes, usages limités et langues) et vocabulaire de
+briques.
 
 Le [contrat d’état de jeu](docs/game-state.md) détaille les ressources couvertes,
 les preuves serveur des repos et les effets explicitement refusés.

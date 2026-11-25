@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from ..conditions import ConditionBook
+from .effects import EffectsMixin
 
 
 def unique(*groups):
@@ -11,7 +12,7 @@ def unique(*groups):
     return seen
 
 
-class D20Kernel:
+class D20Kernel(EffectsMixin):
     def __init__(self, package):
         self.package = package
         self.params = package["kernel"]["params"]
@@ -45,7 +46,7 @@ class D20Kernel:
             return {"kind": "dc", "value": action.dc}
         if action.target is not None and action.target not in creatures:
             raise ValueError("Unknown target creature")
-        value = action.ac if action.ac is not None else getattr(creatures.get(action.target), "armor_class", None)
+        value = action.ac if action.ac is not None else self.view(creatures[action.target]).armor_class if action.target else None
         return None if value is None else {"kind": "ac", "value": value, "creature": action.target}
 
     def modifier(self, roller, creature, test, action, missing, conditions=()):
@@ -54,6 +55,8 @@ class D20Kernel:
             breakdown.append({"source": "declared", "value": roller.modifier})
         elif test == "attack_roll":
             missing.append(f"action.rollers[{roller.creature}].modifier")
+        elif test == "saving_throw" and action.ability in (getattr(creature, "saving_throws", None) or {}):
+            breakdown.append({"source": f"saving_throw:{action.ability}", "value": creature.saving_throws[action.ability]})
         else:
             score = (creature.abilities or {}).get(action.ability)
             if score is None:
@@ -97,8 +100,27 @@ class D20Kernel:
                 "natural": natural, "critical": critical, "automatic": None,
                 "critical_sources": spec["critical_sources"] if critical else [], "rules": spec["rules"]}
 
-    def resolve(self, request, creatures):
+    def adjustments(self, test, ability, roller, target, facts, grid):
+        """Effets des états du lanceur et de la cible (lot 2) : avantage, désavantage, échec automatique, malus, critique.
+
+        `attacker_within_5ft` se déduit des positions (en cases, comme les jetons) et de la grille, s'il n'est pas fourni."""
+        facts = dict(facts)
+        if "attacker_within_5ft" not in facts and None not in (roller, target) and roller.position and target.position:
+            facts["attacker_within_5ft"] = self.distance_feet(roller, target, grid) <= self.params.get("reach_feet", 5)
+        adjust = self.book.d20_adjustments(test, ability, roller, target, facts)
+        adjust["from_conditions"] = unique(adjust["advantage"], adjust["disadvantage"], adjust["auto_fail"], adjust["critical"],
+                                           [m["source"] for m in adjust["modifiers"]])
+        return adjust
+
+    def resolve(self, request, creatures, gate=None):
+        """Résout l'action ; `gate(ids)` renvoie un renvoi au MJ si une créature concernée porte un état non traduit."""
         action = request.action
+        gate = gate or (lambda ids: None)
+        if action.kind in self.EFFECT_KINDS:
+            return self.resolve_effect(request, creatures, gate)
+        referral = gate([r.creature for r in action.rollers] + ([action.target] if action.target else []))
+        if referral:
+            return referral
         group = action.kind == "group_check"
         test = self.package["group_check"]["test"] if group else action.kind
         if test != "attack_roll" and action.ability not in self.package["abilities"]:
@@ -114,25 +136,24 @@ class D20Kernel:
         missing = [] if target else ["action.ac"]
         specs = []
         for roller in action.rollers:
-            # Effets des états du lanceur et de la cible (lot 2) : avantage, désavantage, échec automatique, malus, critique.
-            adjust = self.book.d20_adjustments(test, action.ability, creatures[roller.creature], creatures.get(action.target),
-                                               {**action.facts, **roller.facts})
+            adjust = self.adjustments(test, action.ability, creatures[roller.creature], creatures.get(action.target),
+                                      {**action.facts, **roller.facts}, getattr(getattr(request, "context", None), "grid", None))
             missing.extend(adjust["missing"])
-            modifier, breakdown = self.modifier(roller, creatures[roller.creature], test, action, missing, adjust["modifiers"])
+            modifier, breakdown = self.modifier(roller, self.view(creatures[roller.creature]), test, action, missing, adjust["modifiers"])
             advantage = unique(action.advantage, roller.advantage, adjust["advantage"])
             disadvantage = unique(action.disadvantage, roller.disadvantage, adjust["disadvantage"])
             mode = self.mode(advantage, disadvantage)
-            from_conditions = unique(adjust["advantage"], adjust["disadvantage"], adjust["auto_fail"], adjust["critical"],
-                                     [m["source"] for m in adjust["modifiers"]])
             specs.append({"id": f"{action.kind}:{roller.creature}", "creature": roller.creature, "test": test,
                           "ability": action.ability, "skill": action.skill, "target": target, "mode": mode,
                           "advantage_sources": advantage, "disadvantage_sources": disadvantage,
                           "dice": self.dice(mode), "modifier": modifier, "modifier_breakdown": breakdown,
                           "automatic": "fail" if adjust["auto_fail"] else None, "automatic_sources": adjust["auto_fail"],
                           "critical_sources": adjust["critical"],
-                          "rules": unique(rules, self.rules["advantage"] if mode != "normal" else [], from_conditions)})
+                          "rules": unique(rules, self.rules["advantage"] if mode != "normal" else [], adjust["from_conditions"])})
         if missing:
             return {"outcome": "gm_referral", "referral": {"reason": "insufficient_context", "missing": unique(missing), "rules": rules}}
+        if any(roll.dice is None for roll in request.rolls):
+            raise ValueError("Roll does not match the required dice")
         supplied = {roll.id: roll.dice for roll in request.rolls}
         if set(supplied) - {spec["id"] for spec in specs if not spec["automatic"]}:
             raise ValueError("Unexpected roll id")
