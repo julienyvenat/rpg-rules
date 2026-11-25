@@ -45,7 +45,8 @@ mineur, états connus du paquet), sinon 422.
 
 `resolve` ne lit que les traductions validées et n'écrit rien. La préparation
 d'un univers ou d'un scénario appelle `POST .../translations/requests` (ou
-l'outil MCP `request_rule_translations`) avec les règles utilisées : celles
+l'outil MCP `request_rule_translations`, jeton du gardien ou d'un service ayant
+`rules:write`) avec les règles utilisées : celles
 qui ne sont ni validées ni déjà proposées entrent dans la file `requested`,
 que l'agent traducteur de rpg-gm-agents traite hors partie.
 
@@ -77,8 +78,9 @@ Les jetons sont émis par le hub (identity-v1, audience `rpg-rules`) et vérifi�
 par rpg-kit (JWKS du hub). Le hub doit accorder `rules:write` :
 
 - au client de service `gm-agents` (traducteur) ;
-- au client de service qui prépare les univers (`codex`), pour la file
-  `requested` ;
+- à tout autre service qui remplirait la file `requested` (aucun aujourd'hui : le
+  gardien ou gm-agents l'alimentent ; la préparation automatique depuis le codex
+  est une étape suivante) ;
 - aux utilisateurs via le client UI `rules` (SSO de la page d'administration) ;
   seul un sub listé dans `RULES_GUARDIANS` peut décider.
 
