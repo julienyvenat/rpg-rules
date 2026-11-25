@@ -1,0 +1,274 @@
+"""Surcouches d'un paquet scellé : traductions validées par le gardien (lot 7, RM-27 à RM-29) et règles maison
+d'un univers (lot 8, RM-26).
+
+Le paquet publié n'est jamais modifié. Une surcouche remplace ou ajoute des recettes dans une copie, avec le même
+format et les mêmes contrôles que les recettes du paquet : seules les briques que le paquet sait exécuter sont
+acceptées. Le moteur de résolution ne voit qu'un paquet effectif ; il ne sait pas d'où vient chaque recette.
+"""
+from __future__ import annotations
+
+import copy
+import hashlib
+import re
+from typing import Literal
+
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from .conditions import ConditionBook
+from .package import VOCABULARY, Included, Stacking, Text, canonical, check_bricks
+
+TARGET = re.compile(r"^(condition|activity|spell|monster)/[a-z0-9]+(?:[_-][a-z0-9]+)*(?:/[a-z0-9]+(?:[_-][a-z0-9]+)*)?$")
+MAX_RECIPE_BYTES = 64*1024
+# Paramètres de briques qui désignent d'autres règles et doivent exister dans le paquet effectif.
+CONDITION_LISTS = ("conditions",)
+
+
+class Strict(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+
+
+class Brick(BaseModel):
+    model_config = ConfigDict(extra="allow", strict=True)
+    brick: str
+
+
+class ConditionBody(Strict):
+    """Partie mécanique d'une recette d'état (RM-7), sans statut ni historique : c'est ce que l'agent propose."""
+    stacking: Stacking
+    includes: list[Included] = Field(default_factory=list, max_length=10)
+    effects: list[Brick] = Field(default_factory=list, max_length=40)
+    end_triggers: list[Brick] = Field(default_factory=list, max_length=20)
+    gm_notes: Text | None = None
+
+
+class Pace(Strict):
+    feet_per_minute: int = Field(ge=1, le=100000)
+    miles_per_hour: int | float = Field(gt=0, le=1000)
+    miles_per_day: int | float = Field(gt=0, le=10000)
+
+
+class ActivityBody(Strict):
+    """Durée d'une activité hors combat (RM-22) : durée fixe, durée par variante, ou rythmes de voyage."""
+    seconds: int | None = Field(None, ge=0, le=10**7)
+    variants: dict[str, int] | None = Field(None, max_length=20)
+    paces: dict[str, Pace] | None = Field(None, max_length=10)
+    rules: list[str] = Field(default_factory=list, max_length=10)
+
+
+class HouseRule(Strict):
+    """Règle maison transmise par la table dans `context.house_rules` (stockée et validée dans rpg-codex)."""
+    id: str = Field(min_length=1, max_length=200)
+    universe: str = Field(min_length=1, max_length=200)
+    target: str = Field(min_length=1, max_length=200)
+    mode: Literal["replace", "add", "extend"]
+    recipe: dict
+    status: Literal["text_only", "proposed", "validated", "rejected"]
+    validator: str | None = Field(None, max_length=200)
+    validated_at: str | None = Field(None, max_length=40)
+    revision: int | None = Field(None, ge=0)
+    title: Text | None = None
+    text: Text | None = None
+
+
+def kind_of(target):
+    if not isinstance(target, str) or not TARGET.fullmatch(target):
+        raise ValueError("Invalid rule target")
+    return target.split("/", 1)[0]
+
+
+def section(package, target):
+    """(conteneur, clé) d'une cible dans le paquet, ou None si ce paquet ne sait pas exécuter ce type de règle."""
+    kind = kind_of(target)
+    if kind == "condition":
+        return (package["conditions"], target) if "conditions" in package else None
+    if kind == "activity":
+        activities = (package.get("time") or {}).get("activities")
+        return (activities, target.split("/", 1)[1]) if activities is not None else None
+    # Sorts (lot 4) et actions de monstres (lot 5) : recettes du paquet, quand il en a.
+    return (package["recipes"], target) if "recipes" in package else None
+
+
+def current(package, target):
+    place = section(package, target)
+    return None if place is None else place[0].get(place[1])
+
+
+def status(package, target):
+    entry = current(package, target)
+    return entry.get("status", "text_only") if entry else "text_only"
+
+
+def nested_bricks(value):
+    if isinstance(value, dict):
+        if "brick" in value:
+            yield value
+        for item in value.values():
+            yield from nested_bricks(item)
+    elif isinstance(value, list):
+        for item in value:
+            yield from nested_bricks(item)
+
+
+def executable(package, bricks):
+    allowed = set(package["bricks"]["executable"])
+    unknown = sorted({b["brick"] for b in bricks if not isinstance(b.get("brick"), str) or b["brick"] not in allowed})
+    if unknown:
+        raise ValueError("Brick not executable by this package: " + ", ".join(map(str, unknown)))
+
+
+def check_recipe(package, target, recipe):
+    """Contrôle la partie mécanique proposée pour une cible et la renvoie sous forme canonique.
+
+    Mêmes exigences que pour le paquet scellé (RM-26 : « la même traduction en briques »). Une recette invalide lève
+    ValueError (422 côté REST, `validation_error` côté MCP) ; elle n'est jamais enregistrée ni exécutée."""
+    if not isinstance(recipe, dict) or len(canonical(recipe)) > MAX_RECIPE_BYTES:
+        raise ValueError("Invalid recipe")
+    if section(package, target) is None:
+        raise ValueError("This package cannot execute this kind of rule")
+    kind = kind_of(target)
+    try:
+        if kind == "condition":
+            body = ConditionBody.model_validate(recipe).model_dump(exclude_none=True)
+            check_bricks(body["effects"] + body["stacking"]["at_max"], "effect")
+            check_bricks(body["end_triggers"], "end_trigger")
+            if (body["stacking"]["mode"] == "levels") != ("max" in body["stacking"]):
+                raise ValueError("Inconsistent stacking")
+            book = ConditionBook(package)
+            for trigger in body["end_triggers"]:
+                book.trigger(trigger)
+            executable(package, body["effects"] + body["stacking"]["at_max"] + body["end_triggers"])
+        elif kind == "activity":
+            body = ActivityBody.model_validate(recipe).model_dump(exclude_none=True)
+            if sum(k in body for k in ("seconds", "variants", "paces")) != 1:
+                raise ValueError("Give exactly one of seconds, variants or paces")
+            if any(not isinstance(v, int) or isinstance(v, bool) or v < 0 for v in body.get("variants", {}).values()):
+                raise ValueError("Invalid variant duration")
+            if any(not ref.startswith("rule:") or ref[5:] not in package["rules"] for ref in body["rules"]):
+                raise ValueError("Unknown rule reference")
+        else:
+            body = copy.deepcopy(recipe)
+            for key in ("status", "author", "validator", "history"):
+                body.pop(key, None)
+            bricks = list(nested_bricks(body))
+            for brick in bricks:
+                spec = VOCABULARY["bricks"].get(brick["brick"]) if isinstance(brick.get("brick"), str) else None
+                if spec is None or not set(brick) - {"brick"} <= set(spec["params"]):
+                    raise ValueError("Invalid brick in recipe")
+            executable(package, bricks)
+    except ValidationError as exc:
+        raise ValueError("Invalid recipe") from exc
+    return body
+
+
+def provenance(entry, status, author, validator, date, version):
+    history = list((entry or {}).get("history", []))
+    history.append({"status": status, "by": validator or author, "date": date, "version": version})
+    return {"status": status, "author": author, "validator": validator, "history": history}
+
+
+def place(package, target, body, meta):
+    """Écrit une recette dans une copie du paquet, en ne copiant que les conteneurs touchés."""
+    kind = kind_of(target)
+    if kind == "condition":
+        package["conditions"] = dict(package["conditions"])
+        package["conditions"][target] = {**body, **meta}
+        package["encoded_conditions"] = sorted(k for k, r in package["conditions"].items() if r["status"] == "validated")
+    elif kind == "activity":
+        time = dict(package["time"])
+        time["activities"] = dict(time["activities"])
+        time["activities"][target.split("/", 1)[1]] = {**body, **meta}
+        package["time"] = time
+    else:
+        package["recipes"] = dict(package["recipes"])
+        package["recipes"][target] = {**body, **meta}
+
+
+def check_references(package, targets):
+    """Les états inclus et les états cités par les briques doivent exister dans le paquet effectif."""
+    known = set(package.get("conditions", {}))
+    for target in targets:
+        entry = current(package, target)
+        if kind_of(target) != "condition" or entry is None:
+            continue
+        cited = {i["condition"] for i in entry.get("includes", [])}
+        cited |= {c for b in nested_bricks(entry.get("effects", [])) for key in CONDITION_LISTS for c in b.get(key, [])}
+        if not cited <= known:
+            raise ValueError("Recipe cites an unknown condition")
+
+
+def with_translations(package, layer, revision):
+    """Paquet effectif = paquet scellé + traductions validées (révision `revision` de la file).
+
+    La version devient `<version>+tr.<révision>` et le sha256 couvre le contenu effectif : même version, même
+    contenu, même réponse (RM-4). Sans traduction validée, le paquet est renvoyé tel quel."""
+    if not revision:
+        return package
+    effective = dict(package)
+    applied = []
+    for target, item in sorted(layer.items()):
+        found = section(effective, target)
+        if found is None or found[1] not in found[0]:
+            continue  # cible absente de cette version du paquet : la traduction ne s'y applique pas
+        try:
+            body = check_recipe(effective, target, item["recipe"])
+            candidate = dict(effective)
+            place(candidate, target, body, provenance(found[0][found[1]], "validated", item["author"], item["validator"],
+                                                      item["date"], f"{package['version']}+tr.{item['revision']}"))
+            check_references(candidate, [target])
+        except ValueError:
+            continue  # recette validée pour une autre version du paquet, inexécutable par celle-ci : la base reste
+        effective = candidate
+        applied.append(target)
+    effective["version"] = f"{package['version']}+tr.{revision}"
+    effective["translations"] = {"base_version": package["version"], "base_sha256": package["sha256"],
+                                 "revision": revision, "targets": applied}
+    effective["sha256"] = hashlib.sha256(canonical({k: v for k, v in effective.items() if k != "sha256"})).hexdigest()
+    return effective
+
+
+def merge(base, extra):
+    """Mode `extend` : les listes s'ajoutent à celles de la recette de base, les autres champs la complètent."""
+    out = dict(base)
+    for key, value in extra.items():
+        out[key] = out.get(key, []) + value if isinstance(value, list) and isinstance(out.get(key), list) else value
+    return out
+
+
+def with_house_rules(package, raw_rules):
+    """Applique les règles maison validées d'un univers pour cette requête seulement (RM-2, RM-26).
+
+    Renvoie (paquet, règles appliquées, notes). Une règle maison non validée n'est pas exécutée : la recette de base
+    reste en vigueur et une note `house_rule_not_validated` le signale au MJ (RM-27)."""
+    if not raw_rules:
+        return package, [], []
+    try:
+        rules = [HouseRule.model_validate(rule) for rule in raw_rules]
+    except ValidationError as exc:
+        raise ValueError("Invalid house rule") from exc
+    if len({r.id for r in rules}) != len(rules) or len({r.universe for r in rules}) > 1:
+        raise ValueError("House rules must have distinct ids and belong to one universe")
+    validated = [r for r in rules if r.status == "validated"]
+    if len({r.target for r in validated}) != len(validated):
+        raise ValueError("Two validated house rules target the same rule")
+    effective, applied = dict(package), []
+    notes = [{"code": "house_rule_not_validated", "house_rule": r.id, "target": r.target, "status": r.status}
+             for r in rules if r.status != "validated"]
+    for rule in sorted(validated, key=lambda r: r.target):
+        found = section(effective, rule.target)
+        if found is None:
+            raise ValueError("This package cannot execute this kind of rule")
+        base = found[0].get(found[1])
+        if rule.mode == "add" and base is not None or rule.mode != "add" and base is None:
+            raise ValueError("House rule mode does not match the base rule")
+        recipe = rule.recipe
+        if rule.mode == "extend":
+            recipe = merge({k: v for k, v in base.items() if k not in ("status", "author", "validator", "history")}, recipe)
+        body = check_recipe(effective, rule.target, recipe)
+        meta = provenance(base, "validated", f"house_rule:{rule.id}", rule.validator or "gm", (rule.validated_at or "")[:10],
+                          package["version"])
+        meta["house_rule"] = {"id": rule.id, "universe": rule.universe, "mode": rule.mode}
+        place(effective, rule.target, body, meta)
+        applied.append({"id": rule.id, "universe": rule.universe, "target": rule.target, "mode": rule.mode,
+                        "revision": rule.revision, "sha256": hashlib.sha256(canonical(rule.model_dump(mode="json"))).hexdigest()})
+    check_references(effective, [a["target"] for a in applied])
+    return effective, applied, notes

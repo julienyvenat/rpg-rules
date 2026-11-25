@@ -13,7 +13,11 @@ def test_api_mcp_same_data(client):
         server = client.app.state.mcp
         tools = await server.list_tools()
         assert {t.name for t in tools} == {"list_editions", "search_rules", "get_section", "get_entity", "query_entities", "list_entity_types", "get_character_mechanics",
-                                            "get_resolution_catalog", "resolve_action", "get_monster_rules", "get_check_rules"}
+                                            "get_resolution_catalog", "resolve_action", "get_monster_rules", "get_check_rules",
+                                            # Chaîne de traduction (lot 7) : lecture publique, écritures réservées.
+                                            "get_rule_translation_status", "get_rule_for_translation", "list_rule_translations",
+                                            "check_rule_recipe", "request_rule_translations", "propose_rule_translation",
+                                            "review_rule_translation"}
         for typ, slug in (("spell", "fireball"), ("monster", "wolf"), ("magic_item", "amulet-of-health"), ("class", "monk")):
             for lang in ("en", "fr"):
                 result = await server.call_tool("get_entity", {"type": typ, "slug_or_name": slug, "edition": EDITION, "lang": lang})
