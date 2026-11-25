@@ -77,7 +77,7 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
     def get_resolution_catalog(edition: str | None = None, lang: str = "en", version: str | None = None) -> dict[str, Any]:
         return invoke(engine.catalog, edition or repo.default_edition(), lang, version)
 
-    @server.tool(description="Résoudre une action (ability_check, saving_throw, attack_roll, group_check) sans mémoire : envoyer tout le contexte (créatures, états, phase) et, au second appel, les dés obtenus. Réponse : roll_required, effects ou gm_referral. Aucun dé n'est lancé par rpg-rules ; mêmes entrées, même réponse.")
+    @server.tool(description="Résoudre une action sans mémoire : tests d20 (ability_check, saving_throw, attack_roll, group_check), états (apply_condition, remove_condition, condition_event, describe_conditions, expire_conditions) et temps (convert_duration, estimate_duration). Envoyer tout le contexte (créatures, états actifs, phase, round, horloge) et, au second appel, les dés obtenus. Réponse : roll_required, effects ou gm_referral. Aucun dé n'est lancé par rpg-rules ; mêmes entrées, même réponse.")
     def resolve_action(request: dict, edition: str | None = None, lang: str = "en") -> dict[str, Any]:
         return invoke(engine.resolve, edition or repo.default_edition(), request, lang)
 

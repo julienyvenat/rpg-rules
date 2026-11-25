@@ -16,6 +16,7 @@ from .test_core_api import EDITION, client, repo, service_db
 
 URL = f"/api/v1/editions/{EDITION}/resolve"
 PACKAGE_1_0_0 = "a6dade3937670483d42b017b13e38981f354010cddb89b599233c46bccd0fdd7"
+PACKAGE_1_1_0 = "99859fc8a158f7509a484d05398a78b2c7de944b31f76c81f61b48f3b15f1910"
 
 
 def creature(cid, **extra):
@@ -40,7 +41,9 @@ def resolve(client, body, lang="en", status=200):
 
 def test_dex_save_with_disadvantage_requires_then_concludes(client):
     first = resolve(client, DEX_SAVE)["data"]
-    assert first["outcome"] == "roll_required" and first["catalog"] == {"version": "1.0.0", "sha256": PACKAGE_1_0_0}
+    assert first["outcome"] == "roll_required" and first["catalog"] == {"version": "1.1.0", "sha256": PACKAGE_1_1_0}
+    pinned = resolve(client, {**DEX_SAVE, "catalog_version": "1.0.0"})["data"]
+    assert pinned["catalog"] == {"version": "1.0.0", "sha256": PACKAGE_1_0_0} and pinned["rolls"] == first["rolls"]
     [roll] = first["rolls"]
     assert roll["id"] == "saving_throw:pc-1" and roll["test"] == "saving_throw" and roll["ability"] == "dex"
     assert roll["target"] == {"kind": "dc", "value": 12} and roll["mode"] == "disadvantage"
@@ -150,7 +153,7 @@ def test_gm_referrals_never_block(client):
     spell = resolve(client, request({"kind": "cast_spell", "label": "Fireball", "rollers": ["pc-1"]}), lang="fr")["data"]
     assert spell["outcome"] == "gm_referral" and spell["referral"]["reason"] == "unsupported_action" and spell["referral"]["kind"] == "cast_spell"
     poisoned = creature("pc-1", conditions=[{"id": "poisoned", "source": "giant spider"}])
-    condition = resolve(client, request(DEX_SAVE["action"], poisoned), lang="fr")["data"]
+    condition = resolve(client, {**request(DEX_SAVE["action"], poisoned), "catalog_version": "1.0.0"}, lang="fr")["data"]
     assert condition["referral"]["reason"] == "condition_not_encoded" and condition["referral"]["conditions"] == ["condition/poisoned"]
     [text] = condition["referral"]["rules"]
     assert text["title"] == "Empoisonné" and "Désavantage" in text["text_md"] and text["page"] == 192
@@ -179,7 +182,7 @@ def test_package_integrity(client):
     assert package["sha256"] == PACKAGE_1_0_0 == content_hash(package)
     assert set(package["bricks"]["executable"]) <= set(VOCABULARY["bricks"])
     types = {brick["type"] for brick in VOCABULARY["bricks"].values()}
-    assert types == {"outcome", "effect", "end_trigger", "damage", "healing", "zone"}
+    assert types == {"outcome", "effect", "end_trigger", "damage", "healing", "zone", "time"}
     assert set(VOCABULARY["stacking_modes"]) == {"longest_duration", "levels", "strongest"}
     catalog = client.get(f"/api/v1/editions/{EDITION}/resolution", params={"version": "1.0.0"}).json()
     assert catalog["license"] == "CC-BY-4.0" and catalog["data"]["kernel"]["id"] == "d20"

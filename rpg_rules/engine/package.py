@@ -30,6 +30,54 @@ class Package(BaseModel):
     encoded_conditions: list[str]
     rules: dict[str, dict]
     labels: dict[str, dict[Literal["en", "fr"], str]]
+    conditions: dict[str, dict] = Field(default_factory=dict)
+    time: dict | None = None
+
+
+class Text(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    en: str
+    fr: str
+
+
+class Brick(BaseModel):
+    model_config = ConfigDict(extra="allow", strict=True)
+    brick: str
+
+
+class Included(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    condition: str
+    ends_with_parent: bool
+
+
+class Stacking(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    mode: Literal["longest_duration", "levels", "strongest"]
+    max: int | None = Field(None, ge=1)
+    at_max: list[Brick] = Field(default_factory=list)
+
+
+class Provenance(BaseModel):
+    model_config = ConfigDict(extra="forbid", strict=True)
+    status: Literal["text_only", "proposed", "validated", "rejected"]
+    by: str
+    date: str = Field(pattern=r"^\d{4}-\d{2}-\d{2}$")
+    version: str = Field(pattern=r"^\d+\.\d+\.\d+$")
+
+
+class ConditionRecipe(BaseModel):
+    """Recette d'un état (RM-7) : briques + déclencheurs de fin + mode de cumul + états inclus, avec statut (RM-27) et historique (RM-29)."""
+    model_config = ConfigDict(extra="forbid", strict=True)
+    status: Literal["text_only", "proposed", "validated", "rejected"]
+    author: str
+    validator: str | None = None
+    history: list[Provenance] = Field(min_length=1)
+    stacking: Stacking
+    includes: list[Included] = Field(default_factory=list)
+    effects: list[Brick] = Field(default_factory=list)
+    end_triggers: list[Brick] = Field(default_factory=list)
+    gm_notes: Text | None = None
 
 
 def canonical(value):
@@ -40,15 +88,40 @@ def content_hash(package):
     return hashlib.sha256(canonical({k: v for k, v in package.items() if k != "sha256"})).hexdigest()
 
 
+def check_bricks(bricks, kind):
+    for brick in bricks:
+        spec = VOCABULARY["bricks"].get(brick["brick"])
+        if spec is None or spec["type"] != kind or not set(brick) - {"brick"} <= set(spec["params"]):
+            raise ValueError(f"Invalid {kind} brick in resolution package")
+
+
+def validate_conditions(package):
+    recipes = {key: ConditionRecipe.model_validate(recipe).model_dump(exclude_none=True) for key, recipe in package.get("conditions", {}).items()}
+    for key, recipe in recipes.items():
+        check_bricks(recipe["effects"] + recipe["stacking"]["at_max"], "effect")
+        check_bricks(recipe["end_triggers"], "end_trigger")
+        if any(item["condition"] not in recipes for item in recipe["includes"]) or recipe["history"][-1]["status"] != recipe["status"]:
+            raise ValueError(f"Inconsistent condition recipe {key}")
+        if (recipe["stacking"]["mode"] == "levels") != ("max" in recipe["stacking"]):
+            raise ValueError(f"Inconsistent stacking for {key}")
+    if recipes and sorted(k for k, r in recipes.items() if r["status"] == "validated") != sorted(package["encoded_conditions"]):
+        raise ValueError("encoded_conditions must list exactly the validated condition recipes")
+    return recipes
+
+
 def validate_package(value, edition_id):
     from .kernels import KERNELS
-    package = Package.model_validate(value).model_dump()
-    if package["edition_id"] != edition_id or content_hash(package) != package["sha256"]:
+    model = Package.model_validate(value)
+    # Le sceau couvre le contenu publié tel quel : les champs facultatifs absents d'un ancien paquet ne changent pas son sha256.
+    if model.edition_id != edition_id or content_hash(value) != model.sha256:
         raise ValueError("Invalid resolution package")
-    if package["vocabulary_version"] != VOCABULARY["vocabulary_version"] or package["kernel"].get("id") not in KERNELS:
+    package = model.model_dump(exclude_unset=True)
+    if package["vocabulary_version"] not in VOCABULARY["compatible_versions"] or package["kernel"].get("id") not in KERNELS:
         raise ValueError("Unsupported resolution package")
     if not set(package["bricks"]["executable"]) <= set(VOCABULARY["bricks"]):
         raise ValueError("Unknown brick in resolution package")
+    if "conditions" in package:
+        package["conditions"] = validate_conditions(package)
     return package
 
 

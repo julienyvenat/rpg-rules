@@ -148,7 +148,9 @@ Le [contrat de résolution](docs/resolution-contract.md) décrit le moteur sans
 mémoire et sans tirage de dés : requête avec tout le contexte, réponses
 `roll_required`, `effects` ou `gm_referral`, paquet de système D&D 5.2.1 versionné
 (**1.0.0** : tests d20, avantage/désavantage, sauvegardes, attaques, jet de
-groupe, échelle des DD) et vocabulaire de briques.
+groupe, échelle des DD ; **1.1.0** : les 15 états du SRD en briques, déclencheurs
+de fin, cumul, états inclus, conversion des durées en secondes de jeu, durées
+d’activités et expirations) et vocabulaire de briques.
 
 Le [contrat d’état de jeu](docs/game-state.md) détaille les ressources couvertes,
 les preuves serveur des repos et les effets explicitement refusés.
