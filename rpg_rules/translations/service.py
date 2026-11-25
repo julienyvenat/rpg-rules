@@ -16,10 +16,13 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from rpg_rules.core.identity import Forbidden, Principal
 from rpg_rules.core.repository import NotFound, language
-from rpg_rules.engine.overlay import check_recipe, check_references, current, kind_of, place, section, status
+from rpg_rules.engine.overlay import DESCRIPTIVE, PROVENANCE, check_recipe, check_references, current, kind_of, place, section, status
 from rpg_rules.engine.package import VOCABULARY
 
 STATUSES = ("proposed", "validated", "rejected", "superseded", "revoked")
+# Types de briques qu'une recette peut contenir, par type de règle (les autres types ne sont pas proposés à l'agent).
+BRICK_TYPES = {"condition": {"effect", "end_trigger"}, "activity": set(), "monster": {"damage", "healing", "usage"},
+               "spell": {"effect", "end_trigger", "damage", "healing", "usage", "zone", "time", "spell", "resource", "item"}}
 
 
 class Strict(BaseModel):
@@ -78,6 +81,8 @@ class TranslationService:
         if entry.get("rules"):
             return list(entry["rules"])
         parts = target.split("/")
+        if parts[0] == "monster" and len(parts) == 3 and entry:
+            return ["recipe:" + target]
         return ["/".join(parts[:2])] if parts[0] != "activity" else []
 
     def describe(self, edition, package, target, pending, requested):
@@ -115,10 +120,12 @@ class TranslationService:
                 if item.get("status") == "validated" and key.startswith(prefix) and len(examples) < 3 and key != place_[1]:
                     examples.append({"target": key if kind != "activity" else "activity/" + key, "recipe": self.body(item)})
         bricks = {key: {"type": spec["type"], "params": spec["params"], "description": spec[lang]}
-                  for key, spec in VOCABULARY["bricks"].items() if key in package["bricks"]["executable"]}
+                  for key, spec in VOCABULARY["bricks"].items()
+                  if key in package["bricks"]["executable"] and spec["type"] in BRICK_TYPES.get(kind, set())}
         data = {"target": target, "kind": kind, "status": status(package, target), "translatable": place_ is not None,
                 "catalog": {"version": package["version"], "sha256": package["sha256"]},
-                "current_recipe": self.body(entry) if entry else None, "texts": texts, "bricks": bricks,
+                "current_recipe": self.body(entry) if entry else None, "unparsed": (entry or {}).get("unparsed"),
+                "texts": texts, "bricks": bricks,
                 "facts": {key: f[lang] for key, f in VOCABULARY["facts"].items()},
                 "stacking_modes": {key: texts_[lang] for key, texts_ in VOCABULARY["stacking_modes"].items()},
                 "examples": examples, "history": self.store.history(edition, target)}
@@ -126,7 +133,7 @@ class TranslationService:
 
     @staticmethod
     def body(entry):
-        return {k: v for k, v in entry.items() if k not in ("status", "author", "validator", "history", "house_rule")}
+        return {k: v for k, v in entry.items() if k not in PROVENANCE + DESCRIPTIVE}
 
     def queue(self, edition, status_="proposed", target=None, lang="en", limit=50, offset=0):
         self.repo.edition(edition)

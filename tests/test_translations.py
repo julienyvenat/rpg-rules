@@ -6,6 +6,7 @@ le gardien elle s'exécute ; une règle maison d'un univers remplace la recette 
 import asyncio
 import json
 import time
+from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 from uuid import uuid4
 
@@ -21,6 +22,9 @@ from .test_core_api import EDITION, service_db
 from .test_resolution import creature, request
 
 BASE = f"/api/v1/editions/{EDITION}"
+# Dernier paquet scellé : les traductions se posent en surcouche de celui-ci (version <paquet>+tr.N).
+V = max((p.stem for p in (Path(__file__).parents[1] / "data/dnd5e/srd-5.2.1/resolution_versions").glob("*.json")),
+        key=lambda v: tuple(map(int, v.split("."))))
 UI = "http://localhost:8765"
 HUB = "http://localhost:9000"
 SEARCH = {"kind": "estimate_duration", "activity": {"type": "search"}}
@@ -99,7 +103,7 @@ def decide(client, keys, translation_id, decision, status=200, sub="user/julien"
 def test_ai_proposal_runs_only_after_guardian_validation(app_client, keys):
     before = resolve(app_client, request(SEARCH))
     assert before["outcome"] == "gm_referral" and before["referral"]["reason"] == "rule_not_validated"
-    assert before["catalog"]["version"] == "1.1.0"
+    assert before["catalog"]["version"] == V
 
     proposal = propose(app_client, keys, "activity/search", {"seconds": 600, "rules": ["rule:estimate_search"]})["data"]
     assert proposal["status"] == "proposed" and proposal["author"] == "service/gm-agents" and proposal["revision"] is None
@@ -108,21 +112,21 @@ def test_ai_proposal_runs_only_after_guardian_validation(app_client, keys):
 
     decided = decide(app_client, keys, proposal["id"], "validate", note="Relu : 10 minutes par fouille.")["data"]
     assert decided["status"] == "validated" and decided["reviewer"] == "user/julien" and decided["revision"] == 1
-    assert decided["catalog"]["version"] == "1.1.0+tr.1"
+    assert decided["catalog"]["version"] == V + "+tr.1"
     after = resolve(app_client, request(SEARCH))
     assert after["outcome"] == "effects" and after["effects"][0]["seconds"] == 600
-    assert after["catalog"]["version"] == "1.1.0+tr.1" and after["catalog"]["sha256"] != before["catalog"]["sha256"]
+    assert after["catalog"]["version"] == V + "+tr.1" and after["catalog"]["sha256"] != before["catalog"]["sha256"]
 
     # RM-4 : épingler le paquet scellé seul, ou la révision de surcouche, rejoue exactement la même réponse.
-    assert resolve(app_client, {**request(SEARCH), "catalog_version": "1.1.0"})["outcome"] == "gm_referral"
-    pinned = resolve(app_client, {**request(SEARCH), "catalog_version": "1.1.0+tr.1"})
+    assert resolve(app_client, {**request(SEARCH), "catalog_version": V})["outcome"] == "gm_referral"
+    pinned = resolve(app_client, {**request(SEARCH), "catalog_version": V + "+tr.1"})
     assert pinned["effects"] == after["effects"] and pinned["catalog"] == after["catalog"]
-    resolve(app_client, {**request(SEARCH), "catalog_version": "1.1.0+tr.2"}, status=404)
+    resolve(app_client, {**request(SEARCH), "catalog_version": V + "+tr.2"}, status=404)
 
     # RM-29 : historique de la traduction (auteur, validateur, date, version).
     entry = app_client.get(BASE + "/resolution", params={"lang": "fr"}).json()["data"]["time"]["activities"]["search"]
     assert entry["status"] == "validated" and entry["author"] == "service/gm-agents" and entry["validator"] == "user/julien"
-    assert entry["history"][-1]["version"] == "1.1.0+tr.1"
+    assert entry["history"][-1]["version"] == V + "+tr.1"
     history = app_client.get(f"{BASE}/translations/{proposal['id']}").json()["data"]["history"]
     assert [(e["action"], e["actor"], e["revision"]) for e in history] == [
         ("proposed", "service/gm-agents", None), ("validated", "user/julien", 1)]
@@ -139,17 +143,17 @@ def test_condition_translation_correction_revocation_and_pinning(app_client, key
     assert validated["corrected"] is True and validated["recipe"]["gm_notes"]["fr"] == "Lecture du gardien."
     assert validated["proposed_recipe"]["effects"] == LIGHTER_POISON["effects"] and "gm_notes" not in validated["proposed_recipe"]
     lighter = resolve(app_client, request(POISONED_CHECK, creature("pc-1", conditions=[{"id": "poisoned"}])))
-    assert lighter["rolls"][0]["mode"] == "normal" and lighter["catalog"]["version"] == "1.1.0+tr.1"
+    assert lighter["rolls"][0]["mode"] == "normal" and lighter["catalog"]["version"] == V + "+tr.1"
 
     # Une nouvelle validation remplace la précédente ; un retrait revient à la base, en créant une révision.
     second = propose(app_client, keys, "condition/poisoned", LIGHTER_POISON)["data"]
     assert decide(app_client, keys, second["id"], "validate")["data"]["revision"] == 2
     assert app_client.get(f"{BASE}/translations/{first['id']}").json()["data"]["status"] == "superseded"
     revoked = decide(app_client, keys, second["id"], "revoke", note="Retour au SRD")["data"]
-    assert revoked["status"] == "revoked" and revoked["catalog"]["version"] == "1.1.0+tr.3"
+    assert revoked["status"] == "revoked" and revoked["catalog"]["version"] == V + "+tr.3"
     back = resolve(app_client, request(POISONED_CHECK, creature("pc-1", conditions=[{"id": "poisoned"}])))
     assert back["rolls"][0]["mode"] == "disadvantage"
-    replay = resolve(app_client, {**request(POISONED_CHECK, creature("pc-1", conditions=[{"id": "poisoned"}])), "catalog_version": "1.1.0+tr.1"})
+    replay = resolve(app_client, {**request(POISONED_CHECK, creature("pc-1", conditions=[{"id": "poisoned"}])), "catalog_version": V + "+tr.1"})
     assert replay["rolls"] == lighter["rolls"] and replay["request_digest"] != lighter["request_digest"]
     decide(app_client, keys, second["id"], "revoke", status=422)  # déjà retirée
 
@@ -163,7 +167,7 @@ def test_invalid_recipes_are_refused_and_never_stored(app_client, keys):
                    {"stacking": {"mode": "longest_duration"}, "unknown": 1}):
         propose(app_client, keys, "condition/poisoned", recipe, status=422)
     propose(app_client, keys, "activity/search", {"seconds": 60, "variants": {"a": 1}}, status=422)
-    propose(app_client, keys, "spell/fireball", {"area": {"brick": "zone.shape"}}, status=422)  # pas de recettes de sorts dans 1.1.0
+    propose(app_client, keys, "spell/fireball", {"area": {"brick": "zone.shape"}}, status=422)  # sorts : pas de recette du paquet à remplacer
     propose(app_client, keys, "condition/doomed", {"stacking": {"mode": "longest_duration"}}, status=404)
     propose(app_client, keys, "Condition/Poisoned", {"stacking": {"mode": "longest_duration"}}, status=422)
     assert app_client.get(BASE + "/translations").json()["total"] == 0
@@ -266,7 +270,7 @@ def test_mcp_http_write_tools_need_the_right_bearer(app_client, keys):
     refused = mcp_call(app_client, keys("service/gm-agents"), "review_rule_translation", {"translation_id": proposed["id"], "decision": "validate"})
     assert refused["isError"] and refused["structuredContent"]["error"]["code"] == "forbidden"
     validated = mcp_call(app_client, keys("user/julien"), "review_rule_translation", {"translation_id": proposed["id"], "decision": "validate"})
-    assert validated["structuredContent"]["data"]["catalog"]["version"] == "1.1.0+tr.1"
+    assert validated["structuredContent"]["data"]["catalog"]["version"] == V + "+tr.1"
     assert resolve(app_client, request(SEARCH))["outcome"] == "effects"
 
 
@@ -283,6 +287,40 @@ def test_stdio_token_file(app_client, keys, tmp_path, monkeypatch):
             "target": "activity/search", "recipe": {"seconds": 600}, "rationale": "SRD"})
         assert not result.is_error and result.structured_content["data"]["author"] == "service/gm-agents"
     asyncio.run(check())
+
+
+TENTACLE = "monster/aboleth/tentacle"
+TENTACLE_RECIPE = {"check": {"test": "attack_roll", "bonus": 9}, "targets": {"count": 1}, "range": {"kind": "reach", "reach_feet": 15},
+                   "on_hit": [{"brick": "damage.roll", "dice": {"count": 2, "faces": 6}, "bonus": 5, "damage_type": "bludgeoning"}],
+                   "gm_notes": {"en": "Grapple (escape DC 14) handled by the GM.", "fr": "Agrippé (évasion DD 14) géré par le MJ."}}
+
+
+def test_monster_action_proposed_by_the_grammar_runs_after_validation(app_client, keys):
+    """Lot 5 : la grammaire laisse 250 actions « proposées ». Le gardien les valide par la même file (RM-27)."""
+    body = {"context": {"phase": "combat", "round": 1, "creatures": [
+                {"id": "abo", "stat_block": "monster/aboleth", "position": {"x": 0, "y": 0}},
+                {**creature("pc-1"), "armor_class": 15, "position": {"x": 2, "y": 0}}]},
+            "action": {"kind": "recipe", "recipe": TENTACLE, "user": "abo", "targets": ["pc-1"]}}
+    before = resolve(app_client, body)
+    assert before["outcome"] == "gm_referral" and before["referral"]["reason"] == "recipe_not_validated"
+    material = app_client.get(BASE + "/translations/rules/" + TENTACLE).json()["data"]
+    assert material["status"] == "proposed" and "Grappled" in material["unparsed"] and "name" not in material["current_recipe"]
+    assert set(material["bricks"]) == {"damage.roll", "healing.roll", "usage.limit", "usage.consume", "usage.recharge"}
+    for wrong in ({**TENTACLE_RECIPE, "check": {"test": "attack_roll"}},  # attaque sans bonus
+                  {**TENTACLE_RECIPE, "on_hit": [{"brick": "damage.roll", "dice": {"count": 2, "faces": 6}, "damage_type": "psychic-ish"}]},
+                  {**TENTACLE_RECIPE, "on_failure": TENTACLE_RECIPE["on_hit"]},
+                  {**TENTACLE_RECIPE, "unparsed": "x"}):
+        propose(app_client, keys, TENTACLE, wrong, status=422)
+    proposal = propose(app_client, keys, TENTACLE, TENTACLE_RECIPE)["data"]
+    assert resolve(app_client, body) == before
+    decide(app_client, keys, proposal["id"], "validate")
+    [attack] = resolve(app_client, body)["rolls"]
+    assert attack["id"] == "attack_roll:pc-1" and attack["modifier"] == 9
+    # Nom, source et texte restent ceux du paquet ; la provenance porte le validateur et la version de surcouche.
+    profile = app_client.get(BASE + "/resolution/monsters/aboleth", params={"lang": "fr"}).json()["data"]
+    [entry] = [r for r in profile["recipes"] if r["id"] == TENTACLE]
+    assert entry["name"] == "Tentacule" and entry["source"] == "monster/aboleth" and entry["status"] == "validated"
+    assert entry["validator"] == "user/julien" and entry["history"][-1]["version"] == V + "+tr.1" and "unparsed" not in entry
 
 
 # --- page d'administration du gardien ------------------------------------------------------------------------
@@ -350,7 +388,7 @@ def test_house_rule_replaces_the_base_recipe_for_its_universe_only(app_client):
     assert grim["rolls"][0]["mode"] == "normal"
     [applied] = grim["catalog"]["house_rules"]
     assert applied["id"] == "hr-poison" and applied["universe"] == "universe/grim" and applied["mode"] == "replace"
-    assert grim["catalog"]["version"] == "1.1.0"
+    assert grim["catalog"]["version"] == V
     # Une autre partie (autre univers, sans cette règle) garde la recette de base : rien n'a été conservé (RM-2).
     other = resolve(app_client, request(POISONED_CHECK, poisoned))
     assert other["rolls"][0]["mode"] == "disadvantage" and "house_rules" not in other["catalog"]
