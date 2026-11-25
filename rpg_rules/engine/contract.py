@@ -275,7 +275,7 @@ class Roll(Strict):
 
 class ResolveRequest(Strict):
     contract_version: Literal["1"] = CONTRACT_VERSION
-    catalog_version: str | None = Field(None, pattern=r"^\d+\.\d+\.\d+$")
+    catalog_version: str | None = Field(None, pattern=r"^\d+\.\d+\.\d+(?:\+tr\.[1-9]\d{0,8})?$")
     context: Context
     action: Action
     rolls: list[Roll] = Field(default_factory=list, max_length=100)

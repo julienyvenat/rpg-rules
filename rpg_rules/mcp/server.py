@@ -6,18 +6,19 @@ from typing import Any
 from time import perf_counter
 from uuid import uuid4
 
-from mcp.server.mcpserver import MCPServer
+from mcp.server.mcpserver import Context, MCPServer
 from mcp.types import CallToolResult, TextContent
 
 from rpg_rules.core.database import DEFAULT_DATA
+from rpg_rules.core.identity import Forbidden, Unauthorized
 from rpg_rules.core.repository import NotFound, Repository
 from rpg_rules.engine import Engine
 from rpg_rules.core.observability import LOGGER, REQUEST_ID
 
 
-def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = None) -> MCPServer:
-    engine = engine or Engine(repo, data_dir)
-    server = MCPServer("rpg-rules", instructions="Référence SRD bilingue en lecture seule et moteur de résolution sans mémoire. Cherchez d'abord une règle, puis lisez sa fiche ou sa section. Pour appliquer une règle, appelez resolve_action avec tout le contexte ; il ne lance jamais de dés. Chaque résultat inclut l'attribution CC-BY.")
+def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = None, translations=None, identity=None) -> MCPServer:
+    engine = engine or Engine(repo, data_dir, translations=getattr(translations, "store", None))
+    server = MCPServer("rpg-rules", instructions="Référence SRD bilingue en lecture seule et moteur de résolution sans mémoire. Cherchez d'abord une règle, puis lisez sa fiche ou sa section. Pour appliquer une règle, appelez resolve_action avec tout le contexte ; il ne lance jamais de dés. Chaque résultat inclut l'attribution CC-BY. Les outils de traduction (file du gardien des règles) servent à préparer les règles avant de jouer, jamais pendant une partie.")
 
     def invoke(fn, *args, **kwargs):
         request_id = REQUEST_ID.get() or str(uuid4())
@@ -26,7 +27,8 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
         try:
             return fn(*args, **kwargs)
         except Exception as exc:
-            code = "not_found" if isinstance(exc, NotFound) else "validation_error" if isinstance(exc, ValueError) else "internal_error"
+            code = ("not_found" if isinstance(exc, NotFound) else "validation_error" if isinstance(exc, ValueError)
+                    else "unauthorized" if isinstance(exc, Unauthorized) else "forbidden" if isinstance(exc, Forbidden) else "internal_error")
             status = code
             try:
                 metadata = repo.metadata(lang="en")
@@ -85,6 +87,9 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
     def resolve_action(request: dict, edition: str | None = None, lang: str = "en") -> dict[str, Any]:
         return invoke(engine.resolve, edition or repo.default_edition(), request, lang)
 
+    if translations is not None:
+        register_translation_tools(server, repo, translations, identity, invoke)
+
     @server.resource("rules://{edition}/sections/{+section_id}", mime_type="application/json", description="Section bilingue avec attribution.")
     def section_resource(edition: str, section_id: str):
         result = invoke(repo.get_section, edition, section_id)
@@ -96,3 +101,62 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
         return json.dumps(result.structured_content if isinstance(result, CallToolResult) else result, ensure_ascii=False)
 
     return server
+
+
+def register_translation_tools(server, repo, translations, identity, invoke):
+    """Chaîne de traduction (lot 7). Lecture publique ; écritures réservées par jeton `rules:write` (Bearer en HTTP,
+    `RPG_TOKEN_FILE` en stdio) : traducteur pour proposer, gardien des règles pour décider."""
+
+    def principal(ctx: Context):
+        if identity is None:
+            raise Unauthorized("Identity is not configured")
+        try:
+            request = ctx.request_context.request
+        except ValueError:
+            request = None  # appel direct (stdio, tests) : pas de requête HTTP
+        return identity.bearer(request.headers.get("authorization")) if request is not None else identity.stdio()
+
+    def guarded(fn, ctx, *args):
+        def call():
+            return fn(*args[:-1], principal(ctx), args[-1])
+        call.__name__ = fn.__name__
+        return invoke(call)
+
+    @server.tool(description="Read the translation status of rules (text_only, proposed, validated, rejected), pending proposals and open requests. Targets: condition/<slug>, activity/<type>, spell/<slug>, monster/<slug>/<action>.")
+    def get_rule_translation_status(targets: list[str], edition: str | None = None, lang: str = "en") -> dict[str, Any]:
+        return invoke(translations.statuses, edition or repo.default_edition(), targets, lang)
+
+    @server.tool(description="Read everything needed to translate one rule into bricks: EN/FR rule text, current recipe, executable bricks with their parameters, situational facts, stacking modes and validated example recipes of the same kind.")
+    def get_rule_for_translation(target: str, edition: str | None = None, lang: str = "en") -> dict[str, Any]:
+        return invoke(translations.rule, edition or repo.default_edition(), target, lang)
+
+    @server.tool(description="List the translation queue: proposals by status (proposed, validated, rejected, superseded, revoked) or open requests (status=requested).")
+    def list_rule_translations(status: str = "proposed", target: str | None = None, edition: str | None = None,
+                               lang: str = "en", limit: int = 50, offset: int = 0) -> dict[str, Any]:
+        return invoke(translations.queue, edition or repo.default_edition(), status, target, lang, limit, offset)
+
+    @server.tool(description="Dry-run check of a brick recipe for a rule target, with the same checks as a proposal. Nothing is stored.")
+    def check_rule_recipe(target: str, recipe: dict, edition: str | None = None, lang: str = "en") -> dict[str, Any]:
+        return invoke(translations.check, edition or repo.default_edition(), target, recipe, lang)
+
+    @server.tool(description="Before play only (universe or scenario preparation): queue the rules used that are not validated yet. Requires a rules:write token. Never call this during a game.")
+    def request_rule_translations(targets: list[str], ctx: Context, origin: str | None = None, edition: str | None = None,
+                                  lang: str = "en") -> dict[str, Any]:
+        return guarded(translations.request, ctx, edition or repo.default_edition(), {"targets": targets, "origin": origin}, lang)
+
+    @server.tool(description="Propose a translation of a rule text into bricks. It is stored as proposed and is NOT executed until a rules guardian validates it. Requires a translator token (rules:write).")
+    def propose_rule_translation(target: str, recipe: dict, rationale: str, ctx: Context, agent: str | None = None,
+                                 model: str | None = None, base_version: str | None = None, edition: str | None = None,
+                                 lang: str = "en") -> dict[str, Any]:
+        payload = {"target": target, "recipe": recipe, "rationale": rationale, "agent": agent, "model": model, "base_version": base_version}
+        return guarded(translations.propose, ctx, edition or repo.default_edition(), payload, lang)
+
+    @server.tool(description="Rules guardian only: validate (optionally with a corrected recipe), reject or revoke a translation. A validated recipe is executed from the next resolution on.")
+    def review_rule_translation(translation_id: int, decision: str, ctx: Context, note: str | None = None, recipe: dict | None = None,
+                                edition: str | None = None, lang: str = "en") -> dict[str, Any]:
+        payload = {"decision": decision, "note": note, **({"recipe": recipe} if recipe is not None else {})}
+        edition = edition or repo.default_edition()
+
+        def decide(edition_, payload_, who, lang_):
+            return translations.decide(edition_, translation_id, payload_, who, lang_)
+        return guarded(decide, ctx, edition, payload, lang)

@@ -11,6 +11,7 @@ from types import SimpleNamespace
 from .conditions import ConditionEngine, condition_ref
 from .contract import CONTRACT_VERSION, Action, ResolveRequest, Roll, Roller
 from .kernels import KERNELS
+from .overlay import with_house_rules, with_translations
 from .package import VOCABULARY, canonical, load_packages
 from .timekeeping import Clock
 
@@ -20,20 +21,40 @@ TIME_ACTIONS = {"convert_duration": "convert", "estimate_duration": "estimate"}
 
 
 class Engine:
-    def __init__(self, repo: Repository, data_dir: Path):
+    def __init__(self, repo: Repository, data_dir: Path, translations=None):
         self.repo = repo
         self.packages = load_packages(data_dir)
+        self.translations = translations  # file de traduction (lot 7) ; None : paquets scellés seuls
+        self.effective = {}
 
     def package(self, edition, version=None):
+        """Paquet scellé, ou paquet effectif avec les traductions validées par le gardien (lot 7).
+
+        Sans version : dernier paquet + dernière révision de traductions (`1.1.0+tr.3`). `1.1.0` épingle le paquet
+        scellé seul ; `1.1.0+tr.3` rejoue la surcouche telle qu'elle était à la révision 3 (RM-4)."""
         self.repo.edition(edition)
         versions = self.packages.get(edition, {})
+        base, plus, tag = (version or "").partition("+tr.")
         if version is not None:
-            package = versions.get(version)
+            package = versions.get(base)
         else:
             package = versions[max(versions, key=lambda v: tuple(map(int, v.split("."))))] if versions else None
         if package is None:
             raise NotFound("No resolution package for this edition")
-        return package
+        if version is not None and not plus:
+            return package
+        latest = self.translations.revision(edition) if self.translations is not None else 0
+        revision = int(tag) if plus else latest
+        if plus and not 1 <= revision <= latest:
+            raise NotFound("Unknown translation revision")
+        if not revision:
+            return package
+        key = (edition, package["version"], package["sha256"], revision)
+        if key not in self.effective:
+            if len(self.effective) >= 32:
+                self.effective.clear()
+            self.effective[key] = with_translations(package, self.translations.layer(edition, revision), revision)
+        return self.effective[key]
 
     def catalog(self, edition, lang="en", version=None):
         lang = language(lang) or "en"
@@ -147,6 +168,10 @@ class Engine:
         request = ResolveRequest.model_validate(payload)
         normalized = request.model_dump(mode="json")
         package = self.package(edition, request.catalog_version)
+        catalog = {"version": package["version"], "sha256": package["sha256"]}
+        package, house_rules, house_notes = with_house_rules(package, request.context.house_rules)
+        if house_rules:
+            catalog["house_rules"] = house_rules
         creatures = {creature.id: creature for creature in request.context.creatures}
         action = request.action
 
@@ -161,8 +186,6 @@ class Engine:
 
         if action.kind not in package["actions"]:
             result = self.referral("unsupported_action", kind=action.kind)
-        elif request.context.house_rules:
-            result = self.referral("house_rules_not_supported")
         elif action.kind in CONDITION_ACTIONS:
             engine = ConditionEngine(package, lambda req, crs, saves: self.repeat_saves(package, req, crs, saves))
             result = getattr(engine, CONDITION_ACTIONS[action.kind])(request, creatures)
@@ -170,6 +193,8 @@ class Engine:
             result = getattr(Clock(package, lambda ref: self.spell(edition, ref)), TIME_ACTIONS[action.kind])(request)
         else:
             result = KERNELS[package["kernel"]["id"]](package).resolve(request, creatures, gate)
+        if house_notes:
+            result["notes"] = result.get("notes", []) + house_notes
         if result["outcome"] == "gm_referral":
             result["referral"]["rules"] = [self.rule(edition, package, ref, lang) for ref in result["referral"]["rules"]]
         for note in result.get("notes", []):
@@ -178,7 +203,7 @@ class Engine:
             if isinstance(note.get("text"), dict):
                 note["text"] = note["text"][lang]
         envelope = {"contract_version": CONTRACT_VERSION, "edition": edition, "system": package["system_id"],
-                    "catalog": {"version": package["version"], "sha256": package["sha256"]},
+                    "catalog": catalog,
                     "request_digest": hashlib.sha256(canonical({"edition": edition, "lang": lang, "request": normalized})).hexdigest(),
                     "action": {"kind": action.kind, "label": action.label}, **result}
         return self.repo.bundle(envelope, edition, lang)

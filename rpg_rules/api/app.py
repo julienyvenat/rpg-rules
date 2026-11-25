@@ -7,7 +7,7 @@ from time import perf_counter
 from typing import Literal
 from uuid import UUID, uuid4
 
-from fastapi import FastAPI, Query, Request
+from fastapi import Body, FastAPI, Query, Request
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
@@ -18,20 +18,30 @@ from rpg_rules.core.database import DEFAULT_DATA, DEFAULT_DB, build_database
 from rpg_rules.core.repository import NotFound, Repository
 from rpg_rules.core.models import EntityType
 from rpg_rules.core.mechanics import MechanicsResponse
+from rpg_rules.core.identity import Forbidden, Identity, SecuritySettings, Unauthorized
 from rpg_rules.core.observability import LOGGER, REQUEST_ID, configure_logging
 from rpg_rules.engine import Engine
 from rpg_rules.engine.contract import ResolveRequest
+from rpg_rules.translations import TranslationService, TranslationStore
+
+VERSION = r"^\d+\.\d+\.\d+(?:\+tr\.[1-9]\d{0,8})?$"
+TARGET = r"^(condition|activity|spell|monster)/[a-z0-9_/-]{1,190}$"
 
 
-def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuild: bool = True) -> FastAPI:
+def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuild: bool = True,
+               security: SecuritySettings | None = None, identity_transport=None, sso_transport=None) -> FastAPI:
     configure_logging()
     if rebuild or not Path(db_path).exists():
         build_database(data_dir, db_path)
+    security = security or SecuritySettings.from_env(Path(db_path).parent / "state")
     repo = Repository(db_path)
-    engine = Engine(repo, data_dir)
+    store = TranslationStore(security.state_dir / "translations.sqlite")
+    engine = Engine(repo, data_dir, translations=store)
+    identity = Identity(security, transport=identity_transport)
+    translations = TranslationService(engine, store)
     from rpg_rules.mcp.server import create_mcp
     from mcp.server.transport_security import TransportSecuritySettings
-    mcp = create_mcp(repo, engine=engine)
+    mcp = create_mcp(repo, engine=engine, translations=translations, identity=identity)
     allowed_hosts = ["localhost", "localhost:*", "127.0.0.1", "127.0.0.1:*", "[::1]", "[::1]:*"]
     allowed_hosts.extend(h.strip() for h in os.environ.get("RULES_ALLOWED_HOSTS", "").split(",") if h.strip())
     allowed_origins = ["http://localhost:*", "http://127.0.0.1:*"]
@@ -53,6 +63,8 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
                   license_info={"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"})
     app.state.repository = repo
     app.state.mcp = mcp
+    app.state.identity = identity
+    app.state.translations = translations
 
     @app.middleware("http")
     async def correlated_request(request, call_next):
@@ -110,6 +122,14 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
     async def missing(request: Request, exc: NotFound):
         return error(request, 404)
 
+    @app.exception_handler(Unauthorized)
+    async def unauthorized(request: Request, exc: Unauthorized):
+        return error(request, 401, {"WWW-Authenticate": "Bearer"})
+
+    @app.exception_handler(Forbidden)
+    async def forbidden(request: Request, exc: Forbidden):
+        return error(request, 403)
+
     @app.exception_handler(ValueError)
     async def invalid(request: Request, exc: ValueError):
         return error(request, 422)
@@ -143,7 +163,7 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
     @app.get("/api/v1/editions/{edition}/resolution",
              description="Paquet de résolution versionné (noyau, actions, échelle des DD, jet de groupe, vocabulaire de briques).")
     def resolution_catalog(edition: str, lang: Literal["en", "fr"] = "en",
-                           version: str | None = Query(None, pattern=r"^\d+\.\d+\.\d+$")):
+                           version: str | None = Query(None, pattern=VERSION)):
         return engine.catalog(edition, lang, version)
 
     @app.get("/api/v1/editions/{edition}/resolution/monsters/{monster:path}",
@@ -156,6 +176,52 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
               description="Résolution sans mémoire et sans tirage : roll_required, effects ou gm_referral. Voir docs/resolution-contract.md.")
     def resolve(edition: str, request: ResolveRequest, lang: Literal["en", "fr"] = "en"):
         return engine.resolve(edition, request.model_dump(mode="json"), lang)
+
+    def principal(request: Request):
+        return identity.bearer(request.headers.get("Authorization"))
+
+    @app.get("/api/v1/editions/{edition}/translations",
+             description="File de traduction (lot 7), lecture publique : propositions par statut (proposed, validated, rejected, superseded, revoked) ou demandes en attente (requested).")
+    def translation_queue(edition: str, status: str = "proposed", target: str | None = Query(None, pattern=TARGET),
+                          lang: Literal["en", "fr"] = "en", limit: int = Query(50, ge=1, le=200), offset: int = Query(0, ge=0)):
+        return translations.queue(edition, status, target, lang, limit, offset)
+
+    @app.get("/api/v1/editions/{edition}/translations/status",
+             description="Statut de règles (texte seul, proposée, validée, refusée), propositions en attente et demandes (RM-27).")
+    def translation_status(edition: str, targets: str = Query(..., min_length=1, max_length=20000), lang: Literal["en", "fr"] = "en"):
+        return translations.statuses(edition, [t for t in targets.split(",") if t], lang)
+
+    @app.get("/api/v1/editions/{edition}/translations/rules/{target:path}",
+             description="Texte FR/EN, recette actuelle, briques exécutables et exemples validés : ce que lit l'agent traducteur.")
+    def translation_rule(edition: str, target: str, lang: Literal["en", "fr"] = "en"):
+        return translations.rule(edition, target, lang)
+
+    @app.post("/api/v1/editions/{edition}/translations/check",
+              description="Contrôle à blanc d'une recette en briques (agent, règles maison de rpg-codex). Rien n'est enregistré.")
+    def translation_check(edition: str, payload: dict = Body(...), lang: Literal["en", "fr"] = "en"):
+        if set(payload) != {"target", "recipe"} or not isinstance(payload["target"], str):
+            raise ValueError("Give target and recipe")
+        return translations.check(edition, payload["target"], payload["recipe"], lang)
+
+    @app.post("/api/v1/editions/{edition}/translations/requests",
+              description="Préparation d'un univers ou d'un scénario (RM-30) : met dans la file les règles non validées. Scope rules:write.")
+    def translation_requests(request: Request, edition: str, payload: dict = Body(...), lang: Literal["en", "fr"] = "en"):
+        return translations.request(edition, payload, principal(request), lang)
+
+    @app.post("/api/v1/editions/{edition}/translations", status_code=201,
+              description="Proposition de traduction en briques par l'agent traducteur (statut proposed, non exécutée). Scope rules:write.")
+    def translation_propose(request: Request, edition: str, payload: dict = Body(...), lang: Literal["en", "fr"] = "en"):
+        return translations.propose(edition, payload, principal(request), lang)
+
+    @app.get("/api/v1/editions/{edition}/translations/{translation_id}")
+    def translation_get(edition: str, translation_id: int, lang: Literal["en", "fr"] = "en"):
+        return translations.get(edition, translation_id, lang)
+
+    @app.post("/api/v1/editions/{edition}/translations/{translation_id}/decision",
+              description="Décision du gardien des règles : validate (recette corrigée possible), reject ou revoke. Scope rules:write.")
+    def translation_decide(request: Request, edition: str, translation_id: int, payload: dict = Body(...),
+                           lang: Literal["en", "fr"] = "en"):
+        return translations.decide(edition, translation_id, payload, principal(request), lang)
 
     @app.get('/api/v1/editions/{edition}/check-rules',
              description='Table revue compétence → caractéristique des tests de caractéristique, avec empreinte sha256 épinglée par rpg-characters.')
@@ -191,7 +257,9 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
         return repo.search(q, lang, edition, types.split(",") if types else None, limit, offset)
 
     app.router.routes.append(Route("/mcp", endpoint=mcp_app, methods=["GET", "POST", "DELETE"]))
+    from rpg_rules.web.admin import register_admin
     from rpg_rules.web.routes import register_web
+    register_admin(app, repo, translations, identity, security, transport=sso_transport)
     register_web(app, repo)
     original_openapi = app.openapi
 

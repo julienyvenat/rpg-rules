@@ -15,6 +15,14 @@ services:
     environment:
       RULES_ALLOWED_HOSTS: ${RULES_HOST:-rules.example.test},${RULES_HOST:-rules.example.test}:*
       RULES_ALLOWED_ORIGINS: https://${RULES_HOST:-rules.example.test},https://${RULES_HOST:-rules.example.test}:*
+      # Lot 7 : file de traduction persistante, écritures réservées (jetons du hub).
+      RULES_STATE_DIR: /var/lib/rpg-rules
+      RULES_ISSUER: ${RULES_ISSUER:-https://hub.jdr.yvenat.eu}
+      RULES_UI_ORIGIN: https://${RULES_HOST:-rules.example.test}
+      RULES_GUARDIANS: ${RULES_GUARDIANS:-}
+      RULES_TRANSLATORS: ${RULES_TRANSLATORS:-service/gm-agents}
+    volumes:
+      - rules-state:/var/lib/rpg-rules
     networks:
       - proxy
     labels:
@@ -32,6 +40,8 @@ services:
       traefik.http.middlewares.rpg-rules-https.redirectscheme.scheme: https
       traefik.http.middlewares.rpg-rules-https.redirectscheme.permanent: "true"
       traefik.http.services.rpg-rules.loadbalancer.server.port: "8000"
+volumes:
+  rules-state:
 networks:
   proxy:
     external: true

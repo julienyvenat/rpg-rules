@@ -159,8 +159,13 @@ def test_gm_referrals_never_block(client):
     assert condition["referral"]["reason"] == "condition_not_encoded" and condition["referral"]["conditions"] == ["condition/poisoned"]
     [text] = condition["referral"]["rules"]
     assert text["title"] == "Empoisonné" and "Désavantage" in text["text_md"] and text["page"] == 192
-    house = resolve(client, request(DEX_SAVE["action"], house_rules=[{"replaces": "rule:advantage"}]))["data"]
-    assert house["referral"]["reason"] == "house_rules_not_supported"
+    # Lot 8 : une règle maison non validée ne s'exécute pas ; la recette de base reste et le MJ en est averti.
+    pending = {"id": "hr-1", "universe": "universe/demo", "target": "condition/poisoned", "mode": "replace", "status": "proposed",
+               "recipe": {"stacking": {"mode": "longest_duration"}}}
+    house = resolve(client, request(DEX_SAVE["action"], house_rules=[pending]))["data"]
+    assert house["outcome"] == "roll_required" and house["notes"] == [
+        {"code": "house_rule_not_validated", "house_rule": "hr-1", "target": "condition/poisoned", "status": "proposed"}]
+    resolve(client, request(DEX_SAVE["action"], house_rules=[{"replaces": "rule:advantage"}]), status=422)
 
 
 @pytest.mark.parametrize("body,status", [
