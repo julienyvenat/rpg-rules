@@ -46,6 +46,11 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
     def get_character_mechanics(edition:str,lang:str='en',version:str|None=None)->dict[str,Any]:
         return invoke(repo.character_mechanics,edition,lang,version)
 
+    @server.tool(description="Lire la table revue compétence → caractéristique (tests de caractéristique) et son empreinte sha256. Le modificateur d'une compétence = modificateur de la caractéristique + maîtrise éventuelle ; le total d'un d20 = face + modificateur.")
+    def get_check_rules(edition: str | None = None, lang: str = 'en') -> dict[str, Any]:
+        from rpg_rules.core.checks import check_rules
+        return invoke(check_rules, repo, edition or repo.default_edition(), lang)
+
     @server.tool(description="Retrouver une règle par mots-clés FR ou EN. Renvoie des extraits courts et des identifiants ; utilisez ensuite get_entity ou get_section.")
     def search_rules(query: str, lang: str = "en", edition: str | None = None,
                      types: list[str] | None = None, limit: int = 20, offset: int = 0) -> dict[str, Any]:
