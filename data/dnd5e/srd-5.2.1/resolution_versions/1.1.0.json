@@ -1,0 +1,1230 @@
+{
+  "abilities": [
+    "str",
+    "dex",
+    "con",
+    "int",
+    "wis",
+    "cha"
+  ],
+  "actions": [
+    "ability_check",
+    "saving_throw",
+    "attack_roll",
+    "group_check",
+    "apply_condition",
+    "remove_condition",
+    "condition_event",
+    "describe_conditions",
+    "expire_conditions",
+    "convert_duration",
+    "estimate_duration"
+  ],
+  "bricks": {
+    "executable": [
+      "effect.apply_condition",
+      "effect.auto_fail",
+      "effect.breaks_concentration",
+      "effect.cannot_act",
+      "effect.cannot_speak",
+      "effect.cannot_target",
+      "effect.condition_immunity",
+      "effect.critical_on_hit",
+      "effect.d20_modifier",
+      "effect.damage_resistance",
+      "effect.death",
+      "effect.drop_held",
+      "effect.movement_restriction",
+      "effect.remove_condition",
+      "effect.roll_mode",
+      "effect.sense_lost",
+      "effect.speed",
+      "effect.unaware",
+      "end.concentration",
+      "end.duration",
+      "end.event",
+      "end.repeat_save",
+      "end.rest",
+      "end.rounds",
+      "end.turn_end",
+      "end.turn_start",
+      "outcome.d20_test",
+      "outcome.group_check",
+      "time.duration",
+      "time.estimate"
+    ]
+  },
+  "conditions": {
+    "condition/blinded": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "brick": "effect.sense_lost",
+          "sense": "sight"
+        },
+        {
+          "applies_to": [
+            "ability_check"
+          ],
+          "brick": "effect.auto_fail",
+          "when": {
+            "requires_sight": true
+          }
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "advantage",
+          "scope": "against"
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "disadvantage",
+          "scope": "self"
+        }
+      ],
+      "end_triggers": [],
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/charmed": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "brick": "effect.cannot_target",
+          "target": "source",
+          "with": [
+            "attacks",
+            "damaging_abilities",
+            "magical_effects"
+          ]
+        },
+        {
+          "applies_to": [
+            "ability_check"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "advantage",
+          "relation": "source",
+          "scope": "against",
+          "when": {
+            "social_interaction": true
+          }
+        }
+      ],
+      "end_triggers": [],
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/deafened": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "brick": "effect.sense_lost",
+          "sense": "hearing"
+        },
+        {
+          "applies_to": [
+            "ability_check"
+          ],
+          "brick": "effect.auto_fail",
+          "when": {
+            "requires_hearing": true
+          }
+        }
+      ],
+      "end_triggers": [],
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/exhaustion": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "applies_to": [
+            "ability_check",
+            "attack_roll",
+            "saving_throw"
+          ],
+          "brick": "effect.d20_modifier",
+          "per_level": true,
+          "value": -2
+        },
+        {
+          "brick": "effect.speed",
+          "delta": -5,
+          "per_level": true
+        }
+      ],
+      "end_triggers": [
+        {
+          "brick": "end.rest",
+          "levels": 1,
+          "rest": "long"
+        }
+      ],
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "at_max": [
+          {
+            "brick": "effect.death"
+          }
+        ],
+        "max": 6,
+        "mode": "levels"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/frightened": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "applies_to": [
+            "ability_check",
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "disadvantage",
+          "scope": "self",
+          "when": {
+            "fear_source_in_sight": true
+          }
+        },
+        {
+          "brick": "effect.movement_restriction",
+          "toward_source": false
+        }
+      ],
+      "end_triggers": [],
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/grappled": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "brick": "effect.speed",
+          "locked": true,
+          "set": 0
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "disadvantage",
+          "relation": "not_source",
+          "scope": "self"
+        },
+        {
+          "brick": "effect.movement_restriction",
+          "moved_by_source": true
+        }
+      ],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "Movable: the grappler can drag or carry you when it moves, but every foot of movement costs it 1 extra foot unless you are Tiny or two or more sizes smaller than it.",
+        "fr": "Déplaçable : la créature qui vous agrippe peut vous traîner ou vous porter quand elle se déplace, mais chaque mètre lui en coûte un de plus, sauf si vous êtes de taille TP ou d’au moins deux tailles de moins qu’elle."
+      },
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/incapacitated": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "actions": true,
+          "bonus_actions": true,
+          "brick": "effect.cannot_act",
+          "reactions": true
+        },
+        {
+          "brick": "effect.breaks_concentration"
+        },
+        {
+          "brick": "effect.cannot_speak"
+        },
+        {
+          "abilities": [
+            "dex"
+          ],
+          "applies_to": [
+            "ability_check"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "disadvantage",
+          "scope": "self",
+          "when": {
+            "initiative": true
+          }
+        }
+      ],
+      "end_triggers": [],
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/invisible": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "abilities": [
+            "dex"
+          ],
+          "applies_to": [
+            "ability_check"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "advantage",
+          "scope": "self",
+          "when": {
+            "initiative": true
+          }
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "disadvantage",
+          "scope": "against",
+          "when": {
+            "attacker_sees_target": false
+          }
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "advantage",
+          "scope": "self",
+          "when": {
+            "target_sees_attacker": false
+          }
+        }
+      ],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "Concealed: you aren’t affected by any effect that requires its target to be seen unless the effect’s creator can somehow see you. Any equipment you are wearing or carrying is also concealed.",
+        "fr": "Dissimulé : vous n’êtes affecté par aucun effet dont la cible doit être vue, sauf si son créateur peut vous voir d’une manière ou d’une autre. L’équipement que vous portez ou transportez est aussi dissimulé."
+      },
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/paralyzed": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "brick": "effect.speed",
+          "locked": true,
+          "set": 0
+        },
+        {
+          "abilities": [
+            "dex",
+            "str"
+          ],
+          "applies_to": [
+            "saving_throw"
+          ],
+          "brick": "effect.auto_fail"
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "advantage",
+          "scope": "against"
+        },
+        {
+          "brick": "effect.critical_on_hit",
+          "within_feet": 5
+        }
+      ],
+      "end_triggers": [],
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [
+        {
+          "condition": "condition/incapacitated",
+          "ends_with_parent": true
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/petrified": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "brick": "effect.speed",
+          "locked": true,
+          "set": 0
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "advantage",
+          "scope": "against"
+        },
+        {
+          "abilities": [
+            "dex",
+            "str"
+          ],
+          "applies_to": [
+            "saving_throw"
+          ],
+          "brick": "effect.auto_fail"
+        },
+        {
+          "brick": "effect.damage_resistance",
+          "damage_types": [
+            "all"
+          ]
+        },
+        {
+          "brick": "effect.condition_immunity",
+          "conditions": [
+            "condition/poisoned"
+          ]
+        }
+      ],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "Turned to inanimate substance: you are transformed, along with any nonmagical objects you are wearing and carrying, into a solid inanimate substance (usually stone). Your weight increases by a factor of ten, and you cease aging.",
+        "fr": "Changé en matière inanimée : vous êtes transformé, avec les objets non magiques que vous portez et transportez, en une substance solide inanimée (généralement de la pierre). Votre poids est multiplié par dix et vous cessez de vieillir."
+      },
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [
+        {
+          "condition": "condition/incapacitated",
+          "ends_with_parent": true
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/poisoned": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "applies_to": [
+            "ability_check",
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "disadvantage",
+          "scope": "self"
+        }
+      ],
+      "end_triggers": [],
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/prone": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "brick": "effect.movement_restriction",
+          "crawl_only": true
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "disadvantage",
+          "scope": "self"
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "advantage",
+          "range": "within_5ft",
+          "scope": "against"
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "disadvantage",
+          "range": "beyond_5ft",
+          "scope": "against"
+        }
+      ],
+      "end_triggers": [
+        {
+          "brick": "end.event",
+          "event": "stand_up",
+          "requires_movement": true
+        }
+      ],
+      "gm_notes": {
+        "en": "Restricted movement: righting yourself costs an amount of movement equal to half your Speed (round down); if your Speed is 0, you can’t right yourself.",
+        "fr": "Déplacement restreint : se relever coûte une quantité de mouvement égale à la moitié de votre Vitesse (arrondie à l’inférieur) ; si votre Vitesse est de 0, vous ne pouvez pas vous relever."
+      },
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/restrained": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "brick": "effect.speed",
+          "locked": true,
+          "set": 0
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "advantage",
+          "scope": "against"
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "disadvantage",
+          "scope": "self"
+        },
+        {
+          "abilities": [
+            "dex"
+          ],
+          "applies_to": [
+            "saving_throw"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "disadvantage",
+          "scope": "self"
+        }
+      ],
+      "end_triggers": [],
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/stunned": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "abilities": [
+            "dex",
+            "str"
+          ],
+          "applies_to": [
+            "saving_throw"
+          ],
+          "brick": "effect.auto_fail"
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "advantage",
+          "scope": "against"
+        }
+      ],
+      "end_triggers": [],
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [
+        {
+          "condition": "condition/incapacitated",
+          "ends_with_parent": true
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    },
+    "condition/unconscious": {
+      "author": "Ingénieur full-stack (encodage manuel, YVE-49)",
+      "effects": [
+        {
+          "brick": "effect.drop_held"
+        },
+        {
+          "brick": "effect.speed",
+          "locked": true,
+          "set": 0
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.roll_mode",
+          "mode": "advantage",
+          "scope": "against"
+        },
+        {
+          "abilities": [
+            "dex",
+            "str"
+          ],
+          "applies_to": [
+            "saving_throw"
+          ],
+          "brick": "effect.auto_fail"
+        },
+        {
+          "brick": "effect.critical_on_hit",
+          "within_feet": 5
+        },
+        {
+          "brick": "effect.unaware"
+        }
+      ],
+      "end_triggers": [],
+      "history": [
+        {
+          "by": "Ingénieur full-stack — encodage manuel relu (YVE-49)",
+          "date": "2026-11-25",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [
+        {
+          "condition": "condition/incapacitated",
+          "ends_with_parent": true
+        },
+        {
+          "condition": "condition/prone",
+          "ends_with_parent": false
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-49) ; à confirmer par le gardien des règles"
+    }
+  },
+  "dc_scale": [
+    {
+      "dc": 5,
+      "key": "very_easy"
+    },
+    {
+      "dc": 10,
+      "key": "easy"
+    },
+    {
+      "dc": 15,
+      "key": "medium"
+    },
+    {
+      "dc": 20,
+      "key": "hard"
+    },
+    {
+      "dc": 25,
+      "key": "very_hard"
+    },
+    {
+      "dc": 30,
+      "key": "nearly_impossible"
+    }
+  ],
+  "edition_id": "dnd5e-srd-5.2.1",
+  "encoded_conditions": [
+    "condition/blinded",
+    "condition/charmed",
+    "condition/deafened",
+    "condition/exhaustion",
+    "condition/frightened",
+    "condition/grappled",
+    "condition/incapacitated",
+    "condition/invisible",
+    "condition/paralyzed",
+    "condition/petrified",
+    "condition/poisoned",
+    "condition/prone",
+    "condition/restrained",
+    "condition/stunned",
+    "condition/unconscious"
+  ],
+  "group_check": {
+    "denominator": 2,
+    "numerator": 1,
+    "rule": "at_least_fraction",
+    "test": "ability_check"
+  },
+  "kernel": {
+    "id": "d20",
+    "params": {
+      "ability_modifier": {
+        "base": 10,
+        "divisor": 2
+      },
+      "expertise_multiplier": 2,
+      "faces": 20,
+      "modes": {
+        "advantage": {
+          "count": 2,
+          "keep": "highest"
+        },
+        "disadvantage": {
+          "count": 2,
+          "keep": "lowest"
+        },
+        "normal": {
+          "count": 1,
+          "keep": "single"
+        }
+      },
+      "modes_cancel": true,
+      "natural_results": {
+        "attack_roll": {
+          "1": "automatic_miss",
+          "20": "critical_hit"
+        }
+      },
+      "success": "total_at_least_target"
+    }
+  },
+  "labels": {
+    "ability_check": {
+      "en": "Ability check",
+      "fr": "Test de caractéristique"
+    },
+    "apply_condition": {
+      "en": "Apply a condition",
+      "fr": "Poser un état"
+    },
+    "armor": {
+      "en": "Armor",
+      "fr": "Armure"
+    },
+    "attack_roll": {
+      "en": "Attack roll",
+      "fr": "Jet d’attaque"
+    },
+    "cha": {
+      "en": "Charisma",
+      "fr": "Charisme"
+    },
+    "con": {
+      "en": "Constitution",
+      "fr": "Constitution"
+    },
+    "condition_event": {
+      "en": "Game event (end of conditions)",
+      "fr": "Événement de jeu (fin des états)"
+    },
+    "convert_duration": {
+      "en": "Duration in game seconds",
+      "fr": "Durée en secondes de jeu"
+    },
+    "describe_conditions": {
+      "en": "Active condition effects",
+      "fr": "Effets des états actifs"
+    },
+    "dex": {
+      "en": "Dexterity",
+      "fr": "Dextérité"
+    },
+    "easy": {
+      "en": "Easy",
+      "fr": "Facile"
+    },
+    "estimate_conversation": {
+      "en": "Conversation (estimate)",
+      "fr": "Conversation (estimation)"
+    },
+    "estimate_duration": {
+      "en": "Estimated activity duration",
+      "fr": "Durée estimée d’une activité"
+    },
+    "estimate_search": {
+      "en": "Search (estimate)",
+      "fr": "Fouille (estimation)"
+    },
+    "expire_conditions": {
+      "en": "Expired conditions",
+      "fr": "États expirés"
+    },
+    "fast": {
+      "en": "Fast",
+      "fr": "Rapide"
+    },
+    "group_check": {
+      "en": "Group check",
+      "fr": "Jet de groupe"
+    },
+    "hard": {
+      "en": "Hard",
+      "fr": "Difficile"
+    },
+    "int": {
+      "en": "Intelligence",
+      "fr": "Intelligence"
+    },
+    "medium": {
+      "en": "Medium",
+      "fr": "Moyen"
+    },
+    "nearly_impossible": {
+      "en": "Nearly impossible",
+      "fr": "Presque impossible"
+    },
+    "normal": {
+      "en": "Normal",
+      "fr": "Normal"
+    },
+    "remove_condition": {
+      "en": "Remove a condition",
+      "fr": "Retirer un état"
+    },
+    "round": {
+      "en": "Round",
+      "fr": "Round"
+    },
+    "saving_throw": {
+      "en": "Saving throw",
+      "fr": "Jet de sauvegarde"
+    },
+    "slow": {
+      "en": "Slow",
+      "fr": "Lent"
+    },
+    "str": {
+      "en": "Strength",
+      "fr": "Force"
+    },
+    "travel": {
+      "en": "Travel",
+      "fr": "Voyage"
+    },
+    "very_easy": {
+      "en": "Very easy",
+      "fr": "Très facile"
+    },
+    "very_hard": {
+      "en": "Very hard",
+      "fr": "Très difficile"
+    },
+    "weapon_properties": {
+      "en": "Weapon properties",
+      "fr": "Propriétés des armes"
+    },
+    "wis": {
+      "en": "Wisdom",
+      "fr": "Sagesse"
+    }
+  },
+  "rules": {
+    "ability_check": {
+      "section": "playing-the-game/d20-tests/ability-checks"
+    },
+    "advantage": {
+      "section": "playing-the-game/d20-tests/advantage-disadvantage"
+    },
+    "armor": {
+      "section": "equipment/armor"
+    },
+    "attack_roll": {
+      "section": "playing-the-game/d20-tests/attack-rolls"
+    },
+    "d20_test": {
+      "section": "playing-the-game/d20-tests"
+    },
+    "dc_scale": {
+      "section": "playing-the-game/d20-tests/ability-checks"
+    },
+    "estimate_conversation": {
+      "attribution": "Estimation propre à rpg-rules, absente du SRD 5.2.1 ; non validée par le gardien des règles.",
+      "note": {
+        "en": "Proposed estimate: the GM decides until the rules keeper validates it.",
+        "fr": "Estimation proposée : le MJ tranche tant que le gardien des règles ne l’a pas validée."
+      },
+      "source": "rpg-rules (estimate, not from the SRD)",
+      "text": {
+        "en": "A conversation of some substance (questioning, negotiating, gathering information) takes about 10 minutes.",
+        "fr": "Une conversation un peu approfondie (interrogatoire, négociation, collecte d’informations) prend environ 10 minutes."
+      }
+    },
+    "estimate_search": {
+      "attribution": "Estimation propre à rpg-rules, absente du SRD 5.2.1 ; non validée par le gardien des règles.",
+      "note": {
+        "en": "Proposed estimate: the GM decides until the rules keeper validates it.",
+        "fr": "Estimation proposée : le MJ tranche tant que le gardien des règles ne l’a pas validée."
+      },
+      "source": "rpg-rules (estimate, not from the SRD)",
+      "text": {
+        "en": "A thorough out-of-combat search of a room or a similar area takes about 10 minutes.",
+        "fr": "Une fouille minutieuse hors combat d’une pièce ou d’une zone comparable prend environ 10 minutes."
+      }
+    },
+    "group_check": {
+      "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+      "note": {
+        "en": "Absent from SRD 5.2.1; rule carried over from SRD 5.1.",
+        "fr": "Absente du SRD 5.2.1 ; règle reprise du SRD 5.1 (traduction rpg-rules)."
+      },
+      "source": "SRD 5.1 (CC-BY-4.0), Using Ability Scores › Working Together › Group Checks",
+      "text": {
+        "en": "When a number of individuals are trying to accomplish something as a group, the DM might ask for a group ability check. In such a situation, the characters who are skilled at a particular task help cover those who aren't. To make a group ability check, everyone in the group makes the ability check. If at least half the group succeeds, the whole group succeeds. Otherwise, the group fails.",
+        "fr": "Quand plusieurs individus tentent d’accomplir quelque chose en tant que groupe, le MJ peut demander un test de caractéristique de groupe. Les personnages doués pour la tâche compensent alors ceux qui ne le sont pas. Pour un test de groupe, chaque membre du groupe fait le test de caractéristique. Si au moins la moitié du groupe réussit, tout le groupe réussit. Sinon, le groupe échoue."
+      }
+    },
+    "round": {
+      "section": "playing-the-game/combat/the-order-of-combat"
+    },
+    "saving_throw": {
+      "section": "playing-the-game/d20-tests/saving-throws"
+    },
+    "travel": {
+      "section": "playing-the-game/exploration/travel"
+    },
+    "weapon_properties": {
+      "section": "equipment/weapons/properties"
+    }
+  },
+  "schema_version": "1",
+  "sha256": "99859fc8a158f7509a484d05398a78b2c7de944b31f76c81f61b48f3b15f1910",
+  "system_id": "dnd5e",
+  "tests": {
+    "ability_check": {
+      "target": "dc"
+    },
+    "attack_roll": {
+      "target": "ac"
+    },
+    "saving_throw": {
+      "target": "dc"
+    }
+  },
+  "time": {
+    "activities": {
+      "conversation": {
+        "rules": [
+          "rule:estimate_conversation"
+        ],
+        "seconds": 600,
+        "status": "proposed"
+      },
+      "dig_5ft_hole": {
+        "rules": [
+          "equipment/shovel"
+        ],
+        "seconds": 3600,
+        "status": "validated"
+      },
+      "doff_armor": {
+        "rules": [
+          "rule:armor"
+        ],
+        "status": "validated",
+        "variants": {
+          "heavy": 300,
+          "light": 60,
+          "medium": 60
+        }
+      },
+      "don_armor": {
+        "rules": [
+          "rule:armor"
+        ],
+        "status": "validated",
+        "variants": {
+          "heavy": 600,
+          "light": 60,
+          "medium": 300
+        }
+      },
+      "light_fire": {
+        "rules": [
+          "equipment/tinderbox"
+        ],
+        "seconds": 60,
+        "status": "validated"
+      },
+      "long_rest": {
+        "rules": [
+          "glossary_term/long-rest"
+        ],
+        "seconds": 28800,
+        "status": "validated"
+      },
+      "recover_ammunition": {
+        "rules": [
+          "rule:weapon_properties"
+        ],
+        "seconds": 60,
+        "status": "validated"
+      },
+      "recover_ball_bearings": {
+        "rules": [
+          "equipment/ball-bearings"
+        ],
+        "seconds": 600,
+        "status": "validated"
+      },
+      "recover_caltrops": {
+        "rules": [
+          "equipment/caltrops"
+        ],
+        "seconds": 600,
+        "status": "validated"
+      },
+      "ritual_casting_extra": {
+        "rules": [
+          "glossary_term/ritual"
+        ],
+        "seconds": 600,
+        "status": "validated"
+      },
+      "search": {
+        "rules": [
+          "rule:estimate_search"
+        ],
+        "seconds": 600,
+        "status": "proposed"
+      },
+      "short_rest": {
+        "rules": [
+          "glossary_term/short-rest"
+        ],
+        "seconds": 3600,
+        "status": "validated"
+      },
+      "travel": {
+        "paces": {
+          "fast": {
+            "feet_per_minute": 400,
+            "miles_per_day": 30,
+            "miles_per_hour": 4
+          },
+          "normal": {
+            "feet_per_minute": 300,
+            "miles_per_day": 24,
+            "miles_per_hour": 3
+          },
+          "slow": {
+            "feet_per_minute": 200,
+            "miles_per_day": 18,
+            "miles_per_hour": 2
+          }
+        },
+        "rules": [
+          "rule:travel"
+        ],
+        "status": "validated"
+      }
+    },
+    "indefinite_kinds": [
+      "until_dispelled",
+      "until_dispelled_or_triggered"
+    ],
+    "instant_kinds": [
+      "instantaneous"
+    ],
+    "units": {
+      "day": {
+        "rules": [],
+        "seconds": 86400
+      },
+      "hour": {
+        "rules": [],
+        "seconds": 3600
+      },
+      "long_rest": {
+        "rules": [
+          "glossary_term/long-rest"
+        ],
+        "seconds": 28800
+      },
+      "minute": {
+        "rules": [],
+        "seconds": 60
+      },
+      "round": {
+        "rules": [
+          "rule:round"
+        ],
+        "seconds": 6
+      },
+      "short_rest": {
+        "rules": [
+          "glossary_term/short-rest"
+        ],
+        "seconds": 3600
+      }
+    }
+  },
+  "version": "1.1.0",
+  "vocabulary_version": "2"
+}
