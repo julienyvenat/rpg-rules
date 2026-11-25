@@ -1,0 +1,56 @@
+{
+  "vocabulary_version": "1",
+  "stacking_modes": {
+    "longest_duration": {"en": "Not cumulative: keep the longest remaining duration", "fr": "Non cumulable : on garde la durée restante la plus longue"},
+    "levels": {"en": "Cumulative by levels up to a declared maximum", "fr": "Cumul par niveaux jusqu’à un maximum déclaré"},
+    "strongest": {"en": "Keep the strongest version only", "fr": "Seule la version la plus forte s’applique"}
+  },
+  "bricks": {
+    "outcome.d20_test": {"type": "outcome", "params": ["creature", "test", "ability", "skill", "target", "kept", "dice", "modifier", "total", "success", "natural", "critical"],
+      "en": "Result of one D20 Test", "fr": "Résultat d’un test d20"},
+    "outcome.group_check": {"type": "outcome", "params": ["ability", "skill", "target", "members", "successes", "required", "success"],
+      "en": "Result of a group check", "fr": "Résultat d’un jet de groupe"},
+
+    "effect.roll_mode": {"type": "effect", "params": ["applies_to", "mode", "abilities", "scope", "range"],
+      "en": "Advantage or Disadvantage on some D20 Tests made by the creature (scope=self) or against it (scope=against)",
+      "fr": "Avantage ou désavantage sur certains tests d20 de la créature (scope=self) ou contre elle (scope=against)"},
+    "effect.d20_modifier": {"type": "effect", "params": ["applies_to", "value", "per_level"],
+      "en": "Flat bonus or penalty to some D20 Tests", "fr": "Bonus ou malus fixe à certains tests d20"},
+    "effect.auto_fail": {"type": "effect", "params": ["applies_to", "abilities", "requires_sense"],
+      "en": "Automatically fails some saving throws or checks", "fr": "Échoue automatiquement certains jets de sauvegarde ou tests"},
+    "effect.speed": {"type": "effect", "params": ["set", "delta", "per_level"],
+      "en": "Speed set to a value or modified", "fr": "Vitesse fixée à une valeur ou modifiée"},
+    "effect.cannot_act": {"type": "effect", "params": ["actions", "bonus_actions", "reactions"],
+      "en": "Cannot take some kinds of actions", "fr": "Ne peut pas effectuer certains types d’actions"},
+    "effect.cannot_speak": {"type": "effect", "params": [], "en": "Cannot speak", "fr": "Ne peut pas parler"},
+    "effect.sense_lost": {"type": "effect", "params": ["sense"], "en": "Loses a sense (sight, hearing…)", "fr": "Perd un sens (vue, ouïe…)"},
+    "effect.cannot_target": {"type": "effect", "params": ["target", "with"],
+      "en": "Cannot target a given creature (e.g. the charmer) with attacks or harmful effects", "fr": "Ne peut pas cibler une créature donnée (ex. celle qui charme) avec des attaques ou effets nuisibles"},
+    "effect.movement_restriction": {"type": "effect", "params": ["toward_source", "crawl_only", "can_be_moved"],
+      "en": "Restricts how the creature moves", "fr": "Restreint les déplacements de la créature"},
+    "effect.critical_on_hit": {"type": "effect", "params": ["within_feet"],
+      "en": "Hits against the creature are Critical Hits within a distance", "fr": "Les coups qui touchent la créature à une distance donnée sont des coups critiques"},
+    "effect.breaks_concentration": {"type": "effect", "params": [], "en": "Breaks the creature's concentration", "fr": "Rompt la concentration de la créature"},
+    "effect.drop_held": {"type": "effect", "params": [], "en": "Drops whatever it is holding", "fr": "Lâche ce qu’elle tient"},
+    "effect.unaware": {"type": "effect", "params": [], "en": "Unaware of its surroundings", "fr": "N’a pas conscience de son environnement"},
+    "effect.damage_resistance": {"type": "effect", "params": ["damage_types"], "en": "Resistance to damage types", "fr": "Résistance à des types de dégâts"},
+    "effect.damage_immunity": {"type": "effect", "params": ["damage_types"], "en": "Immunity to damage types", "fr": "Immunité à des types de dégâts"},
+    "effect.damage_vulnerability": {"type": "effect", "params": ["damage_types"], "en": "Vulnerability to damage types", "fr": "Vulnérabilité à des types de dégâts"},
+    "effect.condition_immunity": {"type": "effect", "params": ["conditions"], "en": "Immunity to conditions", "fr": "Immunité à des états"},
+    "effect.apply_condition": {"type": "effect", "params": ["condition", "level", "source", "end_triggers"], "en": "Applies a condition", "fr": "Applique un état"},
+    "effect.remove_condition": {"type": "effect", "params": ["condition", "levels"], "en": "Removes a condition or some of its levels", "fr": "Retire un état ou certains de ses niveaux"},
+
+    "end.rounds": {"type": "end_trigger", "params": ["count"], "en": "Ends after a number of rounds", "fr": "Prend fin après un nombre de rounds"},
+    "end.duration": {"type": "end_trigger", "params": ["seconds"], "en": "Ends after a game-time duration", "fr": "Prend fin après une durée de jeu"},
+    "end.turn_start": {"type": "end_trigger", "params": ["creature"], "en": "Ends at the start of a creature's turn", "fr": "Prend fin au début du tour d’une créature"},
+    "end.turn_end": {"type": "end_trigger", "params": ["creature"], "en": "Ends at the end of a creature's turn", "fr": "Prend fin à la fin du tour d’une créature"},
+    "end.repeat_save": {"type": "end_trigger", "params": ["ability", "dc", "when"], "en": "Repeated saving throw ends the effect on a success", "fr": "Sauvegarde répétée : l’effet prend fin en cas de réussite"},
+    "end.concentration": {"type": "end_trigger", "params": ["creature"], "en": "Ends when the source's concentration ends", "fr": "Prend fin quand la concentration de la source cesse"},
+    "end.rest": {"type": "end_trigger", "params": ["rest"], "en": "Ends on a Short or Long Rest", "fr": "Prend fin avec un repos court ou long"},
+    "end.event": {"type": "end_trigger", "params": ["event"], "en": "Ends when an event occurs (e.g. takes damage)", "fr": "Prend fin à la survenue d’un événement (ex. subit des dégâts)"},
+
+    "damage.roll": {"type": "damage", "params": ["dice", "bonus", "damage_type", "on_success", "per_slot_level"], "en": "Damage dealt", "fr": "Dégâts infligés"},
+    "healing.roll": {"type": "healing", "params": ["dice", "bonus", "per_slot_level"], "en": "Hit Points restored", "fr": "Points de vie rendus"},
+    "zone.shape": {"type": "zone", "params": ["shape", "size_feet", "origin"], "en": "Area of effect (sphere, cube, cone, line, cylinder, emanation)", "fr": "Zone d’effet (sphère, cube, cône, ligne, cylindre, émanation)"}
+  }
+}

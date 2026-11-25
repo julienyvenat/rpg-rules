@@ -9,12 +9,15 @@ from uuid import uuid4
 from mcp.server.mcpserver import MCPServer
 from mcp.types import CallToolResult, TextContent
 
+from rpg_rules.core.database import DEFAULT_DATA
 from rpg_rules.core.repository import NotFound, Repository
+from rpg_rules.engine import Engine
 from rpg_rules.core.observability import LOGGER, REQUEST_ID
 
 
-def create_mcp(repo: Repository) -> MCPServer:
-    server = MCPServer("rpg-rules", instructions="Référence SRD bilingue en lecture seule. Cherchez d'abord une règle, puis lisez sa fiche ou sa section. Chaque résultat inclut l'attribution CC-BY.")
+def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = None) -> MCPServer:
+    engine = engine or Engine(repo, data_dir)
+    server = MCPServer("rpg-rules", instructions="Référence SRD bilingue en lecture seule et moteur de résolution sans mémoire. Cherchez d'abord une règle, puis lisez sa fiche ou sa section. Pour appliquer une règle, appelez resolve_action avec tout le contexte ; il ne lance jamais de dés. Chaque résultat inclut l'attribution CC-BY.")
 
     def invoke(fn, *args, **kwargs):
         request_id = REQUEST_ID.get() or str(uuid4())
@@ -64,6 +67,14 @@ def create_mcp(repo: Repository) -> MCPServer:
     @server.tool(description="Lister les types d'entités et leurs filtres déclarés avant d'appeler query_entities. Les filtres sont identiques à ceux de l'API REST.")
     def list_entity_types(edition: str | None = None, lang: str = "en") -> dict[str, Any]:
         return invoke(repo.entity_types, edition or repo.default_edition(), lang)
+
+    @server.tool(description="Lire le paquet de résolution versionné d'une édition : noyau, actions résolues, échelle des DD, règle du jet de groupe, vocabulaire de briques. À lire avant resolve_action.")
+    def get_resolution_catalog(edition: str | None = None, lang: str = "en", version: str | None = None) -> dict[str, Any]:
+        return invoke(engine.catalog, edition or repo.default_edition(), lang, version)
+
+    @server.tool(description="Résoudre une action (ability_check, saving_throw, attack_roll, group_check) sans mémoire : envoyer tout le contexte (créatures, états, phase) et, au second appel, les dés obtenus. Réponse : roll_required, effects ou gm_referral. Aucun dé n'est lancé par rpg-rules ; mêmes entrées, même réponse.")
+    def resolve_action(request: dict, edition: str | None = None, lang: str = "en") -> dict[str, Any]:
+        return invoke(engine.resolve, edition or repo.default_edition(), request, lang)
 
     @server.resource("rules://{edition}/sections/{+section_id}", mime_type="application/json", description="Section bilingue avec attribution.")
     def section_resource(edition: str, section_id: str):

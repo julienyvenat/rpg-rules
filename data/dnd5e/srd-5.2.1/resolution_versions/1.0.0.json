@@ -1,0 +1,203 @@
+{
+  "abilities": [
+    "str",
+    "dex",
+    "con",
+    "int",
+    "wis",
+    "cha"
+  ],
+  "actions": [
+    "ability_check",
+    "saving_throw",
+    "attack_roll",
+    "group_check"
+  ],
+  "bricks": {
+    "executable": [
+      "outcome.d20_test",
+      "outcome.group_check"
+    ]
+  },
+  "dc_scale": [
+    {
+      "dc": 5,
+      "key": "very_easy"
+    },
+    {
+      "dc": 10,
+      "key": "easy"
+    },
+    {
+      "dc": 15,
+      "key": "medium"
+    },
+    {
+      "dc": 20,
+      "key": "hard"
+    },
+    {
+      "dc": 25,
+      "key": "very_hard"
+    },
+    {
+      "dc": 30,
+      "key": "nearly_impossible"
+    }
+  ],
+  "edition_id": "dnd5e-srd-5.2.1",
+  "encoded_conditions": [],
+  "group_check": {
+    "denominator": 2,
+    "numerator": 1,
+    "rule": "at_least_fraction",
+    "test": "ability_check"
+  },
+  "kernel": {
+    "id": "d20",
+    "params": {
+      "ability_modifier": {
+        "base": 10,
+        "divisor": 2
+      },
+      "expertise_multiplier": 2,
+      "faces": 20,
+      "modes": {
+        "advantage": {
+          "count": 2,
+          "keep": "highest"
+        },
+        "disadvantage": {
+          "count": 2,
+          "keep": "lowest"
+        },
+        "normal": {
+          "count": 1,
+          "keep": "single"
+        }
+      },
+      "modes_cancel": true,
+      "natural_results": {
+        "attack_roll": {
+          "1": "automatic_miss",
+          "20": "critical_hit"
+        }
+      },
+      "success": "total_at_least_target"
+    }
+  },
+  "labels": {
+    "ability_check": {
+      "en": "Ability check",
+      "fr": "Test de caractéristique"
+    },
+    "attack_roll": {
+      "en": "Attack roll",
+      "fr": "Jet d’attaque"
+    },
+    "cha": {
+      "en": "Charisma",
+      "fr": "Charisme"
+    },
+    "con": {
+      "en": "Constitution",
+      "fr": "Constitution"
+    },
+    "dex": {
+      "en": "Dexterity",
+      "fr": "Dextérité"
+    },
+    "easy": {
+      "en": "Easy",
+      "fr": "Facile"
+    },
+    "group_check": {
+      "en": "Group check",
+      "fr": "Jet de groupe"
+    },
+    "hard": {
+      "en": "Hard",
+      "fr": "Difficile"
+    },
+    "int": {
+      "en": "Intelligence",
+      "fr": "Intelligence"
+    },
+    "medium": {
+      "en": "Medium",
+      "fr": "Moyen"
+    },
+    "nearly_impossible": {
+      "en": "Nearly impossible",
+      "fr": "Presque impossible"
+    },
+    "saving_throw": {
+      "en": "Saving throw",
+      "fr": "Jet de sauvegarde"
+    },
+    "str": {
+      "en": "Strength",
+      "fr": "Force"
+    },
+    "very_easy": {
+      "en": "Very easy",
+      "fr": "Très facile"
+    },
+    "very_hard": {
+      "en": "Very hard",
+      "fr": "Très difficile"
+    },
+    "wis": {
+      "en": "Wisdom",
+      "fr": "Sagesse"
+    }
+  },
+  "rules": {
+    "ability_check": {
+      "section": "playing-the-game/d20-tests/ability-checks"
+    },
+    "advantage": {
+      "section": "playing-the-game/d20-tests/advantage-disadvantage"
+    },
+    "attack_roll": {
+      "section": "playing-the-game/d20-tests/attack-rolls"
+    },
+    "d20_test": {
+      "section": "playing-the-game/d20-tests"
+    },
+    "dc_scale": {
+      "section": "playing-the-game/d20-tests/ability-checks"
+    },
+    "group_check": {
+      "attribution": "This work includes material taken from the System Reference Document 5.1 (“SRD 5.1”) by Wizards of the Coast LLC and available at https://dnd.wizards.com/resources/systems-reference-document. The SRD 5.1 is licensed under the Creative Commons Attribution 4.0 International License available at https://creativecommons.org/licenses/by/4.0/legalcode.",
+      "note": {
+        "en": "Absent from SRD 5.2.1; rule carried over from SRD 5.1.",
+        "fr": "Absente du SRD 5.2.1 ; règle reprise du SRD 5.1 (traduction rpg-rules)."
+      },
+      "source": "SRD 5.1 (CC-BY-4.0), Using Ability Scores › Working Together › Group Checks",
+      "text": {
+        "en": "When a number of individuals are trying to accomplish something as a group, the DM might ask for a group ability check. In such a situation, the characters who are skilled at a particular task help cover those who aren't. To make a group ability check, everyone in the group makes the ability check. If at least half the group succeeds, the whole group succeeds. Otherwise, the group fails.",
+        "fr": "Quand plusieurs individus tentent d’accomplir quelque chose en tant que groupe, le MJ peut demander un test de caractéristique de groupe. Les personnages doués pour la tâche compensent alors ceux qui ne le sont pas. Pour un test de groupe, chaque membre du groupe fait le test de caractéristique. Si au moins la moitié du groupe réussit, tout le groupe réussit. Sinon, le groupe échoue."
+      }
+    },
+    "saving_throw": {
+      "section": "playing-the-game/d20-tests/saving-throws"
+    }
+  },
+  "schema_version": "1",
+  "sha256": "a6dade3937670483d42b017b13e38981f354010cddb89b599233c46bccd0fdd7",
+  "system_id": "dnd5e",
+  "tests": {
+    "ability_check": {
+      "target": "dc"
+    },
+    "attack_roll": {
+      "target": "ac"
+    },
+    "saving_throw": {
+      "target": "dc"
+    }
+  },
+  "version": "1.0.0",
+  "vocabulary_version": "1"
+}

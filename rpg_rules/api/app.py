@@ -19,6 +19,8 @@ from rpg_rules.core.repository import NotFound, Repository
 from rpg_rules.core.models import EntityType
 from rpg_rules.core.mechanics import MechanicsResponse
 from rpg_rules.core.observability import LOGGER, REQUEST_ID, configure_logging
+from rpg_rules.engine import Engine
+from rpg_rules.engine.contract import ResolveRequest
 
 
 def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuild: bool = True) -> FastAPI:
@@ -26,9 +28,10 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
     if rebuild or not Path(db_path).exists():
         build_database(data_dir, db_path)
     repo = Repository(db_path)
+    engine = Engine(repo, data_dir)
     from rpg_rules.mcp.server import create_mcp
     from mcp.server.transport_security import TransportSecuritySettings
-    mcp = create_mcp(repo)
+    mcp = create_mcp(repo, engine=engine)
     allowed_hosts = ["localhost", "localhost:*", "127.0.0.1", "127.0.0.1:*", "[::1]", "[::1]:*"]
     allowed_hosts.extend(h.strip() for h in os.environ.get("RULES_ALLOWED_HOSTS", "").split(",") if h.strip())
     allowed_origins = ["http://localhost:*", "http://127.0.0.1:*"]
@@ -136,6 +139,17 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
     def character_mechanics(edition:str,lang:Literal['en','fr']='en',
                             version:str|None=Query(None,pattern=r'^\d+\.\d+\.\d+$')):
         return repo.character_mechanics(edition,lang,version)
+
+    @app.get("/api/v1/editions/{edition}/resolution",
+             description="Paquet de résolution versionné (noyau, actions, échelle des DD, jet de groupe, vocabulaire de briques).")
+    def resolution_catalog(edition: str, lang: Literal["en", "fr"] = "en",
+                           version: str | None = Query(None, pattern=r"^\d+\.\d+\.\d+$")):
+        return engine.catalog(edition, lang, version)
+
+    @app.post("/api/v1/editions/{edition}/resolve",
+              description="Résolution sans mémoire et sans tirage : roll_required, effects ou gm_referral. Voir docs/resolution-contract.md.")
+    def resolve(edition: str, request: ResolveRequest, lang: Literal["en", "fr"] = "en"):
+        return engine.resolve(edition, request.model_dump(mode="json"), lang)
 
     @app.get("/api/v1/editions/{edition}/sections")
     def sections(edition: str, lang: Literal["en", "fr"] = "en"):

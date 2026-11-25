@@ -30,6 +30,7 @@ include = ["rpg_rules*"]
 
 [tool.setuptools.package-data]
 "rpg_rules.web" = ["templates/*.html", "static/*"]
+"rpg_rules.engine" = ["vocabulary.json"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
