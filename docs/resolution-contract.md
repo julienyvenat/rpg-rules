@@ -170,7 +170,6 @@ Raisons possibles :
 | `rule_not_validated` | Une durée d’activité n’est que proposée ; `suggested_seconds` donne l’estimation |
 | `activity_not_encoded` | Activité inconnue du paquet |
 | `duration_not_encoded` | Durée de sort « spéciale », non convertible |
-| `house_rules_not_supported` | Des règles maison sont fournies (lot 8) |
 | `insufficient_context` | Le contexte ne permet pas de conclure ; `missing` liste les chemins manquants (ex. `action.ac`) |
 | `recipe_not_validated` | La recette demandée n'est pas `validated` (RM-27) ; `status`, `proposal` si une traduction est proposée, et le texte du bloc de stats |
 | `out_of_range` | Le point d'origine de la zone est hors de portée du lanceur ; `zone` décrit la zone calculée |
@@ -361,6 +360,11 @@ déclencheurs de fin, d'un mode de cumul et d'états inclus (voir « États »).
   plusieurs règles en ont besoin (CDC §11).
 - `catalog.version` et `catalog.sha256` : paquet de système utilisé, présent
   dans chaque réponse.
+  Avec des traductions validées par le gardien (lot 7), la version devient
+  `<paquet>+tr.<révision>` (ex. `1.2.0+tr.3`) et le sha256 couvre le paquet
+  effectif. `catalog_version` accepte les deux formes : épingler
+  `1.2.0+tr.3` rejoue exactement la même réponse, même après d'autres
+  validations ; épingler `1.2.0` ignore toutes les traductions.
 
 ## Lots 3 et 5 : dégâts, soins, zones et monstres (paquet 1.2.0)
 
@@ -610,3 +614,33 @@ qui l'accorde. Refus motivés (`spell.refusal`) : `no_spell_slot`,
   (`material_unidentified`). Une composante consommée demande confirmation.
 - Inventaire ou `free_hands` absents : la composante figure dans
   `unverified`, sans bloquer.
+
+## Traductions validées (lot 7, RM-27 à RM-30)
+
+Voir [translations.md](translations.md). La résolution lit seulement les
+traductions **validées** ; elle n'en déclenche jamais (RM-30). Une
+proposition en attente ne change ni la réponse ni le digest.
+
+## Règles maison (lot 8, RM-26)
+
+`context.house_rules` porte les règles maison **d'un seul univers**, telles que
+rpg-codex les publie (`GET /api/v1/universes/{id}/house-rules/context`) :
+
+```json
+{"id": "hr-poison", "universe": "universe/<uuid>", "target": "condition/poisoned",
+ "mode": "replace", "recipe": {"stacking": {"mode": "longest_duration"}, "effects": []},
+ "status": "validated", "validator": "user/<uuid>", "validated_at": "2026-11-25T20:00:00Z",
+ "revision": 3, "title": {"en": "Mild poison", "fr": "Poison léger"}}
+```
+
+- `replace` remplace la recette de base, `extend` la complète (listes
+  ajoutées, autres champs remplacés), `add` crée une règle absente du paquet
+  (ex. un état propre à l'univers).
+- Mêmes briques et mêmes contrôles qu'une traduction : une recette invalide,
+  deux règles validées sur la même cible, plusieurs univers ou un mode
+  incohérent avec la base donnent une 422.
+- Seules les règles `validated` s'exécutent. Les autres laissent la base en
+  vigueur et ajoutent une note `house_rule_not_validated`.
+- La règle s'applique pour la requête seulement (RM-2) :
+  `catalog.house_rules` liste les règles appliquées (id, univers, cible,
+  mode, révision, sha256) ; `catalog.version` reste celle du paquet.

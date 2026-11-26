@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+<p class="eyebrow"><a href="/admin/translations?status={{ item.status }}&amp;lang={{ lang }}">{{ l.back }}</a> · #{{ item.id }} · {{ l[item.status] }}{% if item.corrected %} ({{ l.corrected }}){% endif %}</p>
+<h1>{{ item.target }}</h1>
+{% if message %}<p class="admin-message" role="status">{{ message }}</p>{% endif %}
+<dl class="admin-facts">
+  <dt>{{ l.author }}</dt><dd>{{ item.author }}{% if item.agent %} · {{ item.agent }}{% endif %}</dd>
+  {% if item.model %}<dt>{{ l.model }}</dt><dd>{{ item.model }}</dd>{% endif %}
+  <dt>{{ l.date }}</dt><dd>{{ item.proposed_at }}</dd>
+  <dt>{{ l.version }}</dt><dd>{{ item.base_version }} → {{ item.current.catalog_version }}</dd>
+  <dt>{{ l.status }}</dt><dd>{{ item.current.status }}</dd>
+</dl>
+<h2>{{ l.rationale }}</h2>
+<p>{{ item.rationale }}</p>
+<h2>{{ l.text }}</h2>
+{% for text in texts %}<section class="admin-text">{% if text.title %}<h3>{{ text.title }}</h3>{% endif %}{{ text.body|safe }}</section>{% endfor %}
+<div class="admin-compare">
+  <section><h2>{{ l.current }}</h2>{% if item.current.recipe %}<pre>{{ pretty(item.current.recipe) }}</pre>{% else %}<p>{{ l.none }}</p>{% endif %}</section>
+  <section><h2>{{ l.proposal }}</h2><pre>{{ pretty(item.proposed_recipe) }}</pre></section>
+</div>
+{% if item.status == "proposed" %}
+<form method="post" action="/admin/translations/{{ item.id }}/decision?lang={{ lang }}" class="admin-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label for="recipe">{{ l.correct }}</label>
+  <textarea id="recipe" name="recipe" rows="16" spellcheck="false">{{ draft }}</textarea>
+  <label for="note">{{ l.note }}</label>
+  <textarea id="note" name="note" rows="3"></textarea>
+  <div class="admin-actions"><button name="decision" value="validate">{{ l.validate }}</button><button name="decision" value="reject" class="secondary">{{ l.reject }}</button></div>
+</form>
+{% elif item.status == "validated" %}
+<form method="post" action="/admin/translations/{{ item.id }}/decision?lang={{ lang }}" class="admin-form">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label for="note">{{ l.note }}</label>
+  <textarea id="note" name="note" rows="3"></textarea>
+  <div class="admin-actions"><button name="decision" value="revoke" class="secondary">{{ l.revoke }}</button></div>
+</form>
+{% endif %}
+<h2>{{ l.history }}</h2>
+<ol class="admin-history">{% for event in item.history %}<li><strong>{{ event.action }}</strong> · {{ event.actor }} · {{ event.at }}{% if event.revision %} · tr.{{ event.revision }}{% endif %}{% if event.note %} — {{ event.note }}{% endif %}</li>{% endfor %}</ol>
+{% endblock %}

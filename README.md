@@ -11,6 +11,7 @@ SRD 5.2.1 bilingue : 1 324 entités, 519 sections par langue et 11 types. Import
 ```sh
 python3.10 -m venv .venv
 .venv/bin/pip install -e '.[dev]'
+.venv/bin/pip install --no-deps vendor/rpg_kit-0.1.1-py3-none-any.whl  # rpg-kit (identité du hub), sha256 dans le Dockerfile
 .venv/bin/python scripts/fetch_sources.py   # télécharge les PDF manquants et vérifie leur sha256
 ```
 
@@ -46,7 +47,9 @@ Les réponses portent `lang`, `license` et `attribution`. `lang=en` (défaut) ou
 
 `/healthz` vérifie la vie du service. Les erreurs utilisent `{error: {code, message, details}, request_id}`. Les logs sont en JSON UTC sur stderr, sans valeurs d'entrée ; `X-Request-ID` permet la corrélation. Les erreurs métier MCP sont signalées avec `isError=true` et conservent l'attribution.
 
-MCP streamable HTTP : `/mcp`. Onze outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`, `get_character_mechanics`, `get_resolution_catalog`, `resolve_action`, `get_monster_rules`, `get_check_rules`. Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
+MCP streamable HTTP : `/mcp`. Onze outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`, `get_character_mechanics`, `get_resolution_catalog`, `resolve_action`, `get_monster_rules`, `get_check_rules`. Sept outils pour la chaîne de traduction (lot 7) : `get_rule_translation_status`, `get_rule_for_translation`, `list_rule_translations`, `check_rule_recipe`, `request_rule_translations`, `propose_rule_translation`, `review_rule_translation` ; voir [docs/translations.md](docs/translations.md). Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
+
+Traductions (lot 7) : l'IA propose une recette en briques, le gardien des règles la valide sur `/admin/translations` (SSO du hub) ; rien ne s'exécute avant validation. Règles maison (lot 8) : `context.house_rules` dans la requête de résolution, voir [docs/resolution-contract.md](docs/resolution-contract.md).
 
 Web : `/`, `/{edition}`, `/{edition}/s/{section_id}`, `/{edition}/{type}`, `/{edition}/{type}/{slug}` et `/search`. La bascule de langue conserve la page et les filtres. Les assets sont servis depuis `/static/`, notamment htmx 2.0.8 avec sa licence ; aucun CDN n'est requis par les pages.
 
