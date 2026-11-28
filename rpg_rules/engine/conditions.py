@@ -343,6 +343,14 @@ class ConditionEngine:
             return self.referral("condition_not_encoded", [cid])
         triggers = [self.book.trigger(t.model_dump()) for t in action.end_triggers]
         ledger = Ledger(self.book, creatures, context)
+        saved = self.save_against(request, creatures, ledger, target, cid)
+        if saved is not None and saved["outcome"] != "effects":
+            return saved
+        if saved is not None:
+            ledger.effects.extend(saved["effects"])
+            if saved["effects"][-1]["success"]:
+                ledger.notes.append({"code": "saved", "creature": target, "condition": cid})
+                return ledger.result()
         before = {b["brick"] for _, b in self.book.bricks(ledger.records[target])}
         self.place(ledger, target, cid, action.source, None, triggers, action.level, context)
         after = self.book.bricks(ledger.records[target], {"effect.breaks_concentration", "effect.drop_held"})
@@ -352,6 +360,23 @@ class ConditionEngine:
                 if name == "effect.breaks_concentration":
                     ledger.end_concentration(target)
         return ledger.result()
+
+    def save_against(self, request, creatures, ledger, target, cid):
+        """Sauvegarde de la cible avant la pose (`action.check`, ET-2) : résolue par le noyau, sans dé lancé ici.
+
+        Une cible immunisée ne fait pas de jet : `place` signale l'immunité. Sans `check`, aucun jet n'est attendu."""
+        check = request.action.check
+        if check is None:
+            if request.rolls:
+                raise ValueError("Unexpected roll id")
+            return None
+        if check.test != "saving_throw" or check.dc is None or check.ability is None:
+            raise ValueError("apply_condition only accepts a saving throw check with ability and dc")
+        if self.book.immune(ledger.creatures[target], ledger.records[target], cid):
+            if request.rolls:
+                raise ValueError("Unexpected roll id")
+            return None
+        return self.saves(request, creatures, [(f"saving_throw:{target}", target, check.ability, check.dc)])
 
     def place(self, ledger, target, cid, source, parent, triggers, level, context):
         recipe = self.book.validated(cid)

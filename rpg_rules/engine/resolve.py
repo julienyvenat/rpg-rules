@@ -85,6 +85,33 @@ class Engine:
             data["recipes"] = {"count": len(package["recipes"]), "by_status": dict(sorted(statuses.items()))}
         return self.repo.bundle(data, edition, lang)
 
+    def conditions(self, edition, lang="en", version=None):
+        """États du système, prêts pour une table ou une routine (ET-0) : nom et texte dans la langue demandée, statut,
+        briques d'effet et de fin avec leur description, cumul et états inclus. Rien n'est propre à un système."""
+        lang = language(lang) or "en"
+        package = self.package(edition, version)
+        bricks = VOCABULARY["bricks"]
+
+        def described(items):
+            return [{**item, "description": bricks[item["brick"]][lang]} for item in items]
+
+        items = []
+        for cid, recipe in sorted(package.get("conditions", {}).items()):
+            text = self.rule(edition, package, cid, lang)
+            item = {"id": cid, "name": text["title"] or cid.partition("/")[2], "page": text.get("page"), "text_md": text["text_md"],
+                    "status": recipe["status"], "executable": cid in package["encoded_conditions"],
+                    "stacking": {**recipe["stacking"], "description": VOCABULARY["stacking_modes"][recipe["stacking"]["mode"]][lang]},
+                    "includes": recipe["includes"], "effects": described(recipe["effects"]),
+                    "end_triggers": described(recipe["end_triggers"])}
+            if "at_max" in recipe["stacking"]:
+                item["stacking"]["at_max"] = described(recipe["stacking"]["at_max"])
+            if "gm_notes" in recipe:
+                item["gm_notes"] = recipe["gm_notes"][lang]
+            items.append(item)
+        data = {"catalog": {"version": package["version"], "sha256": package["sha256"]}, "system": package["system_id"],
+                "conditions": items}
+        return self.repo.bundle(data, edition, lang)
+
     def monster(self, edition, monster, lang="en", version=None):
         """Profil de règles d'un monstre (RM-17 à RM-20) : défenses, langues, usages limités et recettes."""
         lang = language(lang) or "en"
@@ -189,6 +216,11 @@ class Engine:
             result = self.referral("unsupported_action", kind=action.kind)
         elif action.kind in CONDITION_ACTIONS:
             engine = ConditionEngine(package, lambda req, crs, saves: self.repeat_saves(package, req, crs, saves))
+            if action.kind == "apply_condition":
+                # Immunités aux états du stat block comprises (RM-18), comme pour un sort.
+                kernel = KERNELS[package["kernel"]["id"]](package)
+                creatures = {cid: c.model_copy(update={"condition_immunities": kernel.view(c).condition_immunities})
+                             for cid, c in creatures.items()}
             result = getattr(engine, CONDITION_ACTIONS[action.kind])(request, creatures)
         elif action.kind in TIME_ACTIONS:
             result = getattr(Clock(package, lambda ref: self.spell(edition, ref)), TIME_ACTIONS[action.kind])(request)

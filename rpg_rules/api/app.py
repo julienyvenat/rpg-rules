@@ -166,6 +166,12 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
                            version: str | None = Query(None, pattern=VERSION)):
         return engine.catalog(edition, lang, version)
 
+    @app.get("/api/v1/editions/{edition}/resolution/conditions",
+             description="États du système (ET-0) : nom et texte dans la langue, statut, briques d'effet et de fin décrites, cumul et états inclus.")
+    def resolution_conditions(edition: str, lang: Literal["en", "fr"] = "en",
+                              version: str | None = Query(None, pattern=VERSION)):
+        return engine.conditions(edition, lang, version)
+
     @app.get("/api/v1/editions/{edition}/resolution/monsters/{monster:path}",
              description="Profil de règles d'un monstre : immunités, résistances, vulnérabilités, langues, usages limités et recettes d'actions.")
     def resolution_monster(edition: str, monster: str, lang: Literal["en", "fr"] = "en",
