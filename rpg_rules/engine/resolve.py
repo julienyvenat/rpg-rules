@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from .conditions import ConditionEngine, condition_ref
 from .contract import CONTRACT_VERSION, Action, ResolveRequest, Roll, Roller
 from .kernels import KERNELS
-from .overlay import with_house_rules, with_translations
+from .overlay import parameters, with_house_rules, with_translations
 from .package import VOCABULARY, canonical, load_packages
 from .timekeeping import Clock
 
@@ -73,6 +73,7 @@ class Engine:
             data["conditions"] = {key: {**recipe, **({"gm_notes": recipe["gm_notes"][lang]} if "gm_notes" in recipe else {})}
                                   for key, recipe in data["conditions"].items()}
         data["rules"] = {key: self.rule(edition, package, f"rule:{key}", lang) for key in package["rules"]}
+        data["house_rule_parameters"] = parameters(package)
         if "languages" in data:
             data["languages"] = {key: texts[lang] for key, texts in package["languages"].items()}
         if "monsters" in data:

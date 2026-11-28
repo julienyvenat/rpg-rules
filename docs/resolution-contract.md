@@ -412,7 +412,9 @@ case en haut à gauche de l'emprise (`x`, `y` en cases, comme les jetons de la t
 - Une case compte si au moins **40 %** de sa surface est couverte
   (`zones.coverage_threshold`). La part couverte est estimée sur 10 × 10 points
   fixes par case, ce qui est déterministe. Une créature est touchée si au
-  moins une de ses cases compte.
+  moins une de ses cases compte. Un univers peut changer ce seuil par une
+  règle maison `parameter/zones-coverage-threshold` (voir « Règles maison ») ;
+  `coverage_threshold` dans `outcome.zone` donne le seuil appliqué.
 - La portée se mesure de l'emprise du lanceur au point d'origine, en ligne
   droite. `in_range` vaut `null` si la portée, le lanceur ou sa position ne
   sont pas connus.
@@ -644,3 +646,10 @@ rpg-codex les publie (`GET /api/v1/universes/{id}/house-rules/context`) :
 - La règle s'applique pour la requête seulement (RM-2) :
   `catalog.house_rules` liste les règles appliquées (id, univers, cible,
   mode, révision, sha256) ; `catalog.version` reste celle du paquet.
+- Une règle maison peut aussi régler un **paramètre du système** : cible
+  `parameter/<slug>`, mode `replace` seulement, recette `{"value": …}`.
+  Paramètres réglables : `zones-coverage-threshold` (seuil de couverture des
+  zones, nombre avec `0 < value ≤ 1`, base `0.4`). Le catalogue de résolution
+  les publie dans `house_rule_parameters`, avec leur valeur de base. Un paquet
+  sans zones refuse cette cible (422). Les traductions du gardien ne touchent
+  jamais un paramètre.
