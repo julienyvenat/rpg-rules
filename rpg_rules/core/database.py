@@ -71,7 +71,8 @@ def build_database(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB) ->
                             bodies = item.text_md if kind == "entity" else item.body_md
                             documents.append({"edition": loaded.edition.id, "kind": kind, "ident": item.id,
                                               "lang": lang, "name": names.get(lang) or "", "body": bodies.get(lang) or ""})
-                session.execute(text("INSERT INTO search_document (edition,kind,ident,lang,name,body) VALUES (:edition,:kind,:ident,:lang,:name,:body)"), documents)
+                if documents:  # une édition « texte seul » n'a rien à indexer
+                    session.execute(text("INSERT INTO search_document (edition,kind,ident,lang,name,body) VALUES (:edition,:kind,:ident,:lang,:name,:body)"), documents)
                 counts["documents"] += len(documents)
             session.commit()
         engine.dispose()

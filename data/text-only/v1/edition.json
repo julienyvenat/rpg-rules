@@ -1,0 +1,36 @@
+{
+  "id": "text-only",
+  "languages": [
+    "en",
+    "fr"
+  ],
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+  "modification_notice": {
+    "en": "No rules content: a text-only universe is played without a rules engine; the GM rules on every action.",
+    "fr": "Aucun contenu de règles : un univers en texte seul se joue sans moteur de règles ; le MJ tranche chaque action."
+  },
+  "sources": {
+    "en": {
+      "attribution": "rpg-rules — text-only edition (no rules content).",
+      "filename": null,
+      "legal_text": "",
+      "sha256": null,
+      "url": null
+    },
+    "fr": {
+      "attribution": "rpg-rules — édition texte seul (aucun contenu de règles).",
+      "filename": null,
+      "legal_text": "",
+      "sha256": null,
+      "url": null
+    }
+  },
+  "system_id": "text-only",
+  "text_only": true,
+  "title": {
+    "en": "Text only — rules system not on the platform",
+    "fr": "Texte seul — système de règles absent de la plateforme"
+  },
+  "version": "1"
+}

@@ -197,6 +197,14 @@ class Engine:
         lang = language(lang) or "en"
         request = ResolveRequest.model_validate(payload)
         normalized = request.model_dump(mode="json")
+        record = self.repo.edition(edition)
+        if record.text_only:
+            # Univers sur un système absent de la plateforme : aucune règle à appliquer, le MJ tranche toujours.
+            envelope = {"contract_version": CONTRACT_VERSION, "edition": edition, "system": record.system_id, "catalog": None,
+                        "request_digest": hashlib.sha256(canonical({"edition": edition, "lang": lang, "request": normalized})).hexdigest(),
+                        "action": {"kind": request.action.kind, "label": request.action.label},
+                        **self.referral("rules_absent", kind=request.action.kind)}
+            return self.repo.bundle(envelope, edition, lang)
         package = self.package(edition, request.catalog_version)
         catalog = {"version": package["version"], "sha256": package["sha256"]}
         package, house_rules, house_notes = with_house_rules(package, request.context.house_rules)

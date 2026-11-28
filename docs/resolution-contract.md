@@ -180,6 +180,7 @@ Raisons possibles :
 | `duration_not_encoded` | Durée de sort « spéciale », non convertible |
 | `insufficient_context` | Le contexte ne permet pas de conclure ; `missing` liste les chemins manquants (ex. `action.ac`) |
 | `recipe_not_validated` | La recette demandée n'est pas `validated` (RM-27) ; `status`, `proposal` si une traduction est proposée, et le texte du bloc de stats |
+| `rules_absent` | Édition `text-only` (univers sur un système absent de la plateforme) : aucune règle n'est appliquée, le MJ tranche ; `kind` rappelle l'action, `catalog` vaut `null` |
 | `out_of_range` | Le point d'origine de la zone est hors de portée du lanceur ; `zone` décrit la zone calculée |
 
 Le MJ (humain ou IA) tranche, puis la table enregistre sa décision. Le tour

@@ -38,6 +38,8 @@ class Edition(SQLModel, table=True):
     languages: list = _json(nullable=False)
     sources: dict = _json(nullable=False)
     modification_notice: dict = _json(nullable=False)
+    # Édition « texte seul » : aucune règle exploitable ; toute résolution est renvoyée au MJ (univers sur un système absent).
+    text_only: bool = False
 
 
 class Section(SQLModel, table=True):
@@ -113,6 +115,7 @@ def load_edition(edition_dir: Path | str) -> LoadedEdition:
         languages=ed["languages"],
         sources=ed["sources"],
         modification_notice=ed["modification_notice"],
+        text_only=ed.get("text_only", False) is True,
     )
     out = LoadedEdition(system=system, edition=edition)
     for s in _read(edir / "sections.json"):
