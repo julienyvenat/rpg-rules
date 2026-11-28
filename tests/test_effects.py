@@ -171,6 +171,45 @@ def test_coverage_threshold_forty_percent(client):
     assert touched(0.5)[0]["max_coverage"] == 1.0
 
 
+def threshold_rule(value, status="validated", mode="replace"):
+    return {"id": "house-rule/generous-zones", "universe": "universe/grim", "target": "parameter/zones-coverage-threshold",
+            "mode": mode, "recipe": {"value": value}, "status": status, "validator": "user/gm-grim",
+            "validated_at": "2026-11-28T08:00:00Z", "revision": 2, "title": {"en": "Generous zones", "fr": "Zones généreuses"}}
+
+
+def test_coverage_threshold_set_by_house_rule(client):
+    """Le seuil de couverture se change par règle maison de l'univers (ZE-7, critère 2) ; le paquet scellé ne bouge pas."""
+    def zone(y, rules=()):
+        area = {"shape": "line", "size_feet": 30, "width_feet": 5, "origin": {"x": 0, "y": y}, "direction": {"x": 1, "y": 0}}
+        body = {"context": ctx(placed("pc-1", 2, 0), house_rules=list(rules)), "action": {"kind": "area_of_effect", "area": area}}
+        return resolve(client, body)["data"]
+    assert zone(1.2)["effects"][0]["touched"] == []
+    generous = zone(1.2, [threshold_rule(0.25)])
+    [effect] = generous["effects"]
+    assert effect["coverage_threshold"] == 0.25 and [t["creature"] for t in effect["touched"]] == ["pc-1"]
+    assert [r["target"] for r in generous["catalog"]["house_rules"]] == ["parameter/zones-coverage-threshold"]
+    strict = zone(1.1, [threshold_rule(0.5)])["effects"][0]
+    assert strict["coverage_threshold"] == 0.5 and strict["touched"] == []
+    assert zone(1.1)["effects"][0]["coverage_threshold"] == 0.4  # sans règle maison : seuil du système
+    proposed = zone(1.2, [threshold_rule(0.25, status="proposed")])
+    assert proposed["effects"][0]["touched"] == [] and proposed["notes"][0]["code"] == "house_rule_not_validated"
+
+
+@pytest.mark.parametrize("value,mode", [(0, "replace"), (1.5, "replace"), (True, "replace"), ("0.3", "replace"), (0.3, "extend")])
+def test_coverage_threshold_house_rule_is_checked(client, value, mode):
+    area = {"shape": "sphere", "size_feet": 10, "origin": {"x": 2, "y": 2}}
+    body = {"context": ctx(placed("pc-1", 2, 0), house_rules=[threshold_rule(value, mode=mode)]), "action": {"kind": "area_of_effect", "area": area}}
+    response = client.post("/api/v1/editions/" + EDITION + "/resolve", json=body)
+    assert response.status_code == 422, response.text
+
+
+def test_house_rule_parameters_are_published(client):
+    package = client.get("/api/v1/editions/" + EDITION + "/resolution").json()["data"]
+    assert package["house_rule_parameters"]["zones-coverage-threshold"] == {
+        "target": "parameter/zones-coverage-threshold", "path": "zones.coverage_threshold", "type": "number",
+        "min_exclusive": 0, "max": 1, "value": 0.4}
+
+
 def test_range_and_metric_grid(client):
     """Portée vérifiée depuis l'emprise du lanceur (ZE-9) ; grille en mètres (1,5 m = 5 pieds)."""
     caster = placed("caster", 0, 0)

@@ -1,5 +1,5 @@
 """Surcouches d'un paquet scellé : traductions validées par le gardien (lot 7, RM-27 à RM-29) et règles maison
-d'un univers (lot 8, RM-26).
+d'un univers (lot 8, RM-26), y compris le réglage d'un paramètre du système (CDC Zones d'effet, ZE-7).
 
 Le paquet publié n'est jamais modifié. Une surcouche remplace ou ajoute des recettes dans une copie, avec le même
 format et les mêmes contrôles que les recettes du paquet : seules les briques que le paquet sait exécuter sont
@@ -8,6 +8,7 @@ acceptées. Le moteur de résolution ne voit qu'un paquet effectif ; il ne sait 
 from __future__ import annotations
 
 import hashlib
+import math
 import re
 from typing import Literal
 
@@ -16,10 +17,16 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from .conditions import ConditionBook
 from .package import Included, Stacking, Text, canonical, check_bricks
 
-TARGET = re.compile(r"^(condition|activity|spell|monster)/[a-z0-9]+(?:[_-][a-z0-9]+)*(?:/[a-z0-9]+(?:[_-][a-z0-9]+)*)?$")
+TARGET = re.compile(r"^(condition|activity|spell|monster|parameter)/[a-z0-9]+(?:[_-][a-z0-9]+)*(?:/[a-z0-9]+(?:[_-][a-z0-9]+)*)?$")
 MAX_RECIPE_BYTES = 64*1024
 # Paramètres de briques qui désignent d'autres règles et doivent exister dans le paquet effectif.
 CONDITION_LISTS = ("conditions",)
+# Paramètres d'un système qu'une règle maison peut régler (`parameter/<slug>`, mode `replace`, recette `{"value": …}`).
+# Un paramètre n'est réglable que si le paquet effectif porte une valeur à ce chemin : un paquet sans zones (1.0.0,
+# 1.1.0) refuse donc `parameter/zones-coverage-threshold`. Le paquet scellé n'est jamais modifié (RM-4).
+PARAMETERS = {
+    "zones-coverage-threshold": {"path": ("zones", "coverage_threshold"), "type": "number", "min_exclusive": 0, "max": 1},
+}
 
 
 class Strict(BaseModel):
@@ -282,9 +289,32 @@ def kind_of(target):
     return target.split("/", 1)[0]
 
 
+def parameter_spec(target):
+    return PARAMETERS.get(target.split("/", 1)[1]) if kind_of(target) == "parameter" else None
+
+
+def parameters(package):
+    """Paramètres réglables par règle maison dans ce paquet, avec leur valeur de base (publiés par le catalogue)."""
+    out = {}
+    for slug, spec in sorted(PARAMETERS.items()):
+        found = section(package, "parameter/" + slug)
+        if found is not None:
+            out[slug] = {"target": "parameter/" + slug, "path": ".".join(spec["path"]), "type": spec["type"],
+                         "min_exclusive": spec["min_exclusive"], "max": spec["max"], "value": found[0][found[1]]}
+    return out
+
+
 def section(package, target):
     """(conteneur, clé) d'une cible dans le paquet, ou None si ce paquet ne sait pas exécuter ce type de règle."""
     kind = kind_of(target)
+    if kind == "parameter":
+        spec = parameter_spec(target)
+        container = package
+        for key in spec["path"][:-1] if spec else ():
+            container = container.get(key)
+            if not isinstance(container, dict):
+                return None
+        return (container, spec["path"][-1]) if spec and spec["path"][-1] in container else None
     if kind == "condition":
         return (package["conditions"], target) if "conditions" in package else None
     if kind == "activity":
@@ -302,7 +332,7 @@ def current(package, target):
 
 def status(package, target):
     entry = current(package, target)
-    return entry.get("status", "text_only") if entry else "text_only"
+    return entry.get("status", "text_only") if isinstance(entry, dict) else "text_only"
 
 
 def nested_bricks(value):
@@ -321,6 +351,16 @@ def executable(package, bricks):
     unknown = sorted({b["brick"] for b in bricks if not isinstance(b.get("brick"), str) or b["brick"] not in allowed})
     if unknown:
         raise ValueError("Brick not executable by this package: " + ", ".join(map(str, unknown)))
+
+
+def check_parameter(target, recipe):
+    """Valeur d'un paramètre réglé par règle maison : un nombre fini dans les bornes déclarées, rien d'autre."""
+    spec = parameter_spec(target)
+    value = recipe.get("value")
+    if set(recipe) != {"value"} or isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) \
+            or not spec["min_exclusive"] < value <= spec["max"]:
+        raise ValueError("Invalid parameter value")
+    return {"value": float(value)}
 
 
 def check_recipe(package, target, recipe):
@@ -352,6 +392,8 @@ def check_recipe(package, target, recipe):
                 raise ValueError("Invalid variant duration")
             if any(not ref.startswith("rule:") or ref[5:] not in package["rules"] for ref in body["rules"]):
                 raise ValueError("Unknown rule reference")
+        elif kind == "parameter":
+            body = check_parameter(target, recipe)
         elif kind == "monster":
             body = MonsterActionBody.model_validate({k: v for k, v in recipe.items() if k not in DESCRIPTIVE}).model_dump(exclude_none=True)
             check_monster_action(package, body)
@@ -364,7 +406,7 @@ def check_recipe(package, target, recipe):
 
 
 def provenance(entry, status, author, validator, date, version):
-    history = list((entry or {}).get("history", []))
+    history = list((entry if isinstance(entry, dict) else {}).get("history", []))
     history.append({"status": status, "by": validator or author, "date": date, "version": version})
     return {"status": status, "author": author, "validator": validator, "history": history}
 
@@ -372,7 +414,15 @@ def provenance(entry, status, author, validator, date, version):
 def place(package, target, body, meta):
     """Écrit une recette dans une copie du paquet, en ne copiant que les conteneurs touchés."""
     kind = kind_of(target)
-    if kind == "condition":
+    if kind == "parameter":
+        # Valeur seule : la provenance d'un paramètre réglé est portée par `catalog.house_rules`.
+        *parents, key = parameter_spec(target)["path"]
+        container = package
+        for name in parents:
+            container[name] = dict(container[name])
+            container = container[name]
+        container[key] = body["value"]
+    elif kind == "condition":
         package["conditions"] = dict(package["conditions"])
         package["conditions"][target] = {**body, **meta}
         package["encoded_conditions"] = sorted(k for k, r in package["conditions"].items() if r["status"] == "validated")
@@ -411,8 +461,8 @@ def with_translations(package, layer, revision):
     applied = []
     for target, item in sorted(layer.items()):
         found = section(effective, target)
-        if found is None or found[1] not in found[0]:
-            continue  # cible absente de cette version du paquet : la traduction ne s'y applique pas
+        if kind_of(target) == "parameter" or found is None or found[1] not in found[0]:
+            continue  # paramètre (réglé par règle maison seulement) ou cible absente de cette version du paquet : la traduction ne s'y applique pas
         try:
             body = check_recipe(effective, target, item["recipe"])
             candidate = dict(effective)
@@ -462,6 +512,8 @@ def with_house_rules(package, raw_rules):
         if found is None:
             raise ValueError("This package cannot execute this kind of rule")
         base = found[0].get(found[1])
+        if kind_of(rule.target) == "parameter" and rule.mode != "replace":
+            raise ValueError("A parameter house rule replaces the base value")
         if rule.mode == "add" and base is not None or rule.mode != "add" and base is None:
             raise ValueError("House rule mode does not match the base rule")
         if rule.mode == "add" and kind_of(rule.target) not in ("condition", "activity"):

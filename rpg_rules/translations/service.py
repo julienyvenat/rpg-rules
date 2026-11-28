@@ -16,7 +16,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from rpg_rules.core.identity import Forbidden, Principal
 from rpg_rules.core.repository import NotFound, language
-from rpg_rules.engine.overlay import DESCRIPTIVE, PROVENANCE, check_recipe, check_references, current, kind_of, place, section, status
+from rpg_rules.engine import overlay
+from rpg_rules.engine.overlay import DESCRIPTIVE, PROVENANCE, check_recipe, check_references, current, place, section, status
 from rpg_rules.engine.package import VOCABULARY
 
 STATUSES = ("proposed", "validated", "rejected", "superseded", "revoked")
@@ -47,6 +48,15 @@ class Decision(Strict):
     decision: Literal["validate", "reject", "revoke"]
     note: str | None = Field(None, max_length=4000)
     recipe: dict | None = None
+
+
+def kind_of(target):
+    """Type d'une règle traduisible. Un paramètre (`parameter/…`) n'a pas de texte à traduire : il se règle par règle
+    maison seulement, jamais par la file du gardien."""
+    kind = overlay.kind_of(target)
+    if kind not in BRICK_TYPES:
+        raise ValueError("This kind of rule is not translated")
+    return kind
 
 
 def parse(model, payload):
@@ -169,7 +179,7 @@ class TranslationService:
     def check(self, edition, target, recipe, lang="en"):
         """Contrôle à blanc d'une recette (agent, rpg-codex pour les règles maison) : rien n'est enregistré."""
         package = self.engine.package(edition)
-        kind_of(target)
+        overlay.kind_of(target)  # règles maison comprises : un paramètre réglable se contrôle aussi à blanc
         if section(package, target) is None:
             raise ValueError("This package cannot execute this kind of rule")
         body = check_recipe(package, target, recipe)
