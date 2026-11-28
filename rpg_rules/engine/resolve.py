@@ -108,8 +108,10 @@ class Engine:
             if "gm_notes" in recipe:
                 item["gm_notes"] = recipe["gm_notes"][lang]
             items.append(item)
+        # Caractéristiques des sauvegardes, pour qu'une table propose « sauvegarde de … » sans les connaître.
+        abilities = [{"id": key, "name": package["labels"].get(key, {}).get(lang, key)} for key in package["abilities"]]
         data = {"catalog": {"version": package["version"], "sha256": package["sha256"]}, "system": package["system_id"],
-                "conditions": items}
+                "abilities": abilities, "conditions": items}
         return self.repo.bundle(data, edition, lang)
 
     def monster(self, edition, monster, lang="en", version=None):

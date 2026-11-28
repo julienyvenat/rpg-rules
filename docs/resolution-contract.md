@@ -278,7 +278,8 @@ et l’outil MCP `list_conditions` renvoient, pour chaque état du paquet : `id`
 `name` et `text_md` (texte de l’état dans la langue, avec `page`), `status`,
 `executable` (recette validée, appliquée par `resolve`), `effects` et
 `end_triggers` (briques avec leur `description`), `stacking` (mode décrit,
-`at_max` compris), `includes` et `gm_notes`. Une table ou une routine y lit
+`at_max` compris), `includes` et `gm_notes`. `abilities` liste les
+caractéristiques de sauvegarde du système (`id`, `name`). Une table ou une routine y lit
 la liste des états à proposer et leur détail, sans rien coder en dur (ET-0).
 Les règles maison d’un univers ne s’y ajoutent pas (requête sans contexte) :
 elles s’appliquent à la résolution, via `context.house_rules`.
