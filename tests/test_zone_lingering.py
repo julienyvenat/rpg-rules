@@ -6,10 +6,9 @@ from rpg_rules.engine.package import load_packages
 from rpg_rules.ingest.spell_rules import parse_spell
 from rpg_rules.ingest.zone_package import build_zone_package
 from .test_core_api import EDITION, client, repo, service_db  # noqa: F401
-from .test_resolution import resolve
+from .test_resolution import PACKAGE_1_4_0, resolve
 from .test_spells import GOBLINS, SRD, WIZARD, bricks, cast, ctx
 
-PACKAGE_1_4_0 = "947f585617443906332d8f3c5224fb24940218f2b8221274dd9e48be90f9c2ed"
 CLOUD = {"origin": {"x": 12, "y": 0}}
 
 
