@@ -543,3 +543,19 @@ def test_catalog_exposes_recipes_time_and_statuses(client):
     assert "conditions" not in old and old["encoded_conditions"] == []
     assert resolve(client, {**request({"kind": "apply_condition", "target": "pc-1", "condition": "prone"}), "catalog_version": "1.0.0"})[
         "data"]["referral"]["reason"] == "unsupported_action"
+
+
+def test_a_d20_outcome_names_what_shaped_the_roll(client):
+    """CDC États ET-4 : avec de vrais dés envoyés d'un coup, le résultat cite les causes du mode et le dé gardé."""
+    attack = {"kind": "attack_roll", "rollers": [{"creature": "pc-1", "modifier": 4}], "target": "goblin-1"}
+    poisoned = creature("pc-1", conditions=[{"id": "poisoned"}, {"id": "exhaustion", "level": 2}])
+    data = act(client, attack, poisoned, GOBLIN, rolls=[{"id": "attack_roll:pc-1", "dice": [15, 4]}])
+    [outcome] = bricks(data, "outcome.d20_test")
+    assert outcome["kept"] == 4 and outcome["keep"] == "lowest"
+    assert outcome["disadvantage_sources"] == ["condition/poisoned"] and outcome["advantage_sources"] == []
+    assert {"source": "condition/exhaustion", "value": -4} in [
+        {k: part[k] for k in ("source", "value")} for part in outcome["modifier_breakdown"]]
+    paralyzed = creature("pc-1", conditions=[{"id": "paralyzed"}])
+    save = act(client, {"kind": "saving_throw", "ability": "dex", "dc": 10, "rollers": ["pc-1"]}, paralyzed)
+    [failed] = bricks(save, "outcome.d20_test")
+    assert failed["automatic"] == "fail" and failed["automatic_sources"] == ["condition/paralyzed"] and failed["keep"] == "single"

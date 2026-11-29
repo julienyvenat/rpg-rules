@@ -151,7 +151,14 @@ les autres routes) :
 **`effects`** : `effects[]`, une liste de briques à appliquer. Le lot 1
 produit :
 - `outcome.d20_test` : `dice`, `kept`, `modifier`, `total`, `success`,
-  `natural` (`critical_hit`, `automatic_miss` ou `null`) et `critical` ;
+  `natural` (`critical_hit`, `automatic_miss` ou `null`) et `critical`.
+  Depuis le CDC États (lot 3), il rappelle aussi ce qui a fait le jet, en
+  plus de `mode` : `advantage_sources`, `disadvantage_sources`, `keep` (dé gardé :
+  `single`, `highest`, `lowest`) et `modifier_breakdown`. Une table qui
+  envoie ses vrais dés d’un coup peut ainsi signaler l’effet des états
+  (« désavantage appliqué : empoisonné »). Ces champs sont ajoutés, aucun
+  n’est retiré. Les `params` du vocabulaire (`vocabulary.json`) ne sont pas
+  une liste exhaustive des champs d’une brique de résultat ;
 - `outcome.group_check` : `members`, `successes`, `required` et `success`.
 
 Depuis le lot 2, un test d20 peut aussi conclure sans dé : `automatic: "fail"`

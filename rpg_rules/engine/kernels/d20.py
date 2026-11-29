@@ -79,7 +79,16 @@ class D20Kernel(SpellsMixin, EffectsMixin):
         breakdown.extend(conditions)
         return sum(item["value"] for item in breakdown), breakdown
 
+    @staticmethod
+    def causes(spec):
+        """Ce qui a fait le jet (CDC États ET-4) : la table le signale même quand les vrais dés arrivent d'un coup."""
+        return {"advantage_sources": spec.get("advantage_sources", []), "disadvantage_sources": spec.get("disadvantage_sources", []),
+                "keep": spec["dice"]["keep"], "modifier_breakdown": spec.get("modifier_breakdown", [])}
+
     def evaluate(self, spec, dice):
+        return {**self.outcome(spec, dice), **self.causes(spec)}
+
+    def outcome(self, spec, dice):
         if spec["automatic"]:
             return {"brick": "outcome.d20_test", "roll_id": spec["id"], "creature": spec["creature"], "test": spec["test"],
                     "ability": spec["ability"], "skill": spec["skill"], "target": spec["target"], "mode": spec["mode"],
