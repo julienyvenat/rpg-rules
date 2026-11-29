@@ -29,7 +29,7 @@ def normalize(recipe):
 
 
 class EffectsMixin:
-    EFFECT_KINDS = ("area_of_effect", "damage", "healing", "recipe", "recharge", "cast_spell")
+    EFFECT_KINDS = ("area_of_effect", "damage", "healing", "recipe", "recharge", "cast_spell", "zone_trigger")
 
     # Créatures et stat blocks ------------------------------------------------------------------------------
 
@@ -237,6 +237,8 @@ class EffectsMixin:
             return self.resolve_recharge(request, creatures, gate)
         if action.kind == "cast_spell":
             return self.resolve_cast(request, creatures, gate)
+        if action.kind == "zone_trigger":
+            return self.resolve_zone_trigger(request, creatures, gate)
         if action.kind == "recipe":
             recipe_id = action.recipe
             if recipe_id not in self.package.get("recipes", {}):

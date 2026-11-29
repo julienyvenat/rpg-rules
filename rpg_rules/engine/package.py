@@ -104,8 +104,11 @@ def check_recipes(package):
     for recipe in (package.get("recipes") or {}).values():
         if recipe["status"] not in ("text_only", "proposed", "validated", "rejected"):
             raise ValueError("Unknown recipe status")
+        lingering = recipe.get("lingering") or {}
+        if lingering and not set(lingering.get("triggers") or ["?"]) <= set((package.get("zones") or {}).get("lingering_triggers", [])):
+            raise ValueError("Unknown lingering trigger in recipe")
         bricks = [*recipe.get("on_hit", []), *recipe.get("on_failure", []), *recipe.get("healing", []),
-                  *recipe.get("on_failure_conditions", [])]
+                  *recipe.get("on_failure_conditions", []), *lingering.get("on_failure_conditions", [])]
         bricks += [recipe["usage"]] if "usage" in recipe else []
         if any(b["brick"] not in VOCABULARY["bricks"] for b in bricks):
             raise ValueError("Unknown brick in recipe")

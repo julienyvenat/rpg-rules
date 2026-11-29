@@ -222,11 +222,23 @@ class SpellsMixin:
         for part in out.get("healing", []):
             if part.get("bonus") == "spellcasting_modifier":
                 part["bonus"] = numbers["modifier"]
-        for brick in out.get("on_failure_conditions", []):
+        lingering = out.get("lingering") or {}
+        if lingering.get("check", {}).get("dc") == "spell_save_dc":
+            lingering["check"]["dc"] = numbers["dc"]
+        for brick in [*out.get("on_failure_conditions", []), *lingering.get("on_failure_conditions", [])]:
             for trigger in brick.get("end_triggers", []):
                 if trigger.get("dc") == "spell_save_dc":
                     trigger["dc"] = numbers["dc"]
         return out
+
+    @staticmethod
+    def lingering_of(recipe):
+        """Ce que la table garde d'une zone durable (ZE-12 à ZE-15) : déclencheurs, une fois par tour, déplacement."""
+        lingering = recipe.get("lingering") if recipe.get("status") == "validated" else None
+        if not lingering:
+            return None
+        return {"triggers": lingering["triggers"], "once_per_turn": bool(lingering.get("once_per_turn")),
+                **({"moves": lingering["moves"]} if lingering.get("moves") else {})}
 
     def duration_seconds(self, duration):
         units = self.package.get("time", {}).get("units", {})
@@ -252,6 +264,8 @@ class SpellsMixin:
                 out[key] = [{**p, "text": dice_text(p)} for p in scaled[key]]
         if scaled.get("on_failure_conditions"):
             out["conditions"] = [b["condition"] for b in scaled["on_failure_conditions"]]
+        if self.lingering_of(recipe):
+            out["lingering"] = self.lingering_of(recipe)
         base = self.scaled(recipe, recipe.get("higher_levels", {}).get("base_level", spell["level"]), 1, numbers)
         key = (recipe.get("higher_levels") or recipe.get("cantrip_upgrade") or {}).get("applies_to")
         if key and base.get(key) != scaled.get(key):
@@ -325,7 +339,7 @@ class SpellsMixin:
             return {"outcome": "effects", "effects": [plan, {"brick": "spell.confirmation", "creature": caster.id, "spell": spell_id,
                                                              "consume": components["consume"], "confirm_with": "action.confirm_consumption",
                                                              "rules": rules}]}
-        spend = self.spending(caster, spell_id, cost, components, spell)
+        spend = self.spending(caster, spell_id, cost, components, spell, self.lingering_of(recipe))
         if recipe["status"] != "validated":
             extra = {"proposal": {k: v for k, v in recipe.items() if k not in ("name", "text_ref", "spell")}} if recipe["status"] == "proposed" else {}
             return {"outcome": "gm_referral", "referral": {"reason": "recipe_not_validated", "recipe": spell_id, "status": recipe["status"],
@@ -341,11 +355,12 @@ class SpellsMixin:
             self.apply_spell_conditions(scaled, spell, request, creatures, result)
         return result
 
-    def spending(self, caster, spell_id, cost, components, spell):
+    def spending(self, caster, spell_id, cost, components, spell, lingering=None):
         """Briques à appliquer par la fiche (RM-14, RM-16) et fin de la concentration précédente."""
         effects = [{"brick": "spell.cast", "creature": caster.id, "spell": spell_id, "slot_level": cost["slot_level"],
                     "concentration": spell["concentration"],
-                    "duration": {**spell["duration"], "seconds": self.duration_seconds(spell["duration"])}}]
+                    "duration": {**spell["duration"], "seconds": self.duration_seconds(spell["duration"])},
+                    **({"lingering": lingering} if lingering else {})}]
         if spell["concentration"] and caster.concentrating_on:
             effects.append({"brick": "effect.breaks_concentration", "creature": caster.id, "ended": caster.concentrating_on,
                             "rules": self.rules_for("concentration")})
@@ -353,6 +368,54 @@ class SpellsMixin:
             effects.append({"brick": "resource.spend", "creature": caster.id, "resource": cost["kind"],
                             "slot_level": cost["slot_level"], **({"source": cost["source"]} if "source" in cost else {})})
         return effects + components["consume"]
+
+    def resolve_zone_trigger(self, request, creatures, gate):
+        """Effet d'une zone durable sur une créature (ZE-13) : elle y entre, y commence ou y finit son tour, ou la zone se
+        déplace sur elle. Le sort n'est pas relancé : ni coût, ni concentration ; le DD reste celui du lanceur.
+        La table signale l'événement ; rpg-rules dit s'il déclenche la zone selon la recette."""
+        action = request.action
+        spell_id = action.spell if (action.spell or "").startswith("spell/") else "spell/" + (action.spell or "")
+        recipe = self.package.get("recipes", {}).get(spell_id)
+        if recipe is None or recipe.get("activation") != "spell":
+            raise ValueError("Unknown spell")
+        if action.user not in creatures:
+            raise ValueError("Zone trigger needs its caster")
+        if action.event is None or action.event.type not in self.package["zones"]["lingering_triggers"]:
+            raise ValueError("Unknown zone trigger")
+        targets = action.targets if action.targets is not None else [action.event.creature]
+        if not targets or any(t not in creatures for t in targets):
+            raise ValueError("Unknown target")
+        rules = [f"recipe:{spell_id}", *self.rules_for("area_of_effect")]
+        if recipe["status"] != "validated":
+            return {"outcome": "gm_referral", "referral": {"reason": "recipe_not_validated", "recipe": spell_id,
+                                                           "status": recipe["status"], "trigger": action.event.type, "rules": rules}}
+        lingering = recipe.get("lingering") or {}
+        header = {"brick": "outcome.zone_trigger", "spell": spell_id, "user": action.user, "trigger": action.event.type,
+                  "creatures": targets, "once_per_turn": bool(lingering.get("once_per_turn")), "rules": rules}
+        if action.event.type not in lingering.get("triggers", []):
+            return {"outcome": "effects", "effects": [{**header, "triggered": False}]}
+        referral = gate([action.user, *targets])
+        if referral:
+            return referral
+        caster, spell = creatures[action.user], recipe["spell"]
+        level = spell["level"] if action.slot_level is None else action.slot_level
+        if level < spell["level"]:
+            raise ValueError("Slot below the spell level")
+        missing = []
+        numbers = self.spell_numbers(caster, self.casting_class(caster, recipe, action), missing)
+        if missing:
+            return {"outcome": "gm_referral", "referral": {"reason": "insufficient_context", "missing": missing, "rules": rules}}
+        scaled = self.scaled(recipe, level, self.character_level(caster), numbers)
+        part = scaled if lingering["effect"] == "cast" else scaled["lingering"]
+        effect = {k: part[k] for k in ("check", "on_failure", "on_failure_conditions") if k in part}
+        placed = request.model_copy(update={"action": action.model_copy(update={"targets": targets, "area": None})})
+        result = self.execute(normalize(effect), spell_id, placed, creatures, gate)
+        if result["outcome"] != "effects":
+            return result
+        result["effects"] = [{**header, "triggered": True}, *result["effects"]]
+        if effect.get("on_failure_conditions"):
+            self.apply_spell_conditions(effect, spell, placed, creatures, result)
+        return result
 
     def apply_spell_conditions(self, recipe, spell, request, creatures, result):
         """États posés sur un jet raté (RM-12) : le moteur d'états du lot 2 les applique, avec la durée et la concentration du sort."""

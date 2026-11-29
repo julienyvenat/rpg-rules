@@ -37,6 +37,9 @@ CREATURE_TYPES = ("creature", "Humanoid", "Beast", "Undead", "Fiend", "Celestial
 KIND = "|".join(CREATURE_TYPES)
 NUMBERS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6}
 TURNS = {"end": "turn_end", "start": "turn_start"}
+# Zones durables (paquet 1.4.0) : la zone reste et frappe à nouveau une créature qui y entre ou y commence ou finit son tour.
+AREA_NOUN = r"(?:the (?:Sphere|Cylinder|Cube|Emanation|Line|area|cloud|swarm)|the spell’s area)"
+APPEARS = r"When the (?:swarm|cloud|Cylinder|Sphere) appears, each creature in it"
 
 # Une phrase sans aucun de ces termes ne porte pas de règle : elle est narrative.
 RULE_TERMS = re.compile(r"\d|[Dd]amage|saving throw|Hit Point|condition|Advantage|Disadvantage|Speed|attack|\bAC\b|Armor Class"
@@ -82,8 +85,9 @@ def sentences(paragraph):
 class Recipe:
     """Recette en construction : chaque phrase reconnue la complète, les autres restent dans `unparsed`."""
 
-    def __init__(self, data):
+    def __init__(self, data, lingering=False):
         self.data = data
+        self.lingering = lingering
         self.recipe = {}
         self.unparsed = []
         self.gm_notes = []
@@ -102,7 +106,9 @@ class Recipe:
     def sentence(self, text):
         """Reconnaît une phrase ; True si elle est couverte (mécanique, note au MJ ou narration)."""
         s = text.rstrip(".")
-        handlers = (self.area_save, self.follow_up, self.half_only, self.single_save, self.target_save, self.attack, self.hit, self.healing, self.condition, self.repeat,
+        handlers = (self.linger_turn, self.linger_also, self.linger_once, self.linger_moves, self.linger_note,
+                    self.appears_save) if self.lingering else ()
+        handlers += (self.area_save, self.follow_up, self.half_only, self.single_save, self.target_save, self.attack, self.hit, self.healing, self.condition, self.repeat,
                     self.choose, self.area_intro, self.cover, self.objects)
         for handler in handlers:
             if handler(s):
@@ -247,6 +253,78 @@ class Recipe:
         self.gm_notes.append(s + ".")
         return True
 
+    # Zones durables (paquet 1.4.0, CDC Zones d'effet ZE-13 à ZE-15) ----------------------------------------------
+
+    def linger(self, **values):
+        lingering = self.recipe.setdefault("lingering", {})
+        for key, value in values.items():
+            if key == "triggers":
+                lingering["triggers"] = list(dict.fromkeys([*lingering.get("triggers", []), *value]))
+            else:
+                lingering[key] = value
+        return lingering
+
+    def linger_turn(self, s):
+        """« Each creature that starts its turn in the Sphere must succeed on a Constitution saving throw or have the
+        Poisoned condition until the end of the current turn » : effet propre à la zone, pas au lancement."""
+        m = re.fullmatch(rf"Each creature that (start|end)s its turn in {SHAPE_REF} must succeed on a ({ABILITY}) saving throw"
+                         rf" or have the ({CONDITION}) condition until the end of the current turn", s)
+        if not m or not self.area or (m["ref"] and self.area["shape"] != m["ref"].lower()):
+            return False
+        self.recipe["area"] = self.area
+        self.linger(triggers=[TURNS[m[1]]], effect="own",
+                    check={"test": "saving_throw", "ability": ABILITIES[m[3]], "dc": "spell_save_dc", "on_success": "none"},
+                    on_failure_conditions=[{"brick": "effect.apply_condition", "condition": "condition/" + m[4].lower(),
+                                            "end_triggers": [{"brick": "end.turn_end", "creature": "self"}]}])
+        self.mechanics = True
+        return True
+
+    def linger_also(self, s):
+        """« A creature also makes this save when it enters the Sphere or ends its turn there » : l'effet du lancement
+        se répète (entrée, fin de tour, zone qui se déplace sur la créature)."""
+        m = re.fullmatch(rf"A creature (?:must also make|also makes) (?:this|that) save (?P<moved>when {AREA_NOUN} moves into its space and )?"
+                         rf"(?:when|if) it enters {AREA_NOUN}(?: for the first time on a turn)? or ends its turn there", s)
+        if not m or "check" not in self.recipe or "lingering" in self.recipe and self.recipe["lingering"].get("effect") == "own":
+            return False
+        self.linger(triggers=["enter", "turn_end"] + (["moved_into"] if m["moved"] else []), effect="cast")
+        return True
+
+    def linger_once(self, s):
+        if s not in ("A creature makes this save only once per turn", "A creature makes that save only once per turn") \
+                or "lingering" not in self.recipe:
+            return False
+        self.linger(once_per_turn=True)
+        return True
+
+    def linger_moves(self, s):
+        """« The Sphere moves 10 feet away from you at the start of each of your turns » : le lanceur la déplace."""
+        m = re.fullmatch(r"The (?:Sphere|cloud) moves (\d+) feet away from you( in a direction you choose)? at the start of each of your turns", s)
+        if not m or not self.area:
+            return False
+        self.linger(moves={"feet": int(m[1]), "when": "user_turn_start", "direction": "choice" if m[2] else "away_from_user"})
+        return True
+
+    def linger_note(self, s):
+        """Vision et terrain (hors v1 de la table) et précision d'un état posé par la zone : signalés au MJ."""
+        if re.fullmatch(r"(?:The (?:cloud|cloud’s area|fog)|Its area|(?:The Sphere remains for the duration, and )?its area)"
+                        r" is (?:Heavily|Lightly) Obscured(?: and Difficult Terrain)?", s) \
+                or re.fullmatch(rf"While ({CONDITION}) in this way, the creature can’t take an action or a Bonus Action", s):
+            self.gm_notes.append(s + ".")
+            return True
+        return False
+
+    def appears_save(self, s):
+        """« When the cloud appears, each creature in it makes a Dexterity saving throw, taking … » (zone déjà décrite)."""
+        m = re.fullmatch(rf"{APPEARS} makes a ({ABILITY}) saving throw(?:, taking ({DAMAGES}) {HALF})?", s)
+        if not m or not self.area:
+            return False
+        self.recipe["area"] = self.area
+        self.save(m[1], "half" if m[2] else "pending")
+        if m[2]:
+            self.recipe["on_failure"] = damages(m[2])
+        self.mechanics = True
+        return True
+
     # Paragraphes spéciaux --------------------------------------------------------------------------------
 
     def higher(self, s):
@@ -283,10 +361,12 @@ class Recipe:
         return True
 
 
-def parse_spell(entity):
-    """(recette, statut) d'un sort à partir de son texte EN et de ses données structurées."""
+def parse_spell(entity, lingering=False):
+    """(recette, statut) d'un sort à partir de son texte EN et de ses données structurées.
+
+    `lingering` (paquet 1.4.0) reconnaît en plus les zones durables : déclencheurs, une fois par tour, déplacement."""
     data = entity["data"]
-    builder = Recipe(data)
+    builder = Recipe(data, lingering)
     for paragraph in entity["text_md"]["en"].split("\n\n"):
         special = re.match(r"\*\*\*(Using a Higher-Level Spell Slot|Cantrip Upgrade)\.\*\*\* ", paragraph)
         body = paragraph[special.end():] if special else paragraph
@@ -301,6 +381,9 @@ def parse_spell(entity):
     if not builder.mechanics:
         return {}, "text_only"
     rolled = [f"{p['dice']['count']}d{p['dice']['faces']}" for key in ("on_failure", "on_hit", "healing") for p in recipe.get(key, [])]
+    if "lingering" in recipe:
+        if data["duration"]["kind"] != "timed" or "triggers" not in recipe["lingering"] or "area" not in recipe:
+            builder.unparsed.append("[lingering] zone durable sans durée, sans zone ou sans déclencheur")
     if set(rolled) != set(data["damage_dice"]):
         builder.unparsed.append(f"[dice] {', '.join(rolled)} ≠ {', '.join(data['damage_dice'])}")
     if "area" in recipe:
@@ -331,12 +414,12 @@ def spell_range(value):
     return {"kind": value["kind"]}
 
 
-def spell_recipes(entities, author, date, version):
+def spell_recipes(entities, author, date, version, lingering=False):
     """Recettes de tous les sorts, au même format que celles des monstres (lot 5), avec statut et historique."""
     recipes = {}
     for entity in sorted(entities, key=lambda e: e["id"]):
         data = entity["data"]
-        recipe, status = parse_spell(entity)
+        recipe, status = parse_spell(entity, lingering)
         validated = status == "validated"
         recipes[entity["id"]] = {
             "source": entity["id"], "name": entity["name"], "status": status, "activation": "spell",
