@@ -79,6 +79,10 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
     def get_resolution_catalog(edition: str | None = None, lang: str = "en", version: str | None = None) -> dict[str, Any]:
         return invoke(engine.catalog, edition or repo.default_edition(), lang, version)
 
+    @server.tool(description="Lister les états du système de règles (à terre, empoisonné…) : nom et texte dans la langue, statut (seuls les états exécutables sont appliqués par resolve_action), briques d'effet et de fin décrites, cumul et états inclus. À lire pour proposer un état à poser ou afficher son détail.")
+    def list_conditions(edition: str | None = None, lang: str = "en", version: str | None = None) -> dict[str, Any]:
+        return invoke(engine.conditions, edition or repo.default_edition(), lang, version)
+
     @server.tool(description="Lire le profil de règles d'un monstre (slug ou monster/slug) : immunités, résistances et vulnérabilités, langues parlées ou comprises, télépathie, usages limités (recharge, x/jour) et recettes de ses actions avec leur statut.")
     def get_monster_rules(monster: str, edition: str | None = None, lang: str = "en", version: str | None = None) -> dict[str, Any]:
         return invoke(engine.monster, edition or repo.default_edition(), monster, lang, version)

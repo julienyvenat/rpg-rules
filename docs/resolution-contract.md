@@ -250,17 +250,39 @@ que l’état principal, rpg-rules déduit ses états inclus de la recette.
 
 | `kind` | Entrée | Réponse `effects` |
 | --- | --- | --- |
-| `apply_condition` | `target`, `condition`, `source`, `level`, `end_triggers` | `effect.apply_condition` (instances à enregistrer, `replaces`), `effect.condition_immunity`, `effect.breaks_concentration`, `effect.drop_held`, `effect.death`, et la fin des états liés à la concentration rompue |
+| `apply_condition` | `target`, `condition`, `source`, `level`, `end_triggers`, `check` facultatif | `effect.apply_condition` (instances à enregistrer, `replaces`), `effect.condition_immunity`, `effect.breaks_concentration`, `effect.drop_held`, `effect.death`, et la fin des états liés à la concentration rompue |
 | `remove_condition` | `target`, `condition`, `source` facultative, `level` (niveaux à retirer) | `effect.remove_condition` et les états inclus qui persistent |
 | `condition_event` | `event` : `{type, creature, rest}` | États qui prennent fin, ou `roll_required` pour les sauvegardes répétées |
 | `describe_conditions` | `target` facultative | Briques actives par créature, états inclus compris, avec `notes` pour le non-encodé |
 | `expire_conditions` | `context.clock_seconds`, `target` facultative | États expirés retirés (lot 6) |
+
+**Pose avec sauvegarde (ET-2).** `apply_condition` accepte `check` :
+`{"test": "saving_throw", "ability": "con", "dc": 13}` (`dc` entier ou clé de
+`dc_scale`). Le premier appel renvoie `roll_required` avec le jet
+`saving_throw:<cible>`, calculé par le noyau avec les états de la cible
+(paralysé : échec d’office sur Force et Dextérité, sans dé). Sur un échec,
+l’effet `outcome.d20_test` précède la pose ; sur une réussite, rien n’est posé
+et la note `saved` le signale. Une cible immunisée ne lance aucun dé.
+Les immunités viennent de `condition_immunities` de la créature **et** de son
+stat block (`stat_block`, RM-18), avec ou sans sauvegarde. Des dés envoyés
+sans `check`, ou un autre test que `saving_throw`, reçoivent une 422.
 
 Chaque réponse d’état contient aussi `conditions` : la liste complète des
 instances de chaque créature modifiée. La table la recopie telle quelle. Les
 `notes` (`kept_existing`, `not_present`, `included_by_other_condition`,
 `blocked_speed_zero`, `already_present`, `partially_encoded`,
 `condition_not_encoded`) sont informatives.
+
+**Catalogue des états.** `GET /api/v1/editions/{edition}/resolution/conditions?lang=fr[&version=]`
+et l’outil MCP `list_conditions` renvoient, pour chaque état du paquet : `id`,
+`name` et `text_md` (texte de l’état dans la langue, avec `page`), `status`,
+`executable` (recette validée, appliquée par `resolve`), `effects` et
+`end_triggers` (briques avec leur `description`), `stacking` (mode décrit,
+`at_max` compris), `includes` et `gm_notes`. `abilities` liste les
+caractéristiques de sauvegarde du système (`id`, `name`). Une table ou une routine y lit
+la liste des états à proposer et leur détail, sans rien coder en dur (ET-0).
+Les règles maison d’un univers ne s’y ajoutent pas (requête sans contexte) :
+elles s’appliquent à la résolution, via `context.house_rules`.
 
 **Déclencheurs de fin (RM-8).** La table signale l’événement, et rpg-rules
 répond si l’état prend fin.

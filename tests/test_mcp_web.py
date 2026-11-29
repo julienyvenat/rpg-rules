@@ -13,7 +13,7 @@ def test_api_mcp_same_data(client):
         server = client.app.state.mcp
         tools = await server.list_tools()
         assert {t.name for t in tools} == {"list_editions", "search_rules", "get_section", "get_entity", "query_entities", "list_entity_types", "get_character_mechanics",
-                                            "get_resolution_catalog", "resolve_action", "get_monster_rules", "get_check_rules",
+                                            "get_resolution_catalog", "resolve_action", "get_monster_rules", "get_check_rules", "list_conditions",
                                             # Chaîne de traduction (lot 7) : lecture publique, écritures réservées.
                                             "get_rule_translation_status", "get_rule_for_translation", "list_rule_translations",
                                             "check_rule_recipe", "request_rule_translations", "propose_rule_translation",
@@ -97,7 +97,7 @@ def test_stdio_protocol(tmp_path):
             async with ClientSession(reader, writer) as session:
                 await session.initialize()
                 tools = await session.list_tools()
-                assert len(tools.tools) == 11
+                assert len(tools.tools) == 12
                 result = await session.call_tool("get_entity", {"type": "monster", "slug_or_name": "LOUP", "lang": "fr"})
                 assert result.structured_content["data"]["id"] == "monster/wolf"
                 assert result.structured_content["license"] == "CC-BY-4.0"
