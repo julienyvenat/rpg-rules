@@ -125,3 +125,12 @@ def test_zone_trigger_refusals_and_referrals(client):
     resolve(client, trigger("stinking-cloud", "enter", "nobody", *GOBLINS), status=422)
     pinned = resolve(client, {**trigger("stinking-cloud", "turn_start", "gob-0", *GOBLINS), "catalog_version": "1.3.0"})["data"]
     assert pinned["referral"]["reason"] == "unsupported_action"
+
+
+def test_a_condition_the_rules_do_not_encode_on_the_caster_does_not_stop_the_zone(client):
+    """Revue : la zone agit sur ses cibles ; un état non traduit porté par le lanceur ne la renvoie pas au MJ."""
+    caster = {**WIZARD, "conditions": [{"id": "condition/dazed", "applied_at": 0}]}
+    body = trigger("stinking-cloud", "turn_start", "gob-0", *GOBLINS)
+    body["context"] = ctx(caster, *GOBLINS)
+    first = resolve(client, body)["data"]
+    assert first["outcome"] == "roll_required", first.get("referral")

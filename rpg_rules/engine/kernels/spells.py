@@ -394,7 +394,10 @@ class SpellsMixin:
                   "creatures": targets, "once_per_turn": bool(lingering.get("once_per_turn")), "rules": rules}
         if action.event.type not in lingering.get("triggers", []):
             return {"outcome": "effects", "effects": [{**header, "triggered": False}]}
-        referral = gate([action.user, *targets])
+        # Only the creatures the zone acts on: the caster rolls nothing here, its conditions do not stop the zone.
+        caster_id = action.user
+        gate = (lambda involved, inner=gate: inner([c for c in involved if c != caster_id or c in targets]))
+        referral = gate(targets)
         if referral:
             return referral
         caster, spell = creatures[action.user], recipe["spell"]
