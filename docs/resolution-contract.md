@@ -7,7 +7,8 @@ RM-1 à RM-5, RM-24, le vocabulaire initial de RM-6 à RM-12, les états
 (RM-6 à RM-11, lot 2), le temps (RM-21 à RM-23, lot 6) et le statut des
 règles (RM-27). Les lots 3 et 5
 (dégâts, soins, zones, monstres : RM-13, RM-17 à RM-20) puis le lot 4 (sorts :
-RM-12 à RM-16) sont décrits à la fin.
+RM-12 à RM-16) sont décrits à la fin, ainsi que les zones durables (CDC Zones
+d'effet, lot 4, paquet 1.4.0).
 
 ## Principes
 
@@ -380,11 +381,12 @@ déclencheurs de fin, d'un mode de cumul et d'états inclus (voir « États »).
 
 - `contract_version` (`"1"`) : forme de la requête et de la réponse. Un
   changement incompatible crée une version 2.
-- `vocabulary_version` (`"4"` depuis le lot 4) : liste des briques, faits
+- `vocabulary_version` (`"5"` depuis les zones durables) : liste des briques, faits
   situationnels et statuts de règle. La v2 (lot 2) ajoute `effect.death`, le
   type `time` et les paramètres `when`/`relation` ; la v3 ajoute les briques
   de zone, de dégâts, de soins et d'usage ; la v4 (lot 4) les briques de sort
-  et de ressource. Elle reste compatible avec les paquets en v1 à v3
+  et de ressource ; la v5 `outcome.zone_trigger` et le paramètre `lingering`
+  de `spell.preview` et `spell.cast`. Elle reste compatible avec les paquets en v1 à v4
   (`compatible_versions`). On ajoute une brique seulement quand
   plusieurs règles en ont besoin (CDC §11).
 - `catalog.version` et `catalog.sha256` : paquet de système utilisé, présent
@@ -645,6 +647,51 @@ qui l'accorde. Refus motivés (`spell.refusal`) : `no_spell_slot`,
   (`material_unidentified`). Une composante consommée demande confirmation.
 - Inventaire ou `free_hands` absents : la composante figure dans
   `unverified`, sans bloquer.
+
+## Zones durables (CDC Zones d'effet, lot 4, paquet 1.4.0)
+
+Le paquet 1.4.0 relit les sorts avec la grammaire `lingering` : un sort dont
+la zone reste sur la carte (Nuage puant, Brume mortelle, Nuage incendiaire, Fléau d’insectes…)
+reçoit une partie `lingering` dans sa recette :
+
+```json
+{"triggers": ["turn_start"], "effect": "own", "once_per_turn": false,
+ "check": {"test": "saving_throw", "ability": "con", "dc": "spell_save_dc", "on_success": "none"},
+ "on_failure_conditions": [{"brick": "effect.apply_condition", "condition": "condition/poisoned",
+                            "end_triggers": [{"brick": "end.turn_end", "creature": "self"}]}]}
+```
+
+- `triggers` parmi `zones.lingering_triggers` du paquet : `enter` (la
+  créature entre dans la zone), `turn_start`, `turn_end` (elle y commence ou y
+  finit son tour), `moved_into` (la zone se déplace sur elle).
+- `effect` : `cast` répète l'effet du lancement (Brume mortelle), `own` porte
+  son propre jet et ses états (Nuage puant).
+- `once_per_turn` : la table ne signale qu'un déclenchement par créature et
+  par tour.
+- `moves` (`{"feet": 10, "when": "user_turn_start", "direction": "away_from_user"}`) :
+  le lanceur peut déplacer la zone (ZE-15) ; la table revérifie la portée
+  avec `area_of_effect`.
+
+`spell.preview` et `spell.cast` portent `lingering` (déclencheurs, une fois
+par tour, déplacement) : la table sait qu'elle doit garder la zone, avec la
+durée et la concentration de `spell.cast`.
+
+### Action `zone_trigger`
+
+```json
+{"kind": "zone_trigger", "spell": "stinking-cloud", "user": "wiz", "slot_level": 3,
+ "event": {"type": "turn_start", "creature": "gob-0"}, "targets": ["gob-0"]}
+```
+
+La table signale l'événement ; rpg-rules dit s'il déclenche la zone selon la
+recette. Le sort n'est pas relancé : ni coût, ni concentration, le DD reste
+celui du lanceur (`user` doit être dans le contexte), les dés suivent
+`slot_level`. La réponse commence par `outcome.zone_trigger`
+(`triggered: false` si la recette ne réagit pas à cet événement, ex. Nuage
+puant à l'entrée en SRD 5.2.1), puis les jets et effets comme pour un sort.
+Un état posé par la zone reçoit `end.concentration` et `end.duration` du
+sort. Recette non validée : renvoi au MJ (`recipe_not_validated`) ; paquet
+antérieur à 1.4.0 : `unsupported_action`.
 
 ## Traductions validées (lot 7, RM-27 à RM-30)
 
