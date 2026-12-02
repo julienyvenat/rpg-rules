@@ -8,7 +8,7 @@ import httpx
 import httpx2
 import pytest
 
-from rpg_rules.core.observability import CONTEXT, JsonFormatter, begin, bind, propagate_request_id, redact
+from rpg_rules.core.observability import CONTEXT, NO_REQUEST_ID, JsonFormatter, begin, bind, propagate_request_id, redact
 from .test_core_api import service_db
 from .test_translations import BASE, LIGHTER_POISON, app_client, auth, hub, keys
 
@@ -75,10 +75,11 @@ def test_outgoing_httpx_calls_carry_the_action_request_id(httpx):
         httpx.Client(transport=transport).get("http://hub.invalid/x")
         asyncio.run(async_call())
         httpx.Client(transport=transport).get("http://hub.invalid/x", headers={"X-Request-ID": "explicit"})
+        httpx.Client(transport=transport).get("https://provider.invalid/x", extensions={NO_REQUEST_ID: True})
     finally:
         CONTEXT.reset(token)
     httpx.Client(transport=transport).get("http://hub.invalid/x")
-    assert seen == [RID, RID, "explicit", None]
+    assert seen == [RID, RID, "explicit", None, None]
 
 
 def test_authenticated_request_logs_user_and_no_sentinel(app_client, keys):

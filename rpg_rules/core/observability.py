@@ -68,6 +68,10 @@ class JsonFormatter(logging.Formatter):
         return redact(json.dumps(fields, ensure_ascii=False))
 
 
+# Set `request.extensions[NO_REQUEST_ID] = True` (or `extensions=` on the call) for a third-party provider.
+NO_REQUEST_ID = "rpg_no_request_id"
+
+
 def propagate_request_id() -> None:
     """Every httpx call (REST clients, and httpx2 used by the MCP client of the SDK) made during an action carries
     its `X-Request-ID`, unless the caller already set one."""
@@ -87,7 +91,7 @@ def propagate_request_id() -> None:
 
         def wrapper(self, request, *args, _send=send, **kwargs):
             ident = current_request_id()
-            if ident and "x-request-id" not in request.headers:
+            if ident and "x-request-id" not in request.headers and not request.extensions.get(NO_REQUEST_ID):
                 request.headers["X-Request-ID"] = ident
             return _send(self, request, *args, **kwargs)
         wrapper._rpg_rules_request_id = True
