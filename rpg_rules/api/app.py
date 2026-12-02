@@ -19,7 +19,7 @@ from rpg_rules.core.repository import NotFound, Repository
 from rpg_rules.core.models import EntityType
 from rpg_rules.core.mechanics import MechanicsResponse
 from rpg_rules.core.identity import Forbidden, Identity, SecuritySettings, Unauthorized
-from rpg_rules.core.observability import LOGGER, REQUEST_ID, configure_logging
+from rpg_rules.core.observability import LOGGER, CONTEXT, begin, configure_logging
 from rpg_rules.engine import Engine
 from rpg_rules.engine.contract import ResolveRequest
 from rpg_rules.translations import TranslationService, TranslationStore
@@ -73,19 +73,20 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
         except (ValueError, AttributeError):
             request_id = str(uuid4())
         request.state.request_id = request_id
-        context_token = REQUEST_ID.set(request_id)
+        context_token = begin(request_id)
         start = perf_counter()
         try:
-            response = await call_next(request)
-        except Exception:
-            response = error(request, 500)
+            try:
+                response = await call_next(request)
+            except Exception:
+                response = error(request, 500)
+            response.headers["X-Request-ID"] = request_id
+            route = request.scope.get("route")
+            LOGGER.info("HTTP request completed", extra={"event": "http_request", "request_id": request_id,
+                        "method": request.method, "route": getattr(route, "path", "unmatched"),
+                        "status": response.status_code, "duration_ms": round((perf_counter()-start)*1000, 3)})
         finally:
-            REQUEST_ID.reset(context_token)
-        response.headers["X-Request-ID"] = request_id
-        route = request.scope.get("route")
-        LOGGER.info("HTTP request completed", extra={"event": "http_request", "request_id": request_id,
-                    "method": request.method, "route": getattr(route, "path", "unmatched"),
-                    "status": response.status_code, "duration_ms": round((perf_counter()-start)*1000, 3)})
+            CONTEXT.reset(context_token)
         return response
 
     @app.get("/healthz", include_in_schema=False)
