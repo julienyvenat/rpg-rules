@@ -9,6 +9,7 @@ from rpg_rules.core.repository import NotFound, Repository, language
 from types import SimpleNamespace
 
 from .conditions import ConditionEngine, condition_ref
+from .events import combat_events
 from .contract import CONTRACT_VERSION, Action, ResolveRequest, Roll, Roller
 from .kernels import KERNELS
 from .overlay import parameters, with_house_rules, with_translations
@@ -236,6 +237,11 @@ class Engine:
             result = getattr(Clock(package, lambda ref: self.spell(edition, ref)), TIME_ACTIONS[action.kind])(request)
         else:
             result = KERNELS[package["kernel"]["id"]](package).resolve(request, creatures, gate)
+        if result["outcome"] == "effects":
+            # Événements de combat (EV-5) : seulement une fois la résolution terminée, jamais avant les dés (EV-6).
+            events = combat_events(package, action, result["effects"])
+            if events is not None:
+                result["events"] = events
         if house_notes:
             result["notes"] = result.get("notes", []) + house_notes
         if result["outcome"] == "gm_referral":

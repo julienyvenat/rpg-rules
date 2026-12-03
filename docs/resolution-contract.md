@@ -730,3 +730,48 @@ rpg-codex les publie (`GET /api/v1/universes/{id}/house-rules/context`) :
   les publie dans `house_rule_parameters`, avec leur valeur de base. Un paquet
   sans zones refuse cette cible (422). Les traductions du gardien ne touchent
   jamais un paramètre.
+
+## Événements de combat (CDC Effets visuels de combat, lot 1, EV-5, EV-6)
+
+Toute réponse `effects` d'une action résolue porte aussi `events[]` : ce qui s'est passé, dans l'ordre des briques, pour
+que la table déclenche les effets visuels sans relire les briques. Ce champ est ajouté et rien n'est retiré.
+
+- **Jamais avant les dés (EV-6)** : `roll_required` et `gm_referral` n'ont pas d'`events`. Un aperçu de sort
+  (`spell.preview`), un jet de sauvegarde seul ou une conversion de durée donnent `events: []`. La surbrillance d'une
+  zone (`area_of_effect`, avant validation) n'en a pas du tout.
+- Les événements sont déduits des briques, sans calcul de règle supplémentaire. Le moteur reste déterministe (RM-4)
+  et le JSON est identique en REST et en MCP (RM-1).
+
+| `type` | Champs | Brique d'origine |
+| --- | --- | --- |
+| `spell_cast` | `source`, `targets` (cibles données, ou créatures touchées par la zone) | `spell.cast` |
+| `zone_placed` | `source`, `shape`, `size_feet`, `width_feet`, `origin`, `direction` (`{x, y}` en cases), `feet_per_cell`, `targets`, `lingering` (zone durable) | `outcome.zone` d'un sort ou d'une recette posés |
+| `attack_resolved` | `source`, `target`, `hit`, `critical`, `natural` (`critical_hit`, `automatic_miss`, `null`) | `outcome.d20_test` d'un jet d'attaque |
+| `damage` | `source`, `target`, `damage_types`, `total`, `result` (`full`, `half`), `critical`, `dropped_to_zero` (`null` si les PV ne sont pas connus) | `outcome.damage` |
+| `healing` | `source`, `target`, `total` | `outcome.healing` |
+| `condition_applied` | `source`, `target`, `condition` | `effect.apply_condition` |
+| `condition_removed` | `target`, `condition`, `reason` | `effect.remove_condition` |
+
+Chaque événement porte `element`, la cause de l'action. C'est ce qui permet d'associer automatiquement un effet visuel
+(EV-8, association tenue par rpg-codex) :
+
+```json
+{"kind": "spell", "ref": "spell/fireball", "label": null, "school": "evocation", "damage_types": ["fire"],
+ "shape": "sphere", "delivery": "save", "range": "feet", "healing": false}
+```
+
+- `kind` peut valoir :
+  - `spell` (sort, y compris une zone durable déclenchée) ;
+  - `monster_action` (recette de monstre) ;
+  - `condition` (état posé ou retiré à la main) ;
+  - `action`, pour une attaque, des dégâts ou des soins décrits par la table (arme, piège, décision du MJ). Dans ce cas,
+    `ref` vaut `null` et `label` reprend `action.label` : la table, qui sait quelle arme ou quel objet elle a envoyé,
+    complète la référence quand elle relaie l'événement.
+- `school` : école de magie du sort (`null` hors sort). `damage_types` : types de dégâts de la recette ou de l'action,
+  même sur un coup raté. `shape` : forme de zone.
+- `delivery` : `ranged`, `melee`, `attack` (attaque sans portée connue), `save` (sauvegarde) ou `null`.
+  `range` : genre de portée de la recette (`feet`, `touch`, `self`, `reach`). `healing` : l'élément soigne.
+- Un état posé par un sort porte l'élément du sort, avec son école. Un état posé à la main porte `kind: "condition"`.
+
+Ce qu'un joueur a le droit de voir n'est pas décidé ici : rpg-rules ne connaît ni la vision ni les jets cachés. La
+table filtre les événements par écran (EV-11 à EV-13, lots 2 et 3 du CDC).
