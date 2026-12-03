@@ -47,7 +47,7 @@ Les réponses portent `lang`, `license` et `attribution`. `lang=en` (défaut) ou
 
 `/healthz` vérifie la vie du service. Les erreurs utilisent `{error: {code, message, details}, request_id}`. Les logs sont en JSON UTC sur stderr, sans valeurs d'entrée ; `X-Request-ID` permet la corrélation. Les erreurs métier MCP sont signalées avec `isError=true` et conservent l'attribution.
 
-MCP streamable HTTP : `/mcp`. Douze outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`, `get_character_mechanics`, `get_resolution_catalog`, `resolve_action`, `get_monster_rules`, `get_check_rules`, `list_conditions`. Sept outils pour la chaîne de traduction (lot 7) : `get_rule_translation_status`, `get_rule_for_translation`, `list_rule_translations`, `check_rule_recipe`, `request_rule_translations`, `propose_rule_translation`, `review_rule_translation` ; voir [docs/translations.md](docs/translations.md). Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
+MCP streamable HTTP : `/mcp`. Quatorze outils : `list_editions`, `search_rules`, `get_section`, `get_entity`, `query_entities`, `list_entity_types`, `get_character_mechanics`, `get_resolution_catalog`, `resolve_action`, `get_monster_rules`, `get_check_rules`, `list_conditions`, `get_progression_rules`, `compute_encounter_xp`. Sept outils pour la chaîne de traduction (lot 7) : `get_rule_translation_status`, `get_rule_for_translation`, `list_rule_translations`, `check_rule_recipe`, `request_rule_translations`, `propose_rule_translation`, `review_rule_translation` ; voir [docs/translations.md](docs/translations.md). Ressources : `rules://{edition}/sections/{section_id}` et `rules://{edition}/{type}/{slug}`. Le nom EN ou FR, la casse et les accents sont acceptés par `get_entity`. `RULES_ALLOWED_HOSTS` permet d'ajouter les noms d'hôtes du proxy à la protection du transport MCP.
 
 Traductions (lot 7) : l'IA propose une recette en briques, le gardien des règles la valide sur `/admin/translations` (SSO du hub) ; rien ne s'exécute avant validation. Règles maison (lot 8) : `context.house_rules` dans la requête de résolution, voir [docs/resolution-contract.md](docs/resolution-contract.md).
 
@@ -170,3 +170,22 @@ compétence ; `rpg_rules.core.checks.d20_test` fixe le total d'un d20 (face tir�
 par le serveur ou saisie depuis un vrai dé, plus le modificateur). Modifier la
 table exige une nouvelle revue et la mise à jour de l'empreinte des deux côtés.
 
+
+## XP et montée de niveau (CDC XP, lot 0)
+
+Le moteur publie le barème de progression du SRD 5.2.1 ; aucun autre service ne
+recopie de seuil.
+
+- `GET /api/v1/editions/{edition}/progression-rules` (MCP `get_progression_rules`) :
+  seuils d'XP de chaque niveau et bonus de maîtrise (table *Character Advancement*),
+  XP par facteur de puissance, empreinte `sha256` et sections sources.
+- `GET /api/v1/editions/{edition}/progression/level?xp=2700` : niveau atteint pour
+  un total d'XP et seuil du niveau suivant (`next_level_xp` nul au niveau 20).
+- `POST /api/v1/editions/{edition}/encounter-xp` (MCP `compute_encounter_xp`) :
+  `{"creatures": [{"monster": "monster/goblin-warrior", "count": 3}, {"cr": "1/4"}], "recipients": 4}`.
+  Le profil du monstre fait foi (son XP prime sur la table : l'archimage vaut
+  8 000 PX), `in_lair` retient l'XP dans l'antre, un FP brut lit la table (FP 0 :
+  10 PX). `share` est la part de chaque bénéficiaire, arrondie à l'inférieur
+  (règle générale d'arrondi du SRD).
+
+`tests/test_experience.py` compare les deux tables au texte du SRD.
