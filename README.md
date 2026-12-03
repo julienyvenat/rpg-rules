@@ -185,7 +185,8 @@ recopie de seuil.
   `{"creatures": [{"monster": "monster/goblin-warrior", "count": 3}, {"cr": "1/4"}], "recipients": 4}`.
   Le profil du monstre fait foi (son XP prime sur la table : l'archimage vaut
   8 000 PX), `in_lair` retient l'XP dans l'antre, un FP brut lit la table (FP 0 :
-  10 PX). `share` est la part de chaque bénéficiaire, arrondie à l'inférieur
+  10 PX). `bonus_xp` ajoute l'XP accordée à la main par le MJ (quête, découverte),
+  seul ou avec des créatures. `share` est la part de chaque bénéficiaire, arrondie à l'inférieur
   (règle générale d'arrondi du SRD).
 
 `tests/test_experience.py` compare les deux tables au texte du SRD.

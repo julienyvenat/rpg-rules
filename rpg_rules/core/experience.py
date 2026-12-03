@@ -29,6 +29,7 @@ XP_BY_CR = {
 SOURCE = {'advancement': 'character-creation/level-advancement', 'xp_by_cr': 'monsters/parts-of-a-stat-block',
           'rounding': 'playing-the-game/the-six-abilities'}
 MAX_CREATURES = 100
+MAX_BONUS_XP = 1_000_000
 
 
 def digest():
@@ -77,14 +78,16 @@ def encounter_xp(repo, edition, payload, lang='en'):
     """XP d'une rencontre : somme des XP des créatures vaincues, puis part de chaque bénéficiaire.
 
     Chaque créature est un profil (`monster`, son XP fait foi, `in_lair` pour l'XP dans l'antre)
-    ou un facteur de puissance brut (`cr`). La part est arrondie à l'inférieur (règle générale
-    d'arrondi du SRD) ; `recipients` vaut 1 par défaut.
+    ou un facteur de puissance brut (`cr`). `bonus_xp` ajoute l'XP accordée à la main par le MJ
+    (quête, découverte) ; sans créature, il suffit seul. La part est arrondie à l'inférieur (règle
+    générale d'arrondi du SRD) ; `recipients` vaut 1 par défaut.
     """
     _reviewed(repo, edition, lang)
-    if not isinstance(payload, dict) or set(payload) - {'creatures', 'recipients'}:
+    if not isinstance(payload, dict) or set(payload) - {'creatures', 'recipients', 'bonus_xp'}:
         raise ValueError('Invalid encounter')
-    creatures = payload.get('creatures')
-    if not isinstance(creatures, list) or not 1 <= len(creatures) <= MAX_CREATURES:
+    creatures = payload.get('creatures', [])
+    bonus = _count(payload.get('bonus_xp', 0), 'bonus XP', 0, MAX_BONUS_XP)
+    if not isinstance(creatures, list) or len(creatures) > MAX_CREATURES or not creatures and not bonus:
         raise ValueError('Invalid encounter creatures')
     recipients = _count(payload.get('recipients', 1), 'recipients')
     lines = []
@@ -109,7 +112,7 @@ def encounter_xp(repo, edition, payload, lang='en'):
             each = XP_BY_CR[creature['cr']]
             line = {'monster': None, 'name': None, 'cr': creature['cr']}
         lines.append({**line, 'count': count, 'xp_each': each, 'xp': each * count})
-    total = sum(line['xp'] for line in lines)
-    data = {'edition_id': edition, 'lines': lines, 'total': total, 'recipients': recipients,
+    total = sum(line['xp'] for line in lines) + bonus
+    data = {'edition_id': edition, 'lines': lines, 'bonus_xp': bonus, 'total': total, 'recipients': recipients,
             'share': total // recipients, 'sha256': digest()}
     return repo.bundle(data, edition, lang)

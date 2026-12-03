@@ -51,7 +51,11 @@ def test_encounter_xp_reads_stat_blocks_and_shares_rounding_down(repo):
     assert archmage['total'] == 8000 and archmage['share'] == 8000 and archmage['recipients'] == 1
     lair = encounter_xp(repo, EDITION, {'creatures': [{'monster': 'aboleth', 'in_lair': True}, {'monster': 'aboleth'}]})['data']
     assert [line['xp'] for line in lair['lines']] == [7200, 5900]
-    for bad in ({'creatures': []}, {'creatures': [{'cr': '31'}]}, {'creatures': [{'cr': '1', 'monster': 'wolf'}]},
+    quest = encounter_xp(repo, EDITION, {'bonus_xp': 500, 'recipients': 3})['data']
+    assert (quest['lines'], quest['bonus_xp'], quest['total'], quest['share']) == ([], 500, 500, 166)
+    mixed = encounter_xp(repo, EDITION, {'creatures': [{'cr': '1/2'}], 'bonus_xp': 50})['data']
+    assert mixed['total'] == 150
+    for bad in ({'creatures': []}, {'bonus_xp': 0}, {'bonus_xp': -5}, {'bonus_xp': 1.5}, {'creatures': [{'cr': '31'}]}, {'creatures': [{'cr': '1', 'monster': 'wolf'}]},
                 {'creatures': [{'cr': '1', 'count': 0}]}, {'creatures': [{'cr': '1'}], 'recipients': 0},
                 {'creatures': [{'cr': '1'}], 'extra': 1}):
         with pytest.raises(ValueError):
