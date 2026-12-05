@@ -13,7 +13,7 @@ from uuid import UUID, uuid4
 from fastapi import Body, FastAPI, Query, Request
 from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
+from fastapi.responses import JSONResponse, Response
 from starlette.exceptions import HTTPException as StarletteHTTPException
 from sqlalchemy import text
 from starlette.routing import Route
@@ -134,7 +134,7 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
         after, limit = int(params.get("after", "0")), int(params.get("limit", "1000"))
         if after < 0 or not 1 <= limit <= 5000:
             raise ValueError("after or limit out of range")
-        return JOURNAL.read(after, limit)
+        return Response(content=JOURNAL.read(after, limit), media_type="application/json")
 
     @app.get("/api/docs", include_in_schema=False)
     def documentation():

@@ -47,8 +47,12 @@ class BrokenEngine:
 
 def journal(client, after=0, **params):
     response = client.get("/healthz/journaux", params={"after": after, **params}, headers={"X-Sante-Token": TOKEN})
-    assert response.status_code == 200
-    return response.json()
+    assert response.status_code == 200 and response.headers["content-type"] == "application/json"
+    # Corps assemblé par raccord de chaînes : il doit rester un JSON valide, `seq` dans chaque ligne.
+    body = json.loads(response.text)
+    assert set(body) == {"instance", "next", "lost", "lines"}
+    assert all(isinstance(line["seq"], int) for line in body["lines"])
+    return body
 
 
 def latest(client):
