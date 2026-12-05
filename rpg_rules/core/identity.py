@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from time import monotonic
 
+from rpg_rules.core.observability import bind
+
 WRITE_SCOPE = "rules:write"
 DEFAULT_ISSUER = "https://hub.jdr.yvenat.eu"
 
@@ -91,6 +93,7 @@ class Identity:
             raise Unauthorized("Missing token")
         claims = self.verify(token)
         sub, use = claims["sub"], claims["token_use"]
+        bind(user_id=sub)
         return Principal(sub=sub, token_use=use, scopes=frozenset(claims.get("scope", [])),
                          guardian=use == "user" and sub in self.settings.guardians,
                          translator=use == "service" and sub in self.settings.translators)

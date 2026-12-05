@@ -13,7 +13,7 @@ from rpg_rules.core.database import DEFAULT_DATA
 from rpg_rules.core.identity import Forbidden, Unauthorized
 from rpg_rules.core.repository import NotFound, Repository
 from rpg_rules.engine import Engine
-from rpg_rules.core.observability import LOGGER, REQUEST_ID
+from rpg_rules.core.observability import CONTEXT, LOGGER, begin, current_request_id
 
 
 def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = None, translations=None, identity=None) -> MCPServer:
@@ -21,7 +21,9 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
     server = MCPServer("rpg-rules", instructions="Référence SRD bilingue en lecture seule et moteur de résolution sans mémoire. Cherchez d'abord une règle, puis lisez sa fiche ou sa section. Pour appliquer une règle, appelez resolve_action avec tout le contexte ; il ne lance jamais de dés. Chaque résultat inclut l'attribution CC-BY. Les outils de traduction (file du gardien des règles) servent à préparer les règles avant de jouer, jamais pendant une partie.")
 
     def invoke(fn, *args, **kwargs):
-        request_id = REQUEST_ID.get() or str(uuid4())
+        request_id = current_request_id()
+        # stdio : chaque invocation d'outil ouvre son propre contexte d'action.
+        context_token = None if request_id else begin(request_id := str(uuid4()))
         started = perf_counter()
         status = "ok"
         try:
@@ -39,6 +41,8 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
         finally:
             LOGGER.info("MCP invocation completed", extra={"event":"mcp_tool", "request_id":request_id,
                         "tool":fn.__name__, "status":status, "duration_ms":round((perf_counter()-started)*1000,3)})
+            if context_token is not None:
+                CONTEXT.reset(context_token)
 
     @server.tool(description="Lister les éditions et leur attribution avant de choisir le corpus de règles du MJ.")
     def list_editions(lang: str = "en") -> dict[str, Any]:
