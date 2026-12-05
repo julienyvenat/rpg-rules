@@ -11,7 +11,8 @@ from .test_core_api import BASE, EDITION, client, service_db
 
 
 def test_language_pagination_health_and_dynamic_openapi(client):
-    assert client.get("/healthz").json() == {"status":"ok", "service":"rpg-rules"}
+    health = client.get("/healthz").json()
+    assert health["status"] == "ok" and health["service"] == "rpg-rules" and health["dependencies"]["database"]["status"] == "ok"
     result = client.get(BASE+"/entities/spell/fireball").json()
     assert result["lang"] == "en" and result["data"]["name"] == "Fireball"
     page = client.get(BASE+"/entities?type=spell&limit=1").json()

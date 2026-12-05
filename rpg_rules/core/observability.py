@@ -6,12 +6,15 @@ secret-pattern filter before being written; outgoing httpx calls carry the actio
 """
 from __future__ import annotations
 
+from collections import deque
 from datetime import datetime, timezone
 from contextvars import ContextVar
 import json
 import logging
 from logging.config import dictConfig
 import re
+import threading
+from uuid import uuid4
 
 LOGGER = logging.getLogger("rpg.rules")
 # One mutable dict per action: values bound in a worker thread or a child task stay visible to the request log.
@@ -103,10 +106,55 @@ def propagate_request_id() -> None:
         cls.send = wrapper
 
 
+def utc_iso(moment: datetime) -> str:
+    return moment.astimezone(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z")
+
+
+# Identité du processus pour le collecteur de la page santé (lot 1) : un redémarrage change `INSTANCE`.
+STARTED_AT = utc_iso(datetime.now(timezone.utc))
+INSTANCE = str(uuid4())
+
+
+class Journal:
+    """Anneau des dernières lignes écrites, déjà filtrées, relevées par `GET /healthz/journaux`."""
+
+    def __init__(self, size: int = 5000):
+        self._lines: deque[tuple[int, str]] = deque(maxlen=size)
+        self._seq = 0
+        self._lock = threading.Lock()
+
+    def append(self, line: str) -> None:
+        with self._lock:
+            self._seq += 1
+            self._lines.append((self._seq, line))
+
+    def read(self, after: int, limit: int) -> dict:
+        with self._lock:
+            oldest = self._lines[0][0] if self._lines else self._seq + 1
+            picked = [(seq, line) for seq, line in self._lines if seq > after][:limit]
+        # La chaîne stockée est celle écrite ; on ne la décode qu'ici pour y ajouter `seq`.
+        lines = [{**json.loads(line), "seq": seq} for seq, line in picked]
+        return {"instance": INSTANCE, "next": picked[-1][0] if picked else after,
+                "lost": max(0, oldest - after - 1), "lines": lines}
+
+
+JOURNAL = Journal()
+
+
+class JournalHandler(logging.StreamHandler):
+    """Écrit la ligne finale sur la sortie habituelle et la garde dans `JOURNAL`, sans les accès à `/healthz`."""
+
+    def format(self, record):
+        line = super().format(record)
+        if not str(getattr(record, "route", "")).startswith("/healthz"):
+            JOURNAL.append(line)
+        return line
+
+
 LOG_CONFIG = {
     "version": 1, "disable_existing_loggers": False,
     "formatters": {"json": {"()": JsonFormatter}},
-    "handlers": {"stderr": {"class": "logging.StreamHandler", "stream": "ext://sys.stderr", "formatter": "json"}},
+    "handlers": {"stderr": {"class": f"{__name__}.JournalHandler", "stream": "ext://sys.stderr", "formatter": "json"}},
     "root": {"level": "INFO", "handlers": ["stderr"]},
     "loggers": {name: {"handlers": [], "propagate": True, "level": "INFO"}
                 for name in ("rpg.rules", "uvicorn", "uvicorn.error", "uvicorn.access", "mcp", "httpx")},

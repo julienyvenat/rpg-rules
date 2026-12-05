@@ -1,8 +1,11 @@
 from __future__ import annotations
 
 from contextlib import asynccontextmanager
+import hmac
 from pathlib import Path
 import os
+import threading
+import time
 from time import perf_counter
 from typing import Literal
 from uuid import UUID, uuid4
@@ -12,6 +15,7 @@ from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
+from sqlalchemy import text
 from starlette.routing import Route
 
 from rpg_rules.core.database import DEFAULT_DATA, DEFAULT_DB, build_database
@@ -19,7 +23,7 @@ from rpg_rules.core.repository import NotFound, Repository
 from rpg_rules.core.models import EntityType
 from rpg_rules.core.mechanics import MechanicsResponse
 from rpg_rules.core.identity import Forbidden, Identity, SecuritySettings, Unauthorized
-from rpg_rules.core.observability import LOGGER, CONTEXT, begin, configure_logging
+from rpg_rules.core.observability import JOURNAL, LOGGER, CONTEXT, STARTED_AT, begin, configure_logging
 from rpg_rules.engine import Engine
 from rpg_rules.engine.contract import ResolveRequest
 from rpg_rules.translations import TranslationService, TranslationStore
@@ -89,9 +93,48 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
             CONTEXT.reset(context_token)
         return response
 
+    sante_token = os.environ.get("RPG_SANTE_TOKEN", "")
+    version = os.environ.get("RPG_VERSION") or None
+    checked = {"at": None, "dependencies": {}}
+    check_lock = threading.Lock()
+
+    def sante_allowed(request):
+        sent = request.headers.get("X-Sante-Token", "")
+        return bool(sante_token) and hmac.compare_digest(sent.encode(), sante_token.encode())
+
+    def dependencies():
+        # Contrôle gardé 10 s : les sondes rapprochées (Docker, collecteur) ne touchent pas la base.
+        with check_lock:
+            if checked["at"] is None or time.monotonic() - checked["at"] >= 10:
+                start = perf_counter()
+                try:
+                    with repo.engine.connect() as connection:
+                        connection.execute(text("SELECT 1"))
+                    status = "ok"
+                except Exception:
+                    status = "down"
+                checked["dependencies"] = {"database": {"status": status, "latency_ms": round((perf_counter()-start)*1000)}}
+                checked["at"] = time.monotonic()
+            return checked["dependencies"]
+
     @app.get("/healthz", include_in_schema=False)
-    def healthz():
-        return {"status": "ok", "service": "rpg-rules"}
+    def healthz(request: Request):
+        deps = dependencies()
+        body = {"status": "ok" if all(d["status"] == "ok" for d in deps.values()) else "degraded",
+                "service": "rpg-rules", "version": version, "started_at": STARTED_AT, "dependencies": deps}
+        if sante_allowed(request):
+            body["metrics"] = {}
+        return body
+
+    @app.get("/healthz/journaux", include_in_schema=False)
+    def healthz_journal(request: Request):
+        if not sante_allowed(request):
+            raise StarletteHTTPException(404)
+        params = request.query_params
+        after, limit = int(params.get("after", "0")), int(params.get("limit", "1000"))
+        if after < 0 or not 1 <= limit <= 5000:
+            raise ValueError("after or limit out of range")
+        return JOURNAL.read(after, limit)
 
     @app.get("/api/docs", include_in_schema=False)
     def documentation():

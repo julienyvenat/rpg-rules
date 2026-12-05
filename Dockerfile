@@ -19,5 +19,7 @@ ENV RULES_STATE_DIR=/var/lib/rpg-rules
 COPY data ./data
 USER rules
 EXPOSE 8000
+ARG RPG_VERSION=
+ENV RPG_VERSION=$RPG_VERSION
 HEALTHCHECK --interval=30s --timeout=5s --start-period=30s CMD python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/editions', timeout=4)" || exit 1
 CMD ["python", "-m", "rpg_rules.cli", "serve", "--host", "0.0.0.0", "--port", "8000", "--data", "/app/data", "--db", "/tmp/rules.sqlite"]
