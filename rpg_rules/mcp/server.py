@@ -57,6 +57,18 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
         from rpg_rules.core.checks import check_rules
         return invoke(check_rules, repo, edition or repo.default_edition(), lang)
 
+    @server.tool(description="Lire le barème d'XP par facteur de puissance et les seuils d'XP de chaque niveau (Character Advancement). Un personnage atteint un niveau quand son XP égale ou dépasse le seuil.")
+    def get_progression_rules(edition: str | None = None, lang: str = 'en') -> dict[str, Any]:
+        from rpg_rules.core.experience import progression_rules
+        return invoke(progression_rules, repo, edition or repo.default_edition(), lang)
+
+    @server.tool(description="Calculer l'XP d'une rencontre : creatures = [{monster: 'monster/<slug>' ou cr: '1/4', count, in_lair}], bonus_xp = XP accordée à la main (quête, découverte), recipients = nombre de personnages qui se partagent l'XP. Renvoie le total et la part de chacun (arrondie à l'inférieur).")
+    def compute_encounter_xp(creatures: list[dict[str, Any]] | None = None, recipients: int = 1, bonus_xp: int = 0,
+                             edition: str | None = None, lang: str = 'en') -> dict[str, Any]:
+        from rpg_rules.core.experience import encounter_xp
+        return invoke(encounter_xp, repo, edition or repo.default_edition(),
+                      {'creatures': creatures or [], 'recipients': recipients, 'bonus_xp': bonus_xp}, lang)
+
     @server.tool(description="Retrouver une règle par mots-clés FR ou EN. Renvoie des extraits courts et des identifiants ; utilisez ensuite get_entity ou get_section.")
     def search_rules(query: str, lang: str = "en", edition: str | None = None,
                      types: list[str] | None = None, limit: int = 20, offset: int = 0) -> dict[str, Any]:

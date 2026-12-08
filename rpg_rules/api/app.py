@@ -279,6 +279,24 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
         from rpg_rules.core.checks import check_rules
         return check_rules(repo, edition, lang)
 
+    @app.get('/api/v1/editions/{edition}/progression-rules',
+             description="Barème d'XP par facteur de puissance et seuils de niveau (Character Advancement), avec empreinte sha256.")
+    def progression_rules(edition: str, lang: Literal['en', 'fr'] = 'en'):
+        from rpg_rules.core.experience import progression_rules
+        return progression_rules(repo, edition, lang)
+
+    @app.get('/api/v1/editions/{edition}/progression/level',
+             description="Niveau atteint pour un total d'XP, et seuil du niveau suivant.")
+    def progression_level(edition: str, xp: int, lang: Literal['en', 'fr'] = 'en'):
+        from rpg_rules.core.experience import progression_level
+        return progression_level(repo, edition, xp, lang)
+
+    @app.post('/api/v1/editions/{edition}/encounter-xp',
+              description="XP d'une rencontre (profils ou FP des créatures vaincues) et part de chaque bénéficiaire, arrondie à l'inférieur.")
+    def encounter_xp(edition: str, payload: dict = Body(...), lang: Literal['en', 'fr'] = 'en'):
+        from rpg_rules.core.experience import encounter_xp
+        return encounter_xp(repo, edition, payload, lang)
+
     @app.get("/api/v1/editions/{edition}/sections")
     def sections(edition: str, lang: Literal["en", "fr"] = "en"):
         return repo.sections(edition, lang)
