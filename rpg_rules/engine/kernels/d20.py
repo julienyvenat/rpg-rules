@@ -122,6 +122,29 @@ class D20Kernel(SpellsMixin, EffectsMixin):
                                            [m["source"] for m in adjust["modifiers"]])
         return adjust
 
+    def light(self, test, action, roller, target, facts, grid):
+        """Lumière (paquet 1.5.0, MV-15, MV-18) : (désavantage, échec automatique) d'un test de caractéristique.
+
+        La zone regardée est la case de la cible, sinon celle du lanceur ; la vision dans le noir du lanceur, à portée,
+        relève son niveau d'un cran. Seuls les tests qui reposent sur la vue sont touchés."""
+        light = self.package.get("light")
+        if not light or test != "ability_check":
+            return [], []
+        sight = facts.get("requires_sight")
+        if (sight is False) if action.skill in light["sight_skills"] else (sight is not True):
+            return [], []
+        seen = target if target is not None else roller
+        level = seen.light
+        if level is None:
+            return [], []
+        if roller.darkvision_ft and (seen is roller or None not in (roller.position, seen.position)
+                                     and self.distance_feet(roller, seen, grid) <= roller.darkvision_ft):
+            level = light["darkvision"].get(level, level)
+        effects = light["effects"].get(level, {})
+        source = [f"light:{level}"]
+        return (source if action.skill in effects.get("disadvantage", []) else [],
+                source if effects.get("auto_fail") == "requires_sight" else [])
+
     def resolve(self, request, creatures, gate=None):
         """Résout l'action ; `gate(ids)` renvoie un renvoi au MJ si une créature concernée porte un état non traduit."""
         action = request.action
@@ -150,16 +173,20 @@ class D20Kernel(SpellsMixin, EffectsMixin):
                                       {**action.facts, **roller.facts}, getattr(getattr(request, "context", None), "grid", None))
             missing.extend(adjust["missing"])
             modifier, breakdown = self.modifier(roller, self.view(creatures[roller.creature]), test, action, missing, adjust["modifiers"])
+            dark, blind = self.light(test, action, creatures[roller.creature], creatures.get(action.target),
+                                     {**action.facts, **roller.facts}, getattr(getattr(request, "context", None), "grid", None))
             advantage = unique(action.advantage, roller.advantage, adjust["advantage"])
-            disadvantage = unique(action.disadvantage, roller.disadvantage, adjust["disadvantage"])
+            disadvantage = unique(action.disadvantage, roller.disadvantage, adjust["disadvantage"], dark)
+            auto_fail = unique(adjust["auto_fail"], blind)
             mode = self.mode(advantage, disadvantage)
             specs.append({"id": f"{action.kind}:{roller.creature}", "creature": roller.creature, "test": test,
                           "ability": action.ability, "skill": action.skill, "target": target, "mode": mode,
                           "advantage_sources": advantage, "disadvantage_sources": disadvantage,
                           "dice": self.dice(mode), "modifier": modifier, "modifier_breakdown": breakdown,
-                          "automatic": "fail" if adjust["auto_fail"] else None, "automatic_sources": adjust["auto_fail"],
+                          "automatic": "fail" if auto_fail else None, "automatic_sources": auto_fail,
                           "critical_sources": adjust["critical"],
-                          "rules": unique(rules, self.rules["advantage"] if mode != "normal" else [], adjust["from_conditions"])})
+                          "rules": unique(rules, self.rules["advantage"] if mode != "normal" else [], adjust["from_conditions"],
+                                          self.rules["light"] if dark or blind else [])})
         if missing:
             return {"outcome": "gm_referral", "referral": {"reason": "insufficient_context", "missing": unique(missing), "rules": rules}}
         if any(roll.dice is None for roll in request.rolls):

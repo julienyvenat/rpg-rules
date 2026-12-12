@@ -112,6 +112,10 @@ class Creature(BaseModel):
     inventory: list[Item] | None = Field(None, max_length=1000)
     free_hands: int | None = Field(None, ge=0, le=10)
     concentrating_on: str | None = Field(None, max_length=200)
+    # Éclairage de la case de la créature, calculé par la table, et sa vision dans le noir lue sur la fiche
+    # (CDC Murs, portes, vision et éclairage, MV-15, MV-18) ; appliqués à partir du paquet 1.5.0.
+    light: Literal["bright", "dim", "darkness"] | None = None
+    darkvision_ft: int | None = Field(None, ge=0, le=1000)
 
 
 class Grid(Strict):
