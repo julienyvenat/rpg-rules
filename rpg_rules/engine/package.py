@@ -40,6 +40,9 @@ class Package(BaseModel):
     spellcasting: dict | None = None
     # Lumière et vision dans le noir (paquet 1.5.0, CDC Murs, portes, vision et éclairage, MV-18).
     light: dict | None = None
+    # Charge transportée et identification d'objets (paquet 1.6.0, CDC Butin, lots 0 et 3).
+    carrying: dict | None = None
+    identification: dict | None = None
 
 
 class Text(BaseModel):

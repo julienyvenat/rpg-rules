@@ -8,8 +8,9 @@ RM-1 à RM-5, RM-24, le vocabulaire initial de RM-6 à RM-12, les états
 règles (RM-27). Les lots 3 et 5
 (dégâts, soins, zones, monstres : RM-13, RM-17 à RM-20) puis le lot 4 (sorts :
 RM-12 à RM-16) sont décrits à la fin, ainsi que les zones durables (CDC Zones
-d'effet, lot 4, paquet 1.4.0) et la lumière (CDC Murs, portes, vision et
-éclairage, lot 4, paquet 1.5.0).
+d'effet, lot 4, paquet 1.4.0), la lumière (CDC Murs, portes, vision et
+éclairage, lot 4, paquet 1.5.0), puis la charge transportée et
+l'identification d'objets (CDC Butin, lots 0 et 3, paquet 1.6.0).
 
 ## Principes
 
@@ -383,12 +384,13 @@ déclencheurs de fin, d'un mode de cumul et d'états inclus (voir « États »).
 
 - `contract_version` (`"1"`) : forme de la requête et de la réponse. Un
   changement incompatible crée une version 2.
-- `vocabulary_version` (`"5"` depuis les zones durables) : liste des briques, faits
+- `vocabulary_version` (`"6"` depuis le butin) : liste des briques, faits
   situationnels et statuts de règle. La v2 (lot 2) ajoute `effect.death`, le
   type `time` et les paramètres `when`/`relation` ; la v3 ajoute les briques
   de zone, de dégâts, de soins et d'usage ; la v4 (lot 4) les briques de sort
   et de ressource ; la v5 `outcome.zone_trigger` et le paramètre `lingering`
-  de `spell.preview` et `spell.cast`. Elle reste compatible avec les paquets en v1 à v4
+  de `spell.preview` et `spell.cast` ; la v6 `outcome.encumbrance` et
+  `outcome.identification`. Elle reste compatible avec les paquets en v1 à v5
   (`compatible_versions`). On ajoute une brique seulement quand
   plusieurs règles en ont besoin (CDC §11).
 - `catalog.version` et `catalog.sha256` : paquet de système utilisé, présent
@@ -727,6 +729,51 @@ publiés ne changent pas)
 et `monster_darkvision_ft` (sens des stat blocks, pour les créatures de la
 table). Une lignée qui allonge la portée (elfe drow, 120 pieds) n'est pas
 encore lue : la portée de l'espèce s'applique.
+
+## Charge transportée et identification (CDC Butin, lots 0 et 3, paquet 1.6.0)
+
+Le paquet 1.6.0 reprend 1.5.0 et ajoute deux données, sans toucher aux
+recettes : `carrying`
+(glossaire « Carrying Capacity » : livres par point de Force selon la taille,
+double pour tirer, soulever ou pousser, Vitesse 5 pieds au plus au-delà de la
+capacité ; le Goliath compte une taille de plus) et `identification` (méthodes
+d'identification d'un objet inconnu). rpg-rules ne stocke rien : la fiche
+(rpg-characters) envoie le poids porté et reçoit le palier et ses effets.
+
+La créature accepte trois champs optionnels : `size`, `species` (id
+`species/<slug>`) et `carrying_capacity_lb` (capacité fixe d'une monture ou
+d'un stat block, qui remplace le calcul par la Force).
+
+### Action `encumbrance` (BU-10, BU-11)
+
+```json
+{"kind": "encumbrance", "target": "pc-1", "load_lb": 145, "adding_lb": 10}
+```
+
+Réponse : `outcome.encumbrance` (`load_lb`, `capacity_lb`,
+`drag_lift_push_lb`, `status` parmi `within`, `over_capacity`,
+`over_limit`) ; avec `adding_lb`, aussi `after_lb`, `after_status` et
+`warning: true` si l'ajout fait monter d'un palier (avertissement avant
+dépassement). Au palier final `over_capacity`, `effect.speed` fixe la Vitesse à
+5 ; à `over_limit`, à 0. Force absente et pas de `carrying_capacity_lb` :
+`insufficient_context`.
+
+### Action `identify_item` (BU-13)
+
+```json
+{"kind": "identify_item", "method": "arcana_check", "user": "pc-1", "dc": 15, "rarity": "rare"}
+```
+
+`method` parmi `spell` (sort *Identification*), `study` (étude pendant un
+repos court, faits `short_rest_completed` et `physical_contact` requis),
+`arcana_check` et `merchant`. Les deux premières viennent du SRD et
+répondent `outcome.identification` (`identified`, `curse_revealed: false`).
+Le test d'Arcanes et le marchand sont demandés par le CDC mais absents du
+SRD : statut `proposed`. Sans `dc`, `arcana_check` renvoie au MJ
+(`rule_not_validated`) avec `suggested_dc` selon `rarity` ; avec le DD du MJ,
+le test d'Intelligence (Arcanes) est demandé puis conclu, et la réponse porte
+une note `rule_not_validated`. `merchant` renvoie toujours au MJ, qui joue le
+marchand. Paquet antérieur à 1.6.0 : `unsupported_action`.
 
 ## Traductions validées (lot 7, RM-27 à RM-30)
 
