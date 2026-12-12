@@ -1,0 +1,36 @@
+"""Construction du paquet de résolution D&D 5.2.1 1.5.0 (CDC Murs, portes, vision et éclairage, lot 4) à partir de 1.4.0.
+
+Le paquet ajoute `light`, la règle « Vision and Light » du SRD 5.2.1 : niveaux d'éclairage, ce que la vision dans le
+noir en fait (Darkvision : lumière faible vue comme vive, ténèbres vues comme lumière faible) et leurs effets sur les
+tests qui reposent sur la vue. Lumière faible (zone à visibilité réduite) : désavantage aux tests de Sagesse
+(Perception) basés sur la vue. Ténèbres (visibilité nulle) : la créature est aveuglée quand elle tente d'y voir, donc
+échoue tout test de caractéristique qui demande la vue. Le paquet produit n'est pas scellé :
+`scripts/build_light_package.py` l'écrit puis `scripts/seal_resolution.py` calcule son empreinte.
+"""
+from __future__ import annotations
+
+import copy
+
+VERSION = "1.5.0"
+BASE = "1.4.0"
+LIGHT = {
+    "levels": ["darkness", "dim", "bright"],
+    # Vision dans le noir, à portée : chaque niveau est vu comme le suivant (glossaire « Darkvision »).
+    "darkvision": {"darkness": "dim", "dim": "bright"},
+    # Effets par niveau vu, sur les tests de caractéristique qui reposent sur la vue (fait `requires_sight`).
+    # Un test de Perception repose sur la vue sauf `requires_sight: false` (bruit, odeur).
+    "sight_skills": ["perception"],
+    "effects": {"dim": {"disadvantage": ["perception"]}, "darkness": {"auto_fail": "requires_sight"}},
+}
+
+
+def build_light_package(base):
+    package = copy.deepcopy(base)
+    package.pop("sha256", None)
+    package.update(version=VERSION, light=copy.deepcopy(LIGHT))
+    package["rules"]["light"] = {"section": "playing-the-game/exploration/vision-and-light"}
+    package["labels"].update({
+        "light:bright": {"en": "Bright Light", "fr": "Lumière vive"},
+        "light:dim": {"en": "Dim Light", "fr": "Lumière faible"},
+        "light:darkness": {"en": "Darkness", "fr": "Ténèbres"}})
+    return package

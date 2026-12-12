@@ -138,6 +138,7 @@ SPECIES = schema(
         "size": arr({"enum": SIZES}, minItems=1),
         "speed": {"type": "integer", "minimum": 5},
         "trait_count": {"type": "integer", "minimum": 1},
+        "darkvision_ft": {"type": ["integer", "null"], "minimum": 5},
     }),
 )
 BACKGROUND = schema(

@@ -38,6 +38,8 @@ class Package(BaseModel):
     monsters: dict[str, dict] | None = None
     recipes: dict[str, dict] | None = None
     spellcasting: dict | None = None
+    # Lumière et vision dans le noir (paquet 1.5.0, CDC Murs, portes, vision et éclairage, MV-18).
+    light: dict | None = None
 
 
 class Text(BaseModel):

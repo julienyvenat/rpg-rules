@@ -31,6 +31,7 @@ KEYWORDS: dict[str, dict] = {
         "abilities": {a.capitalize(): a for a in ABILITIES},
         "sizes": {s.capitalize(): s for s in SIZES},
         "feet": re.compile(r"^(?P<n>\d+) feet$"),
+        "darkvision": ("Darkvision", re.compile(r"Darkvision with a range of (?P<n>\d+) feet")),
         "colon": ":",
         "creature_types": None,
         "size_re": re.compile(r"[A-Z][a-z]+"),
@@ -60,6 +61,7 @@ KEYWORDS: dict[str, dict] = {
         },
         "sizes": MONSTER_KEYWORDS["fr"]["sizes"],
         "feet": re.compile(r"^(?P<m>\d+(?:,\d+)?) m$"),
+        "darkvision": ("Vision dans le noir", re.compile(r"Vision dans le noir sur (?P<m>\d+(?:,\d+)?) m")),
         "colon": " :",
         "creature_types": {"Humanoïde": "humanoid"},
         "size_re": re.compile(r"\b(?:TP|P|M|G|TG|Gig)\b(?= \()"),
@@ -121,6 +123,15 @@ def _with_fields(f: dict[str, str], text_md: str, kw: dict) -> str:
     return body + ("\n\n" + text_md if text_md else "")
 
 
+def _darkvision(traits: list[dict], kw: dict) -> int | None:
+    name, pattern = kw["darkvision"]
+    for trait in traits:
+        found = pattern.search(trait["text_md"]) if trait["name"] == name else None
+        if found:
+            return m_to_ft(found.group("m")) if "m" in found.groupdict() else int(found.group("n"))
+    return None
+
+
 def parse_species(lines: list[Line], nodes: list[SectionNode], edition_id: str, lang: str, errata: dict) -> TypeResult:
     kw = KEYWORDS[lang]
     root = node_by_title(nodes, kw["species_section"])
@@ -147,6 +158,8 @@ def parse_species(lines: list[Line], nodes: list[SectionNode], edition_id: str, 
             "size": sizes,
             "speed": m_to_ft(speed.group("m")) if "m" in speed.groupdict() else int(speed.group("n")),
             "trait_count": len(traits),
+            # Vision dans le noir (CDC Murs, portes, vision et éclairage, MV-15) : portée en pieds, None sans ce trait.
+            "darkvision_ft": _darkvision(traits, kw),
         }
         loc = {
             "creature_type": f["creature_type"],

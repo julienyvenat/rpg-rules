@@ -8,7 +8,8 @@ RM-1 à RM-5, RM-24, le vocabulaire initial de RM-6 à RM-12, les états
 règles (RM-27). Les lots 3 et 5
 (dégâts, soins, zones, monstres : RM-13, RM-17 à RM-20) puis le lot 4 (sorts :
 RM-12 à RM-16) sont décrits à la fin, ainsi que les zones durables (CDC Zones
-d'effet, lot 4, paquet 1.4.0).
+d'effet, lot 4, paquet 1.4.0) et la lumière (CDC Murs, portes, vision et
+éclairage, lot 4, paquet 1.5.0).
 
 ## Principes
 
@@ -693,6 +694,34 @@ puant à l'entrée en SRD 5.2.1), puis les jets et effets comme pour un sort.
 Un état posé par la zone reçoit `end.concentration` et `end.duration` du
 sort. Recette non validée : renvoi au MJ (`recipe_not_validated`) ; paquet
 antérieur à 1.4.0 : `unsupported_action`.
+
+## Lumière et vision dans le noir (CDC Murs, portes, vision et éclairage, lot 4, paquet 1.5.0)
+
+Le paquet 1.5.0 reprend 1.4.0 et ajoute `light`, la règle « Vision and Light »
+du SRD 5.2.1 (MV-15, MV-18). La table calcule l'éclairage de la case de
+chaque créature et l'envoie avec la créature ; la vision dans le noir vient de
+la fiche (rpg-characters) ou du stat block :
+
+```json
+{"id": "pc-1", "position": {"x": 3, "y": 4}, "light": "dim", "darkvision_ft": 60}
+```
+
+- `light` : `bright`, `dim` ou `darkness` ; absent, rien ne change.
+- `darkvision_ft` : portée en pieds. À portée, la créature voit la lumière
+  faible comme vive et les ténèbres comme lumière faible.
+- La case regardée est celle de la cible (`action.target`), sinon celle du
+  lanceur ; la vision dans le noir ne s'applique à la cible que si les deux
+  positions sont connues et à portée.
+- Effets, sur les tests de caractéristique qui reposent sur la vue : lumière
+  faible vue = désavantage en Perception (source `light:dim`) ; ténèbres vues
+  = échec automatique (`automatic: "fail"`, source `light:darkness`). Un test
+  de Perception repose sur la vue sauf `facts.requires_sight: false` (bruit,
+  odeur) ; un autre test seulement avec `requires_sight: true`.
+- La règle `rule:light` est citée dans `rules`. Un paquet épinglé antérieur
+  à 1.5.0 ignore `light`.
+
+Les lignées du SRD portent `darkvision_ft` (`null` sans ce trait) dans
+`entities/species.json`.
 
 ## Traductions validées (lot 7, RM-27 à RM-30)
 

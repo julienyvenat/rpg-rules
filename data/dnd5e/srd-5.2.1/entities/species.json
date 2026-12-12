@@ -2,6 +2,7 @@
   {
     "data": {
       "creature_type": "humanoid",
+      "darkvision_ft": 60,
       "size": [
         "medium"
       ],
@@ -99,6 +100,7 @@
   {
     "data": {
       "creature_type": "humanoid",
+      "darkvision_ft": 120,
       "size": [
         "medium"
       ],
@@ -185,6 +187,7 @@
   {
     "data": {
       "creature_type": "humanoid",
+      "darkvision_ft": 60,
       "size": [
         "medium"
       ],
@@ -285,6 +288,7 @@
   {
     "data": {
       "creature_type": "humanoid",
+      "darkvision_ft": 60,
       "size": [
         "small"
       ],
@@ -365,6 +369,7 @@
   {
     "data": {
       "creature_type": "humanoid",
+      "darkvision_ft": null,
       "size": [
         "medium"
       ],
@@ -449,6 +454,7 @@
   {
     "data": {
       "creature_type": "humanoid",
+      "darkvision_ft": null,
       "size": [
         "small"
       ],
@@ -532,6 +538,7 @@
   {
     "data": {
       "creature_type": "humanoid",
+      "darkvision_ft": null,
       "size": [
         "small",
         "medium"
@@ -606,6 +613,7 @@
   {
     "data": {
       "creature_type": "humanoid",
+      "darkvision_ft": 120,
       "size": [
         "medium"
       ],
@@ -684,6 +692,7 @@
   {
     "data": {
       "creature_type": "humanoid",
+      "darkvision_ft": 60,
       "size": [
         "small",
         "medium"
