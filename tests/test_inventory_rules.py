@@ -51,14 +51,14 @@ def test_load_within_capacity_and_warning_before_exceeding(client):
     [outcome] = bricks(data, "outcome.encumbrance")
     assert outcome["status"] == "within" and outcome["after_lb"] == 155 and outcome["after_status"] == "over_capacity"
     assert outcome["warning"] is True
-    assert bricks(data, "effect.speed") == [{"brick": "effect.speed", "creature": "pc-1", "set": 5, "rules": ["rule:carrying_capacity"]}]
+    assert bricks(data, "effect.speed") == [{"brick": "effect.speed", "creature": "pc-1", "max": 5, "rules": ["rule:carrying_capacity"]}]
 
 
 def test_over_capacity_reduces_speed_and_over_limit_stops_movement(client):
     """BU-10 : au-delà de la capacité, Vitesse 5 pieds au plus ; au-delà du double, la charge ne bouge plus."""
     data = resolve(client, carry(200))["data"]
     assert bricks(data, "outcome.encumbrance")[0]["status"] == "over_capacity"
-    assert bricks(data, "effect.speed")[0]["set"] == 5
+    assert bricks(data, "effect.speed")[0]["max"] == 5
     data = resolve(client, carry(301))["data"]
     assert bricks(data, "outcome.encumbrance")[0]["status"] == "over_limit"
     assert bricks(data, "effect.speed")[0]["set"] == 0

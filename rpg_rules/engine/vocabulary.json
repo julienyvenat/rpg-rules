@@ -34,7 +34,7 @@
     "effect.roll_mode": {"type": "effect", "params": ["applies_to", "mode", "abilities", "scope", "range", "relation", "when"], "en": "Advantage or Disadvantage on some D20 Tests made by the creature (scope=self) or against it (scope=against)", "fr": "Avantage ou désavantage sur certains tests d20 de la créature (scope=self) ou contre elle (scope=against)"},
     "effect.d20_modifier": {"type": "effect", "params": ["applies_to", "value", "per_level"], "en": "Flat bonus or penalty to some D20 Tests", "fr": "Bonus ou malus fixe à certains tests d20"},
     "effect.auto_fail": {"type": "effect", "params": ["applies_to", "abilities", "when"], "en": "Automatically fails some saving throws or checks", "fr": "Échoue automatiquement certains jets de sauvegarde ou tests"},
-    "effect.speed": {"type": "effect", "params": ["set", "delta", "per_level", "locked"], "en": "Speed set to a value or modified", "fr": "Vitesse fixée à une valeur ou modifiée"},
+    "effect.speed": {"type": "effect", "params": ["set", "delta", "max", "per_level", "locked"], "en": "Speed set to a value, modified or capped (max)", "fr": "Vitesse fixée à une valeur, modifiée ou plafonnée (max)"},
     "effect.cannot_act": {"type": "effect", "params": ["actions", "bonus_actions", "reactions"], "en": "Cannot take some kinds of actions", "fr": "Ne peut pas effectuer certains types d’actions"},
     "effect.cannot_speak": {"type": "effect", "params": [], "en": "Cannot speak", "fr": "Ne peut pas parler"},
     "effect.sense_lost": {"type": "effect", "params": ["sense"], "en": "Loses a sense (sight, hearing…)", "fr": "Perd un sens (vue, ouïe…)"},

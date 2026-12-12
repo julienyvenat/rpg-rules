@@ -71,8 +71,9 @@ class Inventory:
                            warning=levels.index(final) > levels.index(status))
         effects = [outcome]
         if final == "over_capacity":
+            # « Speed no more than 5 feet » : un plafond, pas une valeur fixée (une Vitesse de 0 reste 0).
             effects.append({"brick": "effect.speed", "creature": creature.id,
-                            "set": self.package["carrying"]["over_capacity_speed_feet"], "rules": rules})
+                            "max": self.package["carrying"]["over_capacity_speed_feet"], "rules": rules})
         elif final == "over_limit":
             # Au-delà de ce qu'elle peut tirer, soulever ou pousser, la créature ne déplace plus sa charge.
             effects.append({"brick": "effect.speed", "creature": creature.id, "set": 0, "rules": rules})

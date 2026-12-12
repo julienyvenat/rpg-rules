@@ -754,8 +754,8 @@ Réponse : `outcome.encumbrance` (`load_lb`, `capacity_lb`,
 `drag_lift_push_lb`, `status` parmi `within`, `over_capacity`,
 `over_limit`) ; avec `adding_lb`, aussi `after_lb`, `after_status` et
 `warning: true` si l'ajout fait monter d'un palier (avertissement avant
-dépassement). Au palier final `over_capacity`, `effect.speed` fixe la Vitesse à
-5 ; à `over_limit`, à 0. Force absente et pas de `carrying_capacity_lb` :
+dépassement). Au palier final `over_capacity`, `effect.speed` plafonne la
+Vitesse à 5 (`max`, nouveau paramètre de la v6) ; à `over_limit`, la fixe à 0 (`set`). Force absente et pas de `carrying_capacity_lb` :
 `insufficient_context`.
 
 ### Action `identify_item` (BU-13)
