@@ -116,6 +116,10 @@ class Creature(BaseModel):
     # (CDC Murs, portes, vision et éclairage, MV-15, MV-18) ; appliqués à partir du paquet 1.5.0.
     light: Literal["bright", "dim", "darkness"] | None = None
     darkvision_ft: int | None = Field(None, ge=0, le=1000)
+    # Charge transportée (CDC Butin, lot 0) : taille, espèce, ou capacité fixe d'une monture ou d'un stat block.
+    size: Literal["tiny", "small", "medium", "large", "huge", "gargantuan"] | None = None
+    species: str | None = Field(None, max_length=120)
+    carrying_capacity_lb: float | None = Field(None, ge=0, le=1e6)
 
 
 class Grid(Strict):
@@ -250,6 +254,11 @@ class Action(Strict):
     ritual: bool = False
     preview: bool = False
     confirm_consumption: bool = False
+    # Charge transportée et identification d'objet (CDC Butin, lots 0 et 3).
+    load_lb: float | None = Field(None, ge=0, le=1e7)
+    adding_lb: float | None = Field(None, ge=0, le=1e7)
+    method: str | None = Field(None, max_length=40)
+    rarity: str | None = Field(None, max_length=40)
 
     @field_validator("rollers", mode="before")
     @classmethod

@@ -9,6 +9,7 @@ from rpg_rules.core.repository import NotFound, Repository, language
 from types import SimpleNamespace
 
 from .conditions import ConditionEngine, condition_ref
+from .inventory import Inventory
 from .events import combat_events
 from .contract import CONTRACT_VERSION, Action, ResolveRequest, Roll, Roller
 from .kernels import KERNELS
@@ -235,6 +236,10 @@ class Engine:
             result = getattr(engine, CONDITION_ACTIONS[action.kind])(request, creatures)
         elif action.kind in TIME_ACTIONS:
             result = getattr(Clock(package, lambda ref: self.spell(edition, ref)), TIME_ACTIONS[action.kind])(request)
+        elif action.kind == "encumbrance":
+            result = Inventory(package, self.referral).encumbrance(request, creatures)
+        elif action.kind == "identify_item":
+            result = Inventory(package, self.referral).identify(request, creatures, gate)
         else:
             result = KERNELS[package["kernel"]["id"]](package).resolve(request, creatures, gate)
         if result["outcome"] == "effects":
