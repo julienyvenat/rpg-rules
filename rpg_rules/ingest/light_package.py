@@ -24,10 +24,17 @@ LIGHT = {
 }
 
 
-def build_light_package(base):
+def build_light_package(base, species, monsters):
+    """`species`, `monsters` : entités de l'édition ; leur vision dans le noir est recopiée pour la fiche (rpg-characters)
+    et pour les créatures de la table."""
     package = copy.deepcopy(base)
     package.pop("sha256", None)
-    package.update(version=VERSION, light=copy.deepcopy(LIGHT))
+    light = copy.deepcopy(LIGHT)
+    light["species_darkvision_ft"] = {entity["id"]: entity["data"]["darkvision_ft"] for entity in species
+                                      if entity["data"].get("darkvision_ft")}
+    light["monster_darkvision_ft"] = {entity["id"]: entity["data"]["senses"]["darkvision"] for entity in monsters
+                                      if (entity["data"].get("senses") or {}).get("darkvision")}
+    package.update(version=VERSION, light=light)
     package["rules"]["light"] = {"section": "playing-the-game/exploration/vision-and-light"}
     package["labels"].update({
         "light:bright": {"en": "Bright Light", "fr": "Lumière vive"},

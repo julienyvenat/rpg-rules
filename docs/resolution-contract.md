@@ -720,8 +720,12 @@ la fiche (rpg-characters) ou du stat block :
 - La règle `rule:light` est citée dans `rules`. Un paquet épinglé antérieur
   à 1.5.0 ignore `light`.
 
-Les lignées du SRD portent `darkvision_ft` (`null` sans ce trait) dans
-`entities/species.json`.
+Les espèces du SRD portent `darkvision_ft` (`null` sans ce trait) dans
+`entities/species.json`. Le catalogue (`GET …/resolution`, `light`) recopie
+les portées : `species_darkvision_ft` (lu par rpg-characters pour la fiche)
+et `monster_darkvision_ft` (sens des stat blocks, pour les créatures de la
+table). Une lignée qui allonge la portée (elfe drow, 120 pieds) n'est pas
+encore lue : la portée de l'espèce s'applique.
 
 ## Traductions validées (lot 7, RM-27 à RM-30)
 

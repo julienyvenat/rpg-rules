@@ -100,3 +100,12 @@ def test_french_labels_of_light_levels(client):
     package = load_packages(DEFAULT_DATA)[EDITION]["1.5.0"]
     assert package["labels"]["light:dim"] == {"en": "Dim Light", "fr": "Lumière faible"}
     assert package["labels"]["light:darkness"] == {"en": "Darkness", "fr": "Ténèbres"}
+
+
+def test_catalog_gives_darkvision_of_species_and_monsters(client):
+    """La fiche (rpg-characters) et la table lisent la portée de vision dans le noir dans le catalogue de résolution."""
+    light = client.get(f"/api/v1/editions/{EDITION}/resolution").json()["data"]["light"]
+    assert light["species_darkvision_ft"]["species/dwarf"] == 120
+    assert light["species_darkvision_ft"]["species/elf"] == 60
+    assert "species/human" not in light["species_darkvision_ft"]
+    assert light["monster_darkvision_ft"]["monster/aboleth"] == 120
