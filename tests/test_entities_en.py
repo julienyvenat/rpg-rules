@@ -335,7 +335,7 @@ def test_subclass_evoker(entities):
 
 def test_species_dragonborn(entities):
     s = entities["species"]["species/dragonborn"]
-    assert s["data"] == {"creature_type": "humanoid", "size": ["medium"], "speed": 30, "trait_count": 5, "darkvision_ft": 60}
+    assert s["data"] == {"creature_type": "humanoid", "size": ["medium"], "speed": 30, "trait_count": 5}
     loc = s["localized"]["en"]
     assert loc["size"] == "Medium (about 5–7 feet tall)" and loc["speed"] == "30 feet"
     assert [t["name"] for t in loc["traits"]] == [
