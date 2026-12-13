@@ -1,6 +1,6 @@
 {
-  "vocabulary_version": "6",
-  "compatible_versions": ["1", "2", "3", "4", "5", "6"],
+  "vocabulary_version": "7",
+  "compatible_versions": ["1", "2", "3", "4", "5", "6", "7"],
   "stacking_modes": {
     "longest_duration": {"en": "Not cumulative: keep the longest remaining duration", "fr": "Non cumulable : on garde la durée restante la plus longue"},
     "levels": {"en": "Cumulative by levels up to a declared maximum", "fr": "Cumul par niveaux jusqu’à un maximum déclaré"},
@@ -29,6 +29,10 @@
     "outcome.zone_trigger": {"type": "outcome", "params": ["spell", "user", "trigger", "creatures", "triggered", "once_per_turn"], "en": "A lingering area acts on a creature that enters it, starts or ends its turn there, or that it moves onto", "fr": "Une zone durable agit sur une créature qui y entre, y commence ou y finit son tour, ou sur laquelle elle se déplace"},
     "outcome.encumbrance": {"type": "outcome", "params": ["creature", "load_lb", "capacity_lb", "drag_lift_push_lb", "status", "adding_lb", "after_lb", "after_status", "warning"], "en": "Carried load compared with the creature's carrying capacity, before and after adding weight", "fr": "Charge portée comparée à la capacité de charge de la créature, avant et après un ajout de poids"},
     "outcome.identification": {"type": "outcome", "params": ["method", "user", "identified", "curse_revealed"], "en": "An unknown item is identified (or not) by a method: spell, study, Arcana check or merchant", "fr": "Un objet inconnu est identifié (ou non) par une méthode : sort, étude, test d’Arcanes ou marchand"},
+    "outcome.trade_offer": {"type": "outcome", "params": ["item", "side", "unit_cp", "price_cp"], "en": "Price of an item for a purchase, or offered by a merchant to buy it back", "fr": "Prix d’un objet à l’achat, ou offert par un marchand pour le racheter"},
+    "outcome.haggle": {"type": "outcome", "params": ["user", "skill", "side", "success", "percent", "price_cp", "new_price_cp"], "en": "Result of haggling over a price with a Charisma check", "fr": "Résultat d’un marchandage par un test de Charisme"},
+    "outcome.trade_payment": {"type": "outcome", "params": ["price_cp", "affordable", "pay", "change"], "en": "Coins given for a price, and change returned", "fr": "Pièces données pour un prix, et monnaie rendue"},
+    "outcome.merchant_stock": {"type": "outcome", "params": ["merchant", "settlement", "seed", "items"], "en": "Goods and prices of a merchant, generated from the rules and the place", "fr": "Marchandises et prix d’un marchand, générés à partir des règles et du lieu"},
     "outcome.damage": {"type": "outcome", "params": ["creature", "source", "recipe", "result", "critical", "components", "total", "hit_points"], "en": "Damage taken by one creature, after half damage, Immunity, Resistance and Vulnerability", "fr": "Dégâts subis par une créature, après moitié, immunité, résistance et vulnérabilité"},
     "outcome.healing": {"type": "outcome", "params": ["creature", "source", "recipe", "components", "total", "hit_points"], "en": "Hit Points regained by one creature", "fr": "Points de vie récupérés par une créature"},
     "effect.roll_mode": {"type": "effect", "params": ["applies_to", "mode", "abilities", "scope", "range", "relation", "when"], "en": "Advantage or Disadvantage on some D20 Tests made by the creature (scope=self) or against it (scope=against)", "fr": "Avantage ou désavantage sur certains tests d20 de la créature (scope=self) ou contre elle (scope=against)"},

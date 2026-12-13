@@ -16,10 +16,12 @@ from .kernels import KERNELS
 from .overlay import parameters, with_house_rules, with_translations
 from .package import VOCABULARY, canonical, load_packages
 from .timekeeping import Clock
+from .trade import Trade
 
 CONDITION_ACTIONS = {"apply_condition": "apply", "remove_condition": "remove", "condition_event": "event",
                      "describe_conditions": "describe", "expire_conditions": "expire"}
 TIME_ACTIONS = {"convert_duration": "convert", "estimate_duration": "estimate"}
+TRADE_ACTIONS = {"trade_offer": "offer", "haggle": "haggle", "trade_payment": "payment", "merchant_stock": "stock"}
 
 
 class Engine:
@@ -28,6 +30,7 @@ class Engine:
         self.packages = load_packages(data_dir)
         self.translations = translations  # file de traduction (lot 7) ; None : paquets scellés seuls
         self.effective = {}
+        self.trade_items = {}
 
     def package(self, edition, version=None):
         """Paquet scellé, ou paquet effectif avec les traductions validées par le gardien (lot 7).
@@ -165,6 +168,27 @@ class Engine:
     def referral(self, reason, rules=(), **extra):
         return {"outcome": "gm_referral", "referral": {"reason": reason, **extra, "rules": list(rules)}}
 
+    def item(self, edition, ref):
+        """Objet du catalogue (équipement ou objet magique) pour le commerce ; None s'il n'existe pas."""
+        typ, _, slug = ref.partition("/")
+        try:
+            return self.repo.get_entity(edition, typ, slug, "en")["data"]
+        except NotFound:
+            return None
+
+    def items(self, edition, typ):
+        """Tous les objets d'un type, pour générer le stock d'un marchand (gardés en mémoire : données en lecture seule)."""
+        key = (edition, typ)
+        if key not in self.trade_items:
+            found, total = [], None
+            while total is None or len(found) < total:
+                page = self.repo.query_entities(edition, typ, lang="en", limit=200, offset=len(found))
+                found, total = found + page["items"], page["total"]
+                if not page["items"]:
+                    break
+            self.trade_items[key] = found
+        return self.trade_items[key]
+
     def spell(self, edition, ref):
         try:
             return self.repo.get_entity(edition, "spell", ref.partition("/")[2], "en")["data"]["data"]
@@ -240,6 +264,10 @@ class Engine:
             result = Inventory(package, self.referral).encumbrance(request, creatures)
         elif action.kind == "identify_item":
             result = Inventory(package, self.referral).identify(request, creatures, gate)
+        elif action.kind in TRADE_ACTIONS:
+            trade = Trade(package, self.referral, lambda ref: self.item(edition, ref), lambda typ: self.items(edition, typ))
+            result = (trade.haggle(request, creatures, gate) if action.kind == "haggle"
+                      else getattr(trade, TRADE_ACTIONS[action.kind])(request))
         else:
             result = KERNELS[package["kernel"]["id"]](package).resolve(request, creatures, gate)
         if result["outcome"] == "effects":

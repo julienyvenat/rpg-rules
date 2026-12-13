@@ -10,7 +10,8 @@ règles (RM-27). Les lots 3 et 5
 RM-12 à RM-16) sont décrits à la fin, ainsi que les zones durables (CDC Zones
 d'effet, lot 4, paquet 1.4.0), la lumière (CDC Murs, portes, vision et
 éclairage, lot 4, paquet 1.5.0), puis la charge transportée et
-l'identification d'objets (CDC Butin, lots 0 et 3, paquet 1.6.0).
+l'identification d'objets (CDC Butin, lots 0 et 3, paquet 1.6.0) et le
+commerce (CDC Butin, lot 4, paquet 1.7.0).
 
 ## Principes
 
@@ -384,13 +385,15 @@ déclencheurs de fin, d'un mode de cumul et d'états inclus (voir « États »).
 
 - `contract_version` (`"1"`) : forme de la requête et de la réponse. Un
   changement incompatible crée une version 2.
-- `vocabulary_version` (`"6"` depuis le butin) : liste des briques, faits
+- `vocabulary_version` (`"7"` depuis le commerce) : liste des briques, faits
   situationnels et statuts de règle. La v2 (lot 2) ajoute `effect.death`, le
   type `time` et les paramètres `when`/`relation` ; la v3 ajoute les briques
   de zone, de dégâts, de soins et d'usage ; la v4 (lot 4) les briques de sort
   et de ressource ; la v5 `outcome.zone_trigger` et le paramètre `lingering`
   de `spell.preview` et `spell.cast` ; la v6 `outcome.encumbrance` et
-  `outcome.identification`. Elle reste compatible avec les paquets en v1 à v5
+  `outcome.identification` ; la v7 `outcome.trade_offer`, `outcome.haggle`,
+  `outcome.trade_payment` et `outcome.merchant_stock`. Elle reste compatible
+  avec les paquets en v1 à v6
   (`compatible_versions`). On ajoute une brique seulement quand
   plusieurs règles en ont besoin (CDC §11).
 - `catalog.version` et `catalog.sha256` : paquet de système utilisé, présent
@@ -774,6 +777,67 @@ SRD : statut `proposed`. Sans `dc`, `arcana_check` renvoie au MJ
 le test d'Intelligence (Arcanes) est demandé puis conclu, et la réponse porte
 une note `rule_not_validated`. `merchant` renvoie toujours au MJ, qui joue le
 marchand. Paquet antérieur à 1.6.0 : `unsupported_action`.
+
+## Commerce (CDC Butin, lot 4, paquet 1.7.0)
+
+Le paquet 1.7.0 reprend 1.6.0 et ajoute `trade`, sans toucher aux recettes :
+`coins` (SRD « Coin Values », valeur de chaque pièce en pc), `resale` (SRD
+« Selling Equipment » : moitié du prix pour un équipement, prix entier pour un
+objet de valeur ou une marchandise), `magic_items` (SRD « Magic Item Rarities
+and Values » : valeur par rareté, moitié pour une potion, raretés en vente
+selon le lieu), `haggle` et `merchants` (absents du SRD : `proposed`).
+rpg-rules ne stocke rien : la table envoie l'objet, le prix ou la bourse et
+garde l'étal, le stock et la difficulté du marchand.
+
+### Action `trade_offer` (BU-15, BU-18)
+
+```json
+{"kind": "trade_offer", "item": "equipment/longsword", "side": "sell"}
+```
+
+`item` (équipement ou objet magique du catalogue), `price_cp` ou `price` (objet
+préparé au prix du MJ, en pc ou en pièces : `{"gp": 400}`), `side` parmi `buy` et `sell`, fait `valuable` pour une
+marchandise ou un objet de valeur. Réponse : `outcome.trade_offer` (`unit_cp`,
+`price_cp`). Objet magique de rareté variable ou artefact : renvoi au MJ
+`price_not_set`. Objet inconnu : 422.
+
+### Action `haggle` (BU-17)
+
+```json
+{"kind": "haggle", "skill": "persuasion", "side": "buy", "price_cp": 1500, "dc": 15, "rollers": ["pc-1"]}
+```
+
+`skill` parmi `persuasion`, `deception`, `intimidation` (test de Charisme).
+Sans `dc`, renvoi au MJ `rule_not_validated` avec `suggested_dc`. Avec le DD
+du marchand, le test est demandé (`roll_required`) puis conclu :
+`outcome.d20_test` et `outcome.haggle` (`success`, `price_cp`,
+`new_price_cp` : -10 % à l'achat, +10 % à la vente en cas de réussite), avec
+une note `rule_not_validated`. Le DD est dans la requête et la réponse : c'est
+à l'appelant (la table) de ne pas le transmettre aux joueurs.
+
+### Action `trade_payment`
+
+```json
+{"kind": "trade_payment", "price_cp": 250, "purse": {"gp": 5}}
+```
+
+Réponse : `outcome.trade_payment` (`affordable`, `pay` : les plus petites
+pièces d'abord, `change` : la monnaie rendue en po, pa et pc). Bourse
+insuffisante : `affordable: false`, rien n'est payé. Avec `"side": "sell"` (sans
+bourse), le marchand paie le prix : `pay` est vide et `change` donne les pièces
+reçues.
+
+### Action `merchant_stock` (BU-15)
+
+```json
+{"kind": "merchant_stock", "merchant": "blacksmith", "settlement": "town", "seed": 42}
+```
+
+`merchant` parmi `blacksmith`, `general_store`, `stable`, `alchemist`,
+`magic_shop` ; `settlement` parmi `village`, `town`, `city`. Réponse :
+`outcome.merchant_stock` (`items` : `item`, `unit_cp`, `quantity`), identique
+pour la même graine, avec une note `rule_not_validated`. Paquet antérieur à
+1.7.0 : `unsupported_action` pour les quatre actions.
 
 ## Traductions validées (lot 7, RM-27 à RM-30)
 

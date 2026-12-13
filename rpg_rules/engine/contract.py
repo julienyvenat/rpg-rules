@@ -259,6 +259,15 @@ class Action(Strict):
     adding_lb: float | None = Field(None, ge=0, le=1e7)
     method: str | None = Field(None, max_length=40)
     rarity: str | None = Field(None, max_length=40)
+    # Commerce (CDC Butin, lot 4) : objet du catalogue ou prix en pc, achat ou vente, bourse, marchand et graine.
+    item: str | None = Field(None, max_length=160)
+    side: Literal["buy", "sell"] | None = None
+    price_cp: int | None = Field(None, ge=0, le=10**12)
+    price: dict[str, int] | None = Field(None, max_length=10)
+    purse: dict[str, int] | None = Field(None, max_length=10)
+    merchant: str | None = Field(None, max_length=40)
+    settlement: str | None = Field(None, max_length=40)
+    seed: int | None = Field(None, ge=0, le=2**53)
 
     @field_validator("rollers", mode="before")
     @classmethod
