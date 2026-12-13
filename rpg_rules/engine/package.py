@@ -43,6 +43,8 @@ class Package(BaseModel):
     # Charge transportée et identification d'objets (paquet 1.6.0, CDC Butin, lots 0 et 3).
     carrying: dict | None = None
     identification: dict | None = None
+    # Commerce : pièces, rachat, valeur des objets magiques, marchandage, marchands (paquet 1.7.0, CDC Butin, lot 4).
+    trade: dict | None = None
 
 
 class Text(BaseModel):
