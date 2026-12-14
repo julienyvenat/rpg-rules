@@ -190,3 +190,30 @@ recopie de seuil.
   (règle générale d'arrondi du SRD).
 
 `tests/test_experience.py` compare les deux tables au texte du SRD.
+
+### Montée de niveau guidée (lot 2 : XP-9, XP-10)
+
+L'assistant de rpg-characters ne code aucune règle : il demande au moteur ce qu'apporte
+le niveau et lui fait vérifier chaque choix. Le corps porte l'état de progression
+validé de la fiche (`state`, tel que stocké par rpg-characters) ; rien n'est stocké ici.
+`version` (paramètre de requête) épingle le catalogue mécanique de la fiche (1.2.0 ou plus).
+
+- `POST /api/v1/editions/{edition}/level-up/options` (MCP `get_level_up_options`) :
+  `{"state": …, "class_ref": "class/fighter", "selections": {…}}`. Renvoie le niveau de
+  classe atteint, les étapes (`hit_points`, `subclass`, `features`, `feat`, `spells`),
+  `gains` (aptitudes de classe et de sous-classe avec leur nom et leur texte dans la
+  langue, bonus de maîtrise, PV : dé, valeur fixe, modificateur de Constitution, gain
+  moyen et plage du lancer), les champs à choisir (`name` à points, `step`, `kind`,
+  `options`, `count`, bornes, valeur par défaut) et la demande `change` correspondante.
+- `POST /api/v1/editions/{edition}/level-up/check` (MCP `check_level_up`) : mêmes champs,
+  `complete` et `hit_points`. Chaque choix est comparé aux options publiées (`unknown_field`,
+  `not_allowed`, `count`, `out_of_range`) ; le don est vérifié dès son étape (prérequis).
+  Avec `complete: true`, tous les champs sont exigés (`missing`) puis la montée entière
+  passe par le validateur de transition (`rules`, avec `reason`). Réponse : `valid`,
+  `errors` (messages FR/EN) et, si tout est valide, `change`, `summary` et `abilities`.
+
+Points de vie : une demande de transition accepte `hit_points` = `{"method": "average"}`
+(valeur fixe, par défaut) ou `{"method": "roll", "roll": n}` avec 1 ≤ n ≤ dé de vie de la
+classe. Le lancer est conservé par niveau dans `hit_point_rolls` ; la Constitution reste
+rétroactive et chaque niveau donne au moins 1 PV. Le moteur ne lance aucun dé : le
+service des fiches tire le dé et garde la preuve du tirage.
