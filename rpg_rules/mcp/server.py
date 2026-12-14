@@ -69,6 +69,23 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
         return invoke(encounter_xp, repo, edition or repo.default_edition(),
                       {'creatures': creatures or [], 'recipients': recipients, 'bonus_xp': bonus_xp}, lang)
 
+    @server.tool(description="Montée de niveau guidée : ce qu'apporte le niveau suivant de class_ref (aptitudes, PV fixe ou plage du lancer, bonus de maîtrise) et les choix disponibles champ par champ, à partir de l'état de progression validé de la fiche (state). selections = choix déjà faits {nom du champ: valeur}.")
+    def get_level_up_options(state: dict[str, Any], class_ref: str, selections: dict[str, Any] | None = None,
+                             edition: str | None = None, lang: str = 'en', version: str | None = None) -> dict[str, Any]:
+        from rpg_rules.core.level_up import options_endpoint
+        return invoke(options_endpoint, repo, edition or repo.default_edition(),
+                      {'state': state, 'class_ref': class_ref, 'selections': selections or {}}, lang, version)
+
+    @server.tool(description="Vérifier des choix de montée de niveau : une étape (complete=false) ou la montée entière (complete=true, avec hit_points {method: average} ou {method: roll, roll}). Renvoie valid, errors par champ et, si tout est valide, la demande de transition à appliquer.")
+    def check_level_up(state: dict[str, Any], class_ref: str, selections: dict[str, Any], complete: bool = False,
+                       hit_points: dict[str, Any] | None = None, edition: str | None = None, lang: str = 'en',
+                       version: str | None = None) -> dict[str, Any]:
+        from rpg_rules.core.level_up import check_endpoint
+        payload = {'state': state, 'class_ref': class_ref, 'selections': selections, 'complete': complete}
+        if hit_points is not None:
+            payload['hit_points'] = hit_points
+        return invoke(check_endpoint, repo, edition or repo.default_edition(), payload, lang, version)
+
     @server.tool(description="Retrouver une règle par mots-clés FR ou EN. Renvoie des extraits courts et des identifiants ; utilisez ensuite get_entity ou get_section.")
     def search_rules(query: str, lang: str = "en", edition: str | None = None,
                      types: list[str] | None = None, limit: int = 20, offset: int = 0) -> dict[str, Any]:

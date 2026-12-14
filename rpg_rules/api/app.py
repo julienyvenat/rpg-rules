@@ -297,6 +297,20 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
         from rpg_rules.core.experience import encounter_xp
         return encounter_xp(repo, edition, payload, lang)
 
+    @app.post('/api/v1/editions/{edition}/level-up/options',
+              description="Montée de niveau guidée : ce qu'apporte le niveau suivant d'une classe (aptitudes, PV fixe ou plage du lancer, bonus de maîtrise) et les choix disponibles, à partir de l'état de progression validé.")
+    def level_up_options(edition: str, payload: dict = Body(...), lang: Literal['en', 'fr'] = 'en',
+                         version: str | None = Query(None, pattern=r'^\d+\.\d+\.\d+$')):
+        from rpg_rules.core.level_up import options_endpoint
+        return options_endpoint(repo, edition, payload, lang, version)
+
+    @app.post('/api/v1/editions/{edition}/level-up/check',
+              description="Vérifie des choix de montée de niveau (une étape) ou, avec complete=true, la montée entière ; renvoie valid, errors et la demande de transition validée.")
+    def level_up_check(edition: str, payload: dict = Body(...), lang: Literal['en', 'fr'] = 'en',
+                       version: str | None = Query(None, pattern=r'^\d+\.\d+\.\d+$')):
+        from rpg_rules.core.level_up import check_endpoint
+        return check_endpoint(repo, edition, payload, lang, version)
+
     @app.get("/api/v1/editions/{edition}/sections")
     def sections(edition: str, lang: Literal["en", "fr"] = "en"):
         return repo.sections(edition, lang)
