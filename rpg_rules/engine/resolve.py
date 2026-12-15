@@ -12,6 +12,7 @@ from .conditions import ConditionEngine, condition_ref
 from .inventory import Inventory
 from .events import combat_events
 from .contract import CONTRACT_VERSION, Action, ResolveRequest, Roll, Roller
+from .distances import Distances
 from .kernels import KERNELS
 from .overlay import parameters, with_house_rules, with_translations
 from .package import VOCABULARY, canonical, load_packages
@@ -264,6 +265,16 @@ class Engine:
             result = Inventory(package, self.referral).encumbrance(request, creatures)
         elif action.kind == "identify_item":
             result = Inventory(package, self.referral).identify(request, creatures, gate)
+        elif action.kind == "measure_path":
+            result = Distances(package).measure(request, creatures)
+        elif action.kind == "check_range":
+            weapon = None
+            if action.item is not None:
+                weapon = (self.item(edition, action.item) or {}).get("data")
+                if weapon is None:
+                    raise ValueError("Unknown item")
+            spell = self.spell(edition, action.spell)["range"] if action.spell is not None else None
+            result = Distances(package).check_range(request, creatures, weapon, spell)
         elif action.kind in TRADE_ACTIONS:
             trade = Trade(package, self.referral, lambda ref: self.item(edition, ref), lambda typ: self.items(edition, typ))
             result = (trade.haggle(request, creatures, gate) if action.kind == "haggle"

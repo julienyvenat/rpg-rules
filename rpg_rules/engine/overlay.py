@@ -26,6 +26,10 @@ CONDITION_LISTS = ("conditions",)
 # 1.1.0) refuse donc `parameter/zones-coverage-threshold`. Le paquet scellé n'est jamais modifié (RM-4).
 PARAMETERS = {
     "zones-coverage-threshold": {"path": ("zones", "coverage_threshold"), "type": "number", "min_exclusive": 0, "max": 1},
+    "distances-diagonal-method": {"path": ("distances", "diagonal_method"), "type": "enum",
+                                  "values": ("equal", "alternate", "euclidean")},
+    "distances-difficult-terrain-multiplier": {"path": ("distances", "difficult_terrain_multiplier"), "type": "number",
+                                               "min_exclusive": 0, "max": 10},
 }
 
 
@@ -299,8 +303,10 @@ def parameters(package):
     for slug, spec in sorted(PARAMETERS.items()):
         found = section(package, "parameter/" + slug)
         if found is not None:
+            bounds = ({"values": list(spec["values"])} if spec["type"] == "enum"
+                      else {"min_exclusive": spec["min_exclusive"], "max": spec["max"]})
             out[slug] = {"target": "parameter/" + slug, "path": ".".join(spec["path"]), "type": spec["type"],
-                         "min_exclusive": spec["min_exclusive"], "max": spec["max"], "value": found[0][found[1]]}
+                         **bounds, "value": found[0][found[1]]}
     return out
 
 
@@ -354,9 +360,14 @@ def executable(package, bricks):
 
 
 def check_parameter(target, recipe):
-    """Valeur d'un paramètre réglé par règle maison : un nombre fini dans les bornes déclarées, rien d'autre."""
+    """Valeur d'un paramètre réglé par règle maison : un nombre fini dans les bornes déclarées, ou une des valeurs
+    permises d'un choix, rien d'autre."""
     spec = parameter_spec(target)
     value = recipe.get("value")
+    if spec["type"] == "enum":
+        if set(recipe) != {"value"} or not isinstance(value, str) or value not in spec["values"]:
+            raise ValueError("Invalid parameter value")
+        return {"value": value}
     if set(recipe) != {"value"} or isinstance(value, bool) or not isinstance(value, (int, float)) or not math.isfinite(value) \
             or not spec["min_exclusive"] < value <= spec["max"]:
         raise ValueError("Invalid parameter value")

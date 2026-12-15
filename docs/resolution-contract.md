@@ -10,8 +10,9 @@ règles (RM-27). Les lots 3 et 5
 RM-12 à RM-16) sont décrits à la fin, ainsi que les zones durables (CDC Zones
 d'effet, lot 4, paquet 1.4.0), la lumière (CDC Murs, portes, vision et
 éclairage, lot 4, paquet 1.5.0), puis la charge transportée et
-l'identification d'objets (CDC Butin, lots 0 et 3, paquet 1.6.0) et le
-commerce (CDC Butin, lot 4, paquet 1.7.0).
+l'identification d'objets (CDC Butin, lots 0 et 3, paquet 1.6.0), le
+commerce (CDC Butin, lot 4, paquet 1.7.0) et la mesure des distances (CDC
+Mesure des distances, lot 0, paquet 1.8.0).
 
 ## Principes
 
@@ -839,6 +840,70 @@ reçues.
 pour la même graine, avec une note `rule_not_validated`. Paquet antérieur à
 1.7.0 : `unsupported_action` pour les quatre actions.
 
+## Mesure des distances (CDC Mesure des distances, lot 0, paquet 1.8.0)
+
+Le paquet 1.8.0 reprend 1.7.0 et ajoute `distances`, sans toucher aux
+recettes : `diagonal_method` (SRD « Playing on a Grid » : entrer dans une case
+adjacente, diagonale comprise, coûte une case : `equal`),
+`difficult_terrain_multiplier` (glossaire « Difficult Terrain » : ×2),
+`melee_reach_feet` (5), `reach_property_feet` (10, propriété Allonge),
+`touch_feet` (5) et `max_path_cells` (2 000). Deux méthodes de diagonales,
+absentes du SRD, ne s'appliquent que par règle maison : `alternate` (1 case,
+puis 2, en alternance sur tout le trajet) et `euclidean` (longueur en ligne
+droite). rpg-rules ne stocke rien : la table envoie le trajet, les cases de
+terrain difficile (elle seule connaît la carte, les murs et ce que voit chaque
+joueur) et les créatures placées. Positions en cases, coin haut gauche comme
+les jetons ; une position non entière compte pour la case qui la contient. La
+hauteur (`z`) n'entre pas encore dans les distances (lot 5). Paquet antérieur
+à 1.8.0 : `unsupported_action` pour les deux actions.
+
+### Action `measure_path` (MD-1, MD-2, MD-4, MD-6, MD-16)
+
+```json
+{"kind": "measure_path", "path": [{"x": 0, "y": 0}, {"x": 3, "y": 3}, {"x": 3, "y": 6}],
+ "user": "pc-1", "difficult_cells": [{"x": 3, "y": 4}], "movement_left_feet": 30}
+```
+
+`path` : 2 à 200 points, un segment par point de passage ; chaque segment
+entre dans les cases d'une ligne droite (une case adjacente à chaque pas).
+`difficult_cells` (facultatif) : cases de terrain difficile ; entrer dans une
+case dont l'espace de `user` (facultatif, sa taille vient de la fiche ou du
+stat block) touche une de ces cases coûte `difficult_terrain_multiplier` fois
+plus ; la case de départ ne coûte rien. Réponse : `outcome.distance` avec
+`cells`, `feet`, `meters` (longueur), `movement_cells`, `movement_feet`,
+`movement_meters` (déplacement dépensé, terrain difficile compris),
+`difficult_cells` (cases difficiles entrées), `segments` (mêmes valeurs par
+segment, `from` / `to` en cases), `diagonal_method` et `rules`
+(`rule:grid_movement`, `rule:diagonal_methods` hors méthode du SRD,
+`rule:difficult_terrain` si le trajet en traverse). Avec
+`movement_left_feet` : `remaining_feet` (jamais négatif) et
+`within_movement` (faux : le déplacement dépasse le restant, MD-6). Les mètres
+suivent `zones.meters_per_foot` (1,5 m pour 5 pieds). Moins de deux points,
+trajet de plus de `max_path_cells` cases ou `user` inconnu : 422.
+
+### Action `check_range` (MD-7)
+
+```json
+{"kind": "check_range", "user": "pc-1", "targets": ["orc-1", "orc-2"], "item": "equipment/longbow"}
+```
+
+Une source de portée, et une seule : `item` (arme du catalogue), `spell` (sort
+du catalogue) ou `range_feet` avec `long_range_feet` facultatif (attaque hors
+catalogue, action de monstre). `targets` (ou `target`) et `user` doivent être
+placés. Distance (SRD « Ranges ») : d'une case adjacente à l'espace du tireur
+jusque dans l'espace de la cible, par le plus court chemin, selon la méthode
+des diagonales en vigueur. Arme de corps à corps : allonge (5 pieds, 10 avec
+Allonge) ; arme de jet : allonge ou portée normale, puis portée longue ; arme
+à distance : portées normale et longue de la propriété Munitions. Sort :
+contact = 5 pieds, personnel = le lanceur seul, à vue ou illimité = sans
+limite (la table vérifie la vue), portée spéciale : renvoi au MJ
+`range_special`. Réponse : un `outcome.range` par cible (`distance_cells`,
+`distance_feet`, `normal_feet`, `long_feet`, `band` parmi `normal`, `long`,
+`out_of_range`, `disadvantage` vrai en portée longue, `rules`). Objet inconnu
+ou qui n'est pas une arme, aucune ou plusieurs sources, créature non placée :
+422. Le moteur ne refuse rien : la table grise les cibles hors de portée et le
+MJ peut accorder une exception (MD-12 à MD-14).
+
 ## Traductions validées (lot 7, RM-27 à RM-30)
 
 Voir [translations.md](translations.md). La résolution lit seulement les
@@ -871,9 +936,14 @@ rpg-codex les publie (`GET /api/v1/universes/{id}/house-rules/context`) :
 - Une règle maison peut aussi régler un **paramètre du système** : cible
   `parameter/<slug>`, mode `replace` seulement, recette `{"value": …}`.
   Paramètres réglables : `zones-coverage-threshold` (seuil de couverture des
-  zones, nombre avec `0 < value ≤ 1`, base `0.4`). Le catalogue de résolution
-  les publie dans `house_rule_parameters`, avec leur valeur de base. Un paquet
-  sans zones refuse cette cible (422). Les traductions du gardien ne touchent
+  zones, nombre avec `0 < value ≤ 1`, base `0.4`),
+  `distances-diagonal-method` (choix parmi `equal`, `alternate`,
+  `euclidean`, base `equal`, paquet 1.8.0) et
+  `distances-difficult-terrain-multiplier` (nombre avec `0 < value ≤ 10`,
+  base `2`, paquet 1.8.0). Le catalogue de résolution les publie dans
+  `house_rule_parameters`, avec leur valeur de base, et `values` pour un
+  choix (`type: "enum"`) au lieu de `min_exclusive` / `max`. Un paquet qui
+  n'a pas la donnée visée refuse cette cible (422). Les traductions du gardien ne touchent
   jamais un paramètre.
 
 ## Événements de combat (CDC Effets visuels de combat, lot 1, EV-5, EV-6)
