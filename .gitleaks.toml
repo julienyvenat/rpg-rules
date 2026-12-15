@@ -1,0 +1,10 @@
+# CDC Intégration continue, lot 2 (CI-7) : règles par défaut de gitleaks, plus une exception ciblée.
+[extend]
+useDefault = true
+
+[[allowlists]]
+# « rapier » contient « api » : la règle generic-api-key prend l'identifiant d'équipement qui suit pour une clé
+# (data/dnd5e/…/character_mechanics*.json). Seuls les identifiants SRD `equipment/<slug>` sont écartés.
+description = "Identifiants d'équipement SRD"
+regexTarget = "secret"
+regexes = ['''^equipment/[a-z0-9-]+$''']
