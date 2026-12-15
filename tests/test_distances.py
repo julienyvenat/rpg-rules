@@ -143,6 +143,12 @@ def test_weapon_ranges_normal_long_and_out_of_range(client):
     glaive = ranges(client, archer, [at("orc-1", 2, 0), at("orc-2", 3, 0)], item="equipment/glaive")
     assert glaive["orc-1"]["band"] == "normal" and glaive["orc-2"]["band"] == "out_of_range"
     assert glaive["orc-1"]["rules"] == ["rule:reach"]
+    # Fléchette : arme à distance sans munitions, lancer 20/60 pieds ; pas d'attaque de corps à corps.
+    dart = ranges(client, archer, [at("orc-1", 4, 0), at("orc-2", 5, 0), at("orc-3", 13, 0)], item="equipment/dart")
+    assert [dart[t]["band"] for t in ("orc-1", "orc-2", "orc-3")] == ["normal", "long", "out_of_range"]
+    # Positions dans une case : la case qui les contient, comme pour un trajet.
+    snapped = ranges(client, at("pc-1", 0.5, 0), [at("orc-1", 1.7, 0.2)], item="equipment/dagger")["orc-1"]
+    assert snapped["distance_cells"] == 1 and snapped["band"] == "normal"
 
 
 def test_spell_ranges_and_explicit_range(client):
@@ -154,6 +160,14 @@ def test_spell_ranges_and_explicit_range(client):
     assert touch["ally"]["band"] == "normal" and touch["far"]["band"] == "out_of_range"
     custom = ranges(client, caster, [at("orc-1", 10, 0)], range_feet=30, long_range_feet=120)
     assert custom["orc-1"]["band"] == "long" and custom["orc-1"]["disadvantage"] is True
+    # Sort personnel : le lanceur seul ; une autre cible (cône, émanation) relève de la zone d'effet, renvoi au MJ.
+    body = request({"kind": "check_range", "user": "pc-1", "targets": ["pc-1"], "spell": "spell/shield"}, caster)
+    [effect] = resolve(client, body)["data"]["effects"]
+    assert effect["band"] == "normal" and effect["distance_feet"] == 0
+    body = request({"kind": "check_range", "user": "pc-1", "targets": ["orc-1"], "spell": "spell/burning-hands"},
+                   caster, at("orc-1", 1, 0))
+    data = resolve(client, body)["data"]
+    assert data["outcome"] == "gm_referral" and data["referral"]["reason"] == "range_self"
 
 
 def test_range_follows_house_diagonals_and_large_creatures(client):
@@ -175,6 +189,9 @@ def test_check_range_is_checked(client):
     ranges(client, caster, [at("orc-1", 1, 0)], item="equipment/no-such-thing", status=422)
     ranges(client, caster, [creature("orc-1")], range_feet=30, status=422)  # cible non placée
     ranges(client, creature("pc-1"), [at("orc-1", 1, 0)], range_feet=30, status=422)  # tireur non placé
+    ranges(client, caster, [at("orc-1", 1, 0)], range_feet=30, long_range_feet=10, status=422)  # longue < normale
+    ranges(client, caster, [at("orc-1", 1, 0)], long_range_feet=60, status=422)  # longue sans normale
+    ranges(client, caster, [at("orc-1", 1, 0)], item="equipment/longbow", long_range_feet=900, status=422)
 
 
 def test_older_package_does_not_measure(client):

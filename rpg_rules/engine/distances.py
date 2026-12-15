@@ -104,8 +104,6 @@ class Distances:
                     diagonals += diagonal
                     cost += base * (multiplier if is_hard else 1)
                     previous = step
-            if self.params["diagonal_method"] == "euclidean":
-                diagonals += min(dx, dy)
             segments.append({"from": {"x": start[0], "y": start[1]}, "to": {"x": end[0], "y": end[1]},
                              **self.units(length, grid), **self.units(cost, grid, "movement_")})
             total, movement, entered = total + length, movement + cost, entered + sum(hard)
@@ -127,12 +125,12 @@ class Distances:
         """Cases entre deux créatures (SRD « Ranges ») : d'une case adjacente à l'une jusque dans l'espace de l'autre,
         par le plus court chemin."""
         a, b = self.kernel.view(one), self.kernel.view(other)
+        (ax, ay), (bx, by) = cell(a.position), cell(b.position)
 
         def offset(pa, sa, pb, sb):
             gap = max(pb - (pa + sa), pa - (pb + sb))
             return gap + 1 if gap >= 0 else 0
-        return self.length(offset(a.position.x, a.size_cells, b.position.x, b.size_cells),
-                           offset(a.position.y, a.size_cells, b.position.y, b.size_cells))
+        return self.length(offset(ax, a.size_cells, bx, b.size_cells), offset(ay, a.size_cells, by, b.size_cells))
 
     def reach(self, action, weapon, spell):
         """(normale, longue, règle) en pieds ; normale None : pas de limite (sort à vue ou illimité)."""
@@ -140,12 +138,15 @@ class Distances:
         if weapon is not None:
             props = {p["key"]: p for p in weapon.get("properties") or []}
             melee = params["reach_property_feet"] if "reach" in props else params["melee_reach_feet"]
-            if weapon.get("weapon_type") == "ranged":
-                distance = props["ammunition"]["range"]
-                return distance["normal"], distance["long"], "rule:weapon_range"
-            if "thrown" in props:
-                distance = props["thrown"]["range"]
-                return max(melee, distance["normal"]), distance["long"], "rule:weapon_range"
+            ranged = weapon.get("weapon_type") == "ranged"
+            for key in ("ammunition", "thrown"):
+                if key in props:
+                    distance = props[key]["range"]
+                    # Une arme de corps à corps lancée attaque aussi à son allonge ; une arme à distance, jamais.
+                    normal = distance["normal"] if ranged else max(melee, distance["normal"])
+                    return normal, distance["long"], "rule:weapon_range"
+            if ranged:
+                raise ValueError("Ranged weapon without a range")
             return melee, None, "rule:reach" if "reach" in props else "rule:weapon_range"
         if spell is not None:
             kind = spell["kind"]
@@ -166,10 +167,15 @@ class Distances:
             raise ValueError("Unknown user or targets")
         if sum(x is not None for x in (weapon, spell, action.range_feet)) != 1:
             raise ValueError("Give one of item, spell or range_feet")
+        if action.long_range_feet is not None and (action.range_feet is None or action.long_range_feet < action.range_feet):
+            raise ValueError("long_range_feet needs range_feet and cannot be shorter")
         if weapon is not None and weapon.get("category") != "weapon":
             raise ValueError("Not a weapon")
         if spell is not None and spell["kind"] == "special":
             return {"outcome": "gm_referral", "referral": {"reason": "range_special", "spell": action.spell, "rules": []}}
+        if spell is not None and spell["kind"] == "self" and any(t != action.user for t in targets):
+            # Portée personnelle : une autre créature n'est touchée que par la zone qui part du lanceur (area_of_effect).
+            return {"outcome": "gm_referral", "referral": {"reason": "range_self", "spell": action.spell, "rules": []}}
         normal, long, rule = self.reach(action, weapon, spell)
         user = creatures[action.user]
         if user.position is None or any(creatures[t].position is None for t in targets):
@@ -177,7 +183,7 @@ class Distances:
         effects = []
         for tid in targets:
             if spell is not None and spell["kind"] == "self":
-                cells, band = 0, "normal" if tid == action.user else "out_of_range"
+                cells, band = 0, "normal"
             else:
                 cells = self.between(user, creatures[tid])
                 feet = cells * self.feet_per_cell(grid)

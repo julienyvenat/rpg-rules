@@ -869,7 +869,8 @@ entre dans les cases d'une ligne droite (une case adjacente à chaque pas).
 `difficult_cells` (facultatif) : cases de terrain difficile ; entrer dans une
 case dont l'espace de `user` (facultatif, sa taille vient de la fiche ou du
 stat block) touche une de ces cases coûte `difficult_terrain_multiplier` fois
-plus ; la case de départ ne coûte rien. Réponse : `outcome.distance` avec
+plus ; la case de départ ne coûte rien. En diagonales euclidiennes, le surcoût
+d'un segment suit la part de ses cases entrées qui sont difficiles. Réponse : `outcome.distance` avec
 `cells`, `feet`, `meters` (longueur), `movement_cells`, `movement_feet`,
 `movement_meters` (déplacement dépensé, terrain difficile compris),
 `difficult_cells` (cases difficiles entrées), `segments` (mêmes valeurs par
@@ -888,16 +889,18 @@ trajet de plus de `max_path_cells` cases ou `user` inconnu : 422.
 ```
 
 Une source de portée, et une seule : `item` (arme du catalogue), `spell` (sort
-du catalogue) ou `range_feet` avec `long_range_feet` facultatif (attaque hors
-catalogue, action de monstre). `targets` (ou `target`) et `user` doivent être
-placés. Distance (SRD « Ranges ») : d'une case adjacente à l'espace du tireur
+du catalogue) ou `range_feet` avec `long_range_feet` facultatif, jamais plus
+court (attaque hors catalogue, action de monstre). `targets` (ou `target`) et `user` doivent être
+placés ; une position non entière compte pour la case qui la contient.
+Distance (SRD « Ranges ») : d'une case adjacente à l'espace du tireur
 jusque dans l'espace de la cible, par le plus court chemin, selon la méthode
 des diagonales en vigueur. Arme de corps à corps : allonge (5 pieds, 10 avec
-Allonge) ; arme de jet : allonge ou portée normale, puis portée longue ; arme
-à distance : portées normale et longue de la propriété Munitions. Sort :
-contact = 5 pieds, personnel = le lanceur seul, à vue ou illimité = sans
-limite (la table vérifie la vue), portée spéciale : renvoi au MJ
-`range_special`. Réponse : un `outcome.range` par cible (`distance_cells`,
+Allonge) ; arme de corps à corps de jet : allonge ou portée normale, puis
+portée longue ; arme à distance : portées normale et longue de la propriété
+Munitions, ou Lancer (fléchette). Sort : contact = 5 pieds, personnel = le
+lanceur seul (une autre cible relève de la zone qui part du lanceur,
+`area_of_effect` : renvoi au MJ `range_self`), à vue ou illimité = sans limite
+(la table vérifie la vue), portée spéciale : renvoi au MJ `range_special`. Réponse : un `outcome.range` par cible (`distance_cells`,
 `distance_feet`, `normal_feet`, `long_feet`, `band` parmi `normal`, `long`,
 `out_of_range`, `disadvantage` vrai en portée longue, `rules`). Objet inconnu
 ou qui n'est pas une arme, aucune ou plusieurs sources, créature non placée :
