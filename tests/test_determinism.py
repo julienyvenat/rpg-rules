@@ -19,8 +19,13 @@ def test_en_then_fr_twice_is_byte_identical(built, tmp_path):
         assert first[name] == second[name], name
 
 
+def _not_ingested(name: str) -> bool:
+    # Écrits hors de l'ingest : paquets de résolution (scripts/build_*_package.py) et système text-only, à la main.
+    return "/resolution_versions/" in name or name.startswith("text-only/")
+
+
 def test_committed_data_is_up_to_date(built):
-    committed = _files(ROOT / "data")
+    committed = {k: v for k, v in _files(ROOT / "data").items() if not _not_ingested(k)}
     assert committed, "data/ vide : lancer rpg-rules ingest --lang en puis --lang fr"
     assert committed == _files(built)
 

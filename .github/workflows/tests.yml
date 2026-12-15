@@ -38,6 +38,16 @@ jobs:
           .venv/bin/pip install -e ".[dev]"
           echo "1cba45d139ae7a4abb571dd66b20755260de1303f5260f0f0e3c799684e835b1  vendor/rpg_kit-0.1.1-py3-none-any.whl" | sha256sum -c -
           .venv/bin/pip install --no-deps vendor/rpg_kit-0.1.1-py3-none-any.whl
+      # Les tests d'ingest se sautent sans les PDF du SRD : on les télécharge (sha256 vérifié) pour qu'ils tournent,
+      # et un téléchargement en échec fait échouer la CI au lieu de sauter ces tests en silence.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            sources/*.pdf
+            .cache
+          key: srd-${{ hashFiles('rpg_rules/ingest/**') }}
+      - name: Sources du SRD
+        run: .venv/bin/python scripts/fetch_sources.py
       - name: Tests
         env:
           # Mandataire mort pour les clients HTTP qui lisent l'environnement ; les autres (trust_env=False) échouent faute de clé.
