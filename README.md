@@ -1,5 +1,7 @@
 # rpg-rules
 
+[![tests](https://github.com/julienyvenat/rpg-rules/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/julienyvenat/rpg-rules/actions/workflows/tests.yml)
+
 Plateforme de référence des règles de jeux de rôle, servie à la fois aux humains (web UI), aux logiciels (API REST) et aux IA (serveur MCP). Contenu v1 : le **SRD 5.2.1** en anglais et en français, en lecture seule. La spécification complète est dans [`docs/spec-v1.md`](docs/spec-v1.md).
 
 ## État
