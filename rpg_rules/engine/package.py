@@ -45,6 +45,8 @@ class Package(BaseModel):
     identification: dict | None = None
     # Commerce : pièces, rachat, valeur des objets magiques, marchandage, marchands (paquet 1.7.0, CDC Butin, lot 4).
     trade: dict | None = None
+    # Mesure des distances : diagonales, terrain difficile, allonges (paquet 1.8.0, CDC Mesure des distances, lot 0).
+    distances: dict | None = None
 
 
 class Text(BaseModel):

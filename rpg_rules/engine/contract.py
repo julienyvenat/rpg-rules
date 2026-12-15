@@ -122,6 +122,12 @@ class Creature(BaseModel):
     carrying_capacity_lb: float | None = Field(None, ge=0, le=1e6)
 
 
+class Cell(Strict):
+    """Case de la grille (coin haut gauche à (0, 0))."""
+    x: int = Field(ge=-100000, le=100000)
+    y: int = Field(ge=-100000, le=100000)
+
+
 class Grid(Strict):
     """Grille de la carte, comme la table la décrit : longueur d'une case et unité."""
     distance_per_cell: float = Field(gt=0, le=1000)
@@ -268,6 +274,12 @@ class Action(Strict):
     merchant: str | None = Field(None, max_length=40)
     settlement: str | None = Field(None, max_length=40)
     seed: int | None = Field(None, ge=0, le=2**53)
+    # Mesure des distances (CDC Mesure des distances, lot 0) : trajet en cases, terrain difficile, déplacement restant,
+    # portée longue donnée par la table (attaque hors catalogue).
+    path: list[Position] | None = Field(None, max_length=200)
+    difficult_cells: list[Cell] = Field(default_factory=list, max_length=20000)
+    movement_left_feet: float | None = Field(None, ge=0, le=100000)
+    long_range_feet: float | None = Field(None, ge=0, le=100000)
 
     @field_validator("rollers", mode="before")
     @classmethod
