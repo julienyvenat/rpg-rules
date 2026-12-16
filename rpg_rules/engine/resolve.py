@@ -13,6 +13,7 @@ from .inventory import Inventory
 from .events import combat_events
 from .contract import CONTRACT_VERSION, Action, ResolveRequest, Roll, Roller
 from .distances import Distances
+from .heights import Heights
 from .kernels import KERNELS
 from .overlay import parameters, with_house_rules, with_translations
 from .package import VOCABULARY, canonical, load_packages
@@ -275,12 +276,21 @@ class Engine:
                     raise ValueError("Unknown item")
             spell = self.spell(edition, action.spell)["range"] if action.spell is not None else None
             result = Distances(package).check_range(request, creatures, weapon, spell)
+        elif action.kind == "jump":
+            result = Heights(package).jump(request, creatures)
+        elif action.kind == "fall":
+            result = Heights(package).fall(request, creatures, gate)
         elif action.kind in TRADE_ACTIONS:
             trade = Trade(package, self.referral, lambda ref: self.item(edition, ref), lambda typ: self.items(edition, typ))
             result = (trade.haggle(request, creatures, gate) if action.kind == "haggle"
                       else getattr(trade, TRADE_ACTIONS[action.kind])(request))
         else:
             result = KERNELS[package["kernel"]["id"]](package).resolve(request, creatures, gate)
+        if package.get("heights") and action.kind != "fall" and result["outcome"] == "effects":
+            # Une créature en vol qui devient neutralisée, à terre ou immobile tombe (HA-10), quel que soit l'état posé
+            # (action d'état, sort, état inclus) ; la chute elle-même se résout par l'action `fall`.
+            for target in sorted(result.get("conditions", {})):
+                Heights(package).falls(result, creatures, target)
         if result["outcome"] == "effects":
             # Événements de combat (EV-5) : seulement une fois la résolution terminée, jamais avant les dés (EV-6).
             events = combat_events(package, action, result["effects"])

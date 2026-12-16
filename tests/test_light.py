@@ -44,7 +44,7 @@ def test_package_is_sealed_and_cites_vision_and_light():
 def test_dim_light_gives_disadvantage_on_perception(client):
     data = resolve(client, perception(at("pc-1", 0, 0, light="dim")))
     roll = data["rolls"][0]
-    assert data["catalog"]["version"] == "1.8.0"
+    assert data["catalog"]["version"] == "1.9.0"
     assert roll["mode"] == "disadvantage" and roll["disadvantage_sources"] == ["light:dim"]
     assert "rule:light" in roll["rules"]
 

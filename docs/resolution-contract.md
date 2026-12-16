@@ -11,8 +11,9 @@ RM-12 à RM-16) sont décrits à la fin, ainsi que les zones durables (CDC Zones
 d'effet, lot 4, paquet 1.4.0), la lumière (CDC Murs, portes, vision et
 éclairage, lot 4, paquet 1.5.0), puis la charge transportée et
 l'identification d'objets (CDC Butin, lots 0 et 3, paquet 1.6.0), le
-commerce (CDC Butin, lot 4, paquet 1.7.0) et la mesure des distances (CDC
-Mesure des distances, lot 0, paquet 1.8.0).
+commerce (CDC Butin, lot 4, paquet 1.7.0), la mesure des distances (CDC
+Mesure des distances, lot 0, paquet 1.8.0) et la hauteur (CDC Hauteur et
+altitude, lot 0, paquet 1.9.0).
 
 ## Principes
 
@@ -386,15 +387,17 @@ déclencheurs de fin, d'un mode de cumul et d'états inclus (voir « États »).
 
 - `contract_version` (`"1"`) : forme de la requête et de la réponse. Un
   changement incompatible crée une version 2.
-- `vocabulary_version` (`"7"` depuis le commerce) : liste des briques, faits
+- `vocabulary_version` (`"9"` depuis la hauteur) : liste des briques, faits
   situationnels et statuts de règle. La v2 (lot 2) ajoute `effect.death`, le
   type `time` et les paramètres `when`/`relation` ; la v3 ajoute les briques
   de zone, de dégâts, de soins et d'usage ; la v4 (lot 4) les briques de sort
   et de ressource ; la v5 `outcome.zone_trigger` et le paramètre `lingering`
   de `spell.preview` et `spell.cast` ; la v6 `outcome.encumbrance` et
   `outcome.identification` ; la v7 `outcome.trade_offer`, `outcome.haggle`,
-  `outcome.trade_payment` et `outcome.merchant_stock`. Elle reste compatible
-  avec les paquets en v1 à v6
+  `outcome.trade_payment` et `outcome.merchant_stock` ; la v8
+  `outcome.distance` et `outcome.range` ; la v9 `outcome.jump`,
+  `outcome.fall` et `effect.falls`. Elle reste compatible avec les paquets en
+  v1 à v8
   (`compatible_versions`). On ajoute une brique seulement quand
   plusieurs règles en ont besoin (CDC §11).
 - `catalog.version` et `catalog.sha256` : paquet de système utilisé, présent
@@ -426,11 +429,14 @@ Champs ajoutés aux créatures du contexte, tous facultatifs :
 | `saving_throws` | Bonus de sauvegarde déjà calculés (`{"dex": 6}`), prioritaires sur le calcul du lot 1 |
 | `damage_resistances`, `damage_immunities`, `damage_vulnerabilities`, `condition_immunities` | Défenses (RM-18) ; `all` vaut pour tous les types. Elles s'**ajoutent** à celles du stat block |
 | `hit_points` | `{current, max, temp}` : si présent, la réponse donne aussi les PV avant et après |
+| `speeds` | Vitesses en pieds `{walk, fly, climb, swim, burrow, hover}` (paquet 1.9.0) ; par défaut, celles du stat block |
+| `flying` | Vrai si la créature est en vol (paquet 1.9.0) : elle peut tomber, voir « Hauteur et altitude » |
 
 `context.grid` décrit la carte comme la table : `{distance_per_cell, unit: "ft"|"m"}`.
 En mètres, le paquet applique la convention du SRD FR (1,5 m = 5 pieds,
 `meters_per_foot: 0.3`). Sans grille : cases de 5 pieds. Une `position` est la
-case en haut à gauche de l'emprise (`x`, `y` en cases, comme les jetons de la table).
+case en haut à gauche de l'emprise (`x`, `y` en cases, comme les jetons de la table),
+avec `altitude_m` facultatif (mètres, 0 par défaut, voir « Hauteur et altitude »).
 
 ### Zones d'effet (RM-13, CDC Zones d'effet ZE-6, ZE-7, ZE-9)
 
@@ -461,7 +467,8 @@ case en haut à gauche de l'emprise (`x`, `y` en cases, comme les jetons de la t
   (`creature`, `cells_covered`, `max_coverage`), `unplaced` (créatures sans
   position), `in_range`, et `cells` si `include_cells` est demandé (`null`
   au-delà de 10 000 cases examinées).
-- Hors v1 : murs, lignes de vue et hauteur. Le MJ corrige la liste (ZE-10) en
+- Hors v1 : murs et lignes de vue (la hauteur entre dans les zones depuis le
+  paquet 1.9.0, voir « Hauteur et altitude »). Le MJ corrige la liste (ZE-10) en
   renvoyant l'action avec `targets` explicites, qui remplacent alors le calcul.
 
 ### Dégâts et soins (lot 3)
@@ -854,8 +861,8 @@ droite). rpg-rules ne stocke rien : la table envoie le trajet, les cases de
 terrain difficile (elle seule connaît la carte, les murs et ce que voit chaque
 joueur) et les créatures placées. Positions en cases, coin haut gauche comme
 les jetons ; une position non entière compte pour la case qui la contient. La
-hauteur (`z`) n'entre pas encore dans les distances (lot 5). Paquet antérieur
-à 1.8.0 : `unsupported_action` pour les deux actions.
+hauteur entre dans les distances depuis le paquet 1.9.0 (« Hauteur et
+altitude » ci-dessous). Paquet antérieur à 1.8.0 : `unsupported_action` pour les deux actions.
 
 ### Action `measure_path` (MD-1, MD-2, MD-4, MD-6, MD-16)
 
@@ -906,6 +913,108 @@ lanceur seul (une autre cible relève de la zone qui part du lanceur,
 ou qui n'est pas une arme, aucune ou plusieurs sources, créature non placée :
 422. Le moteur ne refuse rien : la table grise les cibles hors de portée et le
 MJ peut accorder une exception (MD-12 à MD-14).
+
+## Hauteur et altitude (CDC Hauteur et altitude, lot 0, paquet 1.9.0)
+
+Le paquet 1.9.0 reprend 1.8.0 et ajoute `heights`, sans toucher aux
+recettes : `climb_extra_cost` (glossaire « Climbing » : chaque pied
+d'escalade coûte un pied de plus, sauf avec une vitesse d'escalade), `jump`
+(« Long Jump », « High Jump »), `fall` (« Falling » : 1d6 contondants par
+tranche de 10 pieds, 20d6 au plus, à terre si la chute inflige des dégâts) et
+`flying_falls_when` (« Flying »). La forme `cylinder` devient un vrai cylindre
+(disque de base et hauteur), et chaque monstre reçoit ses vitesses
+(`monsters[*].speed`). Rien n'est conservé (RM-2) : la table envoie
+l'altitude de chaque position.
+
+**Altitude.** `altitude_m` (mètres, de −10 000 à 10 000, 0 par défaut) s'ajoute
+à toute `position` et à tout point de `path` ; l'ancien champ `z`, jamais lu,
+est refusé (422). L'altitude se convertit en cases de la grille
+(`distance_per_cell` ; 1,5 m = 1 case) et devient une troisième coordonnée :
+une créature occupe autant de cases de haut que de large, à partir de son
+altitude. Sans altitude (toutes à 0) ou avec un paquet antérieur à 1.9.0,
+toutes les réponses sont celles du paquet 1.8.0 (l'altitude est ignorée).
+
+**Distances (HA-8, HA-11).** `measure_path` et `check_range` comptent la
+hauteur comme une direction de plus de la grille, avec la méthode des
+diagonales en vigueur : en `equal`, un pas en diagonale, montée comprise,
+coûte une case ; `alternate` compte les diagonales en alternance ; `euclidean`
+mesure la ligne droite en 3 dimensions. Les attaques au contact, la vision
+dans le noir et `area_of_effect` (`in_range`) mesurent aussi la hauteur. En
+cases (`measure_path`, `check_range`, contact, vision), une altitude non entière
+compte pour la case qui la contient, comme `x` et `y`.
+
+**Déplacement (HA-10).** `measure_path` accepte `movement_mode` (`walk`, par
+défaut, ou `fly`). Dès qu'un point a une altitude ou qu'un mode est donné,
+`outcome.distance` ajoute `movement_mode`, `climbing` (vrai si un pas à pied
+change d'altitude) et, dans `segments`, `altitude_m` de `from` et `to`.
+- À pied, un pas qui change d'altitude est de l'escalade : il coûte
+  `climb_extra_cost` case de plus (règle `rule:climbing`), sauf si `user` a une
+  vitesse d'escalade (`rule:climb_speed`). Le terrain difficile (au sol)
+  s'ajoute.
+- En vol (`rule:fly_speed`), sans vitesse de vol : `allowed: false` et
+  `refusal: "no_fly_speed"`. Le terrain difficile au sol ne compte pas
+  au-dessus du sol.
+- Sans `movement_left_feet`, avec `movement_mode` : le déplacement restant est
+  la vitesse du mode (`speeds.walk` ou `speeds.fly`, sinon celle du stat
+  block) ; `within_movement: false` refuse un trajet trop long.
+
+**Zones (HA-9).** L'origine d'une zone a une altitude (`origin.altitude_m`, ou
+celle de `origin_creature` pour une émanation) ; `direction` reste horizontale
+(`altitude_m` non nul : 422). Une créature est touchée si la zone couvre une de
+ses cases à la hauteur de son espace la plus proche de la zone :
+- `sphere` : boule de rayon `size_feet` ; une créature en l'air dans le rayon
+  est touchée, pas au-delà ;
+- `cone` : cône horizontal depuis l'origine, aussi large en hauteur qu'en
+  largeur ; un cône soufflé au sol ne touche pas une créature à 15 m ;
+- `line` et `cube` : aussi hauts que larges, centrés sur l'altitude de
+  l'origine (la direction étant horizontale, l'origine est au milieu d'une face
+  verticale) : un cube de 15 pieds lancé du sol couvre jusqu'à 2,25 m de haut,
+  pas une créature qui vole à 3 m ;
+- `cylinder` : du disque de base (altitude de l'origine) jusqu'à
+  `area.height_feet` au-dessus ; sans `height_feet`, hauteur illimitée ;
+- `emanation` : autour de l'espace en 3 dimensions de la créature d'origine.
+
+### Action `jump` (HA-10)
+
+```json
+{"kind": "jump", "user": "pc-1", "jump": "long", "running_start": true, "jump_feet": 12, "movement_left_feet": 20}
+```
+
+`jump` : `long` (la valeur de Force, en pieds) ou `high` (3 + modificateur de
+Force, 0 au moins) ; moitié sans `running_start` (10 pieds d'élan). Réponse :
+`outcome.jump` avec `max_feet`, `max_meters`, `max_cells`, `movement_feet`
+(chaque pied sauté coûte un pied de déplacement), `rules`
+(`rule:long_jump` ou `rule:high_jump`) ; avec `jump_feet`, `allowed` (faux
+au-delà du maximum) ; avec `movement_left_feet`, `remaining_feet` et
+`within_movement`. Force inconnue (ni fiche, ni stat block) : renvoi au MJ
+`insufficient_context`. Type de saut absent ou `user` inconnu : 422.
+
+### Action `fall` (HA-10)
+
+```json
+{"kind": "fall", "user": "pc-1", "landing_altitude_m": 0}
+```
+
+Hauteur de chute : `fall_m`, sinon l'altitude de `user` moins
+`landing_altitude_m` (0 par défaut ; plus haut que la créature : 422).
+Le moteur demande les dés (`roll_required`, 1d6 par tranche de 3 m, 20d6 au
+plus), puis, avec les dés obtenus, renvoie `outcome.fall` (`fall_meters`,
+`fall_feet`, `dice`, `damage_type`, `prone`, `rule:falling`),
+`outcome.damage` (résistances et immunités comprises) et la pose de l'état à
+terre si la chute inflige des dégâts (`effect.apply_condition`, `conditions`,
+événements `damage` puis `condition_applied`). Moins de 3 m : `outcome.fall`
+seul, sans dé. Ni hauteur ni position : 422.
+
+**Créature en vol qui tombe.** Quand une réponse pose un état (action
+`apply_condition`, sort, état inclus par un autre) sur une créature
+`flying: true`, en l'air, sans vol stationnaire (`speeds.hover` ou stat
+block), et que l'état la rend neutralisée, à terre, ou met sa vitesse à 0, la
+réponse ajoute `effect.falls` (`creature`, `altitude_m`, `reason` :
+`condition/incapacitated`, `condition/prone` ou `speed_zero`, `rule:flying`).
+La table résout ensuite la chute par l'action `fall`.
+
+Paquet antérieur à 1.9.0 : `unsupported_action` pour `jump` et `fall`, pas
+d'`effect.falls`.
 
 ## Traductions validées (lot 7, RM-27 à RM-30)
 

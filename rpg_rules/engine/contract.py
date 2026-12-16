@@ -13,9 +13,10 @@ class Strict(BaseModel):
 
 
 class Position(Strict):
+    """Point de la carte en cases (coin haut gauche), et altitude en mètres (CDC Hauteur et altitude, HA-1 : 0 = au sol)."""
     x: float
     y: float
-    z: float = 0
+    altitude_m: float = Field(0, ge=-10000, le=10000)
 
 
 class EndTrigger(BaseModel):
@@ -76,6 +77,16 @@ class Item(Strict):
     held: bool | None = None
 
 
+class Speeds(Strict):
+    """Vitesses en pieds lues sur la fiche ou le stat block ; `hover` : vol stationnaire."""
+    walk: int | None = Field(None, ge=0, le=10000)
+    fly: int | None = Field(None, ge=0, le=10000)
+    climb: int | None = Field(None, ge=0, le=10000)
+    swim: int | None = Field(None, ge=0, le=10000)
+    burrow: int | None = Field(None, ge=0, le=10000)
+    hover: bool = False
+
+
 class Creature(BaseModel):
     """Extrait de fiche ou de stat block. Les champs non listés sont acceptés mais pas interprétés."""
     model_config = ConfigDict(extra="allow", strict=True)
@@ -120,6 +131,9 @@ class Creature(BaseModel):
     size: Literal["tiny", "small", "medium", "large", "huge", "gargantuan"] | None = None
     species: str | None = Field(None, max_length=120)
     carrying_capacity_lb: float | None = Field(None, ge=0, le=1e6)
+    # Hauteur et altitude (CDC Hauteur et altitude, lot 0) : vitesses (sinon celles du stat block) et vol en cours.
+    speeds: Speeds | None = None
+    flying: bool = False
 
 
 class Cell(Strict):
@@ -176,6 +190,7 @@ class Area(Strict):
     origin: Position | None = None
     direction: Position | None = None
     origin_creature: str | None = Field(None, max_length=120)
+    height_feet: float | None = Field(None, gt=0, le=10000)
 
 
 class Check(Strict):
@@ -280,6 +295,13 @@ class Action(Strict):
     difficult_cells: list[Cell] = Field(default_factory=list, max_length=20000)
     movement_left_feet: float | None = Field(None, ge=0, le=100000)
     long_range_feet: float | None = Field(None, ge=0, le=100000)
+    # Hauteur et altitude (CDC Hauteur et altitude, lot 0) : mode de déplacement, saut, chute.
+    movement_mode: Literal["walk", "fly"] | None = None
+    jump: Literal["long", "high"] | None = None
+    running_start: bool = False
+    jump_feet: float | None = Field(None, ge=0, le=10000)
+    fall_m: float | None = Field(None, ge=0, le=100000)
+    landing_altitude_m: float | None = Field(None, ge=-10000, le=10000)
 
     @field_validator("rollers", mode="before")
     @classmethod

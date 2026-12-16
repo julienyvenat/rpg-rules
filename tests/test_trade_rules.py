@@ -6,7 +6,7 @@ from rpg_rules.core.database import DEFAULT_DATA
 from rpg_rules.engine.package import load_packages
 from rpg_rules.ingest.trade_package import build_trade_package
 from .test_core_api import EDITION, client, repo, service_db  # noqa: F401
-from .test_resolution import PACKAGE_1_7_0, PACKAGE_1_8_0, creature, request, resolve
+from .test_resolution import PACKAGE_1_7_0, PACKAGE_1_9_0, creature, request, resolve
 from .test_spells import SRD
 
 
@@ -36,7 +36,7 @@ def test_package_1_7_0_is_reproducible_and_sealed():
 def test_offer_buys_at_srd_cost_and_buys_back_at_half(client):
     """BU-15, BU-18 : une épée longue coûte 15 po ; le marchand la rachète la moitié (SRD « Selling Equipment »)."""
     data = resolve(client, trade({"kind": "trade_offer", "item": "equipment/longsword", "side": "buy"}))["data"]
-    assert data["outcome"] == "effects" and data["catalog"] == {"version": "1.8.0", "sha256": PACKAGE_1_8_0}
+    assert data["outcome"] == "effects" and data["catalog"] == {"version": "1.9.0", "sha256": PACKAGE_1_9_0}
     assert bricks(data, "outcome.trade_offer") == [{"brick": "outcome.trade_offer", "item": "equipment/longsword",
         "side": "buy", "unit_cp": 1500, "price_cp": 1500, "rules": ["rule:coin_values"]}]
     sell = resolve(client, trade({"kind": "trade_offer", "item": "equipment/longsword", "side": "sell"}), lang="fr")["data"]
