@@ -939,7 +939,9 @@ hauteur comme une direction de plus de la grille, avec la méthode des
 diagonales en vigueur : en `equal`, un pas en diagonale, montée comprise,
 coûte une case ; `alternate` compte les diagonales en alternance ; `euclidean`
 mesure la ligne droite en 3 dimensions. Les attaques au contact, la vision
-dans le noir et `area_of_effect` (`in_range`) mesurent aussi la hauteur.
+dans le noir et `area_of_effect` (`in_range`) mesurent aussi la hauteur. En
+cases (`measure_path`, `check_range`, contact, vision), une altitude non entière
+compte pour la case qui la contient, comme `x` et `y`.
 
 **Déplacement (HA-10).** `measure_path` accepte `movement_mode` (`walk`, par
 défaut, ou `fly`). Dès qu'un point a une altitude ou qu'un mode est donné,
@@ -965,7 +967,9 @@ ses cases à la hauteur de son espace la plus proche de la zone :
 - `cone` : cône horizontal depuis l'origine, aussi large en hauteur qu'en
   largeur ; un cône soufflé au sol ne touche pas une créature à 15 m ;
 - `line` et `cube` : aussi hauts que larges, centrés sur l'altitude de
-  l'origine ;
+  l'origine (la direction étant horizontale, l'origine est au milieu d'une face
+  verticale) : un cube de 15 pieds lancé du sol couvre jusqu'à 2,25 m de haut,
+  pas une créature qui vole à 3 m ;
 - `cylinder` : du disque de base (altitude de l'origine) jusqu'à
   `area.height_feet` au-dessus ; sans `height_feet`, hauteur illimitée ;
 - `emanation` : autour de l'espace en 3 dimensions de la créature d'origine.
@@ -1001,9 +1005,10 @@ terre si la chute inflige des dégâts (`effect.apply_condition`, `conditions`,
 événements `damage` puis `condition_applied`). Moins de 3 m : `outcome.fall`
 seul, sans dé. Ni hauteur ni position : 422.
 
-**Créature en vol qui tombe.** `apply_condition` sur une créature
+**Créature en vol qui tombe.** Quand une réponse pose un état (action
+`apply_condition`, sort, état inclus par un autre) sur une créature
 `flying: true`, en l'air, sans vol stationnaire (`speeds.hover` ou stat
-block) : si l'état la rend neutralisée, à terre, ou met sa vitesse à 0, la
+block), et que l'état la rend neutralisée, à terre, ou met sa vitesse à 0, la
 réponse ajoute `effect.falls` (`creature`, `altitude_m`, `reason` :
 `condition/incapacitated`, `condition/prone` ou `speed_zero`, `rule:flying`).
 La table résout ensuite la chute par l'action `fall`.

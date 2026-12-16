@@ -123,9 +123,10 @@ class EffectsMixin:
 
     def distance_feet(self, one, other, grid):
         """Distance entre deux emprises, en pieds : cases d'écart (Chebyshev) + 1, comme les cases adjacentes à 5 pieds.
-        En hauteur, une créature occupe autant de cases de haut que de large."""
+        En hauteur, une créature occupe autant de cases de haut que de large, à partir de la case de son altitude
+        (comme `check_range`)."""
         a, b = self.view(one), self.view(other)
-        az, bz = self.altitude_cells(a.position, grid), self.altitude_cells(b.position, grid)
+        az, bz = self.altitude_cells(a.position, grid, whole=True), self.altitude_cells(b.position, grid, whole=True)
         gaps = [max(0, b.position.x - (a.position.x + a.size_cells), a.position.x - (b.position.x + b.size_cells)),
                 max(0, b.position.y - (a.position.y + a.size_cells), a.position.y - (b.position.y + b.size_cells)),
                 max(0, bz - (az + a.size_cells), az - (bz + b.size_cells))]

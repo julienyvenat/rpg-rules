@@ -8,6 +8,7 @@ from rpg_rules.ingest.heights_package import build_heights_package, monster_spee
 from .test_core_api import EDITION, client, repo, service_db  # noqa: F401
 from .test_distances import METRIC, load, parameter_rule
 from .test_resolution import PACKAGE_1_9_0, creature, request, resolve
+from .test_spells import GUARDS, WARLOCK, cast
 
 
 def at(cid, x, y, altitude_m=0, **extra):
@@ -92,6 +93,10 @@ def test_path_distance_counts_height_with_the_diagonal_method(client):
     body["context"]["house_rules"] = [parameter_rule("distances-diagonal-method", "alternate")]
     body["action"]["path"] = path((0, 0, 0), (4, 0, 6))
     assert only(resolve(client, body)["data"], "outcome.distance")["cells"] == 6
+    # Sans terrain difficile ni escalade, le déplacement est la longueur, même quand les trois axes changent.
+    body["action"]["path"] = path((0, 0, 0), (1, 1, 0), (4, 3, 1.5))
+    alternate = only(resolve(client, body)["data"], "outcome.distance")
+    assert alternate["movement_feet"] == alternate["feet"] == 25
 
 
 def test_climbing_costs_extra_movement_unless_climb_speed(client):
@@ -166,6 +171,8 @@ def test_prone_creature_attacked_from_the_air_is_not_within_5_feet(client):
     near = act(client, attack, prone, at("harpy", 1, 0, 1.5))["rolls"][0]
     above = act(client, attack, prone, at("harpy", 1, 0, 4.5))["rolls"][0]
     assert near["mode"] == "advantage" and above["mode"] == "disadvantage"
+    # Une altitude non entière compte pour la case qui la contient, comme pour check_range : à 2,9 m, au contact.
+    assert act(client, attack, prone, at("harpy", 1, 0, 2.9))["rolls"][0]["mode"] == "advantage"
 
 
 # Zones d'effet (HA-9) -------------------------------------------------------------------------------------------------
@@ -318,6 +325,12 @@ def test_flying_creature_that_loses_flight_falls(client):
     assert falls("condition/prone", ghost) == []
     perched = at("harpy", 0, 0, 9, speeds={"walk": 20, "fly": 40})  # posée sur un toit
     assert falls("condition/prone", perched) == []
+    # Un état posé par un sort fait aussi tomber : Immobilisation de personne sur un garde qui vole.
+    flyer = {**GUARDS[0], "position": {"x": 3, "y": 0, "altitude_m": 6}, "flying": True, "speeds": {"walk": 30, "fly": 30}}
+    body = cast("hold-person", "wlk", WARLOCK, flyer, targets=["guard-0"])
+    body["context"]["grid"] = METRIC
+    held = resolve(client, {**body, "rolls": [{"id": "saving_throw:guard-0", "dice": [2]}]})["data"]
+    assert [e["creature"] for e in held["effects"] if e["brick"] == "effect.falls"] == ["guard-0"]
     old = act(client, {"kind": "apply_condition", "target": "harpy", "condition": "condition/prone"}, harpy, version="1.8.0")
     assert not [e for e in old["effects"] if e["brick"] == "effect.falls"]
 

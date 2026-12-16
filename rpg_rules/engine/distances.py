@@ -21,21 +21,23 @@ def cell(position):
 
 
 def line(start, end):
-    """Cases entrées d'une case à l'autre, une case adjacente à chaque pas (Bresenham à 8 voisins, 26 en hauteur)."""
+    """Cases entrées d'une case à l'autre, une case adjacente à chaque pas (Bresenham à 8 voisins). En hauteur, l'axe
+    le plus court ne bouge qu'avec l'axe moyen : le trajet garde le plus petit nombre de pas en diagonale."""
     deltas = [abs(b - a) for a, b in zip(start, end)]
     signs = [(b > a) - (b < a) for a, b in zip(start, end)]
-    major = deltas.index(max(deltas))
-    errors = [deltas[major] // 2] * len(deltas)
+    major, middle, minor = sorted(range(len(deltas)), key=lambda axis: -deltas[axis])
+    error, minor_error = deltas[major] // 2, deltas[middle] // 2
     steps, current = [], list(start)
     for _ in range(deltas[major]):
         current[major] += signs[major]
-        for axis in range(len(deltas)):
-            if axis == major:
-                continue
-            errors[axis] -= deltas[axis]
-            if errors[axis] < 0:
-                current[axis] += signs[axis]
-                errors[axis] += deltas[major]
+        error -= deltas[middle]
+        if error < 0:
+            current[middle] += signs[middle]
+            error += deltas[major]
+            minor_error -= deltas[minor]
+            if minor_error < 0:
+                current[minor] += signs[minor]
+                minor_error += deltas[middle]
         steps.append(tuple(current))
     return steps
 

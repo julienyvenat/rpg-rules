@@ -260,9 +260,6 @@ class Engine:
                 creatures = {cid: c.model_copy(update={"condition_immunities": kernel.view(c).condition_immunities})
                              for cid, c in creatures.items()}
             result = getattr(engine, CONDITION_ACTIONS[action.kind])(request, creatures)
-            if action.kind == "apply_condition" and package.get("heights"):
-                # Une créature en vol qui devient neutralisée, à terre ou immobile tombe (HA-10).
-                Heights(package).falls(result, creatures, action.target)
         elif action.kind in TIME_ACTIONS:
             result = getattr(Clock(package, lambda ref: self.spell(edition, ref)), TIME_ACTIONS[action.kind])(request)
         elif action.kind == "encumbrance":
@@ -289,6 +286,11 @@ class Engine:
                       else getattr(trade, TRADE_ACTIONS[action.kind])(request))
         else:
             result = KERNELS[package["kernel"]["id"]](package).resolve(request, creatures, gate)
+        if package.get("heights") and action.kind != "fall" and result["outcome"] == "effects":
+            # Une créature en vol qui devient neutralisée, à terre ou immobile tombe (HA-10), quel que soit l'état posé
+            # (action d'état, sort, état inclus) ; la chute elle-même se résout par l'action `fall`.
+            for target in sorted(result.get("conditions", {})):
+                Heights(package).falls(result, creatures, target)
         if result["outcome"] == "effects":
             # Événements de combat (EV-5) : seulement une fois la résolution terminée, jamais avant les dés (EV-6).
             events = combat_events(package, action, result["effects"])
