@@ -47,6 +47,8 @@ class Package(BaseModel):
     trade: dict | None = None
     # Mesure des distances : diagonales, terrain difficile, allonges (paquet 1.8.0, CDC Mesure des distances, lot 0).
     distances: dict | None = None
+    # Hauteur et altitude : escalade, sauts, chutes, vol (paquet 1.9.0, CDC Hauteur et altitude, lot 0).
+    heights: dict | None = None
 
 
 class Text(BaseModel):

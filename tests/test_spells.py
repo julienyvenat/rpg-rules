@@ -14,7 +14,7 @@ from rpg_rules.engine.package import load_packages
 from rpg_rules.ingest.spell_package import build_spell_package
 from rpg_rules.ingest.spell_rules import parse_spell
 from .test_core_api import EDITION, client, repo, service_db
-from .test_resolution import PACKAGE_1_3_0, PACKAGE_1_8_0, creature, resolve
+from .test_resolution import PACKAGE_1_3_0, PACKAGE_1_9_0, creature, resolve
 
 SRD = Path(DEFAULT_DATA) / "dnd5e" / "srd-5.2.1"
 
@@ -54,7 +54,7 @@ FIREBALL_AREA = {"origin": {"x": 11, "y": 0}}
 def test_fireball_level_3_then_5_with_upcast_preview(client):
     """Acceptation : Boule de feu au niveau 3, puis 5 avec l'aperçu des dégâts augmentés, avant de placer la zone."""
     at3 = resolve(client, cast("fireball", "wiz", WIZARD))["data"]
-    assert at3["outcome"] == "effects" and at3["catalog"] == {"version": "1.8.0", "sha256": PACKAGE_1_8_0}
+    assert at3["outcome"] == "effects" and at3["catalog"] == {"version": "1.9.0", "sha256": PACKAGE_1_9_0}
     [preview] = at3["effects"]
     assert preview["brick"] == "spell.preview" and preview["status"] == "validated"
     assert preview["cost"] == {"kind": "spell_slot", "slot_level": 3, "remaining": 3}

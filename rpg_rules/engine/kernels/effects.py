@@ -6,6 +6,7 @@ sont décrits, la table les renvoie, puis les effets sont calculés.
 """
 from __future__ import annotations
 
+import math
 from types import SimpleNamespace
 
 from .. import zones
@@ -67,6 +68,15 @@ class EffectsMixin:
             return params["default_cell_feet"]
         return grid.distance_per_cell if grid.unit == "ft" else grid.distance_per_cell / params["meters_per_foot"]
 
+    def altitude_cells(self, position, grid, whole=False):
+        """Altitude d'une position en cases (paquet 1.9.0, CDC Hauteur et altitude) ; 0 avec un paquet sans hauteur.
+
+        `whole` : case entière, comme les coordonnées x et y d'un jeton."""
+        if not self.package.get("heights") or position is None:
+            return 0
+        cells = position.altitude_m / (self.feet_per_cell(grid) * self.package["zones"]["meters_per_foot"])
+        return math.floor(cells + zones.EPSILON) if whole else cells
+
     def zone(self, spec, placement, creatures, user, grid):
         """Zone posée : forme et taille de la recette ou de l'action, origine et direction de la table."""
         params = self.package["zones"]
@@ -78,6 +88,8 @@ class EffectsMixin:
         size = spec.get("size_feet") or placement.size_feet
         if size is None:
             raise ValueError("Zone size required")
+        if placement.direction is not None and placement.direction.altitude_m:
+            raise ValueError("Zone direction is horizontal")
         geometry = params["shapes"][shape]
         cell = self.feet_per_cell(grid)
         rect = origin = None
@@ -87,47 +99,64 @@ class EffectsMixin:
                 raise ValueError("Emanation needs a placed origin creature")
             view = self.view(creatures[source])
             rect = (view.position.x, view.position.y, view.position.x + view.size_cells, view.position.y + view.size_cells)
+            z = self.altitude_cells(view.position, grid)
+            vertical = (z, z + view.size_cells)
             excluded = (source,)
         else:
             if placement.origin is None:
                 raise ValueError("Zone origin required")
             origin = (placement.origin.x, placement.origin.y)
+            z = self.altitude_cells(placement.origin, grid)
+            vertical = (z, z)
             excluded = ()
+        altitude = vertical[0]
+        height = spec.get("height_feet") or placement.height_feet
+        if geometry["geometry"] == "cylinder":
+            # Cylindre (SRD « Cylinder ») : disque de base à l'origine, sur sa hauteur ; sans hauteur, sans limite.
+            vertical = (vertical[0], vertical[0] + height / cell) if height else (-math.inf, math.inf)
         width = spec.get("width_feet") or placement.width_feet or geometry.get("default_width_feet")
         direction = (placement.direction.x, placement.direction.y) if placement.direction else None
         zone = zones.Zone(geometry["geometry"], size / cell, origin, direction, width / cell if width else None,
-                          geometry.get("width_ratio", 1.0), rect)
+                          geometry.get("width_ratio", 1.0), rect, vertical, altitude)
         return {"shape": shape, "size_feet": size, "width_feet": width if geometry["geometry"] == "line" else None,
                 "feet_per_cell": cell, "zone": zone, "excluded": excluded}
 
     def distance_feet(self, one, other, grid):
-        """Distance entre deux emprises, en pieds : cases d'écart (Chebyshev) + 1, comme les cases adjacentes à 5 pieds."""
+        """Distance entre deux emprises, en pieds : cases d'écart (Chebyshev) + 1, comme les cases adjacentes à 5 pieds.
+        En hauteur, une créature occupe autant de cases de haut que de large."""
         a, b = self.view(one), self.view(other)
+        az, bz = self.altitude_cells(a.position, grid), self.altitude_cells(b.position, grid)
         gaps = [max(0, b.position.x - (a.position.x + a.size_cells), a.position.x - (b.position.x + b.size_cells)),
                 max(0, b.position.y - (a.position.y + a.size_cells), a.position.y - (b.position.y + b.size_cells)),
-                max(0, abs(a.position.z - b.position.z) - 1)]
+                max(0, bz - (az + a.size_cells), az - (bz + b.size_cells))]
         return (max(gaps) + 1) * self.feet_per_cell(grid)
 
-    def in_range(self, placed, range_feet, user, creatures):
-        """Point visé à portée du lanceur (ZE-9) : distance de l'origine à l'emprise du lanceur ; None si inconnu."""
+    def in_range(self, placed, range_feet, user, creatures, grid=None):
+        """Point visé à portée du lanceur (ZE-9) : distance de l'origine à l'emprise du lanceur, hauteur comprise ;
+        None si inconnu."""
         if range_feet is None or placed["zone"].origin is None or user is None or creatures[user].position is None:
             return None
         view = self.view(creatures[user])
         rect = (view.position.x, view.position.y, view.position.x + view.size_cells, view.position.y + view.size_cells)
-        distance = zones.rect_distance(*placed["zone"].origin, rect) * placed["feet_per_cell"]
+        z = self.altitude_cells(view.position, grid)
+        height = zones.interval_distance(placed["zone"].altitude, (z, z + view.size_cells))
+        distance = math.hypot(zones.rect_distance(*placed["zone"].origin, rect), height) * placed["feet_per_cell"]
         return distance <= range_feet + zones.EPSILON
 
-    def zone_outcome(self, placed, creatures, include_cells, range_feet, user):
+    def zone_outcome(self, placed, creatures, include_cells, range_feet, user, grid=None):
         params = self.package["zones"]
         placed_creatures = []
         for cid, creature in creatures.items():
             if creature.position is not None:
-                placed_creatures.append((cid, (creature.position.x, creature.position.y), self.view(creature).size_cells))
+                size = self.view(creature).size_cells
+                z = self.altitude_cells(creature.position, grid)
+                placed_creatures.append((cid, (creature.position.x, creature.position.y), size, (z, z + size)))
         hits = zones.touched(placed["zone"], placed_creatures, params["samples_per_axis"], params["coverage_threshold"],
                              placed["excluded"])
         outcome = {"brick": "outcome.zone", "shape": placed["shape"], "size_feet": placed["size_feet"],
                    "width_feet": placed["width_feet"], "feet_per_cell": placed["feet_per_cell"],
-                   "coverage_threshold": params["coverage_threshold"], "in_range": self.in_range(placed, range_feet, user, creatures),
+                   "coverage_threshold": params["coverage_threshold"],
+                   "in_range": self.in_range(placed, range_feet, user, creatures, grid),
                    "range_feet": range_feet, "touched": hits,
                    "unplaced": sorted(cid for cid, c in creatures.items() if c.position is None),
                    "rules": self.rules_for("area_of_effect", "shape:" + placed["shape"])}
@@ -276,8 +305,8 @@ class EffectsMixin:
         if action.user is not None and action.user not in creatures:
             raise ValueError("Unknown user")
         placed = self.zone({}, action.area, creatures, action.user, request.context.grid)
-        return {"outcome": "effects",
-                "effects": [self.zone_outcome(placed, creatures, action.include_cells, action.range_feet, action.user)]}
+        return {"outcome": "effects", "effects": [self.zone_outcome(placed, creatures, action.include_cells, action.range_feet,
+                                                                    action.user, request.context.grid)]}
 
     def owned(self, recipe_id, recipe, user, creatures):
         stat_block = creatures[user].stat_block
@@ -334,7 +363,7 @@ class EffectsMixin:
                 raise ValueError("Too many targets")
         elif action.area is not None:
             placed = self.zone(recipe.get("area", {}), action.area, creatures, user, context.grid)
-            zone = self.zone_outcome(placed, creatures, action.include_cells, range_feet, user)
+            zone = self.zone_outcome(placed, creatures, action.include_cells, range_feet, user, context.grid)
             if zone["in_range"] is False:
                 return {"outcome": "gm_referral", "referral": {"reason": "out_of_range", "zone": zone, "rules": source_rules}}
             effects.append(zone)

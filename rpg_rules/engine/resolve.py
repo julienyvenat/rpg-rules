@@ -13,6 +13,7 @@ from .inventory import Inventory
 from .events import combat_events
 from .contract import CONTRACT_VERSION, Action, ResolveRequest, Roll, Roller
 from .distances import Distances
+from .heights import Heights
 from .kernels import KERNELS
 from .overlay import parameters, with_house_rules, with_translations
 from .package import VOCABULARY, canonical, load_packages
@@ -259,6 +260,9 @@ class Engine:
                 creatures = {cid: c.model_copy(update={"condition_immunities": kernel.view(c).condition_immunities})
                              for cid, c in creatures.items()}
             result = getattr(engine, CONDITION_ACTIONS[action.kind])(request, creatures)
+            if action.kind == "apply_condition" and package.get("heights"):
+                # Une créature en vol qui devient neutralisée, à terre ou immobile tombe (HA-10).
+                Heights(package).falls(result, creatures, action.target)
         elif action.kind in TIME_ACTIONS:
             result = getattr(Clock(package, lambda ref: self.spell(edition, ref)), TIME_ACTIONS[action.kind])(request)
         elif action.kind == "encumbrance":
@@ -275,6 +279,10 @@ class Engine:
                     raise ValueError("Unknown item")
             spell = self.spell(edition, action.spell)["range"] if action.spell is not None else None
             result = Distances(package).check_range(request, creatures, weapon, spell)
+        elif action.kind == "jump":
+            result = Heights(package).jump(request, creatures)
+        elif action.kind == "fall":
+            result = Heights(package).fall(request, creatures, gate)
         elif action.kind in TRADE_ACTIONS:
             trade = Trade(package, self.referral, lambda ref: self.item(edition, ref), lambda typ: self.items(edition, typ))
             result = (trade.haggle(request, creatures, gate) if action.kind == "haggle"
