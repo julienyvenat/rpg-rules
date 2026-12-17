@@ -1,7 +1,7 @@
 """Contrat de résolution v1 (docs/resolution-contract.md). Aucun état de partie n'est conservé (RM-2)."""
 from __future__ import annotations
 
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -274,10 +274,13 @@ class TableRow(Strict):
 
 
 class RandomTable(Strict):
-    """Table aléatoire envoyée par l'appelant (table d'un univers ou du MJ, rangée par rpg-codex)."""
+    """Table aléatoire envoyée par l'appelant (table d'un univers ou du MJ, rangée par rpg-codex), avec son origine et son
+    statut dans le codex, recopiés au journal."""
     id: str = Field(min_length=1, max_length=160)
-    name: dict[Lang, str] = Field(default_factory=dict, max_length=2)
+    name: dict[Lang, Annotated[str, Field(max_length=200)]] = Field(default_factory=dict, max_length=2)
     category: str = Field("other", min_length=1, max_length=40)
+    origin: Literal["ai", "gm"] | None = None
+    status: Literal["proposed", "corrected"] | None = None
     dice: TableDice | None = None
     rows: list[TableRow] = Field(default_factory=list, max_length=1000)
 

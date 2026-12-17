@@ -1055,7 +1055,8 @@ leurs lignes (`rows` = nombre de lignes) ;
 ou `action.tables` pour les tables liées, 50 au plus) :
 
 ```json
-{"id": "codex:random_table/rumors", "name": {"fr": "Rumeurs", "en": "Rumors"}, "category": "rumor",
+{"id": "codex:random-table/rumors", "name": {"fr": "Rumeurs", "en": "Rumors"}, "category": "rumor",
+ "origin": "gm", "status": "corrected",
  "dice": {"count": 1, "faces": 6},
  "rows": [{"id": "r1", "label": {"fr": "…"}, "range": [1, 2]},
           {"id": "r2", "ref": "rules:monster/goblin-warrior", "range": [3, 5], "levels": {"min": 1, "max": 4}},
@@ -1068,7 +1069,10 @@ la table, jamais les deux. Avec `dice`, les plages couvrent le dé de 1 à
 `faces` sans trou ni chevauchement ; sans `dice`, pas de plage, et le moteur
 lance un dé de la somme des poids (1 000 au plus). `levels` limite la ligne à
 un niveau du groupe. Un renvoi `rules:random_table/<slug>` vise une table de
-base ; tout autre id, une table de `action.tables`. Un id de ligne en double,
+base ; tout autre id, une table de `action.tables`. `origin` (`ai`, `gm`) et
+`status` (`proposed`, `corrected`), facultatifs, sont ceux du codex : ils sont
+recopiés dans chaque étape du résultat (`caller` et `null` sans eux). Nom :
+200 caractères au plus par langue. Un id de ligne en double,
 une table inconnue, un cycle de renvois ou plus de 5 renvois enchaînés : 422,
 avant tout tirage.
 
@@ -1094,7 +1098,8 @@ la moitié du budget, deux créatures par personnage au plus : la ligne
 tirée porte `count` et `xp`. Une table qui filtre par niveau, ou une
 rencontre de monstres, sans `party` : renvoi au MJ `insufficient_context`
 (`missing: ["action.party"]`). Les lignes écartées ne sont pas tirées : le dé
-devient la somme des largeurs des lignes restantes.
+devient la somme des largeurs des lignes restantes : un dé numérique (un « d73 »
+est possible), lancé par la table de jeu, jamais un dé physique.
 
 **Rien à tirer.** Table vide : renvoi au MJ `table_empty` (`table`) ; toutes
 les lignes écartées par le niveau : `table_filtered` (`table`, `filtered` :
@@ -1103,8 +1108,8 @@ les lignes écartées par le niveau : `table_filtered` (`table`, `filtered` :
 **Choix du MJ et relance (TA-10).** `choose` : id de la ligne choisie par le
 MJ dans la première table (sans dé ; ligne inconnue ou écartée : 422) ; ses
 renvois sont tirés. `reroll_of` : `request_digest` du tirage relancé, recopié
-dans le résultat. La relance est un nouveau tirage (autres dés ou autre
-graine).
+dans le résultat. La relance est un nouveau tirage : autres dés, ou la même
+graine, mêlée au `reroll_of` (autre tirage, toujours reproductible).
 
 Réponse : `outcome.table_roll`, prêt pour le journal de la partie (TA-8) :
 `table`, `name`, `category`, `mode` (`roll`, `choice` ou `reroll`),

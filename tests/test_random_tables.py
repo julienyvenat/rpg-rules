@@ -277,3 +277,19 @@ def test_rest_and_mcp_give_the_same_draw_and_tables(client):
         missing = await server.call_tool("get_random_table", {"table": "nowhere"})
         assert missing.is_error and missing.structured_content["error"]["code"] == "not_found"
     asyncio.run(check())
+
+
+def test_reroll_with_the_same_seed_draws_again_and_codex_origin_reaches_the_log(client):
+    """Retours de revue : une relance avec la même graine retire le dé ; origine et statut d'une table d'univers suivent."""
+    changed = 0
+    for seed in range(20):
+        first = drawn(roll(client, table=WEIGHTED, seed=seed))
+        again = drawn(roll(client, table=WEIGHTED, seed=seed, reroll_of="sha256:x"))
+        assert again == drawn(roll(client, table=WEIGHTED, seed=seed, reroll_of="sha256:x"))  # toujours reproductible
+        changed += first["steps"][0]["die"]["value"] != again["steps"][0]["die"]["value"]
+    assert changed >= 15
+    ai = drawn(roll(client, table={**WEIGHTED, "origin": "ai", "status": "proposed"}, seed=1))
+    assert (ai["steps"][0]["origin"], ai["steps"][0]["status"]) == ("ai", "proposed")
+    assert drawn(roll(client, table=WEIGHTED, seed=1))["steps"][0]["origin"] == "caller"
+    roll(client, table={**WEIGHTED, "origin": "rules"}, seed=1, status=422)
+    roll(client, table={**WEIGHTED, "name": {"fr": "x" * 201}}, seed=1, status=422)

@@ -167,7 +167,9 @@ class RandomTables:
                     value = dice[0]
                     used.add(roll_id)
                 elif action.seed is not None:
-                    digest = hashlib.sha256(f"{action.seed}:{step}:{table['id']}".encode()).hexdigest()
+                    # Une relance mêle le tirage relancé à la graine : même graine, autre dé (toujours reproductible).
+                    salt = f":{action.reroll_of}" if action.reroll_of else ""
+                    digest = hashlib.sha256(f"{action.seed}:{step}:{table['id']}{salt}".encode()).hexdigest()
                     value = int(digest, 16) % faces + 1
                 else:
                     pending = {"id": roll_id, "table": table["id"], "dice": {"count": 1, "faces": faces, "keep": "single"},
