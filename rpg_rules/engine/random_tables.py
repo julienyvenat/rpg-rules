@@ -72,10 +72,16 @@ class RandomTables:
             return below
         height(start)
 
-    # ---- filtre par le niveau du groupe (TA-9) ----
-    def eligible(self, table, party, budget, size):
+    # ---- filtre par les lignes des joueurs et par le niveau du groupe (TA-9), avant le tirage ----
+    def eligible(self, table, lines, party, budget, size):
         kept, filtered = [], []
         for row in table["rows"]:
+            if lines.intersection(row.get("themes", ())):
+                filtered.append({"row": row["id"], "reason": "player_line"})
+                continue
+            if party is None:
+                kept.append(row)
+                continue
             levels = row.get("levels")
             if levels and not levels["min"] <= party.level <= levels["max"]:
                 filtered.append({"row": row["id"], "reason": "party_level"})
@@ -148,7 +154,7 @@ class RandomTables:
             rules += [f"rule:{table['rule']}"] if "rule" in table else []
             if not table["rows"]:
                 return self.leftover(supplied, used, self.referral("table_empty", rules, table=table["id"]))
-            rows, filtered = self.eligible(table, action.party, budget, size) if action.party else (table["rows"], [])
+            rows, filtered = self.eligible(table, set(action.lines), action.party, budget, size)
             if not rows:
                 return self.leftover(supplied, used, self.referral("table_filtered", rules, table=table["id"],
                                                                      filtered=filtered))
