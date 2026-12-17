@@ -51,6 +51,8 @@ class Package(BaseModel):
     heights: dict | None = None
     # Tables aléatoires de base, tirage et filtre par niveau (paquet 1.10.0, CDC Tables aléatoires, lot 0).
     random_tables: dict | None = None
+    # Critiques : dégâts d'un coup critique et effet d'un 1 naturel (paquet 1.11.0, CDC Jets en un clic, lot 0).
+    critical: dict | None = None
 
 
 class Text(BaseModel):

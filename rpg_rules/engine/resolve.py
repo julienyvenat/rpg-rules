@@ -11,7 +11,7 @@ from types import SimpleNamespace
 from .conditions import ConditionEngine, condition_ref
 from .inventory import Inventory
 from .events import combat_events
-from .contract import CONTRACT_VERSION, Action, ResolveRequest, Roll, Roller
+from .contract import CONTRACT_VERSION, Action, InvalidRoll, ResolveRequest, Roll, Roller
 from .distances import Distances
 from .heights import Heights
 from .kernels import KERNELS
@@ -267,8 +267,13 @@ class Engine:
         return {"outcome": "roll_required", "rolls": pending} if pending else {"outcome": "effects", "effects": effects}
 
     def resolve(self, edition, payload, lang="en"):
-        lang = language(lang) or "en"
         request = ResolveRequest.model_validate(payload)
+        try:
+            return self.run(edition, request, language(lang) or "en")
+        except InvalidRoll as exc:
+            raise exc.locate(request.rolls) from None
+
+    def run(self, edition, request, lang):
         normalized = request.model_dump(mode="json")
         record = self.repo.edition(edition)
         if record.text_only:

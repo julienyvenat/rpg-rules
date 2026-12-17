@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from ..conditions import ConditionBook
+from ..contract import InvalidRoll
 from .effects import EffectsMixin
 from .spells import SpellsMixin
 
@@ -24,6 +25,39 @@ class D20Kernel(SpellsMixin, EffectsMixin):
         if advantage and disadvantage and self.params["modes_cancel"]:
             return "normal"
         return "advantage" if advantage else "disadvantage" if disadvantage else "normal"
+
+    def settle(self, advantage, disadvantage, *choices):
+        """Mode retenu et, si le joueur ou le MJ a choisi (JU-11), le mode proposé gardé à côté du choix.
+
+        Le premier choix donné l'emporte (lanceur, puis action) ; les sources d'avantage restent la raison proposée."""
+        proposed = self.mode(advantage, disadvantage)
+        choice = next((c for c in choices if c is not None), None)
+        return (choice or proposed), ({"proposed_mode": proposed, "chosen_mode": choice} if choice else {})
+
+    def naturals(self, test):
+        """Ce que provoquent les résultats naturels de ce test (JU-12), à partir du paquet 1.11.0 : effet aux dégâts
+        d'un critique et effet d'un 1 en plus de l'échec, selon les règles maison. None pour un paquet antérieur."""
+        critical = self.package.get("critical")
+        if critical is None:
+            return None
+        out = {}
+        for face, result in self.params["natural_results"].get(test, {}).items():
+            out[face] = {"result": result}
+            if result == "critical_hit":
+                out[face]["damage"] = critical["damage"]
+            if face == "1" and critical["fumble_effect"] != "none":
+                out[face]["fumble"] = critical["fumble_effect"]
+        return out
+
+    def check_dice(self, roll, spec):
+        """Dés d'un jet d20 (JU-8) : chaque dé, un par dé demandé, entre 1 et le nombre de faces ; sinon le chemin fautif."""
+        if roll.dice is None:
+            raise InvalidRoll(roll.id, ".dice", "dice_required")
+        if len(roll.dice) != spec["dice"]["count"]:
+            raise InvalidRoll(roll.id, ".dice", "wrong_count")
+        for index, die in enumerate(roll.dice):
+            if not 1 <= die <= spec["dice"]["faces"]:
+                raise InvalidRoll(roll.id, f".dice[{index}]", "out_of_range")
 
     def dice(self, mode):
         spec = self.params["modes"][mode]
@@ -89,6 +123,9 @@ class D20Kernel(SpellsMixin, EffectsMixin):
         return {**self.outcome(spec, dice), **self.causes(spec)}
 
     def outcome(self, spec, dice):
+        return {**self.raw_outcome(spec, dice), **{k: spec[k] for k in ("proposed_mode", "chosen_mode") if k in spec}}
+
+    def raw_outcome(self, spec, dice):
         if spec["automatic"]:
             return {"brick": "outcome.d20_test", "roll_id": spec["id"], "creature": spec["creature"], "test": spec["test"],
                     "ability": spec["ability"], "skill": spec["skill"], "target": spec["target"], "mode": spec["mode"],
@@ -104,7 +141,8 @@ class D20Kernel(SpellsMixin, EffectsMixin):
         elif natural == "automatic_miss":
             success = False
         critical = natural == "critical_hit" or success and bool(spec["critical_sources"])
-        return {"brick": "outcome.d20_test", "roll_id": spec["id"], "creature": spec["creature"], "test": spec["test"],
+        fumble = (spec.get("naturals") or {}).get(str(kept), {}).get("fumble")
+        return {**({"fumble": fumble} if fumble else {}), "brick": "outcome.d20_test", "roll_id": spec["id"], "creature": spec["creature"], "test": spec["test"],
                 "ability": spec["ability"], "skill": spec["skill"], "target": spec["target"], "mode": spec["mode"],
                 "dice": dice, "kept": kept, "modifier": spec["modifier"], "total": total, "success": success,
                 "natural": natural, "critical": critical, "automatic": None,
@@ -178,8 +216,9 @@ class D20Kernel(SpellsMixin, EffectsMixin):
             advantage = unique(action.advantage, roller.advantage, adjust["advantage"])
             disadvantage = unique(action.disadvantage, roller.disadvantage, adjust["disadvantage"], dark)
             auto_fail = unique(adjust["auto_fail"], blind)
-            mode = self.mode(advantage, disadvantage)
-            specs.append({"id": f"{action.kind}:{roller.creature}", "creature": roller.creature, "test": test,
+            mode, choice = self.settle(advantage, disadvantage, roller.roll_mode, action.roll_mode)
+            naturals = self.naturals(test)
+            specs.append({**choice, **({"naturals": naturals} if naturals is not None else {}),"id": f"{action.kind}:{roller.creature}", "creature": roller.creature, "test": test,
                           "ability": action.ability, "skill": action.skill, "target": target, "mode": mode,
                           "advantage_sources": advantage, "disadvantage_sources": disadvantage,
                           "dice": self.dice(mode), "modifier": modifier, "modifier_breakdown": breakdown,
@@ -189,15 +228,16 @@ class D20Kernel(SpellsMixin, EffectsMixin):
                                           self.rules["light"] if dark or blind else [])})
         if missing:
             return {"outcome": "gm_referral", "referral": {"reason": "insufficient_context", "missing": unique(missing), "rules": rules}}
-        if any(roll.dice is None for roll in request.rolls):
-            raise ValueError("Roll does not match the required dice")
+        for roll in request.rolls:
+            if roll.dice is None:
+                raise InvalidRoll(roll.id, ".dice", "dice_required")
         supplied = {roll.id: roll.dice for roll in request.rolls}
         if set(supplied) - {spec["id"] for spec in specs if not spec["automatic"]}:
             raise ValueError("Unexpected roll id")
         for spec in specs:
-            dice = supplied.get(spec["id"])
-            if dice is not None and (len(dice) != spec["dice"]["count"] or any(not 1 <= d <= spec["dice"]["faces"] for d in dice)):
-                raise ValueError("Roll does not match the required dice")
+            for roll in request.rolls:
+                if roll.id == spec["id"]:
+                    self.check_dice(roll, spec)
         pending = [spec for spec in specs if spec["id"] not in supplied and not spec["automatic"]]
         if pending:
             return {"outcome": "roll_required", "rolls": pending}
