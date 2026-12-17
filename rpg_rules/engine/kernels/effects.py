@@ -10,6 +10,7 @@ import math
 from types import SimpleNamespace
 
 from .. import zones
+from ..contract import InvalidRoll
 
 PROFILE_FIELDS = ("abilities", "saving_throws", "proficiency_bonus", "armor_class", "size_cells", "damage_resistances",
                   "damage_immunities", "damage_vulnerabilities", "condition_immunities")
@@ -175,17 +176,17 @@ class EffectsMixin:
         """Somme des dés renvoyés pour un jet de dégâts, de soins ou de recharge ; erreur s'ils ne correspondent pas."""
         count, faces = spec["dice"]["count"], spec["dice"]["faces"]
         if roll.dice is not None:
-            if len(roll.dice) != count or any(not 1 <= d <= faces for d in roll.dice):
-                raise ValueError("Roll does not match the required dice")
+            self.check_dice(roll, spec)
             return sum(roll.dice), roll.dice
         if not count <= roll.total <= count*faces:
-            raise ValueError("Roll total out of range")
+            raise InvalidRoll(roll.id, ".total", "out_of_range")
         return roll.total, None
 
-    def d20_spec(self, rid, creature, test, ability, target, modifier, breakdown, advantage, disadvantage, rules, adjust):
+    def d20_spec(self, rid, creature, test, ability, target, modifier, breakdown, advantage, disadvantage, rules, adjust, choices=()):
         advantage, disadvantage = unique(advantage, adjust["advantage"]), unique(disadvantage, adjust["disadvantage"])
-        mode = self.mode(advantage, disadvantage)
-        return {"id": rid, "creature": creature, "test": test, "ability": ability, "skill": None, "target": target,
+        mode, choice = self.settle(advantage, disadvantage, *choices)
+        naturals = self.naturals(test)
+        return {**choice, **({"naturals": naturals} if naturals is not None else {}), "id": rid, "creature": creature, "test": test, "ability": ability, "skill": None, "target": target,
                 "mode": mode, "advantage_sources": advantage, "disadvantage_sources": disadvantage, "dice": self.dice(mode),
                 "modifier": modifier, "modifier_breakdown": breakdown,
                 "automatic": "fail" if adjust["auto_fail"] else None, "automatic_sources": adjust["auto_fail"],
@@ -195,20 +196,23 @@ class EffectsMixin:
     def check_d20(self, roll, spec):
         if spec["automatic"]:
             return self.evaluate(spec, None)
-        if roll.dice is None or len(roll.dice) != spec["dice"]["count"] or any(not 1 <= d <= spec["dice"]["faces"] for d in roll.dice):
-            raise ValueError("Roll does not match the required dice")
+        self.check_dice(roll, spec)
         return self.evaluate(spec, roll.dice)
 
     # Dégâts et soins ---------------------------------------------------------------------------------------
 
     def damage_specs(self, parts, prefix, creature, critical):
-        multiplier = self.package["damage"]["critical"]["dice_multiplier"] if critical else 1
+        """Dés de dégâts ou de soins à lancer. Sur un critique (JU-14), le nombre de dés suit le paquet : doublés (base),
+        ou dés normaux plus leur maximum (`critical_bonus`) avec la variante `max_plus_roll` (paquet 1.11.0)."""
+        mode = self.package.get("critical", {}).get("damage", "double_dice") if critical else None
+        multiplier = self.package["damage"]["critical"]["dice_multiplier"] if mode == "double_dice" else 1
         specs = []
         for index, part in enumerate(parts):
             if part["dice"] is None:
                 continue
             dice = {"count": part["dice"]["count"]*multiplier, "faces": part["dice"]["faces"], "keep": "sum"}
-            specs.append({"id": f"{prefix}:{index}", "creature": creature, "test": prefix.split(":")[0], "part": index,
+            maximum = {"critical_bonus": dice["count"]*dice["faces"]} if mode == "max_plus_roll" else {}
+            specs.append({**maximum, "id": f"{prefix}:{index}", "creature": creature, "test": prefix.split(":")[0], "part": index,
                           "damage_type": part.get("damage_type"), "dice": dice, "bonus": part["bonus"],
                           "critical": critical, "rules": self.rules_for(prefix.split(":")[0])})
         return specs
@@ -220,8 +224,10 @@ class EffectsMixin:
         for index, part in enumerate(parts):
             spec = by_part.get(index)
             rolled, dice = self.roll_value(supplied[spec["id"]], spec) if spec else (0, None)
+            maximum = spec.get("critical_bonus", 0) if spec else 0
             out.append({"part": index, "roll_id": spec["id"] if spec else None, "dice": dice, "rolled": rolled,
-                        "bonus": part["bonus"], "base": max(self.package["damage"]["minimum"], rolled + part["bonus"]),
+                        "bonus": part["bonus"], **({"critical_bonus": maximum} if maximum else {}),
+                        "base": max(self.package["damage"]["minimum"], rolled + part["bonus"] + maximum),
                         "damage_type": part.get("damage_type")})
         return out
 
@@ -394,7 +400,8 @@ class EffectsMixin:
                                                     adjust["modifiers"])
                 checks.append(self.d20_spec(f"saving_throw:{cid}", cid, "saving_throw", check["ability"], target, modifier, breakdown,
                                             unique(action.advantage, roller.advantage), unique(action.disadvantage, roller.disadvantage),
-                                            unique(self.rules["d20_test"], self.rules["saving_throw"], self.rules_for("saving_throw_damage")), adjust))
+                                            unique(self.rules["d20_test"], self.rules["saving_throw"], self.rules_for("saving_throw_damage")), adjust,
+                                            (getattr(roller, "roll_mode", None), action.roll_mode)))
         elif check and check["test"] == "attack_roll":
             for cid in targets:
                 roller = rollers.get(cid) or SimpleNamespace(advantage=[], disadvantage=[], bonuses=[], facts={})
@@ -410,7 +417,8 @@ class EffectsMixin:
                                             {"kind": "ac", "value": ac, "creature": cid}, sum(b["value"] for b in breakdown),
                                             breakdown, unique(action.advantage, roller.advantage),
                                             unique(action.disadvantage, roller.disadvantage),
-                                            unique(self.rules["d20_test"], self.rules["attack_roll"]), adjust))
+                                            unique(self.rules["d20_test"], self.rules["attack_roll"]), adjust,
+                                            (getattr(roller, "roll_mode", None), action.roll_mode)))
         if missing:
             return {"outcome": "gm_referral", "referral": {"reason": "insufficient_context", "missing": unique(missing), "rules": source_rules}}
         attack = check and check["test"] == "attack_roll"

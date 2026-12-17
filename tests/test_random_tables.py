@@ -8,7 +8,7 @@ from rpg_rules.core.database import DEFAULT_DATA
 from rpg_rules.engine.package import load_packages
 from rpg_rules.ingest.random_tables_package import build_random_tables_package
 from .test_core_api import EDITION, client, repo, service_db  # noqa: F401
-from .test_resolution import PACKAGE_1_9_0, PACKAGE_1_10_0, request, resolve
+from .test_resolution import PACKAGE_1_9_0, PACKAGE_1_10_0, PACKAGE_1_11_0, request, resolve
 from .test_spells import SRD
 
 BASE = f"/api/v1/editions/{EDITION}/resolution/random-tables"
@@ -260,7 +260,7 @@ def test_older_package_does_not_roll_tables(client):
     data = resolve(client, {**request({"kind": "roll_table", "table": WEIGHTED, "seed": 1}), "catalog_version": "1.9.0"})["data"]
     assert data["outcome"] == "gm_referral" and data["referral"]["reason"] == "unsupported_action"
     assert drawn(roll(client, table=WEIGHTED, seed=1))["table"] == WEIGHTED["id"]
-    assert roll(client, table=WEIGHTED, seed=1)["catalog"] == {"version": "1.10.0", "sha256": PACKAGE_1_10_0}
+    assert roll(client, table=WEIGHTED, seed=1)["catalog"] == {"version": "1.11.0", "sha256": PACKAGE_1_11_0}
 
 
 def test_rest_and_mcp_give_the_same_draw_and_tables(client):

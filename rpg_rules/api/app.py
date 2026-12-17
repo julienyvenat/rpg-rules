@@ -143,7 +143,7 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
                                   swagger_css_url="/static/swagger-ui.css",
                                   swagger_favicon_url="/static/favicon.svg")
 
-    def error(request, status, headers=None):
+    def error(request, status, headers=None, details=()):
         lang = request.query_params.get("lang")
         lang = lang if lang in ("en", "fr") else "en"
         edition = request.path_params.get("edition")
@@ -159,7 +159,7 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
         code = codes.get(status, "http_error")
         messages = {"en": {404: "Not found", 422: "Invalid parameters", 500: "Internal error"},
                     "fr": {404: "Introuvable", 422: "Paramètres invalides", 500: "Erreur interne"}}
-        return JSONResponse({"error": {"code": code, "message": messages[lang].get(status, "Request failed"), "details": []},
+        return JSONResponse({"error": {"code": code, "message": messages[lang].get(status, "Request failed"), "details": list(details)},
                              "request_id": request.state.request_id, "lang": lang, **metadata}, status_code=status, headers=headers)
 
     @app.exception_handler(NotFound)
@@ -176,7 +176,8 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
 
     @app.exception_handler(ValueError)
     async def invalid(request: Request, exc: ValueError):
-        return error(request, 422)
+        # Dé impossible (JU-8) : le chemin du dé fautif, jamais sa valeur.
+        return error(request, 422, details=getattr(exc, "details", ()))
 
     @app.exception_handler(RequestValidationError)
     async def validation(request: Request, exc: RequestValidationError):

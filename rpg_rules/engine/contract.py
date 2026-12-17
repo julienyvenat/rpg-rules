@@ -6,6 +6,25 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 CONTRACT_VERSION = "1"
+# Mode d'un jet d20 choisi par le joueur ou le MJ ; il remplace le mode proposé par le moteur (CDC Jets en un clic, JU-11).
+RollMode = Literal["normal", "advantage", "disadvantage"]
+
+
+class InvalidRoll(ValueError):
+    """Dé impossible (JU-8) : `details` de l'enveloppe d'erreur commune, avec le chemin du dé dans `rolls`.
+
+    Levée avec l'id du jet ; `Engine.resolve` remplace l'id par sa place dans la requête (`rolls[0].dice[1]`)."""
+
+    def __init__(self, roll_id, suffix, code):
+        super().__init__("Roll does not match the required dice")
+        self.roll_id, self.suffix, self.code = roll_id, suffix, code
+        self.details = [{"field": f"rolls[{roll_id}]{suffix}", "code": code}]
+
+    def locate(self, rolls):
+        index = next((i for i, roll in enumerate(rolls) if roll.id == self.roll_id), None)
+        if index is not None:
+            self.details = [{"field": f"rolls[{index}]{self.suffix}", "code": self.code}]
+        return self
 
 
 class Strict(BaseModel):
@@ -177,6 +196,7 @@ class Roller(Strict):
     disadvantage: list[str] = Field(default_factory=list, max_length=20)
     bonuses: list[Bonus] = Field(default_factory=list, max_length=20)
     facts: dict[str, bool] = Field(default_factory=dict, max_length=20)
+    roll_mode: RollMode | None = None
 
 
 DICE = r"^[1-9]\d{0,2}d([2-9]|[1-9]\d|100)$"
@@ -321,6 +341,7 @@ class Action(Strict):
     recipes: list[str] = Field(default_factory=list, max_length=20)
     include_cells: bool = False
     facts: dict[str, bool] = Field(default_factory=dict, max_length=20)
+    roll_mode: RollMode | None = None
     condition: str | None = Field(None, max_length=120)
     level: int | None = Field(None, ge=1, le=100)
     source: str | None = Field(None, max_length=120)

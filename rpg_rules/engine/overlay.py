@@ -30,6 +30,10 @@ PARAMETERS = {
                                   "values": ("equal", "alternate", "euclidean")},
     "distances-difficult-terrain-multiplier": {"path": ("distances", "difficult_terrain_multiplier"), "type": "number",
                                                "min_exclusive": 0, "max": 10},
+    # Variantes de critiques (CDC Jets en un clic, JU-13), paquet 1.11.0.
+    "critical-damage": {"path": ("critical", "damage"), "type": "enum", "values": ("double_dice", "max_plus_roll")},
+    "critical-fumble-effect": {"path": ("critical", "fumble_effect"), "type": "enum",
+                               "values": ("none", "gm_choice", "drop_weapon")},
 }
 
 

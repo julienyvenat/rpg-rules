@@ -36,7 +36,8 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
                 metadata = repo.metadata(lang="en")
             except Exception:
                 metadata = {}
-            payload = {"error": {"code": code, "message": "Rule request failed", "details": []}, **metadata}
+            payload = {"error": {"code": code, "message": "Rule request failed", "details": list(getattr(exc, "details", []))},
+                       **metadata}
             return CallToolResult(content=[TextContent(text=json.dumps(payload))], structuredContent=payload, isError=True)
         finally:
             LOGGER.info("MCP invocation completed", extra={"event":"mcp_tool", "request_id":request_id,
@@ -129,7 +130,7 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
     def get_random_table(table: str, edition: str | None = None, lang: str = "en", version: str | None = None) -> dict[str, Any]:
         return invoke(engine.random_table, edition or repo.default_edition(), table, lang, version)
 
-    @server.tool(description="Résoudre une action sans mémoire : tests d20 (ability_check, saving_throw, attack_roll, group_check), zones, dégâts et soins (area_of_effect, damage, healing), actions de monstres (recipe, recharge), états (apply_condition, remove_condition, condition_event, describe_conditions, expire_conditions), temps (convert_duration, estimate_duration), distances (measure_path, check_range, altitude comprise), hauteur (jump, fall) et tables aléatoires (roll_table : dé de la table ou graine, lines = thèmes des lignes des joueurs, jamais tirés). Envoyer tout le contexte (créatures, positions, états actifs, phase, round, horloge) et, aux appels suivants, les dés obtenus. Réponse : roll_required, effects ou gm_referral. Aucun dé n'est lancé par rpg-rules ; mêmes entrées, même réponse.")
+    @server.tool(description="Résoudre une action sans mémoire : tests d20 (ability_check, saving_throw, attack_roll, group_check), zones, dégâts et soins (area_of_effect, damage, healing), actions de monstres (recipe, recharge), états (apply_condition, remove_condition, condition_event, describe_conditions, expire_conditions), temps (convert_duration, estimate_duration), distances (measure_path, check_range, altitude comprise), hauteur (jump, fall) et tables aléatoires (roll_table : dé de la table ou graine, lines = thèmes des lignes des joueurs, jamais tirés). Envoyer tout le contexte (créatures, positions, états actifs, phase, round, horloge) et, aux appels suivants, les dés obtenus ; `roll_mode` (lanceur ou action) remplace l'avantage proposé par le choix du joueur ou du MJ. Réponse : roll_required, effects ou gm_referral. Aucun dé n'est lancé par rpg-rules ; mêmes entrées, même réponse.")
     def resolve_action(request: dict, edition: str | None = None, lang: str = "en") -> dict[str, Any]:
         return invoke(engine.resolve, edition or repo.default_edition(), request, lang)
 

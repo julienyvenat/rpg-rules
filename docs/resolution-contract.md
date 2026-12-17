@@ -13,8 +13,9 @@ d'effet, lot 4, paquet 1.4.0), la lumière (CDC Murs, portes, vision et
 l'identification d'objets (CDC Butin, lots 0 et 3, paquet 1.6.0), le
 commerce (CDC Butin, lot 4, paquet 1.7.0), la mesure des distances (CDC
 Mesure des distances, lot 0, paquet 1.8.0), la hauteur (CDC Hauteur et
-altitude, lot 0, paquet 1.9.0) et les tables aléatoires (CDC Tables
-aléatoires, lot 0, paquet 1.10.0).
+altitude, lot 0, paquet 1.9.0), les tables aléatoires (CDC Tables
+aléatoires, lot 0, paquet 1.10.0) et les jets en un clic (CDC Jets en un
+clic, lot 0, paquet 1.11.0 : avantage choisi, critiques et variantes).
 
 ## Principes
 
@@ -40,7 +41,9 @@ aléatoires, lot 0, paquet 1.10.0).
 Une requête mal formée est une erreur de l'appelant, et non une règle
 inconnue. Elle reçoit `422` en REST, ou `isError=true` avec le code
 `validation_error` en MCP. Exemples : champ inconnu, dé hors bornes, nombre de
-dés différent de celui demandé, créature absente du contexte. Une édition ou
+dés différent de celui demandé, créature absente du contexte. Pour un dé
+fautif, `details` donne son chemin dans la requête (voir « Jets en un clic »).
+Une édition ou
 une version de catalogue inconnue reçoit `404` (`not_found`). Si rpg-rules ne
 répond pas, la table bascule d'elle-même en renvoi au MJ (CDC §7).
 
@@ -125,9 +128,10 @@ briques projeté dans la langue demandée et le texte de chaque règle citée.
 - `action.facts` (et `facts` par lanceur) décrit la situation : voir
   « Faits situationnels » plus bas.
 - `rollers` liste les créatures qui lancent. Chacune s'écrit en raccourci
-  (`"pc-1"`) ou en objet `{creature, modifier, advantage, disadvantage, bonuses}`.
+  (`"pc-1"`) ou en objet `{creature, modifier, advantage, disadvantage, bonuses, roll_mode}`.
   Les sources d'avantage et de désavantage de l'action et du lanceur
-  s'additionnent.
+  s'additionnent. `roll_mode` (lanceur ou action) remplace le mode proposé :
+  voir « Jets en un clic ».
 - `modifier` explicite l'emporte sur le calcul. Sinon, le noyau utilise
   modificateur de caractéristique + maîtrise (sauvegarde maîtrisée, compétence
   maîtrisée, ou expertise ×2) + `bonuses`. Le détail est renvoyé dans
@@ -1135,6 +1139,68 @@ Réponse : `outcome.table_roll`, prêt pour le journal de la partie (TA-8) :
 les met à jour quand le MJ utilise ou montre le résultat. Paquet antérieur à
 1.10.0 : `unsupported_action`.
 
+## Jets en un clic (CDC Jets en un clic, lot 0, paquet 1.11.0)
+
+Le paquet 1.11.0 reprend 1.10.0 et ajoute `critical` :
+`{"damage": "double_dice", "fumble_effect": "none"}` (base SRD 5.2.1), plus
+les libellés FR/EN `critical_damage:*`, `fumble:*` et `roll_mode:proposed` /
+`roll_mode:chosen`. Recettes et noyau inchangés. Tous les champs ci-dessous
+sont ajoutés : sans `roll_mode` ni variante, les briques `effects` sont celles
+du paquet 1.10.0.
+
+**Avantage proposé, puis choisi (JU-11).** Le moteur propose le mode d'un jet
+d20 (`mode`, avec sa raison dans `advantage_sources` /
+`disadvantage_sources` : états, vision, terrain, sources de l'appelant).
+L'appelant peut le remplacer par `roll_mode` (`normal`, `advantage`,
+`disadvantage`), sur un lanceur (choix du joueur) ou sur l'action (choix du
+MJ, pour tous les lanceurs) ; le choix d'un lanceur passe avant celui de
+l'action. Avec un choix, `mode` et `dice` suivent le choix, les sources
+restent la raison proposée, et le jet (`roll_required` comme
+`outcome.d20_test`) porte `proposed_mode` et `chosen_mode`. Sans choix, ni
+l'un ni l'autre. Vaut pour les tests, sauvegardes et attaques, y compris
+celles d'une recette, d'un sort et les sauvegardes d'état (pose avec
+`check`, sauvegarde répétée : choix de l'action seulement). Le choix ne
+dépend pas du paquet : il s'applique aussi avec une version antérieure, dont
+seuls les libellés `roll_mode:*` manquent.
+
+**Résultats naturels (JU-12).** Chaque jet d20 demandé porte `naturals` : ce
+que provoque chaque face, selon le paquet et les règles maison.
+Base SRD 5.2.1 : attaque `{"20": {"result": "critical_hit", "damage":
+"double_dice"}, "1": {"result": "automatic_miss"}}` ; tests et sauvegardes
+`{}`. Une variante d'échec critique ajoute `"fumble"` à la face `1` ; un 1
+naturel gardé ajoute alors `fumble` à l'`outcome.d20_test`. Paquet antérieur
+à 1.11.0 : pas de `naturals`.
+
+**Variantes de critiques (JU-13).** Deux paramètres de règle maison
+(`parameter/<slug>`, voir « Règles maison ») :
+
+| Paramètre | Valeurs | Effet |
+| --- | --- | --- |
+| `critical-damage` | `double_dice` (base), `max_plus_roll` | Dés de dégâts d'un critique : lancés deux fois, ou dés normaux plus leur maximum |
+| `critical-fumble-effect` | `none` (base), `gm_choice`, `drop_weapon` | Effet d'un 1 naturel en plus de l'échec : aucun, le MJ décrit une complication, l'arme tombe |
+
+`drop_weapon` est signalé (`fumble`) : la table ou le MJ l'applique, le
+moteur ne pose aucun état.
+
+**Nombre de dés en critique (JU-14).** Les jets de dégâts demandés après un
+critique disent toujours combien de dés lancer dans `dice.count` : le double
+en base, le nombre normal avec `max_plus_roll`, qui ajoute aussi
+`critical_bonus` (maximum de ces dés). Le composant de `outcome.damage`
+reprend `critical_bonus`, compté dans `base`.
+
+**Dé impossible (JU-8).** Un dé hors bornes, un nombre de dés différent de
+celui demandé, ou un total sans dés pour un d20 reçoit l'enveloppe d'erreur
+commune (`422`, `validation_error` ; en MCP `isError=true`) avec son chemin
+dans la requête :
+
+```json
+{"error": {"code": "validation_error", "message": "Invalid parameters",
+  "details": [{"field": "rolls[0].dice[0]", "code": "out_of_range"}]}}
+```
+
+Codes : `out_of_range` (dé ou `total` hors bornes), `wrong_count`,
+`dice_required`. La valeur fautive n'est pas renvoyée.
+
 ## Traductions validées (lot 7, RM-27 à RM-30)
 
 Voir [translations.md](translations.md). La résolution lit seulement les
@@ -1171,7 +1237,9 @@ rpg-codex les publie (`GET /api/v1/universes/{id}/house-rules/context`) :
   `distances-diagonal-method` (choix parmi `equal`, `alternate`,
   `euclidean`, base `equal`, paquet 1.8.0) et
   `distances-difficult-terrain-multiplier` (nombre avec `0 < value ≤ 10`,
-  base `2`, paquet 1.8.0). Le catalogue de résolution les publie dans
+  base `2`, paquet 1.8.0), puis `critical-damage` et
+  `critical-fumble-effect` (choix, paquet 1.11.0, voir « Jets en un
+  clic »). Le catalogue de résolution les publie dans
   `house_rule_parameters`, avec leur valeur de base, et `values` pour un
   choix (`type: "enum"`) au lieu de `min_exclusive` / `max`. Un paquet qui
   n'a pas la donnée visée refuse cette cible (422). Les traductions du gardien ne touchent
