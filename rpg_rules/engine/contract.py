@@ -237,6 +237,57 @@ class Activity(Strict):
     count: int = Field(1, ge=1, le=1000)
 
 
+Lang = Literal["en", "fr"]
+
+
+class TableDice(Strict):
+    """Dé d'une table à plages (`1d100`) : un seul dé, que la table (ou la graine) lance."""
+    count: Literal[1] = 1
+    faces: int = Field(ge=2, le=1000)
+
+
+class Levels(Strict):
+    """Niveaux du groupe pour lesquels une ligne peut sortir (CDC Tables aléatoires, TA-9)."""
+    min: int = Field(1, ge=1, le=20)
+    max: int = Field(20, ge=1, le=20)
+
+
+class TableRow(Strict):
+    """Ligne d'une table aléatoire (TA-4) : texte ou référence, poids ou plage de dés, renvoi vers une autre table."""
+    id: str = Field(min_length=1, max_length=60)
+    label: dict[Lang, str] = Field(default_factory=dict, max_length=2)
+    ref: str | None = Field(None, min_length=1, max_length=200)
+    weight: int | None = Field(None, ge=1, le=1000)
+    range: list[int] | None = Field(None, min_length=2, max_length=2)
+    table: str | None = Field(None, min_length=1, max_length=160)
+    levels: Levels | None = None
+
+    @model_validator(mode="after")
+    def content(self):
+        if not (self.label or self.ref or self.table) or any(len(text) > 2000 for text in self.label.values()):
+            raise ValueError("A row needs a label, a reference or a linked table")
+        if self.weight is not None and self.range is not None:
+            raise ValueError("A row has a weight or a range, not both")
+        if self.levels is not None and self.levels.min > self.levels.max:
+            raise ValueError("Invalid levels")
+        return self
+
+
+class RandomTable(Strict):
+    """Table aléatoire envoyée par l'appelant (table d'un univers ou du MJ, rangée par rpg-codex)."""
+    id: str = Field(min_length=1, max_length=160)
+    name: dict[Lang, str] = Field(default_factory=dict, max_length=2)
+    category: str = Field("other", min_length=1, max_length=40)
+    dice: TableDice | None = None
+    rows: list[TableRow] = Field(default_factory=list, max_length=1000)
+
+
+class Party(Strict):
+    """Groupe des joueurs, pour adapter une rencontre ou un butin à son niveau (TA-9)."""
+    level: int = Field(ge=1, le=20)
+    size: int | None = Field(None, ge=1, le=12)
+
+
 class Action(Strict):
     kind: str = Field(min_length=1, max_length=60)
     label: str | None = Field(None, max_length=200)
@@ -302,6 +353,14 @@ class Action(Strict):
     jump_feet: float | None = Field(None, ge=0, le=10000)
     fall_m: float | None = Field(None, ge=0, le=100000)
     landing_altitude_m: float | None = Field(None, ge=-10000, le=10000)
+    # Tables aléatoires (CDC Tables aléatoires, lot 0) : table de base (`random_table/<slug>`) ou envoyée, tables liées par
+    # renvoi, groupe et difficulté, ligne choisie par le MJ, tirage relancé.
+    table: str | RandomTable | None = None
+    tables: list[RandomTable] = Field(default_factory=list, max_length=50)
+    party: Party | None = None
+    difficulty: Literal["low", "moderate", "high"] | None = None
+    choose: str | None = Field(None, min_length=1, max_length=60)
+    reroll_of: str | None = Field(None, min_length=1, max_length=200)
 
     @field_validator("rollers", mode="before")
     @classmethod

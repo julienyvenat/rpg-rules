@@ -1,6 +1,6 @@
 {
-  "vocabulary_version": "9",
-  "compatible_versions": ["1", "2", "3", "4", "5", "6", "7", "8", "9"],
+  "vocabulary_version": "10",
+  "compatible_versions": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
   "stacking_modes": {
     "longest_duration": {"en": "Not cumulative: keep the longest remaining duration", "fr": "Non cumulable : on garde la durée restante la plus longue"},
     "levels": {"en": "Cumulative by levels up to a declared maximum", "fr": "Cumul par niveaux jusqu’à un maximum déclaré"},
@@ -33,6 +33,7 @@
     "outcome.haggle": {"type": "outcome", "params": ["user", "skill", "side", "success", "percent", "price_cp", "new_price_cp"], "en": "Result of haggling over a price with a Charisma check", "fr": "Résultat d’un marchandage par un test de Charisme"},
     "outcome.trade_payment": {"type": "outcome", "params": ["price_cp", "affordable", "pay", "change"], "en": "Coins given for a price, and change returned", "fr": "Pièces données pour un prix, et monnaie rendue"},
     "outcome.merchant_stock": {"type": "outcome", "params": ["merchant", "settlement", "seed", "items"], "en": "Goods and prices of a merchant, generated from the rules and the place", "fr": "Marchandises et prix d’un marchand, générés à partir des règles et du lieu"},
+    "outcome.table_roll": {"type": "outcome", "params": ["table", "name", "category", "mode", "reroll_of", "steps", "result", "context", "used", "shown"], "en": "Row drawn from a random table (and its linked tables), with the context of the draw, for the game log", "fr": "Ligne tirée dans une table aléatoire (et ses tables liées), avec le contexte du tirage, pour le journal de la partie"},
     "outcome.distance": {"type": "outcome", "params": ["user", "diagonal_method", "segments", "cells", "feet", "meters", "movement_cells", "movement_feet", "movement_meters", "difficult_cells", "movement_left_feet", "remaining_feet", "within_movement", "movement_mode", "climbing", "allowed", "refusal"], "en": "Length of a path on the grid, and movement it costs through Difficult Terrain", "fr": "Longueur d’un trajet sur la grille, et déplacement qu’il coûte en terrain difficile"},
     "outcome.range": {"type": "outcome", "params": ["user", "target", "distance_cells", "distance_feet", "normal_feet", "long_feet", "band", "disadvantage"], "en": "Distance to a target compared with the normal and long range of an attack or spell", "fr": "Distance d’une cible comparée à la portée normale et longue d’une attaque ou d’un sort"},
     "outcome.jump": {"type": "outcome", "params": ["user", "jump", "running_start", "max_feet", "max_meters", "max_cells", "jump_feet", "allowed", "movement_feet", "movement_left_feet", "remaining_feet", "within_movement"], "en": "Longest Long Jump or High Jump of a creature, from its Strength, and the movement it costs", "fr": "Saut en longueur ou en hauteur le plus long d’une créature, selon sa Force, et le déplacement qu’il coûte"},

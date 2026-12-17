@@ -15,6 +15,7 @@ from .contract import CONTRACT_VERSION, Action, ResolveRequest, Roll, Roller
 from .distances import Distances
 from .heights import Heights
 from .kernels import KERNELS
+from .random_tables import RandomTables
 from .overlay import parameters, with_house_rules, with_translations
 from .package import VOCABULARY, canonical, load_packages
 from .timekeeping import Clock
@@ -33,6 +34,7 @@ class Engine:
         self.translations = translations  # file de traduction (lot 7) ; None : paquets scellés seuls
         self.effective = {}
         self.trade_items = {}
+        self.monster_xps = {}
 
     def package(self, edition, version=None):
         """Paquet scellé, ou paquet effectif avec les traductions validées par le gardien (lot 7).
@@ -90,6 +92,10 @@ class Engine:
             for recipe in package["recipes"].values():
                 statuses[recipe["status"]] = statuses.get(recipe["status"], 0) + 1
             data["recipes"] = {"count": len(package["recipes"]), "by_status": dict(sorted(statuses.items()))}
+        if "random_tables" in data:
+            # Lignes des tables : GET …/resolution/random-tables/{slug} (outil MCP get_random_table).
+            data["random_tables"] = {**{key: value for key, value in package["random_tables"].items() if key != "tables"},
+                                     "ids": sorted(package["random_tables"]["tables"])}
         return self.repo.bundle(data, edition, lang)
 
     def conditions(self, edition, lang="en", version=None):
@@ -191,6 +197,45 @@ class Engine:
             self.trade_items[key] = found
         return self.trade_items[key]
 
+    def monster_xp(self, edition, ref):
+        """XP du bloc de stats d'un monstre de l'édition (filtre des rencontres par niveau) ; None s'il n'existe pas.
+        Gardée en mémoire pour les monstres connus : données en lecture seule."""
+        if (edition, ref) not in self.monster_xps:
+            found = self.item(edition, ref)
+            if found is None:
+                return None
+            self.monster_xps[edition, ref] = found["data"].get("xp")
+        return self.monster_xps[edition, ref]
+
+    def random_tables(self, edition, lang="en", version=None, category=None):
+        """Tables aléatoires de base du paquet (TA-1), en lecture seule : sans leurs lignes."""
+        lang = language(lang) or "en"
+        package = self.package(edition, version)
+        spec = package.get("random_tables")
+        if spec is None:
+            raise NotFound("No random tables in this resolution package")
+        reader = RandomTables(package, self.referral, None)
+        items = [{key: value for key, value in reader.describe(table, lang).items() if key != "rows"}
+                 | {"rows": len(table["rows"])}
+                 for table in spec["tables"].values() if category in (None, table["category"])]
+        data = {"catalog": {"version": package["version"], "sha256": package["sha256"]}, "categories": spec["categories"],
+                "difficulties": spec["difficulties"], "tables": sorted(items, key=lambda t: t["id"])}
+        return self.repo.bundle(data, edition, lang)
+
+    def random_table(self, edition, table, lang="en", version=None):
+        """Une table aléatoire de base avec ses lignes et la règle d'où elle vient."""
+        lang = language(lang) or "en"
+        package = self.package(edition, version)
+        spec = package.get("random_tables") or {"tables": {}}
+        ref = table if table.startswith("random_table/") else "random_table/" + table
+        if ref not in spec["tables"]:
+            raise NotFound("Unknown random table")
+        found = spec["tables"][ref]
+        data = {"catalog": {"version": package["version"], "sha256": package["sha256"]},
+                **RandomTables(package, self.referral, None).describe(found, lang),
+                "rule": self.rule(edition, package, f"rule:{found['rule']}", lang)}
+        return self.repo.bundle(data, edition, lang)
+
     def spell(self, edition, ref):
         try:
             return self.repo.get_entity(edition, "spell", ref.partition("/")[2], "en")["data"]["data"]
@@ -280,6 +325,8 @@ class Engine:
             result = Heights(package).jump(request, creatures)
         elif action.kind == "fall":
             result = Heights(package).fall(request, creatures, gate)
+        elif action.kind == "roll_table":
+            result = RandomTables(package, self.referral, lambda ref: self.monster_xp(edition, ref)).roll(request, lang)
         elif action.kind in TRADE_ACTIONS:
             trade = Trade(package, self.referral, lambda ref: self.item(edition, ref), lambda typ: self.items(edition, typ))
             result = (trade.haggle(request, creatures, gate) if action.kind == "haggle"

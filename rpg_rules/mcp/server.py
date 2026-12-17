@@ -120,7 +120,16 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
     def get_monster_rules(monster: str, edition: str | None = None, lang: str = "en", version: str | None = None) -> dict[str, Any]:
         return invoke(engine.monster, edition or repo.default_edition(), monster, lang, version)
 
-    @server.tool(description="Résoudre une action sans mémoire : tests d20 (ability_check, saving_throw, attack_roll, group_check), zones, dégâts et soins (area_of_effect, damage, healing), actions de monstres (recipe, recharge), états (apply_condition, remove_condition, condition_event, describe_conditions, expire_conditions), temps (convert_duration, estimate_duration), distances (measure_path, check_range, altitude comprise) et hauteur (jump, fall). Envoyer tout le contexte (créatures, positions, états actifs, phase, round, horloge) et, aux appels suivants, les dés obtenus. Réponse : roll_required, effects ou gm_referral. Aucun dé n'est lancé par rpg-rules ; mêmes entrées, même réponse.")
+    @server.tool(description="Lister les tables aléatoires de base du système (rencontres par environnement, objets magiques par rareté, babioles, trésor selon le niveau), en lecture seule. Filtre facultatif par catégorie (encounter, loot…). Tirage : resolve_action avec kind=roll_table.")
+    def list_random_tables(edition: str | None = None, lang: str = "en", version: str | None = None,
+                           category: str | None = None) -> dict[str, Any]:
+        return invoke(engine.random_tables, edition or repo.default_edition(), lang, version, category)
+
+    @server.tool(description="Lire une table aléatoire de base (random_table/<slug> ou slug) avec ses lignes : texte ou référence, poids ou plage de dés, renvoi vers une autre table, niveaux du groupe.")
+    def get_random_table(table: str, edition: str | None = None, lang: str = "en", version: str | None = None) -> dict[str, Any]:
+        return invoke(engine.random_table, edition or repo.default_edition(), table, lang, version)
+
+    @server.tool(description="Résoudre une action sans mémoire : tests d20 (ability_check, saving_throw, attack_roll, group_check), zones, dégâts et soins (area_of_effect, damage, healing), actions de monstres (recipe, recharge), états (apply_condition, remove_condition, condition_event, describe_conditions, expire_conditions), temps (convert_duration, estimate_duration), distances (measure_path, check_range, altitude comprise), hauteur (jump, fall) et tables aléatoires (roll_table : dé de la table ou graine). Envoyer tout le contexte (créatures, positions, états actifs, phase, round, horloge) et, aux appels suivants, les dés obtenus. Réponse : roll_required, effects ou gm_referral. Aucun dé n'est lancé par rpg-rules ; mêmes entrées, même réponse.")
     def resolve_action(request: dict, edition: str | None = None, lang: str = "en") -> dict[str, Any]:
         return invoke(engine.resolve, edition or repo.default_edition(), request, lang)
 

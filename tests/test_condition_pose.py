@@ -61,7 +61,7 @@ def test_condition_catalog_is_readable_by_a_routine(client):
     url = f"/api/v1/editions/{EDITION}/resolution/conditions"
     fr = client.get(url, params={"lang": "fr"}).json()["data"]
     by_id = {c["id"]: c for c in fr["conditions"]}
-    assert len(by_id) == 15 and fr["catalog"]["version"] == "1.9.0" and fr["system"] == "dnd5e"
+    assert len(by_id) == 15 and fr["catalog"]["version"] == "1.10.0" and fr["system"] == "dnd5e"
     assert fr["abilities"][1] == {"id": "dex", "name": "Dextérité"} and len(fr["abilities"]) == 6
     poisoned = by_id["condition/poisoned"]
     assert poisoned["name"] == "Empoisonné" and poisoned["executable"] is True and poisoned["status"] == "validated"

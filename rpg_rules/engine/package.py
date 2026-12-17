@@ -49,6 +49,8 @@ class Package(BaseModel):
     distances: dict | None = None
     # Hauteur et altitude : escalade, sauts, chutes, vol (paquet 1.9.0, CDC Hauteur et altitude, lot 0).
     heights: dict | None = None
+    # Tables aléatoires de base, tirage et filtre par niveau (paquet 1.10.0, CDC Tables aléatoires, lot 0).
+    random_tables: dict | None = None
 
 
 class Text(BaseModel):
