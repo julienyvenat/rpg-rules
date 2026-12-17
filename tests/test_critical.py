@@ -1,4 +1,4 @@
-"""Jets en un clic (CDC Jets en un clic, lot 0) : paquet 1.10.0, avantage proposé puis choisi, critiques et variantes,
+"""Jets en un clic (CDC Jets en un clic, lot 0) : paquet 1.11.0, avantage proposé puis choisi, critiques et variantes,
 nombre de dés à lancer, valeur de dé impossible refusée avec son chemin."""
 import asyncio
 
@@ -35,8 +35,8 @@ def rend(client, rolls=None, rules=(), status=200):
 
 # Paquet --------------------------------------------------------------------------------------------------------------
 
-def test_package_1_10_0_is_reproducible_and_sealed(client):
-    published = load("resolution_versions/1.10.0.json")
+def test_package_1_11_0_is_reproducible_and_sealed(client):
+    published = load("resolution_versions/1.11.0.json")
     package = load_packages(DEFAULT_DATA)[EDITION]["1.11.0"]
     assert package["sha256"] == published["sha256"] == PACKAGE_1_11_0
     base = load("resolution_versions/1.10.0.json")

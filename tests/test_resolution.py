@@ -53,7 +53,7 @@ def test_dex_save_with_disadvantage_requires_then_concludes(client):
     first = resolve(client, DEX_SAVE)["data"]
     assert first["outcome"] == "roll_required" and first["catalog"] == {"version": "1.11.0", "sha256": PACKAGE_1_11_0}
     pinned = resolve(client, {**DEX_SAVE, "catalog_version": "1.0.0"})["data"]
-    # Seul ajout depuis 1.0.0 : ce que font les 20 et 1 naturels (paquet 1.10.0), rien pour une sauvegarde.
+    # Seul ajout depuis 1.0.0 : ce que font les 20 et 1 naturels (paquet 1.11.0), rien pour une sauvegarde.
     [roll] = first["rolls"]
     assert pinned["catalog"] == {"version": "1.0.0", "sha256": PACKAGE_1_0_0}
     assert pinned["rolls"] == [{k: v for k, v in roll.items() if k != "naturals"}] and roll["naturals"] == {}
