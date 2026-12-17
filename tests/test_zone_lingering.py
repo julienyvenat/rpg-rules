@@ -6,7 +6,7 @@ from rpg_rules.engine.package import load_packages
 from rpg_rules.ingest.spell_rules import parse_spell
 from rpg_rules.ingest.zone_package import build_zone_package
 from .test_core_api import EDITION, client, repo, service_db  # noqa: F401
-from .test_resolution import PACKAGE_1_4_0, PACKAGE_1_9_0, resolve
+from .test_resolution import PACKAGE_1_4_0, PACKAGE_1_10_0, resolve
 from .test_spells import GOBLINS, SRD, WIZARD, bricks, cast, ctx
 
 CLOUD = {"origin": {"x": 12, "y": 0}}
@@ -59,7 +59,7 @@ def test_package_1_4_0_is_reproducible_and_sealed():
 def test_cast_stinking_cloud_announces_a_lingering_area_without_saving_now(client):
     """ZE-12 : le lancement place la zone (concentration, durée) ; personne ne sauvegarde avant le début de son tour."""
     preview = resolve(client, cast("stinking-cloud", "wiz", WIZARD))["data"]
-    assert preview["catalog"] == {"version": "1.9.0", "sha256": PACKAGE_1_9_0}
+    assert preview["catalog"] == {"version": "1.10.0", "sha256": PACKAGE_1_10_0}
     [plan] = preview["effects"]
     assert plan["area"] == {"shape": "sphere", "size_feet": 20} and plan["range"] == {"kind": "feet", "feet": 90}
     assert plan["lingering"] == {"triggers": ["turn_start"], "once_per_turn": False} and plan["concentration"] is True

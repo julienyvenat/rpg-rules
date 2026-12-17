@@ -531,7 +531,7 @@ def test_rest_and_mcp_answer_identically_lots_2_6(client):
 
 def test_catalog_exposes_recipes_time_and_statuses(client):
     data = client.get(f"/api/v1/editions/{EDITION}/resolution", params={"lang": "fr"}).json()["data"]
-    assert data["version"] == "1.9.0" and len(data["encoded_conditions"]) == 15
+    assert data["version"] == "1.10.0" and len(data["encoded_conditions"]) == 15
     assert data["conditions"]["condition/petrified"]["gm_notes"].startswith("Changé en matière")
     assert data["vocabulary"]["rule_statuses"]["validated"] == "Validée"
     assert data["vocabulary"]["facts"]["attacker_within_5ft"]["computed"] is True

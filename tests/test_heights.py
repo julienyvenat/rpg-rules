@@ -72,7 +72,7 @@ def test_flat_map_gives_the_same_results_as_before(client):
                     "area": {"shape": "sphere", "size_feet": 20, "origin": {"x": 12, "y": 7.5}}}):
         crowd = (at("pc-1", 0, 0), at("orc-1", 40, 0), at("orc-2", 12, 8))
         now, before = act(client, action, *crowd), act(client, action, *crowd, version="1.8.0")
-        assert now["catalog"]["version"] == "1.9.0" and now["effects"] == before["effects"]
+        assert now["catalog"]["version"] == "1.10.0" and now["effects"] == before["effects"]
 
 
 def test_path_distance_counts_height_with_the_diagonal_method(client):

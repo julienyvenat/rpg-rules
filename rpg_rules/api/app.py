@@ -222,6 +222,19 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
                            version: str | None = Query(None, pattern=r"^\d+\.\d+\.\d+$")):
         return engine.monster(edition, monster, lang, version)
 
+    @app.get("/api/v1/editions/{edition}/resolution/random-tables",
+             description="Tables aléatoires de base du système (TA-1), en lecture seule : nom, catégorie, origine, statut et nombre de lignes. Tirage : action `roll_table` de /resolve.")
+    def resolution_random_tables(edition: str, lang: Literal["en", "fr"] = "en",
+                                 version: str | None = Query(None, pattern=r"^\d+\.\d+\.\d+$"),
+                                 category: str | None = Query(None, max_length=40)):
+        return engine.random_tables(edition, lang, version, category)
+
+    @app.get("/api/v1/editions/{edition}/resolution/random-tables/{table:path}",
+             description="Une table aléatoire de base avec ses lignes (texte ou référence, poids ou plage, renvoi, niveaux) et la règle d'où elle vient.")
+    def resolution_random_table(edition: str, table: str, lang: Literal["en", "fr"] = "en",
+                                version: str | None = Query(None, pattern=r"^\d+\.\d+\.\d+$")):
+        return engine.random_table(edition, table, lang, version)
+
     @app.post("/api/v1/editions/{edition}/resolve",
               description="Résolution sans mémoire et sans tirage : roll_required, effects ou gm_referral. Voir docs/resolution-contract.md.")
     def resolve(edition: str, request: ResolveRequest, lang: Literal["en", "fr"] = "en"):

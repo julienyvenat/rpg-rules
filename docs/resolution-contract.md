@@ -12,8 +12,9 @@ d'effet, lot 4, paquet 1.4.0), la lumière (CDC Murs, portes, vision et
 éclairage, lot 4, paquet 1.5.0), puis la charge transportée et
 l'identification d'objets (CDC Butin, lots 0 et 3, paquet 1.6.0), le
 commerce (CDC Butin, lot 4, paquet 1.7.0), la mesure des distances (CDC
-Mesure des distances, lot 0, paquet 1.8.0) et la hauteur (CDC Hauteur et
-altitude, lot 0, paquet 1.9.0).
+Mesure des distances, lot 0, paquet 1.8.0), la hauteur (CDC Hauteur et
+altitude, lot 0, paquet 1.9.0) et les tables aléatoires (CDC Tables
+aléatoires, lot 0, paquet 1.10.0).
 
 ## Principes
 
@@ -1015,6 +1016,110 @@ La table résout ensuite la chute par l'action `fall`.
 
 Paquet antérieur à 1.9.0 : `unsupported_action` pour `jump` et `fall`, pas
 d'`effect.falls`.
+
+## Tables aléatoires (CDC Tables aléatoires, lot 0, paquet 1.10.0)
+
+Le paquet 1.10.0 reprend 1.9.0 et ajoute `random_tables`, sans toucher aux
+recettes. rpg-rules ne stocke ni table d'univers ni tirage (RM-2) : les tables
+d'un univers ou du MJ sont rangées par rpg-codex et envoyées dans la requête,
+le tirage est noté au journal de la partie par la table. Le hasard reste
+celui du moteur : le dé vient de l'appelant (`roll_required`) ou d'une graine
+(`seed`), comme `merchant_stock` ; mêmes entrées, même ligne.
+
+**Tables de base (TA-1), lecture seule.** Ce que le SRD 5.2.1 fournit
+réellement :
+- « Trinkets » / « Babioles » (création du personnage, 1d100) :
+  `random_table/trinkets`, reprise telle quelle en EN et FR, statut `validated` ;
+- la rareté de chaque objet magique (« Magic Item Rarity ») : une table par
+  rareté (`random_table/magic-items-common` … `-legendary`), chaque objet du
+  SRD au même poids, statut `validated` ;
+- l'XP de chaque monstre et le budget d'XP par personnage selon le niveau et
+  la difficulté (« Combat Encounter Difficulty ») : le filtre par niveau.
+
+Le SRD 5.2.1 n'a **ni table de trésor, ni table de rencontres, ni habitat des
+monstres**. Les tables `random_table/encounters-<environnement>` (arctic,
+coastal, desert, forest, grassland, hill, mountain, swamp, underdark, urban :
+monstres du SRD seulement) et `random_table/treasure` (trésor selon le niveau
+du groupe) sont donc des propositions de rpg-rules, statut `proposed` : tout
+tirage qui passe par elles porte la note `rule_not_validated`. Le MJ les
+remplace par ses propres tables.
+
+Lecture : `GET /api/v1/editions/{edition}/resolution/random-tables`
+(`category` facultatif ; outil MCP `list_random_tables`) donne les tables sans
+leurs lignes (`rows` = nombre de lignes) ;
+`GET …/resolution/random-tables/{slug}` (ou `random_table/<slug>` ; outil
+`get_random_table`) donne les lignes et la règle citée. Paquet sans tables :
+404. Le catalogue `GET …/resolution` ne garde que les réglages et les `ids`.
+
+**Modèle de table (TA-4).** Une table envoyée par l'appelant (`action.table`
+ou `action.tables` pour les tables liées, 50 au plus) :
+
+```json
+{"id": "codex:random-table/rumors", "name": {"fr": "Rumeurs", "en": "Rumors"}, "category": "rumor",
+ "origin": "gm", "status": "corrected",
+ "dice": {"count": 1, "faces": 6},
+ "rows": [{"id": "r1", "label": {"fr": "…"}, "range": [1, 2]},
+          {"id": "r2", "ref": "rules:monster/goblin-warrior", "range": [3, 5], "levels": {"min": 1, "max": 4}},
+          {"id": "r3", "table": "rules:random_table/trinkets", "range": [6, 6]}]}
+```
+
+Chaque ligne a un `id`, un texte (`label` FR/EN), une référence (`ref`) ou un
+renvoi (`table`), et un `weight` (1 par défaut) **ou** une `range` du dé de
+la table, jamais les deux. Avec `dice`, les plages couvrent le dé de 1 à
+`faces` sans trou ni chevauchement ; sans `dice`, pas de plage, et le moteur
+lance un dé de la somme des poids (1 000 au plus). `levels` limite la ligne à
+un niveau du groupe. Un renvoi `rules:random_table/<slug>` vise une table de
+base ; tout autre id, une table de `action.tables`. `origin` (`ai`, `gm`) et
+`status` (`proposed`, `corrected`), facultatifs, sont ceux du codex : ils sont
+recopiés dans chaque étape du résultat (`caller` et `null` sans eux). Nom :
+200 caractères au plus par langue. Un id de ligne en double,
+une table inconnue, un cycle de renvois ou plus de 5 renvois enchaînés : 422,
+avant tout tirage.
+
+### Action `roll_table` (TA-4, TA-8, TA-9, TA-10)
+
+```json
+{"kind": "roll_table", "table": "random_table/encounters-forest", "party": {"level": 5, "size": 4},
+ "difficulty": "moderate", "seed": 42}
+```
+
+`table` : id d'une table de base ou table envoyée. Sans `seed`, le moteur
+demande le dé (`roll_required`, `table_roll:<n>`, un d`faces` par table
+tirée, renvois compris : `table_roll:0` pour la première, `table_roll:1` pour
+la table liée…), puis tire avec les dés obtenus ; `seed` et dés ensemble, dé
+hors du dé de la table ou id de dé inattendu : 422.
+
+**Niveau du groupe (TA-9).** `party` (`level` 1 à 20, `size` 4 par défaut)
+et `difficulty` (`low`, `moderate` par défaut, `high`). Une ligne hors de
+ses `levels` est écartée. Dans une table `encounter`, un monstre (`ref`
+`monster/…`) n'est retenu que si un nombre de ces créatures tient dans le
+budget d'XP du groupe (budget par personnage × `size`) en dépensant au moins
+la moitié du budget, deux créatures par personnage au plus : la ligne
+tirée porte `count` et `xp`. Une table qui filtre par niveau, ou une
+rencontre de monstres, sans `party` : renvoi au MJ `insufficient_context`
+(`missing: ["action.party"]`). Les lignes écartées ne sont pas tirées : le dé
+devient la somme des largeurs des lignes restantes : un dé numérique (un « d73 »
+est possible), lancé par la table de jeu, jamais un dé physique.
+
+**Rien à tirer.** Table vide : renvoi au MJ `table_empty` (`table`) ; toutes
+les lignes écartées par le niveau : `table_filtered` (`table`, `filtered` :
+`row`, `reason`). Rien n'est tiré, même au bout d'un renvoi.
+
+**Choix du MJ et relance (TA-10).** `choose` : id de la ligne choisie par le
+MJ dans la première table (sans dé ; ligne inconnue ou écartée : 422) ; ses
+renvois sont tirés. `reroll_of` : `request_digest` du tirage relancé, recopié
+dans le résultat. La relance est un nouveau tirage : autres dés, ou la même
+graine, mêlée au `reroll_of` (autre tirage, toujours reproductible).
+
+Réponse : `outcome.table_roll`, prêt pour le journal de la partie (TA-8) :
+`table`, `name`, `category`, `mode` (`roll`, `choice` ou `reroll`),
+`reroll_of`, `steps` (une étape par table : `table`, `name`, `category`,
+`origin`, `status`, `die` `{faces, value}` ou `null` si choisie, `chosen`,
+`eligible`, `filtered`, `row`), `result` (ligne finale : `table`, `row`,
+`label`, et `ref`, `count`, `xp` s'il y a lieu), `context` (`party`,
+`difficulty`, `budget_xp`, `seed`), `used: false` et `shown: false` : la table
+les met à jour quand le MJ utilise ou montre le résultat. Paquet antérieur à
+1.10.0 : `unsupported_action`.
 
 ## Traductions validées (lot 7, RM-27 à RM-30)
 
