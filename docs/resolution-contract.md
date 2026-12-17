@@ -1158,7 +1158,10 @@ l'action. Avec un choix, `mode` et `dice` suivent le choix, les sources
 restent la raison proposée, et le jet (`roll_required` comme
 `outcome.d20_test`) porte `proposed_mode` et `chosen_mode`. Sans choix, ni
 l'un ni l'autre. Vaut pour les tests, sauvegardes et attaques, y compris
-celles d'une recette ou d'un sort.
+celles d'une recette, d'un sort et les sauvegardes d'état (pose avec
+`check`, sauvegarde répétée : choix de l'action seulement). Le choix ne
+dépend pas du paquet : il s'applique aussi avec une version antérieure, dont
+seuls les libellés `roll_mode:*` manquent.
 
 **Résultats naturels (JU-12).** Chaque jet d20 demandé porte `naturals` : ce
 que provoque chaque face, selon le paquet et les règles maison.

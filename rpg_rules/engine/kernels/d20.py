@@ -218,7 +218,7 @@ class D20Kernel(SpellsMixin, EffectsMixin):
             auto_fail = unique(adjust["auto_fail"], blind)
             mode, choice = self.settle(advantage, disadvantage, roller.roll_mode, action.roll_mode)
             naturals = self.naturals(test)
-            specs.append({**choice, **({"naturals": naturals} if naturals is not None else {}),"id": f"{action.kind}:{roller.creature}", "creature": roller.creature, "test": test,
+            specs.append({**choice, **({"naturals": naturals} if naturals is not None else {}), "id": f"{action.kind}:{roller.creature}", "creature": roller.creature, "test": test,
                           "ability": action.ability, "skill": action.skill, "target": target, "mode": mode,
                           "advantage_sources": advantage, "disadvantage_sources": disadvantage,
                           "dice": self.dice(mode), "modifier": modifier, "modifier_breakdown": breakdown,

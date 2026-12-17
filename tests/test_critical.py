@@ -185,3 +185,25 @@ def test_mcp_resolve_action_gives_the_same_path(client):
     result = asyncio.run(client.app.state.mcp.call_tool("resolve_action", {"request": body, "edition": EDITION}))
     assert result.is_error and result.structured_content["error"]["code"] == "validation_error"
     assert result.structured_content["error"]["details"] == [{"field": "rolls[0].dice[0]", "code": "out_of_range"}]
+
+
+# Sauvegardes d'état (pose avec sauvegarde, sauvegarde répétée) -------------------------------------------------------
+
+POISON = {"kind": "apply_condition", "target": "pc-1", "condition": "poisoned", "source": "goblin-1",
+          "check": {"test": "saving_throw", "ability": "con", "dc": 13}}
+HELD = creature("pc-1", conditions=[{"id": "paralyzed", "source": "ghoul", "end_triggers": [
+    {"brick": "end.repeat_save", "ability": "con", "dc": 10, "when": "turn_end"}]}])
+TURN_END = {"kind": "condition_event", "event": {"type": "turn_end", "creature": "pc-1"}}
+REPEAT = "repeat_save:pc-1:condition/paralyzed@ghoul"
+
+
+def test_choice_applies_to_condition_saves(client):
+    [roll] = attack(client, FIGHTER, GOBLIN, action={**POISON, "roll_mode": "advantage"})["rolls"]
+    assert roll["mode"] == "advantage" and roll["proposed_mode"] == "normal" and roll["dice"]["count"] == 2
+    [repeat] = attack(client, HELD, action={**TURN_END, "roll_mode": "disadvantage"})["rolls"]
+    assert repeat["id"] == REPEAT and repeat["mode"] == "disadvantage" and repeat["chosen_mode"] == "disadvantage"
+
+
+def test_impossible_repeated_save_refused_with_its_path(client):
+    error = attack(client, HELD, action=TURN_END, rolls=[{"id": REPEAT, "dice": [23]}], status=422)["error"]
+    assert error["details"] == [{"field": "rolls[0].dice[0]", "code": "out_of_range"}]

@@ -255,9 +255,14 @@ class Engine:
             return self.referral("condition_not_encoded", unencoded, conditions=unencoded, statuses=statuses)
         pending, effects = [], []
         for roll_id, owner, ability, dc in saves:
-            action = Action(kind="saving_throw", ability=ability, dc=dc, rollers=[Roller(creature=owner)], facts=request.action.facts)
+            # Le choix du MJ sur l'action (JU-11) vaut aussi pour ces sauvegardes.
+            action = Action(kind="saving_throw", ability=ability, dc=dc, rollers=[Roller(creature=owner)], facts=request.action.facts,
+                            roll_mode=request.action.roll_mode)
             rolls = [Roll(id=f"saving_throw:{owner}", dice=supplied[roll_id])] if roll_id in supplied else []
-            result = kernel.resolve(SimpleNamespace(action=action, rolls=rolls), creatures)
+            try:
+                result = kernel.resolve(SimpleNamespace(action=action, rolls=rolls), creatures)
+            except InvalidRoll as exc:
+                raise InvalidRoll(roll_id, exc.suffix, exc.code) from None
             if result["outcome"] == "gm_referral":
                 return result
             for item in result.get("rolls", []) + result.get("effects", []):
