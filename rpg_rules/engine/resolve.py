@@ -34,7 +34,7 @@ class Engine:
         self.translations = translations  # file de traduction (lot 7) ; None : paquets scellés seuls
         self.effective = {}
         self.trade_items = {}
-        self.monster_xps = {}
+        self.monster_xps: dict[tuple[str, str], int | None] = {}
 
     def package(self, edition, version=None):
         """Paquet scellé, ou paquet effectif avec les traductions validées par le gardien (lot 7).
@@ -93,7 +93,7 @@ class Engine:
                 statuses[recipe["status"]] = statuses.get(recipe["status"], 0) + 1
             data["recipes"] = {"count": len(package["recipes"]), "by_status": dict(sorted(statuses.items()))}
         if "random_tables" in data:
-            # Lignes des tables : GET …/resolution/random-tables/{slug} (outil MCP get_random_table).
+            # Lignes des tables : route d'une table aléatoire de base (outil MCP get_random_table).
             data["random_tables"] = {**{key: value for key, value in package["random_tables"].items() if key != "tables"},
                                      "ids": sorted(package["random_tables"]["tables"])}
         return self.repo.bundle(data, edition, lang)
@@ -213,7 +213,7 @@ class Engine:
         package = self.package(edition, version)
         spec = package.get("random_tables")
         if spec is None:
-            raise NotFound("No random tables in this resolution package")
+            raise NotFound("No tables in this resolution package")
         reader = RandomTables(package, self.referral, None)
         items = [{key: value for key, value in reader.describe(table, lang).items() if key != "rows"}
                  | {"rows": len(table["rows"])}
@@ -229,7 +229,7 @@ class Engine:
         spec = package.get("random_tables") or {"tables": {}}
         ref = table if table.startswith("random_table/") else "random_table/" + table
         if ref not in spec["tables"]:
-            raise NotFound("Unknown random table")
+            raise NotFound("Unknown table")
         found = spec["tables"][ref]
         data = {"catalog": {"version": package["version"], "sha256": package["sha256"]},
                 **RandomTables(package, self.referral, None).describe(found, lang),
