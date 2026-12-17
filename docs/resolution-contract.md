@@ -1068,7 +1068,9 @@ renvoi (`table`), et un `weight` (1 par défaut) **ou** une `range` du dé de
 la table, jamais les deux. Avec `dice`, les plages couvrent le dé de 1 à
 `faces` sans trou ni chevauchement ; sans `dice`, pas de plage, et le moteur
 lance un dé de la somme des poids (1 000 au plus). `levels` limite la ligne à
-un niveau du groupe. Un renvoi `rules:random_table/<slug>` vise une table de
+un niveau du groupe. `themes` (20 au plus) donne les thèmes sensibles de la
+ligne, ids du CDC Garde-fous de table (`spiders-insects`, `gore`… : minuscules,
+chiffres et tirets, 64 caractères au plus) : voir « Lignes des joueurs ». Un renvoi `rules:random_table/<slug>` vise une table de
 base ; tout autre id, une table de `action.tables`. `origin` (`ai`, `gm`) et
 `status` (`proposed`, `corrected`), facultatifs, sont ceux du codex : ils sont
 recopiés dans chaque étape du résultat (`caller` et `null` sans eux). Nom :
@@ -1101,9 +1103,21 @@ rencontre de monstres, sans `party` : renvoi au MJ `insufficient_context`
 devient la somme des largeurs des lignes restantes : un dé numérique (un « d73 »
 est possible), lancé par la table de jeu, jamais un dé physique.
 
+**Lignes des joueurs (TA-9, lot 4).** `lines` (30 au plus) : les thèmes sur
+la ligne d'au moins un joueur, regroupés pour la table et sans nom (le MJ IA
+les lit dans `get_table_limits` de rpg-hub, avec les thèmes que le créateur a
+retirés du scénario). Avant tout tirage, dans chaque table tirée (tables liées
+comprises), une ligne dont un des `themes` est dans `lines` est écartée
+(`reason: "player_line"`), qu'il y ait ou non un `party` ; le dé ne couvre
+que les lignes restantes, et `choose` ne peut pas viser une ligne écartée
+(422). Les thèmes de `lines` ne sont jamais recopiés dans le résultat. Seules
+les lignes marquées sont écartées : les tables de base n'ont pas de `themes`.
+
 **Rien à tirer.** Table vide : renvoi au MJ `table_empty` (`table`) ; toutes
-les lignes écartées par le niveau : `table_filtered` (`table`, `filtered` :
-`row`, `reason`). Rien n'est tiré, même au bout d'un renvoi.
+les lignes écartées par le niveau ou les lignes des joueurs : `table_filtered`
+(`table`, `filtered` : `row`, `reason` `party_level` ou `player_line`). Rien
+n'est tiré, même au bout d'un renvoi : un renvoi vers une table entièrement
+écartée prévient le MJ avec l'id de cette table.
 
 **Choix du MJ et relance (TA-10).** `choose` : id de la ligne choisie par le
 MJ dans la première table (sans dé ; ligne inconnue ou écartée : 422) ; ses

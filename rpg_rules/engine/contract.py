@@ -252,8 +252,13 @@ class Levels(Strict):
     max: int = Field(20, ge=1, le=20)
 
 
+# Thème sensible d'une ligne de table ou d'une ligne d'un joueur (CDC Garde-fous de table) : `spiders-insects`, `gore`…
+Theme = Annotated[str, Field(pattern=r"^[a-z0-9]+(?:-[a-z0-9]+)*$", max_length=64)]
+
+
 class TableRow(Strict):
-    """Ligne d'une table aléatoire (TA-4) : texte ou référence, poids ou plage de dés, renvoi vers une autre table."""
+    """Ligne d'une table aléatoire (TA-4) : texte ou référence, poids ou plage de dés, renvoi vers une autre table,
+    thèmes sensibles (TA-9 : jamais tirée si l'un d'eux est sur la ligne d'un joueur)."""
     id: str = Field(min_length=1, max_length=60)
     label: dict[Lang, str] = Field(default_factory=dict, max_length=2)
     ref: str | None = Field(None, min_length=1, max_length=200)
@@ -261,6 +266,7 @@ class TableRow(Strict):
     range: list[int] | None = Field(None, min_length=2, max_length=2)
     table: str | None = Field(None, min_length=1, max_length=160)
     levels: Levels | None = None
+    themes: list[Theme] = Field(default_factory=list, max_length=20)
 
     @model_validator(mode="after")
     def content(self):
@@ -364,6 +370,8 @@ class Action(Strict):
     difficulty: Literal["low", "moderate", "high"] | None = None
     choose: str | None = Field(None, min_length=1, max_length=60)
     reroll_of: str | None = Field(None, min_length=1, max_length=200)
+    # Lignes des joueurs (CDC Tables aléatoires, lot 4) : thèmes jamais tirés, regroupés pour la table et sans nom.
+    lines: list[Theme] = Field(default_factory=list, max_length=30)
 
     @field_validator("rollers", mode="before")
     @classmethod

@@ -293,3 +293,71 @@ def test_reroll_with_the_same_seed_draws_again_and_codex_origin_reaches_the_log(
     assert drawn(roll(client, table=WEIGHTED, seed=1))["steps"][0]["origin"] == "caller"
     roll(client, table={**WEIGHTED, "origin": "rules"}, seed=1, status=422)
     roll(client, table={**WEIGHTED, "name": {"fr": "x" * 201}}, seed=1, status=422)
+
+
+# Lignes des joueurs (TA-9, lot 4) : une ligne d'un thème interdit n'est jamais tirée --------------------------------------
+
+THEMED = table("codex:random-table/cellar", [
+    {"id": "rats", "label": {"en": "Rats", "fr": "Des rats"}, "weight": 3},
+    {"id": "spiders", "label": {"en": "Spiders", "fr": "Des araignées"}, "weight": 5, "themes": ["spiders-insects"]},
+    {"id": "jailer", "label": {"en": "A jailer", "fr": "Un geôlier"}, "weight": 2, "themes": ["torture", "confinement"]},
+    {"id": "dust", "label": {"en": "Dust", "fr": "De la poussière"}, "weight": 1}], category="encounter")
+
+
+def test_a_row_on_a_player_line_is_never_drawn(client):
+    seen = Counter()
+    for seed in range(300):
+        effect = drawn(roll(client, table=THEMED, seed=seed, lines=["spiders-insects", "torture"]))
+        seen[effect["result"]["row"]] += 1
+        step = effect["steps"][0]
+        assert step["die"]["faces"] == 4 and step["eligible"] == 2
+        assert step["filtered"] == [{"row": "spiders", "reason": "player_line"}, {"row": "jailer", "reason": "player_line"}]
+    assert set(seen) == {"rats", "dust"} and seen["rats"] > seen["dust"]
+    # Le dé donné par la table de jeu ne couvre que les lignes restantes ; sans ligne, toute la table reste en jeu.
+    pending = roll(client, table=THEMED, lines=["spiders-insects"])
+    assert pending["rolls"][0]["dice"]["faces"] == 6
+    assert drawn(roll(client, table=THEMED, lines=["spiders-insects"], rolls=[{"id": "table_roll:0", "dice": [5]}]))["result"]["row"] == "jailer"
+    assert {drawn(roll(client, table=THEMED, seed=s))["result"]["row"] for s in range(60)} == {"rats", "spiders", "jailer", "dust"}
+    # Un thème des lignes absent de la table ne change rien ; les thèmes des lignes ne sont pas recopiés au journal.
+    free = drawn(roll(client, table=THEMED, seed=7, lines=["gore"]))
+    assert free["steps"][0]["filtered"] == [] and free["steps"][0]["die"]["faces"] == 11
+    assert "gore" not in json.dumps(free)
+
+
+def test_ranged_table_and_gm_choice_respect_the_lines(client):
+    ranged = table("codex:random-table/night", [
+        {"id": "owl", "label": {"en": "An owl"}, "range": [1, 3]},
+        {"id": "body", "label": {"en": "A body"}, "range": [4, 6], "themes": ["gore"]}], dice={"count": 1, "faces": 6})
+    for seed in range(40):
+        effect = drawn(roll(client, table=ranged, seed=seed, lines=["gore"]))
+        assert effect["result"]["row"] == "owl" and effect["steps"][0]["die"]["faces"] == 3
+    roll(client, table=ranged, choose="body", lines=["gore"], status=422)
+    assert drawn(roll(client, table=ranged, choose="owl", lines=["gore"]))["result"]["row"] == "owl"
+
+
+def test_fully_filtered_table_or_link_warns_the_gm_and_draws_nothing(client):
+    spiders = table("codex:random-table/vermin", [
+        {"id": "a", "label": {"en": "Spiders"}, "themes": ["spiders-insects"]},
+        {"id": "b", "label": {"en": "Ants"}, "themes": ["spiders-insects"]}])
+    data = roll(client, table=spiders, seed=1, lines=["spiders-insects"])
+    assert data["outcome"] == "gm_referral" and "effects" not in data
+    assert data["referral"]["reason"] == "table_filtered" and data["referral"]["table"] == spiders["id"]
+    assert data["referral"]["filtered"] == [{"row": "a", "reason": "player_line"}, {"row": "b", "reason": "player_line"}]
+    # Le renvoi vers une table filtrée suit la même règle : rien n'est tiré, même au bout du renvoi.
+    cave = table("codex:random-table/cave", [{"id": "vermin", "table": spiders["id"], "weight": 1}])
+    for seed in range(20):
+        linked = roll(client, table=cave, tables=[spiders], seed=seed, lines=["spiders-insects"])
+        assert linked["referral"]["reason"] == "table_filtered" and linked["referral"]["table"] == spiders["id"]
+    # Lignes et niveau ensemble : chaque ligne écartée garde sa raison.
+    mixed = table("mixed", [{"id": "x", "label": {"en": "x"}, "levels": {"min": 15, "max": 20}},
+                            {"id": "y", "label": {"en": "y"}, "themes": ["gore"]}])
+    both = roll(client, table=mixed, seed=1, party={"level": 3}, lines=["gore"])
+    assert both["referral"]["filtered"] == [{"row": "x", "reason": "party_level"}, {"row": "y", "reason": "player_line"}]
+
+
+def test_themes_and_lines_are_checked(client):
+    bad = table("t", [{"id": "x", "label": {"en": "x"}, "themes": ["Not A Theme"]}])
+    roll(client, table=bad, seed=1, status=422)
+    roll(client, table=WEIGHTED, seed=1, lines=["x" * 65], status=422)
+    roll(client, table=WEIGHTED, seed=1, lines=[f"t{i}" for i in range(31)], status=422)
+    drawn(roll(client, table=WEIGHTED, seed=1, lines=[f"t{i}" for i in range(30)]))
