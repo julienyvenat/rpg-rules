@@ -72,7 +72,11 @@ class D20Kernel(SpellsMixin, EffectsMixin):
         kind = self.package["tests"][test]["target"]
         if kind == "dc":
             if action.dc is None:
-                raise ValueError("Missing DC")
+                # Jet libre depuis la fiche (CDC Jets en un clic, JU-1) : le moteur rend le total, le MJ tranche.
+                # Ailleurs (jet de groupe, sauvegarde d'un sort ou d'un état), le DD reste obligatoire.
+                if getattr(action, "kind", None) not in ("ability_check", "saving_throw"):
+                    raise ValueError("Missing DC")
+                return None
             if isinstance(action.dc, str):
                 scale = {step["key"]: step["dc"] for step in self.package["dc_scale"]}
                 if action.dc not in scale:
@@ -135,12 +139,12 @@ class D20Kernel(SpellsMixin, EffectsMixin):
         kept = max(dice) if keep == "highest" else min(dice) if keep == "lowest" else dice[0]
         total = kept + spec["modifier"]
         natural = self.params["natural_results"].get(spec["test"], {}).get(str(kept))
-        success = total >= spec["target"]["value"]
+        success = None if spec["target"] is None else total >= spec["target"]["value"]
         if natural == "critical_hit":
             success = True
         elif natural == "automatic_miss":
             success = False
-        critical = natural == "critical_hit" or success and bool(spec["critical_sources"])
+        critical = natural == "critical_hit" or bool(success and spec["critical_sources"])
         fumble = (spec.get("naturals") or {}).get(str(kept), {}).get("fumble")
         return {**({"fumble": fumble} if fumble else {}), "brick": "outcome.d20_test", "roll_id": spec["id"], "creature": spec["creature"], "test": spec["test"],
                 "ability": spec["ability"], "skill": spec["skill"], "target": spec["target"], "mode": spec["mode"],
@@ -204,7 +208,7 @@ class D20Kernel(SpellsMixin, EffectsMixin):
             raise ValueError("Unknown or duplicate roller")
         rules = unique(self.rules["d20_test"], self.rules[test], self.rules["group_check"] if group else [])
         target = self.target(action, test, creatures)
-        missing = [] if target else ["action.ac"]
+        missing = [] if target or self.package["tests"][test]["target"] == "dc" else ["action.ac"]
         specs = []
         for roller in action.rollers:
             adjust = self.adjustments(test, action.ability, creatures[roller.creature], creatures.get(action.target),
