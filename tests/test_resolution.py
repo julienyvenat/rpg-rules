@@ -185,7 +185,8 @@ def test_gm_referrals_never_block(client):
     ({**DEX_SAVE, "rolls": [{"id": "saving_throw:pc-1", "dice": [True, 3]}]}, 422),
     (request({"kind": "saving_throw", "ability": "dex", "dc": 12, "rollers": ["ghost"]}), 422),
     (request({"kind": "saving_throw", "ability": "luck", "dc": 12, "rollers": ["pc-1"]}), 422),
-    (request({"kind": "saving_throw", "ability": "dex", "rollers": ["pc-1"]}), 422),
+    # Un jet de groupe exige son DD ; un test ou une sauvegarde sans DD est un jet libre (test_critical).
+    (request({"kind": "group_check", "ability": "dex", "rollers": ["pc-1", "pc-2"]}, creature("pc-1"), creature("pc-2")), 422),
     ({**DEX_SAVE, "context": {**DEX_SAVE["context"], "phase": "lunch"}}, 422),
     ({**DEX_SAVE, "catalog_version": "9.9.9"}, 404),
 ])
