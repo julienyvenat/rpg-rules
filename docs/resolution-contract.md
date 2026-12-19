@@ -1188,6 +1188,15 @@ en base, le nombre normal avec `max_plus_roll`, qui ajoute aussi
 `critical_bonus` (maximum de ces dés). Le composant de `outcome.damage`
 reprend `critical_bonus`, compté dans `base`.
 
+**Jet libre depuis la fiche (lot 1, JU-1).** Un test de caractéristique ou
+une sauvegarde (`ability_check`, `saving_throw`) peut omettre `dc` : le joueur
+lance depuis sa fiche sans DD annoncé. Le jet est demandé et calculé comme
+d'habitude (bonus, mode proposé ou choisi), avec `target: null` ; le
+`outcome.d20_test` donne le total avec `success: null` (et `critical: false`),
+le MJ tranche. Une attaque sans CA reste renvoyée au MJ (`missing:
+["action.ac"]`) ; un jet de groupe, la sauvegarde d'un sort ou d'un état
+exigent toujours leur DD. Ne dépend pas du paquet.
+
 **Dé impossible (JU-8).** Un dé hors bornes, un nombre de dés différent de
 celui demandé, ou un total sans dés pour un d20 reçoit l'enveloppe d'erreur
 commune (`422`, `validation_error` ; en MCP `isError=true`) avec son chemin

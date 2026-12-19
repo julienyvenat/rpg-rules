@@ -207,3 +207,21 @@ def test_choice_applies_to_condition_saves(client):
 def test_impossible_repeated_save_refused_with_its_path(client):
     error = attack(client, HELD, action=TURN_END, rolls=[{"id": REPEAT, "dice": [23]}], status=422)["error"]
     assert error["details"] == [{"field": "rolls[0].dice[0]", "code": "out_of_range"}]
+
+
+# Jet libre depuis la fiche (CDC Jets en un clic, lot 1, JU-1) ---------------------------------------------------------
+
+def test_check_or_save_without_dc_gives_the_total_and_lets_the_gm_decide(client):
+    """Perception lancée depuis la fiche, sans DD annoncé : le moteur ajoute les bonus et rend le total, sans réussite."""
+    sheet = creature("pc-1", skill_proficiencies=["perception"])
+    perception = {"kind": "ability_check", "ability": "wis", "skill": "perception", "rollers": [{"creature": "pc-1", "roll_mode": "advantage"}]}
+    [roll] = resolve(client, request(perception, sheet))["data"]["rolls"]
+    assert roll["target"] is None and roll["modifier"] == 1 + 2 and roll["dice"]["count"] == 2
+    [test] = resolve(client, request(perception, sheet, rolls=[{"id": roll["id"], "dice": [14, 7]}]))["data"]["effects"]
+    assert test["kept"] == 14 and test["total"] == 17 and test["success"] is None and test["target"] is None
+    save = {"kind": "saving_throw", "ability": "dex", "rollers": ["pc-1"]}
+    [test] = resolve(client, request(save, rolls=[{"id": "saving_throw:pc-1", "dice": [20]}]))["data"]["effects"]
+    assert test["total"] == 22 and test["success"] is None and test["critical"] is False
+    # Une attaque sans CA reste renvoyée au MJ, comme avant.
+    referral = resolve(client, request({"kind": "attack_roll", "rollers": [{"creature": "pc-1", "modifier": 5}]}))["data"]
+    assert referral["outcome"] == "gm_referral" and referral["referral"]["missing"] == ["action.ac"]
