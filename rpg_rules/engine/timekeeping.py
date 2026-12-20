@@ -60,6 +60,9 @@ class Clock:
         if spec is None:
             return {"outcome": "gm_referral", "referral": {"reason": "activity_not_encoded", "activity": activity.type, "rules": []}}
         if "paces" in spec:
+            if activity.terrain is not None and spec.get("terrains", {}).get(activity.terrain, {}).get("max_pace", "") is None:
+                return {"outcome": "gm_referral", "referral": {"reason": "vessel_speed", "activity": activity.type,
+                                                               "terrain": activity.terrain, "rules": spec["rules"]}}
             seconds, elapsed, extra = self.travel(spec, activity)
         elif "variants" in spec:
             if activity.variant not in spec["variants"]:
@@ -78,22 +81,56 @@ class Clock:
                                                    "seconds": seconds, "elapsed_seconds": elapsed, "rules": spec["rules"]}]}
 
     def travel(self, spec, activity):
-        """Voyage au rythme choisi : durée de marche, et temps écoulé avec les nuits au-delà d'une journée de voyage."""
+        """Voyage au rythme choisi : durée de marche, et temps écoulé avec les nuits au-delà d'une journée de voyage.
+
+        Paquet 1.12.0 : le terrain dominant plafonne l'allure (relevée d'un cran par une bonne route), et un groupe monté
+        couvre deux fois la distance pendant la première heure de chaque journée (galop, puis repos des montures)."""
         if (activity.distance_feet is None) == (activity.distance_miles is None):
             raise ValueError("Give a distance in feet or in miles")
         if activity.pace not in spec["paces"]:
             raise ValueError("Unknown travel pace")
-        pace = spec["paces"][activity.pace]
+        extra = {}
+        pace_id = activity.pace
+        if activity.terrain is not None or activity.road:
+            if "terrains" not in spec:
+                raise ValueError("Travel terrain is not encoded in this package")
+            if activity.terrain not in spec["terrains"]:
+                raise ValueError("Unknown travel terrain")
+            order = spec["pace_order"]
+            top = order.index(spec["terrains"][activity.terrain]["max_pace"]) + (spec["road_steps"] if activity.road else 0)
+            max_pace = order[min(top, len(order) - 1)]
+            if order.index(pace_id) > order.index(max_pace):
+                extra["requested_pace"], pace_id = pace_id, max_pace
+            extra.update(terrain=activity.terrain, max_pace=max_pace, road=activity.road)
+        gallop_hours, factor = 0, 1
+        if activity.mounted:
+            if "mount" not in spec:
+                raise ValueError("Mounted travel is not encoded in this package")
+            gallop_hours, factor = spec["mount"]["gallop_hours_per_day"], spec["mount"]["gallop_factor"]
+            extra["mounted"] = True
+        pace = spec["paces"][pace_id]
         feet = activity.distance_feet if activity.distance_feet is not None else activity.distance_miles*FEET_PER_MILE
         miles = feet/FEET_PER_MILE
+        extra.update(pace=pace_id, distance_miles=miles)
         if feet < FEET_PER_MILE:
-            seconds = math.ceil(feet*60/pace["feet_per_minute"])
-            return seconds, seconds, {"pace": activity.pace, "distance_miles": miles, "days": 0}
-        days = math.floor(miles/pace["miles_per_day"])
-        rest = miles - days*pace["miles_per_day"]
+            seconds = math.ceil(feet*60/(pace["feet_per_minute"]*(factor if gallop_hours else 1)))
+            return seconds, seconds, {**extra, "days": 0}
+        mph = pace["miles_per_hour"]
+        galloped = gallop_hours*mph*factor  # distance couverte pendant les heures de galop d'une journée
+        per_day = pace["miles_per_day"] + gallop_hours*mph*(factor - 1)
+        day = math.ceil(pace["miles_per_day"]/mph*3600)  # journée de voyage du tableau (lent 9 h, rapide 7 h 30)
+
+        def hours(rest):
+            fast = min(rest, galloped)
+            return fast/(mph*factor) + (rest - fast)/mph if galloped else rest/mph
+
+        days = math.floor(miles/per_day)
+        rest = miles - days*per_day
         if days and rest == 0:
-            days, rest = days - 1, pace["miles_per_day"]
-        last = math.ceil(rest/pace["miles_per_hour"]*3600)
-        day = math.ceil(pace["miles_per_day"]/pace["miles_per_hour"]*3600)  # journée de voyage du tableau (lent 9 h, rapide 7 h 30)
+            days, rest = days - 1, per_day
+        last = math.ceil(hours(rest)*3600)
         seconds = days*day + last
-        return seconds, days*DAY + last, {"pace": activity.pace, "distance_miles": miles, "days": days + 1}
+        extra["days"] = days + 1
+        if "terrains" in spec:  # 1.12.0 : de quoi avancer l'horloge jour par jour ; rien de plus pour un paquet épinglé
+            extra.update(miles_per_day=per_day, day_seconds=day, last_day_miles=rest, last_day_seconds=last)
+        return seconds, days*DAY + last, extra

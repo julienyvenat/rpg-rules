@@ -15,7 +15,9 @@ commerce (CDC Butin, lot 4, paquet 1.7.0), la mesure des distances (CDC
 Mesure des distances, lot 0, paquet 1.8.0), la hauteur (CDC Hauteur et
 altitude, lot 0, paquet 1.9.0), les tables aléatoires (CDC Tables
 aléatoires, lot 0, paquet 1.10.0) et les jets en un clic (CDC Jets en un
-clic, lot 0, paquet 1.11.0 : avantage choisi, critiques et variantes).
+clic, lot 0, paquet 1.11.0 : avantage choisi, critiques et variantes), puis
+les voyages (CDC Carte du monde et voyages, lot 2, paquet 1.12.0 : terrain,
+route et monture).
 
 ## Principes
 
@@ -351,7 +353,7 @@ paquet : `round` 6, `minute` 60, `hour` 3 600, `day` 86 400, `short_rest`
 | `kind` | Entrée | Réponse |
 | --- | --- | --- |
 | `convert_duration` | `duration` : `{amount, unit}` ou `{spell}` | `time.duration` : `seconds`, `rounds` si entier, `kind`, `concentration`, `up_to`. Instantané = 0, jusqu’à dissipation = `null`, spécial = renvoi au MJ |
-| `estimate_duration` | `activity` : `{type, variant, pace, distance_feet` ou `distance_miles, count}` | `time.estimate` : `seconds` (temps d’activité) et `elapsed_seconds` (temps écoulé) |
+| `estimate_duration` | `activity` : `{type, variant, pace, distance_feet` ou `distance_miles, count}` (+ `terrain`, `road`, `mounted` pour `travel`, paquet 1.12.0) | `time.estimate` : `seconds` (temps d’activité) et `elapsed_seconds` (temps écoulé) |
 | `expire_conditions` | horloge du contexte | États qui devraient avoir expiré (RM-23) |
 
 Activités validées (SRD) : `travel` (rythmes `fast`, `normal`, `slow` ; à
@@ -1209,6 +1211,32 @@ dans la requête :
 
 Codes : `out_of_range` (dé ou `total` hors bornes), `wrong_count`,
 `dice_required`. La valeur fautive n'est pas renvoyée.
+
+## Voyages (CDC Carte du monde et voyages, lot 2, MO-8, paquet 1.12.0)
+
+Le paquet 1.12.0 reprend 1.11.0 et enrichit `time.activities.travel` (recettes
+et noyau inchangés) : `terrains` (tableau « Travel Terrain » de la boîte à
+outils, colonne « Maximum Pace »), `pace_order` (`slow`, `normal`, `fast`),
+`road_steps: 1` (« Good Roads ») et `mount` (`gallop_hours_per_day: 1`,
+`gallop_factor: 2`, « Travel Pace » de « Playing the Game »), plus la règle
+`rule:travel_terrain` et les libellés FR/EN `terrain:*`, `pace:*`,
+`travel:road`, `travel:mounted`.
+
+Trois champs facultatifs de `activity` pour `type: travel` :
+
+| Champ | Effet |
+| --- | --- |
+| `terrain` | Terrain dominant de l'étape (`arctic`, `coastal`, `desert`, `forest`, `grassland`, `hill`, `mountain`, `swamp`, `underdark`, `urban`, `waterborne`). Plafonne l'allure : un rythme plus rapide que l'allure maximale est ramené à celle-ci (`requested_pace` garde le rythme demandé). `waterborne` : allure du navire, renvoi au MJ (`vessel_speed`). Terrain inconnu : 422 |
+| `road` | Bonne route (avec `terrain`) : l'allure maximale du terrain monte d'un cran |
+| `mounted` | Groupe à cheval ou sur une monture : deux fois la distance pendant 1 heure par journée de voyage (puis repos des montures ; le repos long de la nuit les remet en état). Sous 1 mile, toute la distance au galop |
+
+`time.estimate` ajoute, en 1.12.0 : `pace` (rythme appliqué), `terrain`,
+`max_pace`, `road` (si terrain ou route), `mounted`, et de quoi avancer
+l'horloge jour par jour (MO-8) : `miles_per_day`, `day_seconds` (journée de
+voyage), `last_day_miles` et `last_day_seconds` (dernière journée). Exemple :
+72 miles au rythme normal donnent `days: 3`, `seconds` 24 h de marche,
+`elapsed_seconds` 2 jours et 8 h. Un paquet antérieur à 1.12.0 refuse
+`terrain`, `road` et `mounted` (422) et ne renvoie pas ces champs.
 
 ## Traductions validées (lot 7, RM-27 à RM-30)
 

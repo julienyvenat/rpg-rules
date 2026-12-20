@@ -27,6 +27,7 @@ PACKAGE_1_8_0 = "d23a9b316b140107f7695bcf7025a1b8a52eb6ffbbedcd2e5c3b46bdad7323b
 PACKAGE_1_9_0 = "d84b8559e968f16a437bbf034496f9a40d89868acdfeb365775351ed6b0324f1"
 PACKAGE_1_10_0 = "a21d9a54591abe861b048d8713cbeae419d4c646be1e6362d25586985b40cf70"
 PACKAGE_1_11_0 = "089e6a37dffeadae04e48fd92f46f78b01a9501d75c86994359bbbb9f0747118"
+PACKAGE_1_12_0 = "8cd8688f7acee0877b284dc384c24b2f5c75d6664c67ea638375d48c44ce7fdc"
 
 
 def creature(cid, **extra):
@@ -51,7 +52,7 @@ def resolve(client, body, lang="en", status=200):
 
 def test_dex_save_with_disadvantage_requires_then_concludes(client):
     first = resolve(client, DEX_SAVE)["data"]
-    assert first["outcome"] == "roll_required" and first["catalog"] == {"version": "1.11.0", "sha256": PACKAGE_1_11_0}
+    assert first["outcome"] == "roll_required" and first["catalog"] == {"version": "1.12.0", "sha256": PACKAGE_1_12_0}
     pinned = resolve(client, {**DEX_SAVE, "catalog_version": "1.0.0"})["data"]
     # Seul ajout depuis 1.0.0 : ce que font les 20 et 1 naturels (paquet 1.11.0), rien pour une sauvegarde.
     [roll] = first["rolls"]

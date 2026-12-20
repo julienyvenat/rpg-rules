@@ -255,6 +255,10 @@ class Activity(Strict):
     distance_feet: float | None = Field(None, ge=0, le=1e7)
     distance_miles: float | None = Field(None, ge=0, le=1e5)
     count: int = Field(1, ge=1, le=1000)
+    # Voyage (paquet 1.12.0, CDC Carte du monde, MO-8) : terrain dominant de l'étape, bonne route, groupe monté.
+    terrain: str | None = Field(None, max_length=30)
+    road: bool = False
+    mounted: bool = False
 
 
 Lang = Literal["en", "fr"]
