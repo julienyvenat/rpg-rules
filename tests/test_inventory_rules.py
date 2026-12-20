@@ -6,7 +6,7 @@ from rpg_rules.core.database import DEFAULT_DATA
 from rpg_rules.engine.package import load_packages
 from rpg_rules.ingest.inventory_package import build_inventory_package
 from .test_core_api import EDITION, client, repo, service_db  # noqa: F401
-from .test_resolution import PACKAGE_1_6_0, PACKAGE_1_11_0, creature, request, resolve
+from .test_resolution import PACKAGE_1_6_0, PACKAGE_1_12_0, creature, request, resolve
 from .test_spells import SRD
 
 
@@ -42,7 +42,7 @@ def test_package_1_6_0_is_reproducible_and_sealed():
 def test_load_within_capacity_and_warning_before_exceeding(client):
     """BU-10, BU-11 : Force 10, taille moyenne → 150 lb ; ajouter 10 lb à 145 lb prévient d'un dépassement."""
     data = resolve(client, carry(120))["data"]
-    assert data["outcome"] == "effects" and data["catalog"] == {"version": "1.11.0", "sha256": PACKAGE_1_11_0}
+    assert data["outcome"] == "effects" and data["catalog"] == {"version": "1.12.0", "sha256": PACKAGE_1_12_0}
     [outcome] = bricks(data, "outcome.encumbrance")
     assert outcome == {"brick": "outcome.encumbrance", "creature": "pc-1", "load_lb": 120, "capacity_lb": 150,
                        "drag_lift_push_lb": 300, "status": "within", "warning": False, "rules": ["rule:carrying_capacity"]}

@@ -7,7 +7,7 @@ from rpg_rules.core.database import DEFAULT_DATA
 from rpg_rules.engine.package import load_packages
 from rpg_rules.ingest.distances_package import build_distances_package
 from .test_core_api import EDITION, client, repo, service_db  # noqa: F401
-from .test_resolution import PACKAGE_1_8_0, PACKAGE_1_11_0, creature, request, resolve
+from .test_resolution import PACKAGE_1_8_0, PACKAGE_1_12_0, creature, request, resolve
 from .test_spells import SRD
 
 METRIC = {"distance_per_cell": 1.5, "unit": "m"}
@@ -63,7 +63,7 @@ def test_package_1_8_0_is_reproducible_and_sealed():
 def test_ruler_in_meters_and_cells_with_srd_diagonals(client):
     """MD-1 : « 9 m (6 cases) » ; SRD 5.2.1 « Playing on a Grid » : une case diagonale coûte une case."""
     data = measure(client, [(0, 0), (6, 0)])["data"]
-    assert data["outcome"] == "effects" and data["catalog"] == {"version": "1.11.0", "sha256": PACKAGE_1_11_0}
+    assert data["outcome"] == "effects" and data["catalog"] == {"version": "1.12.0", "sha256": PACKAGE_1_12_0}
     straight = distance(data)
     assert straight["cells"] == 6 and straight["feet"] == 30 and straight["meters"] == 9
     assert straight["diagonal_method"] == "equal" and straight["rules"] == ["rule:grid_movement"]

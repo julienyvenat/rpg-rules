@@ -157,7 +157,7 @@ def test_fumble_variant_changes_what_a_natural_1_does(client):
 def test_without_choice_or_variant_effects_match_package_1_10_0(client):
     for rolls in ([{"id": "attack_roll:pc-1", "dice": [14, 7]}], [{"id": "attack_roll:pc-1", "dice": [20, 1]}]):
         now, before = attack(client, rolls=rolls), attack(client, rolls=rolls, version="1.10.0")
-        assert now["catalog"]["version"] == "1.11.0" and now["effects"] == before["effects"]
+        assert now["catalog"]["version"] == "1.12.0" and now["effects"] == before["effects"]
 
 
 # Valeur de dé impossible (JU-8) --------------------------------------------------------------------------------------
