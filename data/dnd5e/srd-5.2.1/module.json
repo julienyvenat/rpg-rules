@@ -59,6 +59,7 @@
           {
             "id": "action",
             "count": 1,
+            "timing": "own_turn",
             "label": {
               "en": "Action",
               "fr": "Action"
@@ -70,6 +71,7 @@
           {
             "id": "bonus",
             "count": 1,
+            "timing": "own_turn",
             "granted_by_feature": true,
             "label": {
               "en": "Bonus Action",
@@ -82,6 +84,7 @@
           {
             "id": "reaction",
             "count": 1,
+            "timing": "any_time",
             "refresh": "start_of_own_turn",
             "label": {
               "en": "Reaction",
@@ -108,14 +111,16 @@
         ],
         "rests": [
           {
-            "id": "short_rest",
+            "id": "short",
+            "unit": "short_rest",
             "label": {
               "en": "Short rest",
               "fr": "Repos court"
             }
           },
           {
-            "id": "long_rest",
+            "id": "long",
+            "unit": "long_rest",
             "label": {
               "en": "Long rest",
               "fr": "Repos long"

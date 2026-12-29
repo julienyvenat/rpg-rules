@@ -91,9 +91,12 @@ def test_module_gives_services_what_they_used_to_copy(client):
     assert wanted <= set(resolution["labels"]), wanted - set(resolution["labels"])
     assert resolution["labels"]["advantage"] == "Avantage" and resolution["labels"]["critical_hit"] == "Coup critique"
     economy = facet("action_economy")
-    assert [(rest["id"], rest["label"]) for rest in economy["rests"]] == [
-        ("short_rest", "Repos court"), ("long_rest", "Repos long")]
-    assert {rest["id"] for rest in economy["rests"]} <= set(economy["time"]["units"])
+    assert [(slot["id"], slot["timing"]) for slot in economy["per_turn"]] == [
+        ("action", "own_turn"), ("bonus", "own_turn"), ("reaction", "any_time")]
+    # `id` : le repos tel que le moteur le reçoit (`condition_event` rest) ; `unit` : sa durée dans time.units.
+    assert [(rest["id"], rest["unit"], rest["label"]) for rest in economy["rests"]] == [
+        ("short", "short_rest", "Repos court"), ("long", "long_rest", "Repos long")]
+    assert {rest["unit"] for rest in economy["rests"]} <= set(economy["time"]["units"])
 
 
 def test_every_route_of_every_facet_answers(client):

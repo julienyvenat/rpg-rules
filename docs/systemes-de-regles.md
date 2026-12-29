@@ -97,12 +97,12 @@ La version 1.1.0 du module 5e ajoute ce que les services recopiaient :
 | Facette | Champ | Remplace dans les services |
 |---|---|---|
 | `resolution` | `kernel.dice`, `kernel.modes`, `kernel.degrees`, `kernel.natural_results` et leurs libellés (`labels.advantage`, `labels.success`, `labels.critical_hit`…) | « d20 », avantage / désavantage, « touché / raté », critique sur 20 |
-| `action_economy` | `per_turn` (`id`, `count`, `label`), `movement`, `rests` (`id`, `label`, durée dans `time.units.<id>`) | trois losanges Action / Bonus / Réaction, repos court / long |
+| `action_economy` | `per_turn` (`id`, `count`, `timing` : `own_turn` ou `any_time`, `label`), `movement`, `rests` (`id` reçu par le moteur, `unit` de durée dans `time.units`, `label`) | trois losanges Action / Bonus / Réaction, repos court / long |
 | `abilities_skills` | `abilities`, `labels`, `abbreviations` (FOR / STR…), `skills` (`id`, `ability`, `label`) | noms et abréviations des caractéristiques, liste des compétences |
 | `currency` | `trade.coins` (valeur en plus petite pièce), `trade.change`, `coin_labels` | pc / pa / pe / po / pp |
 
 Les identifiants rendus par le module (`action`, `bonus`, `reaction`,
-`short_rest`, `str`, `stealth`, `gp`…) sont ceux que les services stockent :
+`short`, `str`, `stealth`, `gp`…) sont ceux que les services stockent :
 un service garde l'identifiant et affiche le libellé du module. La table de
 compétences de `check-rules` (épinglée par rpg-characters) et la facette
 `abilities_skills` donnent les mêmes compétences ; un test le vérifie.
