@@ -117,10 +117,29 @@ Starfinder Player Core (`action/…`). Le balisage de Foundry (`@UUID`,
 `scripts/build_sf2e.py` (voir l'en-tête). Le rapport `ingest_report.json`
 liste, pour chaque fichier source, son sha256 et ce qui a été retiré.
 
-Reste à importer pour la création de personnage (rpg-characters, hors du
-lot 4) : classes, ascendances, historiques, dons, sorts, équipement et
-créatures. Leur texte cite plus souvent l'univers, et il faudra relire le
-filtre des termes réservés entrée par entrée.
+**Référence de création** (YVE-505, `scripts/sf2e_creation.py`, appelé par
+`build_sf2e.py`) : les six classes, les ascendances, leurs héritages, les
+historiques, les aptitudes et options de classe du niveau 1, les dons
+d'ascendance et de classe du niveau 1 (plus ceux qu'accorde un historique),
+les armures et armes courantes de niveau 0. Le Reserved Material est relu
+entrée par entrée, en plus de la liste `RESERVED` :
+
+- seules les ascendances au **nom commun** sont importées (Human, Android) :
+  les noms des peuples de l'univers sont des noms propres possibles, ils sont
+  écartés et listés dans le rapport ;
+- `EXCLUDED` écarte une entrée dont le nom vient de l'univers (organisation,
+  planète, créature, peuple) ou dont la règle exige une divinité ;
+- un historique dont la connaissance (Lore) cite un terme réservé, ou dont
+  un don accordé est écarté, est écarté aussi ;
+- les noms des peuples de l'univers (toutes les ascendances du paquet hors
+  noms communs) et des entrées écartées sont cherchés sans tenir compte de la
+  casse, adjectifs compris (« kasathan ») : une entrée qui en porte un dans son
+  nom est écartée, une arme ou armure dont le texte en cite un aussi (arme d'un
+  peuple), une phrase qui en cite un est retirée, un trait qui en est un est
+  retiré.
+
+Chaque écart est écrit dans `ingest_report.json` avec sa raison. Restent hors
+import : les sorts, les langues, les crédits de départ et les créatures.
 
 ## 3. Ce que le module fournit (SR-12, SR-14)
 
@@ -136,7 +155,8 @@ paquet de résolution 1.0.0 avec le noyau `d20_degrees`
 | `conditions` | états importés, en `text_only` : la table les affiche, le MJ les arbitre |
 | `currency` | crédits |
 | `reference` | états et actions importés (entités, sections) |
-| `zones`, `grid`, `progression`, `character_creation` | non fournies au lot 4 (`null`) : la table ne les propose pas pour cette campagne |
+| `character_creation` | création au niveau 1 (module 1.1.0, YVE-505) : étapes, primes et pénalités de caractéristique, rangs de maîtrise, Perception, sauvegardes, CA, PV, vitesse, initiative = Perception ; options (ascendances, héritages, historiques, classes et leurs options, dons, armures, armes) citées par identifiant, avec leur nom anglais (`names`). Une option dont l'effet n'est pas calculé liste les statistiques qu'elle touche (`affects`) : un service ne présente pas ces valeurs comme calculées |
+| `zones`, `grid`, `progression` | non fournies (`null`) : la table ne les propose pas pour cette campagne |
 
 Le contrat de résolution ne change que par ajouts compatibles. `Bonus.type`
 est facultatif. L'effet `outcome.d20_test` reçoit `degree` (vocabulaire 11).

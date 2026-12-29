@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "edition_id": "sf2e-player-core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": {
     "en": "Starfinder Second Edition (Player Core)",
     "fr": "Starfinder seconde édition (Player Core)"
@@ -297,7 +297,3035 @@
         }
       }
     },
-    "character_creation": null,
+    "character_creation": {
+      "package": [],
+      "data": {
+        "level": 1,
+        "steps": [
+          {
+            "id": "ancestry",
+            "label": {
+              "en": "Ancestry",
+              "fr": "Ascendance"
+            }
+          },
+          {
+            "id": "heritage",
+            "label": {
+              "en": "Heritage",
+              "fr": "Héritage"
+            }
+          },
+          {
+            "id": "background",
+            "label": {
+              "en": "Background",
+              "fr": "Historique"
+            }
+          },
+          {
+            "id": "class",
+            "label": {
+              "en": "Class",
+              "fr": "Classe"
+            }
+          },
+          {
+            "id": "attributes",
+            "label": {
+              "en": "Attribute boosts",
+              "fr": "Primes de caractéristique"
+            }
+          },
+          {
+            "id": "skills",
+            "label": {
+              "en": "Skills",
+              "fr": "Compétences"
+            }
+          },
+          {
+            "id": "feats",
+            "label": {
+              "en": "Feats",
+              "fr": "Dons"
+            }
+          },
+          {
+            "id": "equipment",
+            "label": {
+              "en": "Equipment",
+              "fr": "Équipement"
+            }
+          }
+        ],
+        "attributes": {
+          "start": 0,
+          "boost": 1,
+          "flaw": -1,
+          "max": 4,
+          "free_boosts": 4
+        },
+        "ranks": [
+          {
+            "id": "untrained",
+            "rank": 0,
+            "bonus": 0,
+            "adds_level": false,
+            "label": {
+              "en": "Untrained",
+              "fr": "Inexpérimenté"
+            }
+          },
+          {
+            "id": "trained",
+            "rank": 1,
+            "bonus": 2,
+            "adds_level": true,
+            "label": {
+              "en": "Trained",
+              "fr": "Qualifié"
+            }
+          },
+          {
+            "id": "expert",
+            "rank": 2,
+            "bonus": 4,
+            "adds_level": true,
+            "label": {
+              "en": "Expert",
+              "fr": "Expert"
+            }
+          },
+          {
+            "id": "master",
+            "rank": 3,
+            "bonus": 6,
+            "adds_level": true,
+            "label": {
+              "en": "Master",
+              "fr": "Maître"
+            }
+          },
+          {
+            "id": "legendary",
+            "rank": 4,
+            "bonus": 8,
+            "adds_level": true,
+            "label": {
+              "en": "Legendary",
+              "fr": "Légendaire"
+            }
+          }
+        ],
+        "statistics": {
+          "perception": {
+            "attribute": "wis",
+            "label": {
+              "en": "Perception",
+              "fr": "Perception"
+            }
+          },
+          "saves": {
+            "fortitude": "con",
+            "reflex": "dex",
+            "will": "wis"
+          },
+          "armor_class": {
+            "base": 10,
+            "attribute": "dex",
+            "label": {
+              "en": "Armor Class",
+              "fr": "Classe d'armure"
+            }
+          },
+          "hit_points": {
+            "attribute": "con",
+            "label": {
+              "en": "Hit Points",
+              "fr": "Points de vie"
+            }
+          },
+          "initiative": {
+            "statistic": "perception",
+            "label": {
+              "en": "Initiative",
+              "fr": "Initiative"
+            }
+          },
+          "speed": {
+            "label": {
+              "en": "Speed",
+              "fr": "Vitesse"
+            }
+          }
+        },
+        "skills": {
+          "additional_attribute": "int",
+          "lore_label": {
+            "en": "Lore",
+            "fr": "Connaissance"
+          }
+        },
+        "armor_rules": {
+          "strength_reduces_speed_penalty_ft": 5,
+          "check_penalty_attributes": [
+            "str",
+            "dex"
+          ],
+          "flexible_exempt_skills": [
+            "acrobatics",
+            "athletics"
+          ]
+        },
+        "scope": {
+          "level": 1,
+          "spells": false,
+          "languages": false,
+          "starting_credits": false,
+          "effects": "skill ranks granted by options; other effects are listed in `affects`, not computed"
+        },
+        "ancestries": {
+          "ancestry/android": {
+            "hp": 8,
+            "size": "medium",
+            "speed": 25,
+            "boosts": [
+              [
+                "dex"
+              ],
+              [
+                "int"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "flaws": [
+              [
+                "cha"
+              ]
+            ],
+            "vision": "low-light-vision",
+            "heritages": [
+              "heritage/artificial-scion-android",
+              "heritage/mod-fanatic-android",
+              "heritage/networked-android",
+              "heritage/renewed-android"
+            ],
+            "feats": [
+              "feat/android-lore",
+              "feat/emotionless",
+              "feat/memory-recovery",
+              "feat/quickened-processor"
+            ]
+          },
+          "ancestry/human": {
+            "hp": 8,
+            "size": "medium",
+            "speed": 25,
+            "boosts": [
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "flaws": [],
+            "vision": null,
+            "heritages": [
+              "heritage/skilled-human",
+              "heritage/urbanite-human",
+              "heritage/versatile-human"
+            ],
+            "feats": [
+              "feat/adapted-augmentations",
+              "feat/cooperative-nature",
+              "feat/general-training",
+              "feat/natural-ambition",
+              "feat/natural-skill"
+            ]
+          }
+        },
+        "heritages": {
+          "heritage/artificial-scion-android": {
+            "ancestry": "ancestry/android",
+            "effects": [
+              {
+                "skill": "computers",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feat/phreaker"
+            ]
+          },
+          "heritage/mod-fanatic-android": {
+            "ancestry": "ancestry/android",
+            "effects": [],
+            "grants": []
+          },
+          "heritage/networked-android": {
+            "ancestry": "ancestry/android",
+            "effects": [],
+            "grants": []
+          },
+          "heritage/renewed-android": {
+            "ancestry": "ancestry/android",
+            "effects": [],
+            "grants": [
+              "feat/dubious-knowledge"
+            ],
+            "affects": [
+              "skills"
+            ]
+          },
+          "heritage/skilled-human": {
+            "ancestry": "ancestry/human",
+            "effects": [],
+            "grants": [],
+            "affects": [
+              "skills"
+            ]
+          },
+          "heritage/urbanite-human": {
+            "ancestry": "ancestry/human",
+            "effects": [],
+            "grants": []
+          },
+          "heritage/versatile-human": {
+            "ancestry": "ancestry/human",
+            "effects": [],
+            "grants": [],
+            "affects": [
+              "*"
+            ]
+          }
+        },
+        "backgrounds": {
+          "background/artist": {
+            "boosts": [
+              [
+                "dex",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "crafting"
+            ],
+            "lore": [
+              "Art Lore"
+            ],
+            "feats": [
+              "feat/specialty-crafting"
+            ]
+          },
+          "background/athlete": {
+            "boosts": [
+              [
+                "str",
+                "dex"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "athletics"
+            ],
+            "lore": [
+              "Sports Lore"
+            ],
+            "feats": [
+              "feat/deadlift"
+            ]
+          },
+          "background/bounty-hunter": {
+            "boosts": [
+              [
+                "str",
+                "con"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "survival"
+            ],
+            "lore": [
+              "Underworld Lore"
+            ],
+            "feats": [
+              "feat/experienced-tracker"
+            ]
+          },
+          "background/city-slicker": {
+            "boosts": [
+              [
+                "dex",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "deception"
+            ],
+            "lore": [],
+            "feats": [
+              "feat/face-in-the-crowd"
+            ]
+          },
+          "background/cleaner": {
+            "boosts": [
+              [
+                "dex",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "deception"
+            ],
+            "lore": [
+              "Underworld Lore"
+            ],
+            "feats": [
+              "feat/without-a-trace"
+            ]
+          },
+          "background/comedian": {
+            "boosts": [
+              [
+                "wis",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "performance"
+            ],
+            "lore": [
+              "Media Lore"
+            ],
+            "feats": [
+              "feat/just-kidding"
+            ]
+          },
+          "background/cook": {
+            "boosts": [
+              [
+                "con",
+                "int"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "survival"
+            ],
+            "lore": [
+              "Cooking Lore"
+            ],
+            "feats": [
+              "feat/seasoned"
+            ]
+          },
+          "background/corporate-agent": {
+            "boosts": [
+              [
+                "int",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "society"
+            ],
+            "lore": [
+              "Corporate Lore"
+            ],
+            "feats": [
+              "feat/management-material"
+            ]
+          },
+          "background/cyberborn": {
+            "boosts": [
+              [
+                "str",
+                "con"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "crafting"
+            ],
+            "lore": [
+              "Augmentation Lore"
+            ],
+            "feats": []
+          },
+          "background/detective": {
+            "boosts": [
+              [
+                "int",
+                "wis"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "society"
+            ],
+            "lore": [
+              "Underworld Lore"
+            ],
+            "feats": [
+              "feat/streetwise"
+            ]
+          },
+          "background/diplomat": {
+            "boosts": [
+              [
+                "int",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "diplomacy"
+            ],
+            "lore": [],
+            "feats": [
+              "feat/group-impression"
+            ]
+          },
+          "background/doctor": {
+            "boosts": [
+              [
+                "dex",
+                "int"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "medicine"
+            ],
+            "lore": [
+              "Life Science Lore"
+            ],
+            "feats": [
+              "feat/battle-medicine"
+            ]
+          },
+          "background/dream-prophet": {
+            "boosts": [
+              [
+                "wis",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "occultism"
+            ],
+            "lore": [],
+            "feats": [
+              "feat/schooled-in-secrets"
+            ]
+          },
+          "background/electrician": {
+            "boosts": [
+              [
+                "con",
+                "int"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "crafting"
+            ],
+            "lore": [
+              "Physical Science Lore"
+            ],
+            "feats": [
+              "feat/electrical-engineer"
+            ]
+          },
+          "background/emissary": {
+            "boosts": [
+              [
+                "int",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "society"
+            ],
+            "lore": [],
+            "feats": [
+              "feat/multilingual"
+            ]
+          },
+          "background/gambler": {
+            "boosts": [
+              [
+                "dex",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "deception"
+            ],
+            "lore": [
+              "Games Lore"
+            ],
+            "feats": [
+              "feat/lie-to-me"
+            ]
+          },
+          "background/gene-splicer": {
+            "boosts": [
+              [
+                "str",
+                "int"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "crafting"
+            ],
+            "lore": [],
+            "feats": [
+              "feat/serum-crafting"
+            ]
+          },
+          "background/grifter": {
+            "boosts": [
+              [
+                "int",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "deception"
+            ],
+            "lore": [],
+            "feats": [
+              "feat/charming-liar"
+            ]
+          },
+          "background/hacker": {
+            "boosts": [
+              [
+                "dex",
+                "int"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "computers"
+            ],
+            "lore": [
+              "Infosphere Lore"
+            ],
+            "feats": [
+              "feat/phreaker"
+            ]
+          },
+          "background/icon": {
+            "boosts": [
+              [
+                "con",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "performance"
+            ],
+            "lore": [
+              "Media Lore"
+            ],
+            "feats": [
+              "feat/impressive-performance"
+            ]
+          },
+          "background/laborer": {
+            "boosts": [
+              [
+                "str",
+                "con"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "athletics"
+            ],
+            "lore": [
+              "Labor Lore"
+            ],
+            "feats": [
+              "feat/hefty-hauler"
+            ]
+          },
+          "background/miner": {
+            "boosts": [
+              [
+                "str",
+                "wis"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "survival"
+            ],
+            "lore": [
+              "Mining Lore"
+            ],
+            "feats": [
+              "feat/terrain-expertise"
+            ]
+          },
+          "background/outlaw": {
+            "boosts": [
+              [
+                "str",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "intimidation"
+            ],
+            "lore": [
+              "Underworld Lore"
+            ],
+            "feats": [
+              "feat/intimidating-shot"
+            ]
+          },
+          "background/prisoner": {
+            "boosts": [
+              [
+                "str",
+                "con"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "stealth"
+            ],
+            "lore": [
+              "Underworld Lore"
+            ],
+            "feats": [
+              "feat/experienced-smuggler"
+            ]
+          },
+          "background/recluse": {
+            "boosts": [
+              [
+                "con",
+                "wis"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "survival"
+            ],
+            "lore": [],
+            "feats": [
+              "feat/dubious-knowledge"
+            ]
+          },
+          "background/scientist": {
+            "boosts": [
+              [
+                "int",
+                "wis"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "crafting"
+            ],
+            "lore": [],
+            "feats": [
+              "feat/assurance"
+            ]
+          },
+          "background/smuggler": {
+            "boosts": [
+              [
+                "dex",
+                "wis"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "stealth"
+            ],
+            "lore": [
+              "Piracy Lore"
+            ],
+            "feats": [
+              "feat/experienced-smuggler"
+            ]
+          },
+          "background/socialite": {
+            "boosts": [
+              [
+                "int",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "society"
+            ],
+            "lore": [],
+            "feats": [
+              "feat/plant-rumor"
+            ]
+          },
+          "background/space-pirate": {
+            "boosts": [
+              [
+                "str",
+                "dex"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "intimidation"
+            ],
+            "lore": [
+              "Piracy Lore"
+            ],
+            "feats": [
+              "feat/group-coercion"
+            ]
+          },
+          "background/street-rat": {
+            "boosts": [
+              [
+                "dex",
+                "wis"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "survival"
+            ],
+            "lore": [],
+            "feats": [
+              "feat/urban-survivalist"
+            ]
+          },
+          "background/teacher": {
+            "boosts": [
+              [
+                "int",
+                "wis"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [],
+            "lore": [
+              "Academia Lore"
+            ],
+            "feats": [
+              "feat/experienced-professional"
+            ]
+          },
+          "background/tech-support": {
+            "boosts": [
+              [
+                "con",
+                "int"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "computers"
+            ],
+            "lore": [
+              "Business Lore"
+            ],
+            "feats": [
+              "feat/quick-install"
+            ]
+          },
+          "background/timelost": {
+            "boosts": [
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "society"
+            ],
+            "lore": [
+              "History Lore"
+            ],
+            "feats": [
+              "feat/dubious-knowledge"
+            ]
+          },
+          "background/trooper": {
+            "boosts": [
+              [
+                "str",
+                "con"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "athletics"
+            ],
+            "lore": [
+              "Warfare Lore"
+            ],
+            "feats": []
+          },
+          "background/vidgamer": {
+            "boosts": [
+              [
+                "dex",
+                "int"
+              ],
+              [
+                "str",
+                "dex",
+                "con",
+                "int",
+                "wis",
+                "cha"
+              ]
+            ],
+            "skills": [
+              "computers"
+            ],
+            "lore": [
+              "Vidgame Lore"
+            ],
+            "feats": [
+              "feat/hologram-skeptic"
+            ]
+          }
+        },
+        "classes": {
+          "class/envoy": {
+            "hp": 8,
+            "key_attributes": [
+              "cha"
+            ],
+            "perception": 1,
+            "saves": {
+              "fortitude": 1,
+              "reflex": 2,
+              "will": 2
+            },
+            "skills": {
+              "trained": [],
+              "additional": 6
+            },
+            "defenses": {
+              "unarmored": 1,
+              "light": 1,
+              "medium": 0,
+              "heavy": 0
+            },
+            "attacks": {
+              "unarmed": 1,
+              "simple": 1,
+              "martial": 1,
+              "advanced": 0
+            },
+            "features": [
+              "feature/envoy-directives",
+              "feature/leadership-style"
+            ],
+            "options": {
+              "style": {
+                "feature": "feature/leadership-style",
+                "options": [
+                  "feature/from-the-front",
+                  "feature/from-the-shadows",
+                  "feature/guns-blazing",
+                  "feature/in-the-spotlight",
+                  "feature/infosphere-director",
+                  "feature/through-desperate-times"
+                ]
+              }
+            },
+            "feats": [
+              "feat/go-to-ground",
+              "feat/pardon-me",
+              "feat/quip",
+              "feat/size-up",
+              "feat/take-em-alive",
+              "feat/watch-out"
+            ],
+            "affects": [
+              "skills"
+            ]
+          },
+          "class/mystic": {
+            "hp": 6,
+            "key_attributes": [
+              "wis"
+            ],
+            "perception": 1,
+            "saves": {
+              "fortitude": 1,
+              "reflex": 1,
+              "will": 2
+            },
+            "skills": {
+              "trained": [],
+              "additional": 3
+            },
+            "defenses": {
+              "unarmored": 1,
+              "light": 1,
+              "medium": 0,
+              "heavy": 0
+            },
+            "attacks": {
+              "unarmed": 1,
+              "simple": 1,
+              "martial": 0,
+              "advanced": 0
+            },
+            "features": [
+              "feature/connection",
+              "feature/initial-epiphany",
+              "feature/mystic-bond",
+              "feature/mystic-spellcasting",
+              "feature/spell-repertoire",
+              "feature/vitality-network"
+            ],
+            "options": {
+              "connection": {
+                "feature": "feature/connection",
+                "options": [
+                  "feature/akashic",
+                  "feature/elemental",
+                  "feature/healing",
+                  "feature/rhythm",
+                  "feature/shadow"
+                ]
+              }
+            },
+            "feats": [
+              "feat/reach-spell",
+              "feat/widen-spell"
+            ]
+          },
+          "class/operative": {
+            "hp": 8,
+            "key_attributes": [
+              "dex"
+            ],
+            "perception": 2,
+            "saves": {
+              "fortitude": 1,
+              "reflex": 2,
+              "will": 2
+            },
+            "skills": {
+              "trained": [],
+              "additional": 3
+            },
+            "defenses": {
+              "unarmored": 1,
+              "light": 1,
+              "medium": 0,
+              "heavy": 0
+            },
+            "attacks": {
+              "unarmed": 1,
+              "simple": 1,
+              "martial": 1,
+              "advanced": 0
+            },
+            "features": [
+              "feature/operatives-specialization",
+              "feature/sharpshooter"
+            ],
+            "options": {
+              "specialization": {
+                "feature": "feature/operatives-specialization",
+                "options": [
+                  "feature/ghost",
+                  "feature/infiltrator",
+                  "feature/skirmisher",
+                  "feature/sniper",
+                  "feature/striker"
+                ]
+              }
+            },
+            "feats": [
+              "feat/elusive-target",
+              "feat/instinctive-aim",
+              "feat/keep-them-in-your-sights",
+              "feat/mobile-aim",
+              "feat/scope-sight",
+              "feat/tactical-advance",
+              "feat/weakening-shot"
+            ]
+          },
+          "class/solarian": {
+            "hp": 10,
+            "key_attributes": [
+              "str"
+            ],
+            "perception": 2,
+            "saves": {
+              "fortitude": 1,
+              "reflex": 2,
+              "will": 2
+            },
+            "skills": {
+              "trained": [
+                "athletics"
+              ],
+              "additional": 4
+            },
+            "defenses": {
+              "unarmored": 1,
+              "light": 1,
+              "medium": 1,
+              "heavy": 0
+            },
+            "attacks": {
+              "unarmed": 1,
+              "simple": 1,
+              "martial": 1,
+              "advanced": 0
+            },
+            "features": [
+              "feature/solar-manifestations",
+              "feature/stellar-attunement"
+            ],
+            "options": {},
+            "feats": [
+              "feat/binaric-assault",
+              "feat/hampering-flare",
+              "feat/meditative-analysis",
+              "feat/solar-shield",
+              "feat/stellar-rush",
+              "feat/twin-weapons"
+            ]
+          },
+          "class/soldier": {
+            "hp": 10,
+            "key_attributes": [
+              "con"
+            ],
+            "perception": 1,
+            "saves": {
+              "fortitude": 2,
+              "reflex": 1,
+              "will": 2
+            },
+            "skills": {
+              "trained": [
+                "intimidation"
+              ],
+              "additional": 3
+            },
+            "defenses": {
+              "unarmored": 1,
+              "light": 1,
+              "medium": 1,
+              "heavy": 1
+            },
+            "attacks": {
+              "unarmed": 1,
+              "simple": 1,
+              "martial": 1,
+              "advanced": 0
+            },
+            "features": [
+              "feature/primary-target",
+              "feature/soldier-fighting-style",
+              "feature/suppressing-fire",
+              "feature/walking-armory"
+            ],
+            "options": {
+              "fightingStyle": {
+                "feature": "feature/soldier-fighting-style",
+                "options": [
+                  "feature/action-hero",
+                  "feature/armor-storm",
+                  "feature/bombard",
+                  "feature/close-quarters",
+                  "feature/erudite-warrior"
+                ]
+              }
+            },
+            "feats": [
+              "feat/burst-of-strength",
+              "feat/pin-down",
+              "feat/quick-swap",
+              "feat/ready-reload",
+              "feat/whirling-swipe"
+            ]
+          },
+          "class/witchwarper": {
+            "hp": 8,
+            "key_attributes": [
+              "cha",
+              "int"
+            ],
+            "perception": 1,
+            "saves": {
+              "fortitude": 1,
+              "reflex": 1,
+              "will": 2
+            },
+            "skills": {
+              "trained": [],
+              "additional": 3
+            },
+            "defenses": {
+              "unarmored": 1,
+              "light": 1,
+              "medium": 0,
+              "heavy": 0
+            },
+            "attacks": {
+              "unarmed": 1,
+              "simple": 1,
+              "martial": 0,
+              "advanced": 0
+            },
+            "features": [
+              "feature/anchor",
+              "feature/paradox",
+              "feature/quantum-field",
+              "feature/spell-repertoire",
+              "feature/witchwarper-spellcasting"
+            ],
+            "options": {
+              "paradox": {
+                "feature": "feature/paradox",
+                "options": [
+                  "feature/analyst",
+                  "feature/anomaly",
+                  "feature/precog"
+                ]
+              },
+              "anchor": {
+                "feature": "feature/anchor",
+                "options": [
+                  "feature/core-memories",
+                  "feature/focal-point",
+                  "feature/tangible-object"
+                ]
+              }
+            },
+            "feats": [
+              "feat/anchoring-strike",
+              "feat/debris-zone",
+              "feat/otherworldly-spell",
+              "feat/reach-spell",
+              "feat/soothing-anchor",
+              "feat/widen-spell"
+            ]
+          }
+        },
+        "features": {
+          "feature/action-hero": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/akashic": {
+            "effects": [
+              {
+                "skill": "occultism",
+                "rank": 1
+              }
+            ],
+            "grants": []
+          },
+          "feature/analyst": {
+            "effects": [
+              {
+                "skill": "computers",
+                "rank": 1
+              }
+            ],
+            "grants": []
+          },
+          "feature/anchor": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/anomaly": {
+            "effects": [
+              {
+                "skill": "deception",
+                "rank": 1
+              }
+            ],
+            "grants": []
+          },
+          "feature/armor-storm": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/bombard": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/close-quarters": {
+            "effects": [],
+            "grants": [
+              "feat/whirling-swipe"
+            ]
+          },
+          "feature/connection": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/core-memories": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/elemental": {
+            "effects": [
+              {
+                "skill": "nature",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feat/shield-block"
+            ]
+          },
+          "feature/envoy-directives": {
+            "effects": [],
+            "grants": [
+              "feature/get-em"
+            ]
+          },
+          "feature/erudite-warrior": {
+            "effects": [],
+            "grants": [
+              "feature/oppressive-presence"
+            ],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feature/focal-point": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/from-the-front": {
+            "effects": [
+              {
+                "skill": "athletics",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feature/into-position"
+            ],
+            "affects": [
+              "ac"
+            ]
+          },
+          "feature/from-the-shadows": {
+            "effects": [
+              {
+                "skill": "stealth",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feat/assurance",
+              "feature/coordinated-ambush"
+            ],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feature/ghost": {
+            "effects": [
+              {
+                "skill": "deception",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feature/ghost-tap"
+            ],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feature/guns-blazing": {
+            "effects": [
+              {
+                "skill": "acrobatics",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feat/incredible-initiative",
+              "feature/ready-arms"
+            ],
+            "affects": [
+              "perception"
+            ]
+          },
+          "feature/healing": {
+            "effects": [
+              {
+                "skill": "medicine",
+                "rank": 1
+              }
+            ],
+            "grants": []
+          },
+          "feature/in-the-spotlight": {
+            "effects": [
+              {
+                "skill": "performance",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feat/impressive-performance",
+              "feature/dance-partner"
+            ]
+          },
+          "feature/infiltrator": {
+            "effects": [
+              {
+                "skill": "computers",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feature/sabotage"
+            ],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feature/infosphere-director": {
+            "effects": [
+              {
+                "skill": "computers",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feat/digital-diversion",
+              "feature/digital-assessment"
+            ]
+          },
+          "feature/initial-epiphany": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/leadership-style": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/mystic-bond": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/mystic-spellcasting": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/operatives-specialization": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/paradox": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/precog": {
+            "effects": [
+              {
+                "skill": "piloting",
+                "rank": 1
+              }
+            ],
+            "grants": []
+          },
+          "feature/primary-target": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/quantum-field": {
+            "effects": [],
+            "grants": [
+              "feature/quantum-pulse",
+              "feature/warp-reality"
+            ]
+          },
+          "feature/rhythm": {
+            "effects": [
+              {
+                "skill": "performance",
+                "rank": 1
+              }
+            ],
+            "grants": []
+          },
+          "feature/shadow": {
+            "effects": [
+              {
+                "skill": "stealth",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feature/umbral-stride"
+            ]
+          },
+          "feature/sharpshooter": {
+            "effects": [],
+            "grants": [
+              "feature/aim"
+            ]
+          },
+          "feature/skirmisher": {
+            "effects": [
+              {
+                "skill": "acrobatics",
+                "rank": 1
+              }
+            ],
+            "grants": [],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feature/sniper": {
+            "effects": [
+              {
+                "skill": "stealth",
+                "rank": 1
+              }
+            ],
+            "grants": [],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feature/solar-manifestations": {
+            "effects": [],
+            "grants": [
+              "feature/nimbus-surge",
+              "feature/re-forge-solar-weapon"
+            ]
+          },
+          "feature/soldier-fighting-style": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/spell-repertoire": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/stellar-attunement": {
+            "effects": [],
+            "grants": [
+              "feature/attune"
+            ]
+          },
+          "feature/striker": {
+            "effects": [
+              {
+                "skill": "athletics",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feature/overwhelming-strike",
+              "feature/reactive-step"
+            ],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feature/suppressing-fire": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/tangible-object": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/through-desperate-times": {
+            "effects": [
+              {
+                "skill": "medicine",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feat/battle-medicine",
+              "feature/keep-on-keeping-on"
+            ]
+          },
+          "feature/vitality-network": {
+            "effects": [],
+            "grants": [
+              "feature/transfer-vitality"
+            ]
+          },
+          "feature/walking-armory": {
+            "effects": [],
+            "grants": []
+          },
+          "feature/witchwarper-spellcasting": {
+            "effects": [],
+            "grants": []
+          }
+        },
+        "feats": {
+          "feat/adapted-augmentations": {
+            "category": "ancestry",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/anchoring-strike": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/android-lore": {
+            "category": "ancestry",
+            "prerequisites": [],
+            "effects": [
+              {
+                "skill": "crafting",
+                "rank": 1
+              },
+              {
+                "skill": "thievery",
+                "rank": 1
+              }
+            ],
+            "grants": [
+              "feat/additional-lore"
+            ],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feat/assurance": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": [],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feat/battle-medicine": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/binaric-assault": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/burst-of-strength": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/charming-liar": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/cooperative-nature": {
+            "category": "ancestry",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/deadlift": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/debris-zone": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/dubious-knowledge": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/electrical-engineer": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/elusive-target": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/emotionless": {
+            "category": "ancestry",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/experienced-professional": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/experienced-smuggler": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/experienced-tracker": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/face-in-the-crowd": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/general-training": {
+            "category": "ancestry",
+            "prerequisites": [],
+            "effects": [],
+            "grants": [],
+            "affects": [
+              "*"
+            ]
+          },
+          "feat/go-to-ground": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/group-coercion": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/group-impression": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/hampering-flare": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/hefty-hauler": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/hologram-skeptic": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/impressive-performance": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/instinctive-aim": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/intimidating-shot": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/just-kidding": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/keep-them-in-your-sights": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/lie-to-me": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/management-material": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/meditative-analysis": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/memory-recovery": {
+            "category": "ancestry",
+            "prerequisites": [],
+            "effects": [],
+            "grants": [],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feat/mobile-aim": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/multilingual": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/natural-ambition": {
+            "category": "ancestry",
+            "prerequisites": [],
+            "effects": [],
+            "grants": [],
+            "affects": [
+              "*"
+            ]
+          },
+          "feat/natural-skill": {
+            "category": "ancestry",
+            "prerequisites": [],
+            "effects": [],
+            "grants": [],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feat/otherworldly-spell": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/pardon-me": {
+            "category": "class",
+            "prerequisites": [
+              {
+                "any_trained": [
+                  "deception"
+                ]
+              }
+            ],
+            "effects": [],
+            "grants": []
+          },
+          "feat/phreaker": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/pin-down": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/plant-rumor": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/quick-install": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/quick-swap": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/quickened-processor": {
+            "category": "ancestry",
+            "prerequisites": [],
+            "effects": [],
+            "grants": [],
+            "affects": [
+              "skills"
+            ]
+          },
+          "feat/quip": {
+            "category": "class",
+            "prerequisites": [
+              {
+                "any_trained": [
+                  "intimidation"
+                ]
+              }
+            ],
+            "effects": [],
+            "grants": []
+          },
+          "feat/reach-spell": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/ready-reload": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/schooled-in-secrets": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/scope-sight": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/seasoned": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/serum-crafting": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/size-up": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/solar-shield": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": [
+              "feat/shield-block"
+            ]
+          },
+          "feat/soothing-anchor": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/specialty-crafting": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/stellar-rush": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/streetwise": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/tactical-advance": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/take-em-alive": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/terrain-expertise": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/twin-weapons": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/urban-survivalist": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/watch-out": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/weakening-shot": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/whirling-swipe": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/widen-spell": {
+            "category": "class",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          },
+          "feat/without-a-trace": {
+            "category": "skill",
+            "prerequisites": [],
+            "effects": [],
+            "grants": []
+          }
+        },
+        "armor": {
+          "armor/aegis-series": {
+            "category": "heavy",
+            "ac_bonus": 6,
+            "dex_cap": 0,
+            "strength": 3,
+            "speed_penalty": -10,
+            "check_penalty": -3,
+            "price": 300,
+            "flexible": false
+          },
+          "armor/armored-coat": {
+            "category": "light",
+            "ac_bonus": 2,
+            "dex_cap": 2,
+            "strength": 2,
+            "speed_penalty": 0,
+            "check_penalty": -1,
+            "price": 20,
+            "flexible": true
+          },
+          "armor/carbon-skin": {
+            "category": "light",
+            "ac_bonus": 1,
+            "dex_cap": 4,
+            "strength": 0,
+            "speed_penalty": 0,
+            "check_penalty": -1,
+            "price": 30,
+            "flexible": false
+          },
+          "armor/defiance-series": {
+            "category": "heavy",
+            "ac_bonus": 5,
+            "dex_cap": 1,
+            "strength": 3,
+            "speed_penalty": -10,
+            "check_penalty": -3,
+            "price": 200,
+            "flexible": false
+          },
+          "armor/estex-suit": {
+            "category": "light",
+            "ac_bonus": 1,
+            "dex_cap": 3,
+            "strength": 1,
+            "speed_penalty": 0,
+            "check_penalty": -1,
+            "price": 30,
+            "flexible": true
+          },
+          "armor/freebooter-armor": {
+            "category": "medium",
+            "ac_bonus": 4,
+            "dex_cap": 1,
+            "strength": 3,
+            "speed_penalty": -5,
+            "check_penalty": -2,
+            "price": 65,
+            "flexible": false
+          },
+          "armor/hardlight-series": {
+            "category": "light",
+            "ac_bonus": 2,
+            "dex_cap": 3,
+            "strength": 1,
+            "speed_penalty": 0,
+            "check_penalty": -1,
+            "price": 50,
+            "flexible": true
+          },
+          "armor/microcord-armor": {
+            "category": "light",
+            "ac_bonus": 2,
+            "dex_cap": 3,
+            "strength": 1,
+            "speed_penalty": 0,
+            "check_penalty": -1,
+            "price": 25,
+            "flexible": false
+          },
+          "armor/quilted-armor": {
+            "category": "light",
+            "ac_bonus": 2,
+            "dex_cap": 2,
+            "strength": 1,
+            "speed_penalty": 0,
+            "check_penalty": -1,
+            "price": 15,
+            "flexible": false
+          },
+          "armor/second-skin": {
+            "category": "light",
+            "ac_bonus": 1,
+            "dex_cap": 4,
+            "strength": 0,
+            "speed_penalty": 0,
+            "check_penalty": -1,
+            "price": 20,
+            "flexible": true
+          },
+          "armor/swarmsuit": {
+            "category": "medium",
+            "ac_bonus": 4,
+            "dex_cap": 1,
+            "strength": 3,
+            "speed_penalty": -5,
+            "check_penalty": -2,
+            "price": 75,
+            "flexible": true
+          },
+          "armor/tempweave": {
+            "category": "light",
+            "ac_bonus": 1,
+            "dex_cap": 4,
+            "strength": 0,
+            "speed_penalty": 0,
+            "check_penalty": -1,
+            "price": 45,
+            "flexible": false
+          },
+          "armor/thinplate": {
+            "category": "heavy",
+            "ac_bonus": 5,
+            "dex_cap": 1,
+            "strength": 3,
+            "speed_penalty": -10,
+            "check_penalty": -3,
+            "price": 275,
+            "flexible": false
+          }
+        },
+        "weapons": {
+          "weapon/acid-dart-rifle": {
+            "category": "simple",
+            "price": 40
+          },
+          "weapon/aeon-rifle": {
+            "category": "advanced",
+            "price": 30
+          },
+          "weapon/arc-emitter": {
+            "category": "martial",
+            "price": 95
+          },
+          "weapon/arc-pistol": {
+            "category": "simple",
+            "price": 25
+          },
+          "weapon/arc-rifle": {
+            "category": "simple",
+            "price": 50
+          },
+          "weapon/artillery-laser": {
+            "category": "advanced",
+            "price": 60
+          },
+          "weapon/assassin-rifle": {
+            "category": "martial",
+            "price": 100
+          },
+          "weapon/autotarget-rifle": {
+            "category": "simple",
+            "price": 45
+          },
+          "weapon/baton": {
+            "category": "simple",
+            "price": 2
+          },
+          "weapon/battle-ribbon": {
+            "category": "martial",
+            "price": 5
+          },
+          "weapon/battleglove": {
+            "category": "simple",
+            "price": 3
+          },
+          "weapon/bone-scepter": {
+            "category": "martial",
+            "price": 5
+          },
+          "weapon/boom-pistol": {
+            "category": "martial",
+            "price": 30
+          },
+          "weapon/breaching-gun": {
+            "category": "martial",
+            "price": 30
+          },
+          "weapon/card-slinger": {
+            "category": "advanced",
+            "price": 26
+          },
+          "weapon/coil-rifle": {
+            "category": "martial",
+            "price": 100
+          },
+          "weapon/crossbolter": {
+            "category": "simple",
+            "price": 25
+          },
+          "weapon/cryopike": {
+            "category": "martial",
+            "price": 20
+          },
+          "weapon/disintegration-lash": {
+            "category": "advanced",
+            "price": 32
+          },
+          "weapon/dueling-sword": {
+            "category": "martial",
+            "price": 10
+          },
+          "weapon/electromag-grenade-commercial": {
+            "category": "simple",
+            "price": 10
+          },
+          "weapon/fangblade": {
+            "category": "martial",
+            "price": 27
+          },
+          "weapon/flamethrower": {
+            "category": "martial",
+            "price": 75
+          },
+          "weapon/flash-grenade-commercial": {
+            "category": "simple",
+            "price": 10
+          },
+          "weapon/force-needle": {
+            "category": "martial",
+            "price": 15
+          },
+          "weapon/frag-grenade-commercial": {
+            "category": "simple",
+            "price": 10
+          },
+          "weapon/grenade-launcher-commercial": {
+            "category": "martial",
+            "price": 110
+          },
+          "weapon/grindblade": {
+            "category": "advanced",
+            "price": 25
+          },
+          "weapon/gyrojet-pistol": {
+            "category": "advanced",
+            "price": 30
+          },
+          "weapon/hammer": {
+            "category": "martial",
+            "price": 15
+          },
+          "weapon/hardlight-handwraps-commercial": {
+            "category": "unarmed",
+            "price": null
+          },
+          "weapon/incendiary-grenade-commercial": {
+            "category": "simple",
+            "price": 10
+          },
+          "weapon/knife": {
+            "category": "simple",
+            "price": 2
+          },
+          "weapon/laser-pistol": {
+            "category": "simple",
+            "price": 30
+          },
+          "weapon/laser-rifle": {
+            "category": "simple",
+            "price": 45
+          },
+          "weapon/machine-gun": {
+            "category": "martial",
+            "price": 80
+          },
+          "weapon/magnetar-rifle": {
+            "category": "advanced",
+            "price": 45
+          },
+          "weapon/nano-edge-rapier": {
+            "category": "martial",
+            "price": 25
+          },
+          "weapon/neural-lash": {
+            "category": "martial",
+            "price": 10
+          },
+          "weapon/painglaive": {
+            "category": "martial",
+            "price": 30
+          },
+          "weapon/phase-cutlass": {
+            "category": "martial",
+            "price": 18
+          },
+          "weapon/plasma-cannon": {
+            "category": "advanced",
+            "price": 80
+          },
+          "weapon/plasma-caster": {
+            "category": "martial",
+            "price": 40
+          },
+          "weapon/plasma-sword": {
+            "category": "martial",
+            "price": 15
+          },
+          "weapon/polyglove": {
+            "category": "martial",
+            "price": 20
+          },
+          "weapon/pulse-gauntlet": {
+            "category": "martial",
+            "price": 15
+          },
+          "weapon/pulsecaster-pistol": {
+            "category": "simple",
+            "price": 30
+          },
+          "weapon/reaction-breacher": {
+            "category": "simple",
+            "price": 45
+          },
+          "weapon/rotating-pistol": {
+            "category": "martial",
+            "price": 30
+          },
+          "weapon/rotolaser": {
+            "category": "martial",
+            "price": 60
+          },
+          "weapon/scattergun": {
+            "category": "simple",
+            "price": 40
+          },
+          "weapon/screamer": {
+            "category": "advanced",
+            "price": 80
+          },
+          "weapon/seeker-rifle": {
+            "category": "simple",
+            "price": 60
+          },
+          "weapon/semi-auto-pistol": {
+            "category": "simple",
+            "price": 30
+          },
+          "weapon/shock-pad": {
+            "category": "simple",
+            "price": 10
+          },
+          "weapon/shock-truncheon": {
+            "category": "martial",
+            "price": 16
+          },
+          "weapon/shooting-starknife": {
+            "category": "martial",
+            "price": 17
+          },
+          "weapon/shuriken-drone": {
+            "category": "simple",
+            "price": 5
+          },
+          "weapon/singing-coil": {
+            "category": "martial",
+            "price": 70
+          },
+          "weapon/singing-spear": {
+            "category": "martial",
+            "price": 20
+          },
+          "weapon/smoke-grenade-commercial": {
+            "category": "simple",
+            "price": 10
+          },
+          "weapon/sonic-rifle": {
+            "category": "simple",
+            "price": 40
+          },
+          "weapon/starfall-pistol": {
+            "category": "advanced",
+            "price": 30
+          },
+          "weapon/stellar-cannon": {
+            "category": "martial",
+            "price": 40
+          },
+          "weapon/streetsweeper": {
+            "category": "advanced",
+            "price": 60
+          },
+          "weapon/tailblade": {
+            "category": "martial",
+            "price": 10
+          },
+          "weapon/talon": {
+            "category": "martial",
+            "price": 20
+          },
+          "weapon/thermal-dynafan": {
+            "category": "advanced",
+            "price": 15
+          },
+          "weapon/zero-cannon": {
+            "category": "martial",
+            "price": 80
+          },
+          "weapon/zero-knife": {
+            "category": "simple",
+            "price": 12
+          },
+          "weapon/zero-pistol": {
+            "category": "simple",
+            "price": 30
+          }
+        },
+        "names": {
+          "ancestry/android": "Android",
+          "ancestry/human": "Human",
+          "armor/aegis-series": "Aegis Series",
+          "armor/armored-coat": "Armored Coat",
+          "armor/carbon-skin": "Carbon Skin",
+          "armor/defiance-series": "Defiance Series",
+          "armor/estex-suit": "Estex Suit",
+          "armor/freebooter-armor": "Freebooter Armor",
+          "armor/hardlight-series": "Hardlight Series",
+          "armor/microcord-armor": "Microcord Armor",
+          "armor/quilted-armor": "Quilted Armor",
+          "armor/second-skin": "Second Skin",
+          "armor/swarmsuit": "Swarmsuit",
+          "armor/tempweave": "Tempweave",
+          "armor/thinplate": "Thinplate",
+          "background/artist": "Artist",
+          "background/athlete": "Athlete",
+          "background/bounty-hunter": "Bounty Hunter",
+          "background/city-slicker": "City Slicker",
+          "background/cleaner": "Cleaner",
+          "background/comedian": "Comedian",
+          "background/cook": "Cook",
+          "background/corporate-agent": "Corporate Agent",
+          "background/cyberborn": "Cyberborn",
+          "background/detective": "Detective",
+          "background/diplomat": "Diplomat",
+          "background/doctor": "Doctor",
+          "background/dream-prophet": "Dream Prophet",
+          "background/electrician": "Electrician",
+          "background/emissary": "Emissary",
+          "background/gambler": "Gambler",
+          "background/gene-splicer": "Gene Splicer",
+          "background/grifter": "Grifter",
+          "background/hacker": "Hacker",
+          "background/icon": "Icon",
+          "background/laborer": "Laborer",
+          "background/miner": "Miner",
+          "background/outlaw": "Outlaw",
+          "background/prisoner": "Prisoner",
+          "background/recluse": "Recluse",
+          "background/scientist": "Scientist",
+          "background/smuggler": "Smuggler",
+          "background/socialite": "Socialite",
+          "background/space-pirate": "Space Pirate",
+          "background/street-rat": "Street Rat",
+          "background/teacher": "Teacher",
+          "background/tech-support": "Tech Support",
+          "background/timelost": "Timelost",
+          "background/trooper": "Trooper",
+          "background/vidgamer": "Vidgamer",
+          "class/envoy": "Envoy",
+          "class/mystic": "Mystic",
+          "class/operative": "Operative",
+          "class/solarian": "Solarian",
+          "class/soldier": "Soldier",
+          "class/witchwarper": "Witchwarper",
+          "feat/adapted-augmentations": "Adapted Augmentations",
+          "feat/additional-lore": "Additional Lore",
+          "feat/anchoring-strike": "Anchoring Strike",
+          "feat/android-lore": "Android Lore",
+          "feat/assurance": "Assurance",
+          "feat/battle-medicine": "Battle Medicine",
+          "feat/binaric-assault": "Binaric Assault",
+          "feat/burst-of-strength": "Burst of Strength",
+          "feat/charming-liar": "Charming Liar",
+          "feat/cooperative-nature": "Cooperative Nature",
+          "feat/deadlift": "Deadlift",
+          "feat/debris-zone": "Debris Zone",
+          "feat/digital-diversion": "Digital Diversion",
+          "feat/dubious-knowledge": "Dubious Knowledge",
+          "feat/electrical-engineer": "Electrical Engineer",
+          "feat/elusive-target": "Elusive Target",
+          "feat/emotionless": "Emotionless",
+          "feat/experienced-professional": "Experienced Professional",
+          "feat/experienced-smuggler": "Experienced Smuggler",
+          "feat/experienced-tracker": "Experienced Tracker",
+          "feat/face-in-the-crowd": "Face in the Crowd",
+          "feat/favored-disguise": "Favored Disguise",
+          "feat/general-training": "General Training",
+          "feat/go-to-ground": "Go to Ground!",
+          "feat/group-coercion": "Group Coercion",
+          "feat/group-impression": "Group Impression",
+          "feat/hampering-flare": "Hampering Flare",
+          "feat/hefty-hauler": "Hefty Hauler",
+          "feat/hologram-skeptic": "Hologram Skeptic",
+          "feat/impressive-performance": "Impressive Performance",
+          "feat/incredible-initiative": "Incredible Initiative",
+          "feat/instinctive-aim": "Instinctive Aim",
+          "feat/intimidating-shot": "Intimidating Shot",
+          "feat/just-kidding": "Just Kidding",
+          "feat/keep-them-in-your-sights": "Keep Them in Your Sights",
+          "feat/lie-to-me": "Lie to Me",
+          "feat/management-material": "Management Material",
+          "feat/meditative-analysis": "Meditative Analysis",
+          "feat/memory-recovery": "Memory Recovery",
+          "feat/mobile-aim": "Mobile Aim",
+          "feat/multilingual": "Multilingual",
+          "feat/natural-ambition": "Natural Ambition",
+          "feat/natural-skill": "Natural Skill",
+          "feat/otherworldly-spell": "Otherworldly Spell",
+          "feat/pardon-me": "Pardon Me",
+          "feat/phreaker": "Phreaker",
+          "feat/pin-down": "Pin Down",
+          "feat/plant-rumor": "Plant Rumor",
+          "feat/quick-install": "Quick Install",
+          "feat/quick-jump": "Quick Jump",
+          "feat/quick-swap": "Quick Swap",
+          "feat/quickened-processor": "Quickened Processor",
+          "feat/quip": "Quip",
+          "feat/reach-spell": "Reach Spell",
+          "feat/ready-reload": "Ready Reload",
+          "feat/schooled-in-secrets": "Schooled in Secrets",
+          "feat/scope-sight": "Scope Sight",
+          "feat/seasoned": "Seasoned",
+          "feat/serum-crafting": "Serum Crafting",
+          "feat/shield-block": "Shield Block",
+          "feat/size-up": "Size Up",
+          "feat/solar-shield": "Solar Shield",
+          "feat/soothing-anchor": "Soothing Anchor",
+          "feat/specialty-crafting": "Specialty Crafting",
+          "feat/stellar-rush": "Stellar Rush",
+          "feat/streetwise": "Streetwise",
+          "feat/tactical-advance": "Tactical Advance",
+          "feat/take-em-alive": "Take 'Em Alive!",
+          "feat/terrain-expertise": "Terrain Expertise",
+          "feat/train-animal": "Train Animal",
+          "feat/twin-weapons": "Twin Weapons",
+          "feat/urban-survivalist": "Urban Survivalist",
+          "feat/watch-out": "Watch Out",
+          "feat/weakening-shot": "Weakening Shot",
+          "feat/whirling-swipe": "Whirling Swipe",
+          "feat/widen-spell": "Widen Spell",
+          "feat/without-a-trace": "Without a Trace",
+          "feature/action-hero": "Action Hero",
+          "feature/aim": "Aim",
+          "feature/akashic": "Akashic",
+          "feature/analyst": "Analyst",
+          "feature/anchor": "Anchor",
+          "feature/anomaly": "Anomaly",
+          "feature/armor-storm": "Armor Storm",
+          "feature/attune": "Attune",
+          "feature/bombard": "Bombard",
+          "feature/close-quarters": "Close Quarters",
+          "feature/connection": "Connection",
+          "feature/coordinated-ambush": "Coordinated Ambush!",
+          "feature/core-memories": "Core Memories",
+          "feature/dance-partner": "Dance Partner!",
+          "feature/digital-assessment": "Digital Assessment!",
+          "feature/elemental": "Elemental",
+          "feature/envoy-directives": "Envoy Directives",
+          "feature/erudite-warrior": "Erudite Warrior",
+          "feature/focal-point": "Focal Point",
+          "feature/from-the-front": "From the Front",
+          "feature/from-the-shadows": "From the Shadows",
+          "feature/get-em": "Get 'Em!",
+          "feature/ghost": "Ghost",
+          "feature/ghost-tap": "Ghost Tap",
+          "feature/guns-blazing": "Guns Blazing",
+          "feature/healing": "Healing",
+          "feature/in-the-spotlight": "In the Spotlight",
+          "feature/infiltrator": "Infiltrator",
+          "feature/infosphere-director": "Infosphere Director",
+          "feature/initial-epiphany": "Initial Epiphany",
+          "feature/into-position": "Into Position!",
+          "feature/keep-on-keeping-on": "Keep on Keeping On!",
+          "feature/leadership-style": "Leadership Style",
+          "feature/limited-telepathy": "Limited Telepathy",
+          "feature/mystic-bond": "Mystic Bond",
+          "feature/mystic-spellcasting": "Mystic Spellcasting",
+          "feature/nimbus-surge": "Nimbus Surge",
+          "feature/operatives-specialization": "Operative's Specialization",
+          "feature/oppressive-presence": "Oppressive Presence",
+          "feature/overwhelming-strike": "Overwhelming Strike",
+          "feature/paradox": "Paradox",
+          "feature/precog": "Precog",
+          "feature/primary-target": "Primary Target",
+          "feature/quantum-field": "Quantum Field",
+          "feature/quantum-pulse": "Quantum Pulse",
+          "feature/re-forge-solar-weapon": "Re-Forge Solar Weapon",
+          "feature/reactive-step": "Reactive Step",
+          "feature/ready-arms": "Ready Arms!",
+          "feature/rhythm": "Rhythm",
+          "feature/sabotage": "Sabotage",
+          "feature/shadow": "Shadow",
+          "feature/sharpshooter": "Sharpshooter",
+          "feature/skirmisher": "Skirmisher",
+          "feature/sniper": "Sniper",
+          "feature/solar-manifestations": "Solar Manifestations",
+          "feature/soldier-fighting-style": "Soldier Fighting Style",
+          "feature/spell-repertoire": "Spell Repertoire",
+          "feature/stellar-attunement": "Stellar Attunement",
+          "feature/striker": "Striker",
+          "feature/suppressing-fire": "Suppressing Fire",
+          "feature/tangible-object": "Tangible Object",
+          "feature/through-desperate-times": "Through Desperate Times",
+          "feature/transfer-vitality": "Transfer Vitality",
+          "feature/umbral-stride": "Umbral Stride",
+          "feature/vitality-network": "Vitality Network",
+          "feature/walking-armory": "Walking Armory",
+          "feature/warp-reality": "Warp Reality",
+          "feature/witchwarper-spellcasting": "Witchwarper Spellcasting",
+          "heritage/artificial-scion-android": "Artificial Scion Android",
+          "heritage/mod-fanatic-android": "Mod Fanatic Android",
+          "heritage/networked-android": "Networked Android",
+          "heritage/renewed-android": "Renewed Android",
+          "heritage/skilled-human": "Skilled Human",
+          "heritage/urbanite-human": "Urbanite Human",
+          "heritage/versatile-human": "Versatile Human",
+          "weapon/acid-dart-rifle": "Acid Dart Rifle",
+          "weapon/aeon-rifle": "Aeon Rifle",
+          "weapon/arc-emitter": "Arc Emitter",
+          "weapon/arc-pistol": "Arc Pistol",
+          "weapon/arc-rifle": "Arc Rifle",
+          "weapon/artillery-laser": "Artillery Laser",
+          "weapon/assassin-rifle": "Assassin Rifle",
+          "weapon/autotarget-rifle": "Autotarget Rifle",
+          "weapon/baton": "Baton",
+          "weapon/battle-ribbon": "Battle Ribbon",
+          "weapon/battleglove": "Battleglove",
+          "weapon/bone-scepter": "Bone Scepter",
+          "weapon/boom-pistol": "Boom Pistol",
+          "weapon/breaching-gun": "Breaching Gun",
+          "weapon/card-slinger": "Card Slinger",
+          "weapon/coil-rifle": "Coil Rifle",
+          "weapon/crossbolter": "Crossbolter",
+          "weapon/cryopike": "Cryopike",
+          "weapon/disintegration-lash": "Disintegration Lash",
+          "weapon/dueling-sword": "Dueling Sword",
+          "weapon/electromag-grenade-commercial": "Electromag Grenade (Commercial)",
+          "weapon/fangblade": "Fangblade",
+          "weapon/flamethrower": "Flamethrower",
+          "weapon/flash-grenade-commercial": "Flash Grenade (Commercial)",
+          "weapon/force-needle": "Force Needle",
+          "weapon/frag-grenade-commercial": "Frag Grenade (Commercial)",
+          "weapon/grenade-launcher-commercial": "Grenade Launcher (Commercial)",
+          "weapon/grindblade": "Grindblade",
+          "weapon/gyrojet-pistol": "Gyrojet Pistol",
+          "weapon/hammer": "Hammer",
+          "weapon/hardlight-handwraps-commercial": "Hardlight Handwraps (Commercial)",
+          "weapon/incendiary-grenade-commercial": "Incendiary Grenade (Commercial)",
+          "weapon/knife": "Knife",
+          "weapon/laser-pistol": "Laser Pistol",
+          "weapon/laser-rifle": "Laser Rifle",
+          "weapon/machine-gun": "Machine Gun",
+          "weapon/magnetar-rifle": "Magnetar Rifle",
+          "weapon/nano-edge-rapier": "Nano-edge Rapier",
+          "weapon/neural-lash": "Neural Lash",
+          "weapon/painglaive": "Painglaive",
+          "weapon/phase-cutlass": "Phase Cutlass",
+          "weapon/plasma-cannon": "Plasma Cannon",
+          "weapon/plasma-caster": "Plasma Caster",
+          "weapon/plasma-sword": "Plasma Sword",
+          "weapon/polyglove": "Polyglove",
+          "weapon/pulse-gauntlet": "Pulse Gauntlet",
+          "weapon/pulsecaster-pistol": "Pulsecaster Pistol",
+          "weapon/reaction-breacher": "Reaction Breacher",
+          "weapon/rotating-pistol": "Rotating Pistol",
+          "weapon/rotolaser": "Rotolaser",
+          "weapon/scattergun": "Scattergun",
+          "weapon/screamer": "Screamer",
+          "weapon/seeker-rifle": "Seeker Rifle",
+          "weapon/semi-auto-pistol": "Semi-Auto Pistol",
+          "weapon/shock-pad": "Shock Pad",
+          "weapon/shock-truncheon": "Shock Truncheon",
+          "weapon/shooting-starknife": "Shooting Starknife",
+          "weapon/shuriken-drone": "Shuriken Drone",
+          "weapon/singing-coil": "Singing Coil",
+          "weapon/singing-spear": "Singing Spear",
+          "weapon/smoke-grenade-commercial": "Smoke Grenade (Commercial)",
+          "weapon/sonic-rifle": "Sonic Rifle",
+          "weapon/starfall-pistol": "Starfall Pistol",
+          "weapon/stellar-cannon": "Stellar Cannon",
+          "weapon/streetsweeper": "Streetsweeper",
+          "weapon/tailblade": "Tailblade",
+          "weapon/talon": "Talon",
+          "weapon/thermal-dynafan": "Thermal Dynafan",
+          "weapon/zero-cannon": "Zero Cannon",
+          "weapon/zero-knife": "Zero Knife",
+          "weapon/zero-pistol": "Zero Pistol"
+        }
+      },
+      "routes": [
+        "entities"
+      ]
+    },
     "reference": {
       "routes": [
         "entity_types",

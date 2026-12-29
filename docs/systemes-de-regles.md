@@ -144,9 +144,10 @@ dans le module pour jouer en Starfinder :
 | `abilities_skills` | `saves` | Jets de sauvegarde distincts des caractéristiques |
 | `currency` | `trade.coins`, `coin_labels` | Crédits |
 
-Les facettes `zones`, `grid`, `progression` et `character_creation` valent `null` au lot 4. Un service ne
-propose alors ni gabarits de zone, ni mesure par le moteur, ni montée de niveau pour une campagne Starfinder,
-au lieu de retomber sur la 5e.
+Les facettes `zones`, `grid` et `progression` valent `null` au lot 4. Un service ne propose alors ni gabarits
+de zone, ni mesure par le moteur, ni montée de niveau pour une campagne Starfinder, au lieu de retomber sur la 5e.
+La facette `character_creation` de Starfinder (module 1.1.0, YVE-505) porte les règles de création du niveau 1
+en données ; rpg-characters construit la fiche à partir d'elle (voir `docs/starfinder-2e.md`).
 
 ## Détecter une règle propre à la 5e en revue
 

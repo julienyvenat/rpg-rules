@@ -1,0 +1,35 @@
+{
+  "$id": "rpg-rules:sf2e-player-core:background",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "boosts": {
+      "type": "array"
+    },
+    "lore": {
+      "type": "array"
+    },
+    "skills": {
+      "type": "array"
+    },
+    "traits": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "boosts",
+    "skills",
+    "lore",
+    "traits"
+  ],
+  "title": "background",
+  "type": "object",
+  "x-filters": [],
+  "x-label": {
+    "en": "Background",
+    "fr": "Historique"
+  }
+}

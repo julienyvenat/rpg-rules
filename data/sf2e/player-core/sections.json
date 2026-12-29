@@ -30,5 +30,133 @@
     "title": {
       "en": "Actions"
     }
+  },
+  {
+    "body_md": {
+      "en": "Ancestries from Starfinder Player Core whose name is not a proper noun of the setting."
+    },
+    "depth": 1,
+    "edition_id": "sf2e-player-core",
+    "id": "ancestries",
+    "order": 3,
+    "page": {
+      "en": null
+    },
+    "parent_id": null,
+    "title": {
+      "en": "Ancestries"
+    }
+  },
+  {
+    "body_md": {
+      "en": "Heritages of the imported ancestries."
+    },
+    "depth": 1,
+    "edition_id": "sf2e-player-core",
+    "id": "heritages",
+    "order": 4,
+    "page": {
+      "en": null
+    },
+    "parent_id": null,
+    "title": {
+      "en": "Heritages"
+    }
+  },
+  {
+    "body_md": {
+      "en": "Backgrounds from Starfinder Player Core."
+    },
+    "depth": 1,
+    "edition_id": "sf2e-player-core",
+    "id": "backgrounds",
+    "order": 5,
+    "page": {
+      "en": null
+    },
+    "parent_id": null,
+    "title": {
+      "en": "Backgrounds"
+    }
+  },
+  {
+    "body_md": {
+      "en": "Classes from Starfinder Player Core."
+    },
+    "depth": 1,
+    "edition_id": "sf2e-player-core",
+    "id": "classes",
+    "order": 6,
+    "page": {
+      "en": null
+    },
+    "parent_id": null,
+    "title": {
+      "en": "Classes"
+    }
+  },
+  {
+    "body_md": {
+      "en": "Class features and class options gained at 1st level."
+    },
+    "depth": 1,
+    "edition_id": "sf2e-player-core",
+    "id": "features",
+    "order": 7,
+    "page": {
+      "en": null
+    },
+    "parent_id": null,
+    "title": {
+      "en": "Class features"
+    }
+  },
+  {
+    "body_md": {
+      "en": "Ancestry, class, general and skill feats of 1st level."
+    },
+    "depth": 1,
+    "edition_id": "sf2e-player-core",
+    "id": "feats",
+    "order": 8,
+    "page": {
+      "en": null
+    },
+    "parent_id": null,
+    "title": {
+      "en": "Feats"
+    }
+  },
+  {
+    "body_md": {
+      "en": "Common armor of item level 0."
+    },
+    "depth": 1,
+    "edition_id": "sf2e-player-core",
+    "id": "armor",
+    "order": 9,
+    "page": {
+      "en": null
+    },
+    "parent_id": null,
+    "title": {
+      "en": "Armor"
+    }
+  },
+  {
+    "body_md": {
+      "en": "Common weapons of item level 0."
+    },
+    "depth": 1,
+    "edition_id": "sf2e-player-core",
+    "id": "weapons",
+    "order": 10,
+    "page": {
+      "en": null
+    },
+    "parent_id": null,
+    "title": {
+      "en": "Weapons"
+    }
   }
 ]

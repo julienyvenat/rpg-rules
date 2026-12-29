@@ -1,0 +1,50 @@
+{
+  "$id": "rpg-rules:sf2e-player-core:ancestry",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "boosts": {
+      "type": "array"
+    },
+    "flaws": {
+      "type": "array"
+    },
+    "hp": {
+      "type": "integer"
+    },
+    "size": {
+      "type": "string"
+    },
+    "speed": {
+      "type": "integer"
+    },
+    "traits": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "vision": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "required": [
+    "hp",
+    "size",
+    "speed",
+    "boosts",
+    "flaws",
+    "vision",
+    "traits"
+  ],
+  "title": "ancestry",
+  "type": "object",
+  "x-filters": [],
+  "x-label": {
+    "en": "Ancestry",
+    "fr": "Ascendance"
+  }
+}
