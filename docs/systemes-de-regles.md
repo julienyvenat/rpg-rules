@@ -87,9 +87,45 @@ son paquet de résolution avec un noyau existant ou un nouveau noyau dans
 `rpg_rules/engine/kernels/` (sa méthode `describe` remplit la facette
 `resolution`), puis son `module.json`. Aucun autre service ne change.
 
-Le module 5e (`data/dnd5e/srd-5.2.1/module.json`, version 1.0.0) fournit les
-dix facettes à partir du paquet existant ; le lot 2 fait lire ces facettes par
-rpg-characters, rpg-table et rpg-gm-agents à la place de leurs valeurs 5e.
+Le module 5e (`data/dnd5e/srd-5.2.1/module.json`) fournit les dix facettes à
+partir du paquet existant.
+
+## Ce que les services lisent dans le module (lot 2, SR-2 et SR-3)
+
+La version 1.1.0 du module 5e ajoute ce que les services recopiaient :
+
+| Facette | Champ | Remplace dans les services |
+|---|---|---|
+| `resolution` | `kernel.dice`, `kernel.modes`, `kernel.degrees`, `kernel.natural_results` et leurs libellés (`labels.advantage`, `labels.success`, `labels.critical_hit`…) | « d20 », avantage / désavantage, « touché / raté », critique sur 20 |
+| `action_economy` | `per_turn` (`id`, `count`, `timing` : `own_turn` ou `any_time`, `label`), `movement`, `rests` (`id` reçu par le moteur, `unit` de durée dans `time.units`, `label`) | trois losanges Action / Bonus / Réaction, repos court / long |
+| `abilities_skills` | `abilities`, `labels`, `abbreviations` (FOR / STR…), `skills` (`id`, `ability`, `label`) | noms et abréviations des caractéristiques, liste des compétences |
+| `currency` | `trade.coins` (valeur en plus petite pièce), `trade.change`, `coin_labels` | pc / pa / pe / po / pp |
+
+Les identifiants rendus par le module (`action`, `bonus`, `reaction`,
+`short`, `str`, `stealth`, `gp`…) sont ceux que les services stockent :
+un service garde l'identifiant et affiche le libellé du module. La table de
+compétences de `check-rules` (épinglée par rpg-characters) et la facette
+`abilities_skills` donnent les mêmes compétences ; un test le vérifie.
+
+### Ce qui lit déjà le module, ce qui reste (liste de contrôle du lot 4)
+
+- **rpg-table** (lot 2) : pastilles d'action (`per_turn`), repos (`rests`),
+  pièces et prix (`coins`, `change`), libellés des compétences de
+  marchandage ; route `GET /api/v1/sessions/{id}/rules/module` pour l'interface.
+  Reste : d20, avantage et critique du plateau de dés libre et des jets cachés,
+  initiative `1d20`, liste des compétences de marchandage et de crochetage
+  (`market.py`, `doors.py`), conversion 0,3 m / pied et diagonales de repli,
+  vision dans le noir et niveaux de lumière, formes de zones de repli,
+  noms des caractéristiques et compétences des jets de la fiche (à recevoir
+  de rpg-characters).
+- **rpg-characters** (lot 2, tâche déléguée) : noms, abréviations des
+  caractéristiques et compétences, pièces et libellés de résolution de la
+  fiche lus dans le module ; libellé de chaque jet proposé à la table.
+  Reste : modèle de fiche à six caractéristiques, formule du modificateur,
+  bonus de maîtrise, neuf niveaux d'emplacements, dés de vie, branches de
+  classes, étapes de création.
+- **rpg-gm-agents** : consignes 5e de `agents/arbiter.py`,
+  `agents/architect.py`, `agents/random_tables.py`, `table_loot.py`.
 
 ## Détecter une règle propre à la 5e en revue
 

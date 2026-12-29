@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "edition_id": "dnd5e-srd-5.2.1",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": {
     "en": "Fifth Edition (SRD 5.2.1)",
     "fr": "Cinquième édition (SRD 5.2.1)"
@@ -18,17 +18,48 @@
       "routes": [
         "resolution",
         "resolve"
-      ]
+      ],
+      "data": {
+        "labels": {
+          "advantage": {
+            "en": "Advantage",
+            "fr": "Avantage"
+          },
+          "disadvantage": {
+            "en": "Disadvantage",
+            "fr": "Désavantage"
+          },
+          "success": {
+            "en": "Success",
+            "fr": "Réussite"
+          },
+          "failure": {
+            "en": "Failure",
+            "fr": "Échec"
+          },
+          "critical_hit": {
+            "en": "Critical hit",
+            "fr": "Coup critique"
+          },
+          "automatic_miss": {
+            "en": "Automatic miss",
+            "fr": "Raté automatique"
+          }
+        }
+      }
     },
     "action_economy": {
       "package": [
-        "time.units.round"
+        "time.units.round",
+        "time.units.short_rest",
+        "time.units.long_rest"
       ],
       "data": {
         "per_turn": [
           {
             "id": "action",
             "count": 1,
+            "timing": "own_turn",
             "label": {
               "en": "Action",
               "fr": "Action"
@@ -38,8 +69,9 @@
             ]
           },
           {
-            "id": "bonus_action",
+            "id": "bonus",
             "count": 1,
+            "timing": "own_turn",
             "granted_by_feature": true,
             "label": {
               "en": "Bonus Action",
@@ -52,6 +84,7 @@
           {
             "id": "reaction",
             "count": 1,
+            "timing": "any_time",
             "refresh": "start_of_own_turn",
             "label": {
               "en": "Reaction",
@@ -75,6 +108,24 @@
         },
         "rules": [
           "playing-the-game/combat/the-order-of-combat"
+        ],
+        "rests": [
+          {
+            "id": "short",
+            "unit": "short_rest",
+            "label": {
+              "en": "Short rest",
+              "fr": "Repos court"
+            }
+          },
+          {
+            "id": "long",
+            "unit": "long_rest",
+            "label": {
+              "en": "Long rest",
+              "fr": "Repos long"
+            }
+          }
         ]
       },
       "routes": [
@@ -88,7 +139,181 @@
       "routes": [
         "check_rules",
         "character_mechanics"
-      ]
+      ],
+      "data": {
+        "abbreviations": {
+          "str": {
+            "en": "STR",
+            "fr": "FOR"
+          },
+          "dex": {
+            "en": "DEX",
+            "fr": "DEX"
+          },
+          "con": {
+            "en": "CON",
+            "fr": "CON"
+          },
+          "int": {
+            "en": "INT",
+            "fr": "INT"
+          },
+          "wis": {
+            "en": "WIS",
+            "fr": "SAG"
+          },
+          "cha": {
+            "en": "CHA",
+            "fr": "CHA"
+          }
+        },
+        "skills": [
+          {
+            "id": "acrobatics",
+            "ability": "dex",
+            "label": {
+              "en": "Acrobatics",
+              "fr": "Acrobaties"
+            }
+          },
+          {
+            "id": "animal_handling",
+            "ability": "wis",
+            "label": {
+              "en": "Animal Handling",
+              "fr": "Dressage"
+            }
+          },
+          {
+            "id": "arcana",
+            "ability": "int",
+            "label": {
+              "en": "Arcana",
+              "fr": "Arcanes"
+            }
+          },
+          {
+            "id": "athletics",
+            "ability": "str",
+            "label": {
+              "en": "Athletics",
+              "fr": "Athlétisme"
+            }
+          },
+          {
+            "id": "deception",
+            "ability": "cha",
+            "label": {
+              "en": "Deception",
+              "fr": "Tromperie"
+            }
+          },
+          {
+            "id": "history",
+            "ability": "int",
+            "label": {
+              "en": "History",
+              "fr": "Histoire"
+            }
+          },
+          {
+            "id": "insight",
+            "ability": "wis",
+            "label": {
+              "en": "Insight",
+              "fr": "Intuition"
+            }
+          },
+          {
+            "id": "intimidation",
+            "ability": "cha",
+            "label": {
+              "en": "Intimidation",
+              "fr": "Intimidation"
+            }
+          },
+          {
+            "id": "investigation",
+            "ability": "int",
+            "label": {
+              "en": "Investigation",
+              "fr": "Investigation"
+            }
+          },
+          {
+            "id": "medicine",
+            "ability": "wis",
+            "label": {
+              "en": "Medicine",
+              "fr": "Médecine"
+            }
+          },
+          {
+            "id": "nature",
+            "ability": "int",
+            "label": {
+              "en": "Nature",
+              "fr": "Nature"
+            }
+          },
+          {
+            "id": "perception",
+            "ability": "wis",
+            "label": {
+              "en": "Perception",
+              "fr": "Perception"
+            }
+          },
+          {
+            "id": "performance",
+            "ability": "cha",
+            "label": {
+              "en": "Performance",
+              "fr": "Représentation"
+            }
+          },
+          {
+            "id": "persuasion",
+            "ability": "cha",
+            "label": {
+              "en": "Persuasion",
+              "fr": "Persuasion"
+            }
+          },
+          {
+            "id": "religion",
+            "ability": "int",
+            "label": {
+              "en": "Religion",
+              "fr": "Religion"
+            }
+          },
+          {
+            "id": "sleight_of_hand",
+            "ability": "dex",
+            "label": {
+              "en": "Sleight of Hand",
+              "fr": "Escamotage"
+            }
+          },
+          {
+            "id": "stealth",
+            "ability": "dex",
+            "label": {
+              "en": "Stealth",
+              "fr": "Discrétion"
+            }
+          },
+          {
+            "id": "survival",
+            "ability": "wis",
+            "label": {
+              "en": "Survival",
+              "fr": "Survie"
+            }
+          }
+        ]
+      }
     },
     "conditions": {
       "package": [

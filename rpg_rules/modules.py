@@ -8,6 +8,7 @@ manifeste, le valider au démarrage et servir chaque facette depuis un cache.
 from __future__ import annotations
 
 import json
+from copy import deepcopy
 from pathlib import Path
 from typing import Literal
 
@@ -201,7 +202,7 @@ class Modules:
                     place(data, path, pick(package, path))
                 except KeyError:
                     continue  # chemin absent d'une version antérieure du paquet : la facette s'en passe
-            data.update(spec["data"])
+            data.update(deepcopy(spec["data"]))  # le manifeste en cache ne reçoit jamais les libellés du paquet
             if facet == "resolution" and package is not None:
                 from rpg_rules.engine.kernels import KERNELS
                 data["kernel"] = {"id": package["kernel"]["id"],
