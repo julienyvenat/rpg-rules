@@ -1,0 +1,27 @@
+{
+  "$id": "rpg-rules:sf2e-player-core:condition",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "valued": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "valued"
+  ],
+  "title": "condition",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "valued",
+      "name": "valued",
+      "op": "eq",
+      "type": "boolean"
+    }
+  ],
+  "x-label": {
+    "en": "Condition",
+    "fr": "État"
+  }
+}

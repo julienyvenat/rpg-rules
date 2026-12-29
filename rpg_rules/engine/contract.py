@@ -187,6 +187,9 @@ class Context(Strict):
 class Bonus(Strict):
     source: str = Field(min_length=1, max_length=200)
     value: int = Field(ge=-100, le=100)
+    # Type du bonus ou du malus, pour un système où seul le plus fort de chaque type compte (Starfinder 2e) ; sans type,
+    # il s'additionne. Le noyau d20 de la 5e l'ignore.
+    type: Literal["circumstance", "item", "status"] | None = None
 
 
 class Roller(Strict):

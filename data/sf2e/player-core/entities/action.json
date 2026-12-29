@@ -1,0 +1,2758 @@
+[
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/access-infosphere",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Access Infosphere"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You are using a device with infosphere access.\n\n---\n\nYou attempt to access a local network, known as an infosphere, to come up with information on a topic. This typically takes 10 minutes of research to find information, with results like Recalling Knowledge on a topic. Larger investigations or topics could require several hours, while single-word answers of information common to that settlement's infosphere may only take a minute, based on the GM's discretion. Significant and longer investigations should use the research subsystem (GM Core). The GM determines the DC based on the topic you're researching. This can be further influenced by the quality of the local infosphere and what information it might possess on the topic, and how well organized it is.\n\n---\n\n**Critical Success** You find the information you were searching for. If this was used on a topic you could have used Recall Knowledge on, you instead find this information in 1 minute.\n\n**Success** You find the information you were looking for.\n\n**Critical Failure** You find misleading information thanks to incorrect data or online pranksters. The GM provides you false information on your topic of investigation (or decides to give you no information, as on a failure)."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "2",
+      "traits": [
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/administer-first-aid",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Administer First Aid"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You're wearing or holding a Medkit.\n\n---\n\nYou perform first aid on an adjacent creature that is Dying or Bleeding. If a creature is both dying and bleeding, choose which ailment you're trying to treat before you roll. You can Administer First Aid again to attempt to remedy the other effect.\n\n- **Stabilize** Attempt a Medicine check on a creature that has 0 Hit Points and the dying condition. The DC is equal to 5 + that creature's recovery roll DC (typically 15 + its dying value).\n- **Stop Bleeding** Attempt a Medicine check on a creature that is taking persistent bleed damage. The DC is usually the DC of the effect that caused the bleed.\n\n---\n\n**Success** If you're trying to stabilize, the target loses the dying condition (but remains Unconscious). If you're trying to stop bleeding, the target benefits from an assisted recovery with the lowered DC for particularly appropriate help.\n\n**Critical Failure** If you were trying to stabilize, the target's dying value increases by 1. If you were trying to stop bleeding, the target immediately takes an amount of damage equal to its persistent bleed damage."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "reaction",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/aid",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Aid"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Trigger** An ally is about to use an action that requires a skill check or attack roll.\n\n**Requirements** The ally is willing to accept your aid, and you have prepared to help (see below).\n\n---\n\nYou try to help your ally with a task. To use this reaction, you must first prepare to help, usually by using an action during your turn. You must explain to the GM exactly how you're trying to help, and they determine whether you can Aid your ally.\n\nWhen you use your Aid reaction, attempt a skill check or attack roll of a type decided by the GM. The typical DC is 15, but the GM might adjust this DC for particularly hard or easy tasks. The GM can add any relevant traits to your preparatory action or to your Aid reaction depending on the situation, or even allow you to Aid checks other than skill checks and attack rolls.\n\n---\n\n**Critical Success** You grant your ally a +2 circumstance bonus to the triggering check. If you're a master with the check you attempted, the bonus is +3, and if you're legendary, it's +4.\n\n**Success** You grant your ally a +1 circumstance bonus to the triggering check.\n\n**Critical Failure** Your ally takes a –1 circumstance penalty to the triggering check.\n\nEffect: Aid"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/analyze-environment",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Analyze Environment"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have environmental protection on your armor or a Field Scientist's Kit\n\n---\n\nYou analyze your environment to determine whether it's safe by checking the gauges and sensors on your armor or a field scientist's kit you're holding. You move at half your travel speed or slower. You automatically detect any environmental hazard that your armor protects against, including the severity of the environmental condition (such as the temperature, radiation level, the presence or lack of air, and so on)."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "2",
+      "traits": [
+        "attack"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/area-fire",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Area Fire"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You attempt to hit each creature in a designated area, which has a range equal to the weapon's range increment (for cone or line) or a designated radius of the explosion (for burst). For burst, you can position the center point anywhere within your first range increment. Any creatures in the area must succeed at a basic reflex save save against your class DC plus the tracking value of the weapon (you don't roll an attack roll). This damage is area damage. Creatures who critically fail this save are subject to effects that occur on a critical hit with this weapon, including the weapon's critical specialization effect. Area Fire has an expend equal to the value listed on the weapon."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "reaction",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/arrest-a-fall",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Arrest a Fall"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Trigger** You fall.\n\n**Requirements** You have a fly Speed.\n\n---\n\nYou attempt an Acrobatics check or Reflex save to slow your fall. The DC is typically 15, but it might be higher due to air turbulence or other circumstances.\n\n---\n\n**Success** You take no damage from the fall."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "2",
+      "traits": [
+        "attack"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/auto-fire",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Auto-Fire"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You attempt to hit each creature in a cone with a range equal to half the weapon's range increment without making an attack roll. Any creature in the area takes weapon damage (basic reflex save save against your class DC plus the tracking value of the weapon). This damage is area damage. Creatures that critically fail this save are subject to effects that occur on a critical hit with this weapon, including the weapon's critical specialization effect. Auto-Fire has an expend equal to the number of targets in the area × 2."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/avert-gaze",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Avert Gaze"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You avert your gaze from danger. You gain a +2 circumstance bonus to saves against visual abilities that require you to look at a creature or object, such as the radiant gaze of a solar nymph. Your gaze remains averted until the start of your next turn."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/avoid-notice",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Avoid Notice"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You attempt a Stealth check to avoid notice while traveling at half speed. If you're Avoiding Notice at the start of an encounter, you usually roll a Stealth check instead of a Perception check both to determine your initiative and to see if the enemies notice you (based on their Perception DCs, as normal for Sneak, regardless of their initiative check results)."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/balance",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Balance"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You are in a square that contains a narrow surface, uneven ground, or another similar feature.\n\n---\n\nYou move across a narrow surface or uneven ground, attempting an Acrobatics check against its Balance DC. You are Off-Guard while on a narrow surface or uneven ground.\n\n---\n\n**Critical Success** You move up to your Speed.\n\n**Success** You move up to your Speed, treating it as difficult terrain (every 5 feet costs 10 feet of movement).\n\n**Failure** You must remain stationary to keep your balance (wasting the action) or you fall. If you fall, your turn ends.\n\n**Critical Failure** You fall and your turn ends.\n\n### Sample Balance Tasks\n\n- **Untrained** tangled cables, narrow catwalk\n- **Trained** steel beam\n- **Expert** skyscraper ledge\n- **Master** taut cable, smooth sheet of ice\n- **Legendary** razor's edge, asteroids falling midair"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/borrow-an-arcane-spell",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Borrow an Arcane Spell"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "If you're an arcane spellcaster who prepares from a spellbook, you can attempt to prepare a spell from someone else's spellbook. The GM sets the DC for the check based on the spell's rank and rarity; it's typically a bit easier than Learning the Spell.\n\n---\n\n**Success** You prepare the borrowed spell as part of your normal spell preparation.\n\n**Failure** You fail to prepare the spell, but the spell slot remains available for you to prepare a different spell. You can't try to prepare this spell until the next time you prepare spells."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/burrow",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Burrow"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have a burrow Speed.\n\n---\n\nYou dig your way through dirt, sand, or a similar loose material at a rate up to your burrow Speed. You can't burrow through rock or other substances denser than dirt unless you have an ability that allows you to do so."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": null,
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/cast-a-spell",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Cast a Spell"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "Spells can vary in how many actions they take, as shown in the spell's stat block. You cast cantrips, spells from spell slots, and focus spells using the same process, but must expend the spell when casting a spell from a spell slot and must spend 1 Focus Point to cast a focus spell. Some rules will refer to the Cast a Spell activity, such as \"if the next action you use is to Cast a Spell.\" Any spell qualifies as a Cast a Spell activity, and any characteristics of the spell use those of the specific spell you're casting.\n\n**Costs and Loci** Some spells require you to pay a cost or provide a locus. If the spell lists a cost, you must have the listed money, valuable materials, or other resources to cast the spell (such as gems or magical reagents), and they're expended during the casting.\n\nA **locus** is an object that funnels or directs the magical energy of the spell but is not consumed in its casting. As part of Casting the Spell, you retrieve the locus (if necessary, and if you have a free hand), and you can put it away again if you so choose. Loci tend to be expensive, and you need to acquire them in advance to cast the spell, but they aren't expended like costs are. Unless noted otherwise, a locus has negligible Bulk.\n\n**Long Casting Times** Some spells take minutes or hours to cast. You can't use other actions or reactions while casting such a spell, though at the GM's discretion, you might be able to speak a few sentences. As with other activities that take a long time, these spells have the exploration trait, and you can't cast them in an encounter. If combat breaks out while you're casting one, your spell is disrupted.\n\n**Disrupted and Lost Spells** Some abilities and spells can disrupt a spell, causing it to have no effect and be lost. When you lose a spell, you've already expended the spell slot and spent the spell's costs and actions. If a spell is disrupted during a Sustain action, the spell immediately ends."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/climb",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Climb"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have both hands free\n\n---\n\nYou attempt an Athletics check to move a maximum distance of 5 feet up, down, or across an incline. You're Off-Guard while climbing unless you have a climb Speed. The GM determines the DC based on the nature of the incline and environmental circumstances; you might get an automatic critical success on an incline that's trivial to climb. If your land Speed is 40 feet or higher, increase the maximum distance by 5 feet for every 20 feet of Speed above 20 feet.\n\n---\n\n**Critical Success** You move along the incline, increasing the maximum distance by 5 feet.\n\n**Success** You move along the incline.\n\n**Critical Failure** You fall. If you began the climb on stable ground, you fall and land Prone.\n\n### Sample Climb Tasks\n\n- **Untrained** ladder, steep slope, low-branched tree\n- **Trained** rigging, rope, typical tree\n- **Expert** wall with small handholds and footholds\n- **Master** ceiling with handholds and footholds, rock wall\n- **Legendary** smooth surface"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "auditory",
+        "concentrate",
+        "emotion",
+        "exploration",
+        "linguistic",
+        "mental"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/coerce",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Coerce"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "With threats either veiled or overt, you attempt to bully a creature into doing what you want. You must spend at least 1 minute of conversation with the creature. At the end of the conversation, attempt an Intimidation check against the target's Will DC, modified by any circumstances the GM determines. (The attitudes referenced in the effects below are summarized in the Changing Attitudes section at the bottom)\n\n---\n\n**Critical Success** The target gives you the information you seek or agrees to follow your directives so long as they aren't likely to harm the target in any way. The target continues to comply for an amount of time determined by the GM but not exceeding 1 day, at which point the target becomes unfriendly (if it wasn't already unfriendly or hostile). However, the target is too scared of you to retaliate—at least in the short term.\n\n**Success** As critical success, but once the target becomes unfriendly, they might decide to act against you—for example, by reporting you to the authorities or assisting your enemies.\n\n**Failure** The target doesn't do what you say, and if they were not already unfriendly or hostile, they become unfriendly.\n\n**Critical Failure** The target refuses to comply, becomes hostile if they weren't already, and is temporarily immune to your Coercion for at least 1 week.\n\n---\n\n### Changing Attitudes\n\nYour influence on NPCs is measured with a set of attitudes that reflect how they view your character. These are only a brief summary of a creature's disposition. The GM will supply additional nuance based on the history and beliefs of the characters you're interacting with, and their attitudes can change in accordance with the story. The attitudes are detailed in the Conditions Appendix and are summarized here.\n\n- **Helpful:** Willing to help you and responds favorably to your requests.\n- **Friendly:** Has a good attitude toward you, but won't necessarily stick their neck out to help you.\n- **Indifferent:** Doesn't care about you either way. (Most NPCs start out indifferent.)\n- **Unfriendly:** Dislikes you and doesn't want to help you.\n- **Hostile:** Actively works against you—and might attack you just because of their dislike.\n\nNo one can ever change the attitude of a player character with these skills. You can roleplay interactions with player characters, and even use Diplomacy results if the player wants a mechanical sense of how convincing or charming a character is, but players make the ultimate decisions about how their characters respond."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "auditory",
+        "concentrate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/command-an-animal",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Command an Animal"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You issue an order to an animal. Attempt a Nature check against the animal's Will DC. The GM might adjust the DC if the animal has a good attitude toward you, you suggest a course of action it was predisposed toward, or you offer it a treat.\n\nYou automatically fail if the animal is hostile or unfriendly to you. If the animal is helpful to you, increase your degree of success by one step. You might be able to Command an Animal more easily with a feat like Ride.\n\nMost animals know the Drop Prone, Leap, Seek, Stand, Stride, and Strike basic actions. If an animal knows an activity, such as a horse's Gallop, you can Command the Animal to perform the activity, but you must spend as many actions on Command an Animal as the activity's number of actions. You can also spend multiple actions to Command the Animal to perform that number of basic actions on its next turn; for instance, you could spend 3 actions to Command an Animal to Stride three times or to Stride twice and then make a Strike.\n\n---\n\n**Success** The animal does as you command on its next turn.\n\n**Failure** The animal is hesitant or resistant, and it does nothing.\n\n**Critical Failure** The animal misbehaves or misunderstands, and it takes some other action determined by the GM."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "manipulate",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/conceal-an-object",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Conceal an Object"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You hide a small object on your person (such as a weapon of light Bulk). When you try to sneak a concealed object past someone who might notice it, the GM rolls your Stealth check and compares it to this passive observer's Perception DC. Once the GM rolls your check for a concealed object, that same result is used no matter how many passive observers you try to sneak it past. If a creature is specifically searching you for an item, it can attempt a Perception check against your Stealth DC (finding the object on success).\n\nYou can also conceal an object somewhere other than your person, such as among undergrowth or in a secret compartment within a piece of furniture. In this case, characters Seeking in an area compare their Perception check results to your Stealth DC to determine whether they find the object.\n\n---\n\n**Success** The object remains undetected.\n\n**Failure** The searcher finds the object."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration",
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/cover-tracks",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Cover Tracks"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You cover your tracks, moving up to half your travel Speed, using the Travel Speed rules. You don't need to attempt a Survival check to cover your tracks, but anyone tracking you must succeed at a survival check against your Survival DC if it is higher than the normal DC to Track.\n\nIn some cases, you might Cover Tracks in an encounter. In this case, Cover Tracks is a single action and doesn't have the exploration trait."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "downtime",
+      "cost": null,
+      "traits": [
+        "downtime",
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/craft",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Craft"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You can make an item from raw materials. You need the Serum Crafting skill feat to create medicinal items, the Magical Crafting skill feat to create magic items, and the Tech Crafting skill feat to create technological items.\n\nTo Craft an item, you must meet the following requirements:\n\n- The item is your level or lower. An item that doesn't list a level is level 0. If the item is 9th level or higher, you must be a master in Crafting, and if it's 17th or higher, you must be legendary.\n- The item must be common, or you must otherwise have access to it.\n- You have an appropriate set of tools and, in many cases, a workshop. For example, you need access to a machining shop to craft items with small parts made of metal or plastic, or a pharmaceutical lab to manufacture medicine.\n- You must supply raw materials worth at least half the item's Price. You always expend at least that amount of raw materials when you Craft successfully. If you're in a settlement, you can usually spend currency to get the amount of raw materials you need, except in the case of rarer precious materials.\n\nYou attempt a Crafting check after you spend 2 days of work setting up, or 1 day if you have the item's formula. The GM determines the DC to Craft the item based on its level, rarity, and other circumstances.\n\nIf your attempt to create the item is successful, you expend the raw materials you supplied. You can pay the remaining portion of the item's Price in materials to complete the item immediately, or you can spend additional downtime days working on it. For each additional day you spend, reduce the value of the materials you need to expend to complete the item. This amount is determined using the Income Earned table, based on your proficiency rank in Crafting and using your own level instead of a task level.\n\nAfter any of these downtime days, you can complete the item by spending the remaining portion of its Price in materials. If the downtime days you spend are interrupted, you can return to finish the item later, continuing where you left off.\n\n---\n\n**Critical Success** Your attempt is successful. Each additional day spent Crafting reduces the materials needed to complete the item by an amount based on your level + 1 and your proficiency rank in Crafting.\n\n**Success** Your attempt is successful. Each additional day spent Crafting reduces the materials needed to complete the item by an amount based on your level and your proficiency rank.\n\n**Failure** You fail to complete the item. You can salvage the raw materials you supplied for their full value. If you want to try again, you must start over.\n\n**Critical Failure** You fail to complete the item. You ruin 10% of the raw materials you supplied, but you can salvage the rest. If you want to try again, you must start over."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/crawl",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Crawl"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You are prone and your Speed is at least 10 feet.\n\n---\n\nYou move 5 feet by crawling and continue to stay Prone."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "mental"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/create-a-diversion",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Create a Diversion"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "With a gesture, a trick, or some distracting words, you can create a diversion that draws creatures' attention elsewhere. If you use a gesture or trick, this action gains the manipulate trait. If you use distracting words, it gains the auditory and linguistic traits.\n\nAttempt a single Deception check and compare it to the Perception DCs of the creatures whose attention you're trying to divert. Whether or not you succeed, creatures you attempt to divert gain a +4 circumstance bonus to their Perception DCs against your attempts to Create a Diversion for 1 minute.\n\n---\n\n**Success** You become Hidden to each creature whose Perception DC is less than or equal to your result. (The hidden condition allows you to Sneak away.) This lasts until the end of your turn or until you do anything except Step or use the Stealth skill to Hide or Sneak. If you Strike a creature, the creature remains Off-Guard against that attack, and you then become observed. If you do anything else, you become observed just before you act unless the GM determines otherwise.\n\n**Failure** You don't divert the attention of any creatures whose Perception DC exceeds your result, and those creatures are aware you were trying to trick them."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "downtime",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/create-forgery",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Create Forgery"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You provide the proper writing materials for your forgery.\n\n---\n\nYou create a forged document, usually over the course of a day or a week. The GM rolls a secret DC 20 Society check. If you need to forge a specific person's handwriting, you need a sample of that person's handwriting. Otherwise, you need only to have seen a similar document, and you gain up to a +4 circumstance bonus to the check (the GM determines the bonus).\n\n---\n\n**Success** The forgery is of good enough quality that passive observers can't notice the fake (but see Examining Forgeries).\n\n**Failure** The forgery has some obvious signs of being a fake, potentially allowing passive observers to detect it. Each time a passive observer sees the document, the GM compares your check result to the observer's Perception DC or Society DC, whichever is higher. If your result doesn't exceed a passive observer's DC, that observer knows the document is a forgery.\n\n---\n\n### Examining Forgeries\n\nA creature on the lookout for forgeries, even one who was fooled on a passive glance, can take time to closely examine a document to see if it's a forgery. They apply different techniques and analysis methods to look beyond the surface elements and attempt a secret Perception or Society check against the forger's Society DC; any bonus you had to create the forgery initially applies to this DC. On a success, the examiner knows the document is a forgery. On a failure, they think the document is genuine and can't try again unless they get a new reason to be suspicious of the document. If a PC examines a genuine document, the GM might still pretend to roll a secret check before revealing the document is genuine."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/decipher-writing",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Decipher Writing"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You attempt to decipher complicated writing or literature on an obscure topic. This usually takes 1 minute per page of text, but might take longer (typically an hour per page for decrypting ciphers or the like). The text must be in a language you can read, though the GM might allow you to attempt to decipher text written in an unfamiliar language using Society instead.\n\nThe DC is determined by the GM based on the state or complexity of the document. The GM might have you roll one check for a short text or a check for each section of a larger text.\n\n| Skill | Typically used for |\n|---|---|\n| Arcana | Writing about magic or science |\n| Computers | Programming or other computer languages |\n| Occultism | Esoteric texts about mysteries and philosophy |\n| Religion | Scripture |\n| Society | Coded messages, archaic text, or (in some cases) alien languages |\n\n---\n\n**Critical Success** You understand the true meaning of the text.\n\n**Success** You understand the true meaning of the text. If it was a coded document, you know the general meaning but might not have a word-for-word translation.\n\n**Failure** You can't understand the text and take a –2 circumstance penalty to further checks to decipher it.\n\n**Critical Failure** You believe you understand the text on that page, but you have in fact misconstrued its message.\n\n---\n\n### Sample Decipher Tasks\n\n**Trained** entry-level philosophy treatise\n\n**Expert** complex code, such as a cipher\n\n**Master** spymaster's code or advanced research notes\n\n**Legendary** esoteric text written in metaphor by an extraplanar being"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/defend",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Defend"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You move at half your travel speed with your shield raised. If combat breaks out, you gain the benefits of Raising a Shield before your first turn begins."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "free",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/delay",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Delay"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Trigger** Your turn begins.\n\n---\n\nYou wait for the right moment to act. The rest of your turn doesn't happen yet. Instead, you're removed from the initiative order. You can return to the initiative order as a free action triggered by the end of any other creature's turn. This permanently changes your initiative to the new position. You can't use reactions until you return to the initiative order. If you Delay an entire round without returning to the initiative order, the actions from the Delayed turn are lost, your initiative doesn't change, and your next turn occurs at your original position in the initiative order.\n\nWhen you Delay, any Persistent Damage or other negative effects that normally occur at the start or end of your turn occur immediately when you use the Delay action. Any beneficial effects that would end at any point during your turn also end. The GM might determine that other effects end when you Delay as well. Essentially, you can't Delay to avoid negative consequences that would happen on your turn or to extend beneficial effects that would end on your turn."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "auditory",
+        "concentrate",
+        "emotion",
+        "fear",
+        "mental"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/demoralize",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Demoralize"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "With a sudden shout, a well-timed taunt, or a cutting put-down, you can shake an enemy's resolve. Choose a creature within 30 feet of you who you're aware of. Attempt an Intimidation check against that target's Will DC. If the target doesn't understand the language you are speaking, or you're not speaking a language, you take a –4 circumstance penalty to the check. Regardless of your result, the target is temporarily immune to your attempts to Demoralize it for 10 minutes.\n\n---\n\n**Critical Success** The target becomes Frightened 2.\n\n**Success** The target becomes Frightened 1."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/detect-magic",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Detect Magic"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You cast Detect Magic at regular intervals. You move at half your travel speed or slower. You have no chance of accidentally overlooking a magic aura at a travel speed up to 300 feet per minute, but must be traveling no more than 150 feet per minute to detect magic auras before the party moves into them."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "2",
+      "traits": [
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/disable-a-device",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Disable a Device"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "This action allows you to disarm a trap or another complex device. Often, a device requires numerous successes before becoming disabled, depending on its construction and complexity. An Infiltrator's Toolkit is helpful and sometimes even required to Disable a Device, as determined by the GM, and sometimes a device requires a higher proficiency rank in Thievery to disable it.\n\nYour Thievery check result determines your progress.\n\n---\n\n**Critical Success** You disable the device, or you achieve two successes toward disabling a device requiring more than one success. You leave no trace of your tampering, and you can rearm the device later, if that type of device can be rearmed.\n\n**Success** You disable the device, or you achieve one success toward disabling a device that requires more than one success.\n\n**Critical Failure** You trigger the device."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "attack"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/disarm",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Disarm"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have at least one hand free. The target can't be more than one size larger than you.\n\n---\n\nYou try to knock an item out of a creature's grasp. Attempt an Athletics check against the target's Reflex DC.\n\n---\n\n**Critical Success** You knock the item out of the target's grasp. It falls to the ground in the target's space.\n\n**Success** You weaken your target's grasp on the item. Further attempts to Disarm the target of that item gain a +2 circumstance bonus, and the target takes a –2 circumstance penalty to attacks with the item or other checks requiring a firm grasp on the item. The creature can end the effect by Interacting to change its grip on the item; otherwise, it lasts as long as the creature holds the item.\n\nEffect: Disarm (Success)\n\n**Critical Failure** You lose your balance and become Off-Guard until the start of your next turn."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "concentrate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/dismiss",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Dismiss"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You end an effect that states you can Dismiss it. Dismissing ends the entire effect unless noted otherwise."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/drop-prone",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Drop Prone"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You fall Prone."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "downtime"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/earn-income",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Earn Income"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You can use a skill to earn money during downtime. You must be trained in the skill to do so. This takes time to set up, and your income depends on your proficiency rank and how lucrative a task you can find. Because this process requires a significant amount of time and involves tracking things outside the progress of adventures, it won't come up in every campaign. The most typical ways to Earn Income, detailed further in this section are:\n\n- Crafting goods for the market (Crafting)\n- Practicing a Trade (Lore)\n- Staging a Performance (Performance)\n\nIn some cases, the GM might let you use a different skill to Earn Income through specialized work. This might be scholarly work, such as using Religion to study an alien culture's faith—but live streaming a sermon would still fall under Performance instead of Religion. You also might be able to use physical skills to make money, such as using Athletics to haul cargo at a spaceport or Thievery to pick pockets at a crowded concert. If you're using a skill other than Crafting, Lore, or Performance, the DC tends to be significantly higher.\n\n### Earn Income\n\nDowntime\n\n---\n\nYou use one of your skills to make money during downtime. The GM assigns a task level representing the most lucrative job available. You can search for lower-level tasks, with the GM determining whether you find any. Sometimes you can attempt to find better work than the initial offerings, though this takes time and requires using the Diplomacy skill to Gather Information, doing some research, or socializing.\n\nWhen you take on a job, the GM secretly sets the DC of your skill check. After your first day of work, you roll to determine your earnings. You gain an amount of income based on your result, the task's level, and your proficiency rank (as listed on the Income Earned table).\n\nYou can continue working at the task on subsequent days without needing to roll again. For each day you spend after the first, you earn the same amount as the first day, up until the task's completion. The GM determines how long you can work at the task. Most tasks last a week or two, though some can take months or even years.\n\n### Table 4-2: Income Earned\n\n| Task Level | Failure | Trained | Expert | Master | Legendary |\n|---|---|---|---|---|---|\n| 0 | 1 credit | 1 credit | 1 credit | 1 credit | 1 credit |\n| 1 | 1 credit | 2 credits | 2 credits | 2 credits | 2 credits |\n| 2 | 1 credit | 3 credits | 3 credits | 3 credits | 3 credits |\n| 3 | 1 credit | 5 credits | 5 credits | 5 credits | 5 credits |\n| 4 | 1 credit | 7 credits | 8 credits | 8 credits | 8 credits |\n| 5 | 2 credits | 9 credits | 10 credits | 10 credits | 10 credits |\n| 6 | 3 credits | 15 credits | 20 credits | 20 credits | 20 credits |\n| 7 | 4 credits | 20 credits | 25 credits | 25 credits | 25 credits |\n| 8 | 5 credits | 25 credits | 30 credits | 30 credits | 30 credits |\n| 9 | 6 credits | 30 credits | 40 credits | 40 credits | 40 credits |\n| 10 | 7 credits | 40 credits | 50 credits | 60 credits | 60 credits |\n| 11 | 8 credits | 50 credits | 60 credits | 80 credits | 80 credits |\n| 12 | 9 credits | 60 credits | 80 credits | 100 credits | 100 credits |\n| 13 | 10 credits | 70 credits | 100 credits | 150 credits | 150 credits |\n| 14 | 15 credits | 80 credits | 150 credits | 200 credits | 200 credits |\n| 15 | 20 credits | 100 credits | 200 credits | 280 credits | 280 credits |\n| 16 | 25 credits | 130 credits | 250 credits | 360 credits | 400 credits |\n| 17 | 30 credits | 150 credits | 300 credits | 450 credits | 550 credits |\n| 18 | 40 credits | 200 credits | 450 credits | 700 credits | 900 credits |\n| 19 | 60 credits | 300 credits | 600 credits | 1,000 credits | 1,300 credits |\n| 20 | 80 credits | 400 credits | 750 credits | 1,500 credits | 2,000 credits |\n| 20 (critical success) | - | 500 credits | 900 credits | 1,750 credits | 3,000 credits |\n\n**Critical Success** You do outstanding work. Gain the amount of currency listed for the task level + 1 and your proficiency rank.\n\n**Success** You do competent work. Gain the amount of currency listed for the task level and your proficiency rank.\n\n**Failure** You do shoddy work and get paid the bare minimum for your time. Gain the amount of currency listed in the failure column for the task level. The GM will likely reduce how long you can continue at the task.\n\n**Critical Failure** You earn nothing for your work and are fired immediately. You can't continue at the task. Your reputation suffers, potentially making it difficult for you to find rewarding jobs in that community in the future.\n\n### Sample Earn Income Tasks\n\nThese examples use Piloting to work as a pilot or Legal Lore to perform legal work.\n\n- **Trained** run speedy errands on your enercycle, do legal research\n- **Expert** pilot a small salvage ship, present minor court cases\n- **Master** pilot a large research vessel or freighter, present important court cases\n\n### Crafting Goods for the Market [Crafting]\n\nUsing Crafting, you can work at producing common items for the market. It's usually easy to find work making basic items whose level is 1 or 2 below your settlement's level.\n\nHigher-level tasks represent special commissions, which might require you to Craft a specific item using the Craft downtime activity and sell it to a buyer at full Price. These opportunities don't occur as often and might have special requirements—or serious consequences if you disappoint a prominent client.\n\n### Practicing a Trade [Lore]\n\nYou apply the practical benefits of one of your Lore specialties during downtime by practicing your trade. This is most effective for Lore specialties like business, law, or mining, where there's high demand for workers. The GM might increase the DC or determine only low-level tasks are available if you're attempting to use an obscure Lore skill to Earn Income. You might also need specialized tools to accept a job, like an enercycle to conduct deliveries in a busy city or a fashionable suit to attend a meeting with corporate clients.\n\n### Staging a Performance [Performance]\n\nYou perform for an audience to make money. The available audiences determine the level of your task, since more discerning audiences are harder to impress but provide a bigger payout. The GM determines the task level based on the audiences available. Performing for a typical audience in a seedy bar is a level 0 task, but a performance for a group of fellow musicians with more refined tastes might be a 2nd- or 3rd-level task, and ones for wealthy clients, fashionistas, and interstellar dignitaries are increasingly higher level.\n\nYour degree of success determines whether you moved your audience and whether you were rewarded with rave reviews or downvotes.\n\n---\n\n### Ending or Interrupting Tasks\n\nWhen a task you're doing is complete, or if you stop in the middle of one, you normally have to find a new task if you want to keep Earning Income. For instance, if you quit your job working at the space docks, you'll need to find another place of employment instead of picking up where you left off. This usually takes 1 day or more of downtime looking for leads on new jobs.\n\nHowever, you might pause a task due to an adventure or event that wouldn't prevent you from returning to the old job later. The GM might decide that you can pick up where you left off, assuming the task hasn't been completed by others in your absence. Whether you roll a new skill check when you resume is also up to the GM. Generally speaking, if you had a good initial roll and want to keep it, you can, but if you had a bad initial roll, you can't try for a better one by pausing to do something else. If your statistics changed during the break—usually because you leveled up while adventuring—you can attempt a new check."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "attack"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/escape",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Escape"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You attempt to escape from being Grabbed, Immobilized, or Restrained. Choose one creature, object, spell effect, hazard, or other impediment imposing any of those conditions on you. Attempt a check using your unarmed attack modifier against the DC of the effect. This is typically the Athletics DC of a creature grabbing you, the Thievery DC of a creature who tied you up, the spell DC for a spell effect, or the listed Escape DC of an object, hazard, or other impediment. You can attempt an Acrobatics or Athletics check instead of using your attack modifier if you choose (but this action still has the attack trait).\n\n---\n\n**Critical Success** You get free and remove the grabbed, immobilized, and restrained conditions imposed by your chosen target. You can then Stride up to 5 feet.\n\n**Success** You get free and remove the grabbed, immobilized, and restrained conditions imposed by your chosen target.\n\n**Critical Failure** You don't get free, and you can't attempt to Escape again until your next turn."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "mental"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/feint",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Feint"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You are within melee reach of the target you attempt to Feint.\n\n---\n\nWith a misleading flourish, you leave an opponent unprepared for your real attack. Attempt a Deception check against your target's Perception DC.\n\n---\n\n**Critical Success** You throw your enemy's defenses against you entirely off. The target is Off-Guard against melee attacks that you attempt against it until the end of your next turn.\n\n**Success** Your foe is fooled, but only momentarily. The target is off-guard against the next melee attack that you attempt against it before the end of your current turn.\n\n**Critical Failure** Your feint backfires. You are off-guard against melee attacks the target attempts against you until the end of your next turn."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/fly",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Fly"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have a fly Speed.\n\n---\n\nYou move through the air up to your fly Speed. Moving upward (straight up or diagonally) uses the rules for moving through difficult terrain. You can move straight down 10 feet for every 5 feet of movement you spend. If you Fly to the ground, you don't take falling damage. You can use an action to Fly 0 feet to hover in place. If you're airborne at the end of your turn and didn't use a Fly action this round, you fall."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "auditory",
+        "concentrate",
+        "exploration",
+        "visual"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/follow-the-expert",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Follow the Expert"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "Choose an ally attempting a recurring skill check while exploring, such as climbing, or performing a different exploration tactic that requires a skill check (like Avoiding Notice). The ally must be at least an expert in that skill and must be willing to provide assistance. While Following the Expert, you match their tactic or attempt similar skill checks.\n\nThanks to your ally's assistance, you can add your level as a proficiency bonus to the associated skill check, even if you're untrained. Additionally, you gain a circumstance bonus to your skill check based on your ally's proficiency (+2 for expert, +3 for master, and +4 for legendary).\n\nEffect: Follow The Expert"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "attack"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/force-open",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Force Open"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "Using your body, a lever, or some other tool, you attempt to forcefully open a door, window, container or heavy gate. With a high enough result, you can even smash through walls. Without a crowbar, prying something open takes a –2 item penalty to the Athletics check to Force Open.\n\n---\n\n**Critical Success** You open the door, window, container, or gate and can avoid damaging it in the process.\n\n**Success** You break the door, window, container, or gate open, and it gains the Broken condition. If it's especially sturdy, the GM might have it take damage but not be broken.\n\n**Critical Failure** Your attempt jams the door, window, container, or gate shut, imposing a –2 circumstance penalty on future attempts to Force it Open.\n\n### Sample Force Open Tasks\n\n- **Untrained** fabric, flimsy glass\n- **Trained** ice, sturdy glass\n- **Expert** flimsy wooden door, wooden portcullis\n- **Master** sturdy wooden door, iron portcullis, metal bar\n- **Legendary** stone or iron door"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "reaction",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/foresight",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Foresight"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Trigger** The target of Foresight defends against a hostile creature or other danger.\n\n---\n\n**Effect** If the hostile creature or danger forces the target to roll dice (a saving throw, for example), the target rolls twice and uses the higher result, and this spell gains the fortune trait. But if the hostile creature or danger is rolling against the target (an attack roll or skill check, for example), that hostile creature or danger rolls twice and uses the lower result, and this spell gains the misfortune trait."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "exploration",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/gather-information",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Gather Information"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You canvass local markets, taverns, and gathering places in an attempt to learn about a specific individual or topic. The GM determines the DC of the Diplomacy check and the amount of time it takes (typically 2 hours, but sometimes more), along with any benefit you might be able to gain by spending coin on bribes, drinks, or gifts.\n\n**Success** You collect information about the individual or topic. The GM determines the specifics.\n\n**Critical Failure** You collect incorrect information about the individual or topic.\n\n### Sample Gather Information Tasks\n\n- **Untrained** talk of the town\n- **Trained** common rumor\n- **Expert** obscure rumor, poorly guarded secret\n- **Master** well-guarded or esoteric information\n- **Legendary** information known only to an incredibly select few, or only to extraordinary beings"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "reaction",
+      "traits": [
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/grab-an-edge",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Grab an Edge"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Trigger** You fall from or past an edge or handhold.\n\n**Requirements** Your hands are not tied behind your back or otherwise restrained.\n\n---\n\nWhen you fall off or past an edge or other handhold, you can try to grab it, potentially stopping your fall. You must succeed at your choice of an Acrobatics check or a Reflex save, usually at the Climb DC. If you grab the edge or handhold, you can then Climb up using Athletics.\n\n---\n\n**Critical Success** You grab the edge or handhold, whether or not you have a hand free, typically by using a suitable held item to catch yourself (catching a battle axe on a ledge, for example). You still take damage from the distance fallen so far, but you treat the fall as though it were 30 feet shorter.\n\n**Success** If you have at least one hand free, you grab the edge or handhold, stopping your fall. You still take damage from the distance fallen so far, but you treat the fall as though it were 20 feet shorter. If you have no hands free, you continue to fall as if you had failed the check.\n\n**Critical Failure** You continue to fall, and if you've fallen 20 feet or more before you use this reaction, you take 10 bludgeoning damage from the impact for every 20 feet fallen."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "attack"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/grapple",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Grapple"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have at least one free hand and your target is no more than one size larger than you.\n\n---\n\nYou attempt to grab a creature or object with your free hand. Attempt an Athletics check against the target's Fortitude DC. You can grapple a target you already have Grabbed or Restrained without having a hand free.\n\n---\n\n**Critical Success** Your target is restrained until the end of your next turn unless you move or your target Escapes.\n\n**Success** Your target is grabbed until the end of your next turn unless you move or your target Escapes.\n\n**Failure** You fail to grab your target. If you already had the target grabbed or restrained using a Grapple, those conditions on the target end.\n\n**Critical Failure** If you already had the target grabbed or restrained, it breaks free. Your target can either grab you, as if it succeeded at using the Grapple action against you, or force you to fall and land Prone."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/hack",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Hack"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have a Hacking Toolkit.\n\n---\n\nYou try to access, control, or change an active secured system. In most cases, this attempt is made against a local computer system that you access directly or indirectly through use of a hacking toolkit. Attempt a Computers check to determine if you can access the targeted system. Computers with improved systems might require multiple successes to access.\n\n---\n\n**Critical Success** You access the system, or you achieve two successes toward accessing a system requiring more than one success. You leave no trace of your tampering.\n\n**Success** You access the system, or you achieve one success toward accessing a system that requires more than one success.\n\n**Failure** You fail to access the system or achieve any success toward accessing a system that requires more than one success. Some computerized systems might have security measures that activate on a failure.\n\n**Critical Failure** You activate specially ingrained security protocols or completely lock yourself out of the system. Being locked out of a system prevents you from attempting another check to access it for the next hour."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/hide",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Hide"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You huddle behind cover or greater cover or deeper into concealment to become Hidden, rather than Observed. The GM rolls your Stealth check in secret and compares the result to the Perception DC of each creature you're observed by but that you have cover or greater cover against or are Concealed from. You get a +2 circumstance bonus to your check if you have standard cover (or +4 from greater cover).\n\n---\n\n**Success** If the creature could see you, you're now Hidden from it instead of observed. If you were hidden from or Undetected by the creature, you retain that condition.\n\nIf you successfully become hidden to a creature but then cease to have cover or greater cover against it or be concealed from it, you become observed again. You cease being hidden if you do anything except Hide, Sneak, or Step. If you attempt to Strike a creature, the creature remains off-guard against that attack, and you then become observed. If you do anything else, you become observed just before you act unless the GM determines otherwise. The GM might allow you to perform a particularly unobtrusive action without being noticed, possibly requiring another Stealth check.\n\nIf a creature uses Seek to make you observed by it, you must successfully Hide to become hidden from it again."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "2",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/high-jump",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "High Jump"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You Stride, then attempt a DC 30 Athletics check to jump vertically. If you didn't Stride at least 10 feet, you automatically fail. This DC might be increased or decreased due to the situation, as determined by the GM.\n\n---\n\n**Critical Success** You Leap up to 8 feet vertically and 10 feet horizontally.\n\n**Success** You Leap up to 5 feet vertically and 5 feet horizontally.\n\n**Failure** You Leap normally.\n\n**Critical Failure** You fall Prone in your space."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "exploration",
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/hustle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Hustle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You strain yourself to move at double your travel speed. You can Hustle only for a number of minutes equal to your Constitution modifier × 10 (minimum 10 minutes). If you are in a group that is Hustling, use the lowest Constitution modifier among everyone to determine how fast the group can Hustle together."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/identify-magic",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Identify Magic"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "Once you discover that an item, location, or ongoing effect is magical, you can spend 10 minutes to try to identify the particulars of its magic. If your attempt is interrupted, you must start over. The GM sets the DC for your check. Cursed magic or esoteric subjects usually have higher DCs or might even be impossible to identify using this activity alone. Heightening a spell doesn't increase the DC to identify it.\n\n---\n\n**Critical Success** You learn all the attributes of the magic, including its name (for an effect), what it does, any means of activating it (for an item or location), and whether it is cursed.\n\n**Success** For an item or location, you get a sense of what it does and learn any means of activating it. For an ongoing effect (such as a spell with a duration), you learn the effect's name and what it does. You can't try again in hopes of getting a critical success.\n\n**Failure** You fail to identify the magic and can't try again for 1 day.\n\n**Critical Failure** You misidentify the magic as something else of the GM's choice."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration",
+        "manipulate",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/impersonate",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Impersonate"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You create a disguise to pass yourself off as someone or something you are not. Assembling a convincing disguise takes 10 minutes and requires a holoskin, but a simpler, quicker disguise might do the job if you're not trying to imitate a specific individual, at the GM's discretion.\n\nIn most cases, creatures have a chance to detect your deception only if they use the Seek action to attempt Perception checks against your Deception DC. If you attempt to directly interact with someone while disguised, the GM rolls a secret Deception check for you against that creature's Perception DC instead.\n\nIf you're disguised as a specific individual, the GM might give creatures you interact with a circumstance bonus based on how well they know the person you're imitating, or the GM might roll a secret Deception check even if you aren't directly interacting with others.\n\n---\n\n**Success** You trick the creature into thinking you're the person you're disguised as. You might have to attempt a new check if your behavior changes.\n\n**Failure** The creature can tell you're not who you claim to be.\n\n**Critical Failure** The creature can tell you're not who you claim to be, and it recognizes you if it would know you without a disguise."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "exploration",
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/implant-augmentation",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Implant Augmentation"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Prerequisites** master in Medicine or Augmentation Specialist\n\n**Requirements** You have a medkit.\n\n---\n\nYou safely implant or remove an augmentation on a willing creature. This takes 1 hour per item level of the augmentation if using a medkit or half the normal amount of time if you have access to a hospital or medical facility. Most shops that sell augmentations have staff willing to perform the surgery as part of the cost and are experienced enough that they can perform the surgery in 10 minutes per item level instead of 1 hour per item level. This activity can be performed in downtime mode, in which case it loses the exploration trait and gains the downtime trait."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "exploration",
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/install-upgrade",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Install Upgrade"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You must use a Repair Toolkit.\n\n---\n\nYou spend 10 minutes installing an upgrade into a suit of armor or weapon, placing it into an empty upgrade slot. You can also use this activity to uninstall an upgrade. You can't install more upgrades than there are upgrade slots. Installing or uninstalling an upgrade requires using a repair toolkit with two hands."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/interact",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Interact"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You use your hand or hands to manipulate an object or the terrain. You can grab an unattended or stored object, draw a weapon, swap a held item for another, open a door, or achieve a similar effect. On rare occasions, you might have to attempt a skill check to determine if your Interact action was successful."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/investigate",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Investigate"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You seek out information about your surroundings while traveling at half speed. You use Recall Knowledge as a secret check to discover clues among the various things you can see and engage with as you journey along. You can use any skill that has a Recall Knowledge action while Investigating, but the GM determines whether the skill is relevant to the clues you could find."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/leap",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Leap"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You take a short horizontal or vertical jump. Jumping a greater distance requires using the Athletics skill for a High Jump or Long Jump.\n\n- **Horizontal** Jump up to 10 feet horizontally if your Speed is at least 15 feet, or up to 15 feet horizontally if your speed is at least 30 feet. You land in the space where your Leap ends (meaning you can typically clear a 5-foot gap, or a 10-foot gap if your Speed is 30 feet or more). You can't make a horizontal Leap if your Speed is less than 15 feet.\n- **Vertical** Jump up to 3 feet vertically and 5 feet horizontally onto an elevated surface."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/learn-a-spell",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Learn a Spell"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "### Magical Traditions and Skills\n\nEach magical tradition has a corresponding skill, as shown on the table below. You must have the trained proficiency rank in a skill to use it to Identify Magic or Learn a Spell. Something without a specific tradition, such as an item with the magical trait, can be identified using any of these skills.\n\n| Magical Tradition | Corresponding Skill |\n|---|---|\n| Arcane | Arcana |\n| Divine | Religion |\n| Occult | Occultism |\n| Primal | Nature |\n\n---\n\n**Requirements** You have a spellcasting class feature, and the spell you want to learn is on your magical tradition's spell list.\n\n---\n\nYou can gain access to a new spell of your tradition from someone who knows that spell or from magical writing like a spellbook or scroll. If you can cast spells of multiple traditions, you can Learn a Spell of any of those traditions, but you must use the corresponding skill to do so. For example, if you were an elemental mystic with the witchwarper multiclass archetype, you couldn't use Nature to add an arcane or occult spell to your witchwarper spell repertoire.\n\nTo learn the spell, you must do the following:\n\n- Spend 1 hour per spell rank, during which you must remain in conversation with a person who knows the spell or have the magical writing in your possession.\n- Have materials with the Price indicated in the Learning a Spell table.\n- Attempt a skill check for the skill corresponding to your tradition (DC determined by the GM, often close to the DC on the Learning a Spell Table). Uncommon or rare spells have higher DCs; full guidelines for the GM appear on page 52 of Starfinder GM Core.\n\n#### Learning a Spell\n\n| Spell Rank | Price | Typical DC |\n|---|---|---|\n| 1st or cantrip | 20 credits | 15 |\n| 2nd | 60 credits | 18 |\n| 3rd | 160 credits | 20 |\n| 4th | 360 credits | 23 |\n| 5th | 700 credits | 26 |\n| 6th | 1,400 credits | 28 |\n| 7th | 3,000 credits | 31 |\n| 8th | 6,500 credits | 34 |\n| 9th | 15,000 credits | 36 |\n| 10th | 70,000 credits | 41 |\n\n---\n\n**Critical Success** You expend half the materials and learn the spell.\n\n**Success** You expend the materials and learn the spell.\n\n**Failure** You fail to learn the spell but can try again after you gain a level. The materials aren't expended.\n\n**Critical Failure** As failure, except you expend half the materials."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "auditory",
+        "concentrate",
+        "linguistic",
+        "mental",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/lie",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Lie"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You try to fool someone with an untruth. Doing so takes at least 1 round, or longer if the lie is elaborate. You roll a single Deception check and compare it against the Perception DC of every creature you are trying to fool. The GM might give them a circumstance bonus based on the situation and the nature of the lie you are trying to tell. Elaborate or highly unbelievable lies are much harder to get a creature to believe than simpler and more believable lies, and some lies are so big that it's impossible to get anyone to believe them.\n\nAt the GM's discretion, if a creature initially believes your lie, it might attempt a Perception check later to Sense Motive against your Deception DC to realize it's a lie. This usually happens if the creature discovers enough evidence to counter your statements.\n\n---\n\n**Success** The target believes your lie.\n\n**Failure** The target doesn't believe your lie and gains a +4 circumstance bonus against your attempts to Lie for the duration of your conversation. The target is also more likely to be suspicious of you in the future."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/livestream",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Livestream"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You must have an item with a camera and one free hand, mount, or uniclamp.\n\n---\n\nYou record footage from your perspective using a comm unit or another device with a camera. This can be broadcast to a live audience or stored on a local device. The GM determines whether this significantly impacts your travel speed depending on the nature of your recording; simple footage doesn't affect your travel, while playing to the camera or lining up the best perspectives might require you to move at half speed."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "2",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/long-jump",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Long Jump"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You Stride, then attempt a DC 15 Athletics check to make a long jump in the direction you were Striding. If you didn't Stride at least 10 feet, you automatically fail your check. The GM might increase or decrease this DC depending on the situation.\n\n---\n\n**Success** You Leap up to a distance equal to your check result rounded down to the nearest 5 feet. You can't jump farther than your land Speed.\n\n**Failure** You make a normal horizontal Leap.\n\n**Critical Failure** You make a normal horizontal Leap, then fall and land Prone."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "auditory",
+        "concentrate",
+        "exploration",
+        "linguistic",
+        "mental"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/make-an-impression",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Make an Impression"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "With at least 1 minute of conversation, during which you engage in charismatic overtures, flattery, and other acts of goodwill, you seek to make a good impression on someone to make them temporarily agreeable. At the end of the conversation, attempt a Diplomacy check against the Will DC of one target. You can instead choose up to five targets if you take a –2 penalty. The GM might add other bonuses or penalties based on the situation. Any impression you make lasts for only the current social interaction unless the GM decides otherwise. See Changing Attitudes below for a summary of the attitude conditions.\n\n---\n\n**Critical Success** The target's attitude toward you improves by two steps.\n\n**Success** The target's attitude toward you improves by one step.\n\n**Critical Failure** The target's attitude toward you decreases by one step.\n\n---\n\n### Changing Attitudes\n\nYour influence on NPCs is measured with a set of attitudes that reflect how they view your character. These are only a brief summary of a creature's disposition. The GM will supply additional nuance based on the history and beliefs of the characters you're interacting with, and their attitudes can change in accordance with the story. The attitudes are detailed in the Conditions Appendix and are summarized here.\n\n- **Helpful:** Willing to help you and responds favorably to your requests.\n- **Friendly:** Has a good attitude toward you, but won't necessarily stick their neck out to help you.\n- **Indifferent:** Doesn't care about you either way. (Most NPCs start out indifferent.)\n- **Unfriendly:** Dislikes you and doesn't want to help you.\n- **Hostile:** Actively works against you—and might attack you just because of their dislike.\n\nNo one can ever change the attitude of a player character with these skills. You can roleplay interactions with player characters, and even use Diplomacy results if the player wants a mechanical sense of how convincing or charming a character is, but players make the ultimate decisions about how their characters respond."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/maneuver-in-flight",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Maneuver in Flight"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have a fly Speed.\n\n---\n\nYou try a difficult maneuver while flying. Attempt an Acrobatics check. The GM determines what maneuvers are possible, but they rarely allow you to move farther than your fly Speed.\n\n---\n\n**Success** You succeed at the maneuver.\n\n**Failure** Your maneuver fails. The GM chooses if you simply can't move or if some other detrimental effect happens. The outcome should be appropriate for the maneuver you attempted (for instance, being blown off course if you were trying to fly against a strong wind).\n\n**Critical Failure** As failure, but the consequence is more dire.\n\n### Sample Maneuver in Flight Tasks\n\n- **Trained** steep ascent or descent\n- **Expert** fly against the wind\n- **Master** reverse direction\n- **Legendary** fly through gale force winds"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/mount",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Mount"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You are adjacent to a creature that is at least one size larger than you and is willing to be your mount.\n\n---\n\nYou move onto the creature and ride it. If you're already mounted, you can instead use this action to dismount, moving off the mount into a space adjacent to it."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "exploration",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/navigate",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Navigate"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You plan a short journey. While this is most often used when traveling with a mech, vehicle, or starship, the same skill can be used to determine the optimal route to take while traveling on foot. This lets you plan a general heading on a planetoid or guide your starship on an in-system voyage. If you're navigating a short journey, you typically attempt a Piloting check only once per day, but some environments or changes might necessitate rolling more often. The GM determines the DC and how long this activity takes (usually just a minute or so). More unusual locales or those you're unfamiliar with might require you to have a minimum proficiency rank to Navigate.\n\n---\n\n**Critical Success** You get an excellent sense of where you are. If you are in an environment with cardinal directions, you know them exactly.\n\n**Success** You gain enough orientation to avoid becoming hopelessly lost. If you are in an environment with cardinal directions, you have a sense of those directions."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/operate-device",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Operate Device"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You are using a computer or similar device.\n\n---\n\nYou perform a basic task using a digital device, such as operating a basic program or playing a vidgame. You might also use this if the device you're using has a physical component, such as 3D-tracking or requiring specific motions to activate features. The GM determines the DC based on the action you're taking.\n\n---\n\n**Critical Success** You excel at what you are doing, learning secrets from the program or advanced functionality. If it's a game, then you win it with record timing based on average completion rates.\n\n**Success** You manage to operate the device in the necessary manner, including getting basic functionality. You gain general information from the program.\n\n**Failure** You can't understand the program or game and take a –2 circumstance penalty to further attempts to access or play it for the next day.\n\n**Critical Failure** You fail to access the game or make a mistake that prevents you from accessing the program (such as forgetting a password and locking yourself out of the program) for the next day."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/palm-an-object",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Palm an Object"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You pick up a small, unattended object and try not to be noticed. Roll a single Thievery check against the Perception DCs of all creatures who are currently observing you. You can typically only Palm Objects of negligible Bulk, though the GM might determine otherwise depending on the situation.\n\n---\n\n**Success** The creature doesn't notice you Palming the Object.\n\n**Failure** The creature notices you Palming the Object."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "concentrate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/perform",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Perform"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "When making a brief performance-one song, a quick dance, or a few jokes-you use the Perform action. This action is most useful when you want to prove your capability or impress someone quickly. Performing rarely has an impact on its own, but it might influence the DCs of subsequent Diplomacy checks against the observers, or even change their attitudes if the GM sees fit.\n\n| Performance | Additional Traits |\n|---|---|\n| Act or perform comedy | Auditory, linguistic, and visual |\n| Dance | Move and visual |\n| Play an instrument | Auditory and manipulate |\n| Orate or sing | Auditory and linguistic |\n\n---\n\n**Critical Success** Your performance impresses the observers, and they're likely to share stories of your ability.\n\n**Success** You prove yourself, and observers appreciate the quality of your performance.\n\n**Failure** Your performance falls flat.\n\n**Critical Failure** You demonstrate only incompetence.\n\n### Sample Perform Tasks\n\n- **Untrained** casual audience\n- **Trained** audience of corporate professionals\n- **Expert** audience of wealthy influencers\n- **Master** audience of discerning industry pros\n- **Legendary** audience of planetary leaders"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "2",
+      "traits": [
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/pick-a-lock",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Pick a Lock"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You're holding or wearing an Infiltrator's Toolkit.\n\n---\n\nOpening a lock without a key is very similar to Disabling a Device, but the DC of the check is determined by the complexity and construction of the lock you are attempting to pick. Locks of higher quality might require multiple successes to unlock. If you lack the proper tools, the GM might let you use improvised picks, which are treated as a shoddy toolkit.\n\n---\n\n**Critical Success** You unlock the lock, or you achieve two successes toward opening a lock that requires more than one success. You leave no trace of your tampering.\n\n**Success** You open the lock, or you achieve one success toward opening a lock that requires more than one success. You leave behind damage that indicates the lock was picked on close scrutiny.\n\n**Critical Failure** You break your toolkit and leave behind obvious damage. Fixing a broken toolkit requires using Crafting to Repair it or else swapping in Replacement Picks (costing 3 credits, or 30 credits for a Tactical Infiltrator's Toolkit)."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "exploration",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/plot-course",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Plot Course"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "Attempt a Piloting check to determine if you can chart a suitable path to your ultimate destination. The GM determines how long this activity takes and the DC (GM Core).\n\n---\n\n**Critical Success** You manage to reach your destination in half the expected time (minimum 1 day).\n\n**Success** You create a usable navigational plan that gets you to your intended destination on time.\n\n**Failure** Your plan has several problems, and you end up reaching your destination late.\n\n**Critical Failure** You arrive in an unfamiliar star system, requiring you to plot a new course to your destination (likely at an increased DC due to the unfamiliar starting point)."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "auditory",
+        "manipulate",
+        "visual"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/point-out",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Point Out"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** A creature is undetected by one or more of your allies but isn't undetected by you.\n\n---\n\nYou indicate a creature that you can see to one or more allies, gesturing in a direction and describing the distance verbally. That creature is Hidden to your allies, rather than Undetected. This works only for allies who can see you and are in a position where they could potentially detect the target. If your allies can't hear or understand you, they must succeed at a Perception check against the creature's Stealth DC or they misunderstand and believe the target is in a different location."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": null,
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/push-off",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Push Off"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have at least one hand or leg (or suitable appendage) free, and you're untethered.\n\n---\n\nYou use as leverage an object or creature of the same size as you or larger to change the direction you're floating in. Float up to half your Speed in your chosen direction. The distance you move at the end of your turn while untethered changes to the amount you moved during this action.\n\nYou can Push Off as a free action immediately after you make a successful melee Strike or successfully Shove."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/raise-a-shield",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Raise a Shield"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You are wielding a shield.\n\n---\n\nYou position your shield to protect yourself. When you have Raised a Shield, you gain its listed circumstance bonus to AC. Your shield remains raised until the start of your next turn."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "reaction",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/reactive-strike",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Reactive Strike"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Trigger** A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using.\n\n---\n\nYou lash out at a foe that leaves an opening. Make a melee Strike against the triggering creature. If your attack is a critical hit and the trigger was a manipulate action, you disrupt that action. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "2",
+      "traits": [
+        "concentrate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/ready",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Ready"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You prepare to use an action that will occur outside your turn. Choose a single action or free action you can use, and designate a trigger. Your turn then ends. If the trigger you designated occurs before the start of your next turn, you can use the chosen action as a reaction (provided you still meet the requirements to use it). You can't Ready a free action that already has a trigger.\n\nIf you have a multiple attack penalty and your readied action is an attack action, your readied attack takes the multiple attack penalty you had at the time you used Ready. This is one of the few times the multiple attack penalty applies when it's not your turn."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "concentrate",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/recall-knowledge",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Recall Knowledge"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You attempt a skill check to try to remember a bit of knowledge regarding a topic related to that skill. Suggest which skill you'd like to use and ask the GM one question. The GM determines the DC. You might need to collaborate with the GM to narrow down the question or skills, and you can decide not to Recall Knowledge before committing to the action if you don't like your options.\n\n**Critical Success** You recall the knowledge accurately. The GM answers your question truthfully and either tells you additional information or context, or answers one follow-up question.\n\n**Success** You recall the knowledge accurately. The GM answers your question truthfully.\n\n**Critical Failure** You recall incorrect information. The GM answers your question falsely (or decides to give you no information, as on a failure)."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "exploration",
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/recharge",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Recharge"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have a battery.\n\n---\n\nYou recharge an expended battery. This takes 1 minute if using a charging station, which can be found in most buildings and starships."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/refocus",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Refocus"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have a focus pool.\n\n---\n\nYou spend 10 minutes performing deeds to restore your magical connection. This restores 1 Focus Point to your focus pool. The deeds you need to perform are specified in the class or ability that gives you your focus spells. These deeds can usually overlap with other tasks that relate to the source of your focus spells. For instance, a cleric with focus spells from a holy deity can usually Refocus while tending the wounds of their allies."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "free",
+      "traits": [
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/release",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Release"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You release something you're holding in your hand or hands. This might mean dropping an item, removing one hand from your weapon while continuing to hold it in another hand, releasing a rope suspending a chandelier, or performing a similar action. Unlike most manipulate actions, Release does not trigger reactions that can be triggered by actions with the manipulate trait (such as Reactive Strike).\n\nIf you want to prepare to Release something outside of your turn, use the Ready activity."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "exploration",
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/repair",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Repair"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You are holding or wearing a Repair Toolkit.\n\n---\n\nYou spend 10 minutes attempting to fix a damaged item, placing the item on a stable surface and using the repair kit with both hands. The GM sets the DC, but it's usually about the same DC to Repair a given item as it is to Craft it in the first place. You can't Repair a destroyed item.\n\n---\n\n**Critical Success** You restore 10 Hit Points to the item, plus an additional 10 Hit Points per proficiency rank you have in Crafting (a total of 20 HP if you're trained, 30 HP if you're an expert, 40 HP if you're a master, or 50 HP if you're legendary).\n\n**Success** You restore 5 Hit Points to the item, plus an additional 5 per proficiency rank you have in Crafting (for a total of 10 HP if you are trained, 15 HP if you're an expert, 20 HP if you're a master, or 25 HP if you're legendary).\n\n**Critical Failure** You deal 2d6 damage to the item. Apply the item's Hardness to this damage."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/repeat-a-spell",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Repeat a Spell"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You repeatedly cast the same spell while moving at half speed. Typically, this spell is a cantrip that you want to have in effect in the event a combat breaks out, and it must be one you can cast in 2 actions or fewer. Repeating a spell that requires making complex decisions, such as Figment, can make you Fatigued, as determined by the GM."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "attack"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/reposition",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Reposition"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You either have at least one hand free, or you're grabbing or restraining the target. The target can't be more than one size larger than you.\n\n---\n\nYou muscle a creature or object around. Attempt an Athletics check against the target's Fortitude DC.\n\n---\n\n**Critical Success** You move the creature up to 10 feet. It must remain within your reach during this movement, and you can't move it into or through obstacles.\n\n**Success** You move the target up to 5 feet. It must remain within your reach during this movement, and you can't move it into or through obstacles.\n\n**Critical Failure** The target can move you up to 5 feet as though it successfully Repositioned you."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "auditory",
+        "concentrate",
+        "linguistic",
+        "mental"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/request",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Request"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You can make a request of a creature that's friendly or helpful to you. You must couch the request in terms that the target would accept given their current attitude toward you. The GM sets the DC of the Diplomacy check based on the difficulty of the request. Some requests are unsavory or impossible, and even a helpful NPC would never agree to them.\n\n---\n\n**Critical Success** The target agrees to your request without qualifications.\n\n**Success** The target agrees to your request, but they might demand added provisions or alterations to the request.\n\n**Failure** The target refuses the request, though they might propose an alternative that is less extreme.\n\n**Critical Failure** Not only does the target refuse the request, but their attitude toward you decreases by one step due to the temerity of the request."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "downtime",
+      "cost": null,
+      "traits": [
+        "downtime"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/retraining",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Retraining"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "Retraining offers a way to alter your character choices, which is helpful when you want to take your character in a new direction or change decisions that didn't meet your expectations. You can retrain feats, skills, and some selectable class features. You can't retrain your ancestry, heritage, background, class, or attribute modifiers. You can't perform other downtime activities while retraining.\n\nRetraining usually requires you to spend time learning from a teacher, whether that entails physical training, studying at a library, or falling into shared magical trances. Your GM determines whether you can get proper training or whether something can be retrained at all. In some cases, you'll have to pay your instructor. Some abilities can be difficult or impossible to retrain (for instance, witch can retrain their patron only in extraordinary circumstances).\n\nWhen retraining, you generally can't make choices you couldn't make when you selected the original option. For instance, you can't replace a skill feat you chose at 2nd level for a 4th-level one, or for one that requires prerequisites you didn't meet at the time you took the original feat. If you don't remember whether you met the prerequisites at the time, ask your GM to make the call. If you cease to meet the prerequisites for an ability due to retraining, you can't use that ability. You might need to retrain several abilities in sequence in order to get all the abilities you want.\n\n#### Feats\n\nYou can spend a week of downtime retraining to swap out one of your feats. Remove the old feat and replace it with another of the same type. For example, you could swap a skill feat for another skill feat, but not for a wizard feat.\n\n#### Skills\n\nYou can spend a week of downtime retraining to swap out one of your skill increases. Reduce your proficiency rank in the skill losing its increase by one step and increase your proficiency rank in another skill by one step. The new proficiency rank has to be equal to or lower than the proficiency rank you traded away. For instance, if your bard is a master in Performance and Stealth, and an expert in Occultism, you could reduce the character's proficiency in Stealth to expert and become a master in Occultism, but you couldn't reassign that skill increase to become legendary in Performance. Keep track of your level when you reassign skill increases; the level at which your skill proficiencies changed can influence your ability to retrain feats with skill prerequisites.\n\nYou can also spend a week to retrain an initial trained skill you selected during character creation.\n\n#### Class Features\n\nYou can change a class feature that required a choice, making a different choice instead. Some, like changing a spell in your spell repertoire, take a week. The GM will tell you how long it takes to retrain larger choices like a druid order or a wizard school—it is always at least a month."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/scout",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Scout"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You scout ahead and behind the group to watch danger, moving at half speed. At the start of the next encounter, every creature in your party gains a +1 circumstance bonus to their initiative rolls.\n\nEffect: Scout"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/search",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Search"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You Seek meticulously for hidden doors, concealed hazards, and so on. You can usually make an educated guess as to which locations are best to check and move at half speed, but if you want to be thorough and guarantee you checked everything, you need to travel at a Speed of no more than 300 feet per minute, or 150 feet per minute to ensure you check everything before you walk into it. You can always move more slowly while Searching to cover the area more thoroughly, and the Expeditious Search feat increases these maximum Speeds. If you come across a secret door, item, or hazard while Searching, the GM will attempt a free secret check to Seek to see if you notice the hidden object or hazard. In locations with many objects to search, you have to stop and spend significantly longer to search thoroughly."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "concentrate",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/seek",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Seek"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You scan an area for signs of creatures or objects, possibly including secret doors or hazards. Choose an area to scan. The GM determines the area you can scan with one Seek action—almost always 30 feet or less in any dimension. The GM might impose a penalty if you search far away from you or adjust the number of actions it takes to Seek a particularly cluttered area.\n\nThe GM attempts a single secret Perception check for you and compares the result to the Stealth DCs of any Undetected or Hidden creatures in the area, or the DC to detect each object in the area (as determined by the GM or by someone Concealing the Object). A creature you detect might remain hidden, rather than becoming Observed, if you're using an imprecise sense or if an effect (such as Invisibility) prevents the subject from being observed.\n\n---\n\n**Critical Success** Any undetected or hidden creature you critically succeeded against becomes observed by you. You learn the location of objects in the area you critically succeeded against.\n\n**Success** Any undetected creature you suceeded against becomes hidden from you instead of undetected, and any hidden creature you succeeded against becomes observed by you. You learn the location of any object or get a clue to its whereabouts, as determined by the GM."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "exploration",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/sense-direction",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Sense Direction"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "Using the position of astronomical objects in the sky, traits of the geography or flora, or the behavior of fauna, you can stay oriented in the wild. Typically, you attempt a Survival check only once per day, but some environments or changes might necessitate rolling more often. The GM determines the DC and how long this activity takes (usually just a minute or so). More unusual locales or those you're unfamiliar with might require you to have a minimum proficiency rank to Sense Direction. Without a comm unit, you take a –2 item penalty to checks to Sense Direction.\n\n---\n\n**Critical Success** You get an excellent sense of where you are. If you are in an environment with cardinal directions, you know them exactly.\n\n**Success** You gain enough orientation to avoid becoming hopelessly lost. If you are in an environment with cardinal directions, you have a sense of those directions.\n\n### Sense Direction Tasks\n\n- **Untrained** determine a cardinal direction\n- **Trained** find an overgrown path in a forest\n- **Expert** navigate a simple maze\n- **Master** navigate a relatively featureless moon\n- **Legendary** navigate an ever-changing occult realm"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "concentrate",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/sense-motive",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Sense Motive"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You try to tell whether a creature's behavior is abnormal. Choose one creature and assess it for odd body language, signs of nervousness, and other indicators that it might be trying to deceive someone. The GM attempts a single secret Perception check for you and compares the result to the Deception DC of the creature, the DC of a spell affecting the creature's mental state, or another appropriate DC determined by the GM. You typically can't try to Sense the Motive of the same creature again until the situation changes significantly.\n\n---\n\n**Critical Success** You determine the creature's true intentions and get a solid idea of any mental magic affecting it.\n\n**Success** You can tell whether the creature is behaving normally, but you don't know its exact intentions or what magic might be affecting it.\n\n**Failure** You detect what a deceptive creature wants you to believe. If they're not being deceptive, you believe they're behaving normally.\n\n**Critical Failure** You get a false sense of the creature's intentions."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "attack"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/shove",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Shove"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have at least one hand free. The target can't be more than one size larger than you.\n\n---\n\nYou push a creature away from you. Attempt an Athletics check against your target's Fortitude DC.\n\n---\n\n**Critical Success** You push your target up to 10 feet away from you. You can Stride after it, but you must move the same distance and in the same direction.\n\n**Success** You push your target back 5 feet. You can Stride after it, but you must move the same distance and in the same direction.\n\n**Critical Failure** You lose your balance, fall, and land Prone."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "move",
+        "secret"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/sneak",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Sneak"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You attempt to move to another place while becoming or staying undetected. Stride up to half your Speed. (You can use Sneak while Burrowing, Climbing, Flying, or Swimming instead of Striding if you have the corresponding movement type; you must move at half that Speed.)\n\nAt the end of your movement, the GM rolls your Sneak check in secret and compares the result to the Perception DC of each creature you were Hidden from or Undetected by at the start of your movement. If you have cover or greater cover from the creature throughout your Stride, you gain the +2 circumstance bonus from cover (or +4 from greater cover) to your Stealth check. Because you're moving, the bonus increase from Taking Cover doesn't apply. You don't get to roll against a creature if, at the end of your movement, you neither are Concealed from it nor have cover or greater cover against it. You automatically become observed by such a creature.\n\n---\n\n**Success** You're undetected by the creature during your movement and remain undetected by the creature at the end of it.\n\nYou become observed as soon as you do anything other than Hide, Sneak, or Step. If you attempt to Strike a creature, the creature remains Off-Guard against that attack, and you then become observed. If you do anything else, you become observed just before you act unless the GM determines otherwise. The GM might allow you to perform a particularly unobtrusive action without being noticed, possibly requiring another Stealth check. If you speak or make a deliberate loud noise, you become hidden instead of undetected.\n\nIf a creature uses Seek and you become hidden to it as a result, you must Sneak if you want to become undetected by that creature again.\n\n**Failure** A telltale sound or other sign gives your position away, though you still remain unseen. You're hidden from the creature throughout your movement and remain so.\n\n**Critical Failure** You're spotted! You're observed by the creature throughout your movement and remain so. If you're Invisible and were hidden from the creature, instead of being observed you're hidden throughout your movement and remain so."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "exploration",
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/squeeze",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Squeeze"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You contort yourself to squeeze through a space so small you can barely fit through. This action is for exceptionally small spaces; many tight spaces are difficult terrain that you can move through more quickly and without a check.\n\n---\n\n**Critical Success** You squeeze through the tight space in 1 minute per 10 feet of squeezing.\n\n**Success** You squeeze through in 1 minute per 5 feet.\n\n**Critical Failure** You become stuck in the tight space. While you're stuck, you can spend 1 minute attempting another Acrobatics check at the same DC. Any result on that check other than a critical failure causes you to become unstuck.\n\n### Sample Squeeze Tasks\n\n- **Trained** space barely fitting your shoulders\n- **Master** space barely fitting your head"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/stand",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Stand"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You stand up from Prone."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/steal",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Steal"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You try to take a small object from another creature without being noticed. Typically, you can Steal only an object of negligible Bulk, you must have a free hand, and you automatically fail if the creature who has the object is in combat or on guard.\n\nAttempt a Thievery check to determine if you successfully Steal the object. The DC is usually the Perception DC of the creature wearing the object. It's easiest to steal an object that is worn but not closely guarded (like a loosely carried pouch filled with coins, or an object within such a pouch). The GM might increase the DC if the object is protected or if the nature of the object makes it harder to steal (such as a very small item in a large pack, or a sheet of parchment mixed in with other documents). For instance, the DC is typically 5 higher if the object is in a pocket, held in a creature's hand, or similarly protected.\n\nYou might also need to compare your Thievery check result against the Perception DCs of observers other than the person wearing the object. The GM might impose a circumstance penalty to the DCs of observers who are distracted.\n\n---\n\n**Success** You steal the item without the bearer noticing, or an observer doesn't see you take or attempt to take the item.\n\n**Failure** The item's bearer notices your attempt before you can take the object, or an observer sees you take or attempt to take the item. The GM determines the response of any creature that notices your theft."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/step",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Step"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** Your Speed is at least 10 feet.\n\n---\n\nYou carefully move 5 feet. Unlike most types of movement, Stepping doesn't trigger reactions, such as Reactive Strike, that can be triggered by move actions or upon leaving or entering a square.\n\nYou can't Step into difficult terrain, and you can't Step using a Speed other than your land Speed."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/stride",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Stride"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You move up to your Speed."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "attack"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/strike",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Strike"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You attack with a weapon you're wielding or with an unarmed attack, targeting one creature within your reach (for a melee attack) or within range (for a ranged attack). Roll an attack roll using the attack modifier for the weapon or unarmed attack you're using, and compare the result to the target creature's AC to determine the effect.\n\n---\n\n**Critical Success** You make a damage roll according to the weapon or unarmed attack and deal double damage.\n\n**Success** You make a damage roll according to the weapon or unarmed attack and deal damage."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "manipulate",
+        "move",
+        "reckless"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/stunt",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Stunt"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You perform a stunt while Driving your vehicle, temporarily improving its effective capabilities at the risk of losing control. Drive your vehicle and choose a stunt. All Piloting checks attempted as part of your Stunt receive the listed penalty, including Piloting checks made to take a reckless action. If the Drive action and Stunt are both reckless, you must attempt the Piloting check to keep control of the vehicle twice.\n\n| Stunt | Penalty | Benefit |\n|---|---|---|\n| Back Off | –1 | Move half Speed backwards. |\n| Evade | –1 | Move half Speed to gain a +1 status bonus to AC. |\n| Flip and Burn | –1 | Move half Speed, then turn any direction. |\n| Barrel Roll | –2 | Move half Speed to gain a +2 status bonus to AC. |\n| Flyby | –2 | Move half Speed through an enemy square. |\n| Drift | –2 | Move half Speed sideways without turning. |\n| Turn in Place | –2 | Turn, then move full Speed. |"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "downtime"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/subsist",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Subsist"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You try to provide food and shelter for yourself, and possibly others as well, with a standard of living. This typically uses Society if you're in a settlement or Survival if you're in the wild. The GM determines the DC based on the nature of the place where you're trying to Subsist. You might need a minimum proficiency rank to Subsist in particularly strange environments. Unlike most downtime activities, you can Subsist after 8 hours or less of exploration, but if you do, you take a –5 penalty.\n\n### Sample Subsist Tasks\n\n- **Trained** forage on a habitable terrestrial planet, adequately supplied research station, or city\n- **Expert** forage in extreme terrain, subsist in an insular frontier colony, or stowaway on a long-haul freighter\n- **Master** forage on a desert moon or abandoned space station\n- **Legendary** subsist on a barren asteroid, toxic or irradiated planet, or a city undergoing orbital bombardment\n\n---\n\n**Critical Success** You either provide a subsistence living for yourself and one additional creature, or you improve your own food and shelter, granting yourself a comfortable living.\n\n**Success** You find enough food and shelter with basic protection from the elements to provide you a subsistence living.\n\n**Failure** You're exposed to the elements and don't get enough food, becoming Fatigued until you attain sufficient food and shelter.\n\n**Critical Failure** You attract trouble, eat something you shouldn't, or otherwise worsen your situation. You take a –2 circumstance penalty to checks to Subsist for 1 week. You don't find any food at all; if you don't have any stored up, you're in danger of starving or dying of thirst if you continue failing.\n\nEffect: Adverse Subsist Situation"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": [
+        "concentrate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/sustain",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Sustain"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "Choose one of your effects that has a sustained duration or lists a special benefit when you Sustain it. Most such effects come from spells or magic item activations. If the effect has a sustained duration, its duration extends until the end of your next turn. (Sustaining more than once in the same turn doesn't extend the duration to subsequent turns.) If an ability can be sustained but doesn't list how long, it can be sustained up to 10 minutes.\n\nAn effect might list an additional benefit that occurs if you Sustain it, and this can even appear on effects that don't have a sustained duration. If the effect has both a special benefit and a sustained duration, your Sustain action extends the duration as well as having the special benefit.\n\nIf your Sustain action is disrupted, the ability ends."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/swim",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Swim"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You attempt an Athletics check to move a maximum distance of 10 feet through water. The GM determines the DC based on the turbulence or danger of the water; in most instances of calm water, you get an automatic critical success. If your land Speed is 40 feet or higher, increase the maximum possible distance by 5 feet for every 20 feet of Speed above 20 feet.\n\nIf you end your turn in water and haven't succeeded at a Swim action that turn, you sink 10 feet or get moved by the current, as determined by the GM. This doesn't apply if your last action on your turn was to enter the water.\n\n---\n\n**Critical Success** You move through the water, increasing the maximum distance by 5 feet.\n\n**Success** You move through the water.\n\n**Critical Failure** You make no progress. If you're holding your breath, you lose 1 round of air.\n\n### Sample Swim Tasks\n\n**Untrained** lake or other still water\n\n**Trained** flowing water, like a river\n\n**Expert** swiftly flowing river\n\n**Master** stormy sea\n\n**Legendary** maelstrom, waterfall"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/switch-hands",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Switch Hands"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You designate a pair of limbs as your active hands. You can only have one pair of hands designated as your active hands at a time."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "basic",
+      "cost": "1",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/take-cover",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Take Cover"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You are benefiting from standard cover, are near a feature that allows you to take cover, or are Prone.\n\n---\n\nYou press yourself against a wall or duck behind an obstacle to take better advantage of cover. If you would have standard cover, you instead gain greater cover, which provides a +4 circumstance bonus to AC; to Reflex saves against area effects; and to Stealth checks to Hide, Sneak, or otherwise avoid detection. Otherwise, you gain standard cover (a +2 circumstance bonus instead). If you're prone, you gain greater cover against ranged attacks. Take Cover lasts until you move from your current space, use an attack action, become Unconscious, or end it as a free action."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "concentrate",
+        "exploration",
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/track",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Track"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You follow tracks, moving at up to half your travel Speed, using the Travel Speed rules. After a successful check to Track, you can continue following the tracks at half your Speed without attempting additional checks for up to 1 hour.\n\nIn some cases, you might Track in an encounter. In this case, Track is a single action and doesn't have the exploration trait, but you might need to roll more often because you're in a tense situation. The GM determines how often you must attempt this check.\n\nYou attempt your Survival check when you start Tracking, once every hour you continue tracking, and any time something significant changes in the trail. The GM determines the DCs for such checks, depending on the freshness of the trail, the weather, and the type of ground.\n\n### Sample Track Tasks\n\n- **Untrained** the path of a large army following a road\n- **Trained** relatively fresh tracks of a rampaging bear through the plains\n- **Expert** a nimble panther's tracks through a jungle, tracks obscured by rainfall\n- **Master** tracks obscured by winter snow, tracks of a mouse or smaller creature, tracks left on surfaces that can't hold prints like bare rock\n- **Legendary** old tracks through a windy desert's sands, tracks obscured by a major blizzard or hurricane\n\n---\n\n**Success** You find the trail or continue to follow the one you're already following.\n\n**Failure** You lose the trail but can try again after a 1-hour delay.\n\n**Critical Failure** You lose the trail and can't try again for 24 hours."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": null,
+      "traits": [
+        "downtime",
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/treat-disease",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Treat Disease"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You're wearing or holding a Medkit\n\n---\n\nYou spend at least 8 hours caring for a diseased creature. Attempt a Medicine check against the disease's DC. After you attempt to Treat a Disease for a creature, you can't try again until after that creature's next save against the disease.\n\n---\n\n**Critical Success** You grant the creature a +4 circumstance bonus to its next saving throw against the disease.\n\n**Success** You grant the creature a +2 circumstance bonus to its next saving throw against the disease.\n\n**Critical Failure** Your efforts cause the creature to take a −2 circumstance penalty to its next save against the disease.\n\nEffect: Treat Disease"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/treat-poison",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Treat Poison"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You're wearing or holding a Medkit\n\n---\n\nYou treat a patient to prevent the spread of poison. Attempt a Medicine check against the poison's DC. After you attempt to Treat a Poison for a creature, you can't try again until after the next time that creature attempts a save against the poison.\n\n---\n\n**Critical Success** You grant the creature a +4 circumstance bonus to its next saving throw against the poison.\n\n**Success** You grant the creature a +2 circumstance bonus to its next saving throw against the poison.\n\n**Critical Failure** Your efforts cause the creature to take a −2 circumstance penalty to its next save against the poison.\n\nEffect: Treat Poison"
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "exploration",
+      "cost": null,
+      "traits": [
+        "exploration",
+        "healing",
+        "manipulate"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/treat-wounds",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Treat Wounds"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You're wearing or holding a Medkit.\n\n---\n\nYou spend 10 minutes treating one injured living creature (targeting yourself, if you so choose). The target is then temporarily immune to Treat Wounds actions for 1 hour, but this interval overlaps with the time you spent treating (so a patient can be treated once per hour, not once per 70 minutes).\n\nThe Medicine check DC is usually 15, though the GM might adjust it based on the circumstances, such as treating a patient outside in a storm, or treating magically cursed wounds. If you're an expert in Medicine, you can instead attempt a DC 20 check to increase the Hit Points regained by 10; if you're a master of Medicine, you can instead attempt a DC 30 check to increase the Hit Points regained by 30; and if you're legendary, you can instead attempt a DC 40 check to increase the Hit Points regained by 50. The damage dealt on a critical failure remains the same.\n\nIf you succeed at your check, you can continue treating the target to grant additional healing. If you treat it for a total of 1 hour, double the Hit Points it regains from Treat Wounds.\n\nThe result of your Medicine check determines how many Hit Points the target regains.\n\nTreat Wounds\n\n---\n\n**Critical Success** The target regains 4d8 Hit Points and loses the Wounded condition.\n\n**Success** The target regains 2d8 Hit Points, and loses the wounded condition.\n\n**Critical Failure** The target takes 1d8 damage."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "attack"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/trip",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Trip"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "**Requirements** You have at least one hand free. Your target can't be more than one size larger than you.\n\n---\n\nYou try to knock a creature to the ground. Attempt an Athletics check against the target's Reflex DC.\n\n---\n\n**Critical Success** The target falls, lands Prone, and takes 1d6 bludgeoning damage.\n\n**Success** The target falls and lands prone.\n\n**Critical Failure** You lose your balance, fall, and land prone."
+    },
+    "type": "action"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "cost": "1",
+      "traits": [
+        "move"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "action/tumble-through",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Tumble Through"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "actions",
+    "text_md": {
+      "en": "You Stride up to your Speed. During this movement, you can try to move through the space of one enemy. Attempt an Acrobatics check against the enemy's Reflex DC as soon as you try to enter its space. You can Tumble Through using Climb, Fly, Swim, or another action instead of Stride in the appropriate environment.\n\n**Success** You move through the enemy's space, treating the squares in its space as difficult terrain (every 5 feet costs 10 feet of movement). If you don't have enough Speed to move all the way through its space, you get the same effect as a failure.\n\n**Failure** Your movement ends, and you trigger reactions as if you had moved out of the square you started in."
+    },
+    "type": "action"
+  }
+]

@@ -1,0 +1,644 @@
+{
+  "counts": {
+    "action": 104,
+    "condition": 45
+  },
+  "files": [
+    {
+      "path": "packs/pf2e/actions/ancestry/shared/change-shape.json",
+      "sha256": "575079fadfe386ef59577eeebfe7c67fe85a26b1d0b04626cbd7fc069982db58"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/aid.json",
+      "sha256": "682d31d94967cb310cafdf183aeac0c7bfcecc06462f1df59da1ee3ca61398ac"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/arrest-a-fall.json",
+      "sha256": "0fd51a9999852c2005eae69f50c0641e7b1d220e4d42a0e4842bdadac8eed707"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/burrow.json",
+      "sha256": "c7731b1a88f3b0967da46f356db2098a01f097a8a034c4b6b2c32f4389b6e5e4"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/cast-a-spell.json",
+      "sha256": "083f8edecff46179805f98cb07fcfea56dac262998166ab8617ac4e901291434"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/crawl.json",
+      "sha256": "9b10c531281ee1f0a462dd465907b02b51c4648694367b4815ec3f531f6f0cc9"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/delay.json",
+      "sha256": "30bae93b047ca87bbcc34e4a1281286cd563680ccb8a428a4fade360471694b8"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/dismiss.json",
+      "sha256": "8687ca62b6943aeda8fbf65bd7265c580e2ce27a10011249d436db438c1e1ed6"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/drop-prone.json",
+      "sha256": "a82d38f221fa17fdfa5a76fd01b64e554e68022c0b2326e100e640dbd8c29d6b"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/escape.json",
+      "sha256": "9733d47e454cc4a0ecefe0396e80d0034397ede1a672b7fb7550194f97651530"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/fly.json",
+      "sha256": "2a796326b7513b512714a82c0a55bcbfe41aee6d1cf153101efd984c23a3f5c1"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/grab-an-edge.json",
+      "sha256": "6b5b348236d11edb03ae6e270c6130c95ef538cf5493d44dfccacce3d3c3b43e"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/interact.json",
+      "sha256": "de442d083b803c86052f739a2e6e1351a34349b26bf86a41d3558a23b30b617e"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/leap.json",
+      "sha256": "dcc20915d69b3605ad3448e57309901b1207193d7c117592ce6f1c098c352aae"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/mount.json",
+      "sha256": "4101fb00f3cd0dc6f3a7b695ae80b60fc3bfd86eab26626ba9ecad5a43c83a13"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/point-out.json",
+      "sha256": "11256067e10a6c6161ae784606245ff5ac38b855f44fb15c435f3a939a86f9a9"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/raise-a-shield.json",
+      "sha256": "a6009ccb2100e993c4123ea825fd6e0eb26077b8e8883b17cba10d4b299ef772"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/ready.json",
+      "sha256": "dd53094b9a06c0708945b3b7e0a8c64b75ca8d05b079d33d154e197c0fdf1b7b"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/release.json",
+      "sha256": "fb3ab1aaf5fb6ffe4495727cbc0cb236861f149f78dff4bc8589a68b3352eaba"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/seek.json",
+      "sha256": "3dd524a8c22dc54d55e7d17599664464b680faee249edfbf73eb114e1c08ba7c"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/sense-motive.json",
+      "sha256": "83279007278b60999c3af848fe8b0f526bb52b955f26161b2959b04d6fbeac0d"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/stand.json",
+      "sha256": "66351a981514aae0d1d28d45b91d53a08de412dd7d83c8d50bc9b8d8079c45a7"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/step.json",
+      "sha256": "e2976434491daf5ddbd28f4e0939972488b065f10b705cda6d818909a7a2618a"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/stride.json",
+      "sha256": "20a28ab9f7d0ba375044e9299c101b130ea613ce6c76606faad85a3fec77acfc"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/strike.json",
+      "sha256": "cf60a0916945e22f135a9221b12eab8a72046e7f5a03fd48feee38e35c201ae2"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/sustain.json",
+      "sha256": "559e42d5b2d3b464655999cc50e2b84720e7235bc4146f2acacbc4d3ab818a06"
+    },
+    {
+      "path": "packs/pf2e/actions/basic/take-cover.json",
+      "sha256": "490f6bd00af4f787a9ae1349ad4f9c9881e598b6dcb93a2c6a849d5c1a26ce91"
+    },
+    {
+      "path": "packs/pf2e/actions/class/shared/reactive-strike.json",
+      "sha256": "92c35e534ff5bc01c31db7f1c9ac10350324d13424ed03125ae911f4ca52975a"
+    },
+    {
+      "path": "packs/pf2e/actions/downtime/retraining.json",
+      "sha256": "33e39644b17d67ceb8a78604c770c0eda13e520e3f5bac4d8ba34d3103436632"
+    },
+    {
+      "path": "packs/pf2e/actions/exploration/avoid-notice.json",
+      "sha256": "df57232afc9ffe94bed9ab871890676654f7d79b9d850e42709f177bed1a86e5"
+    },
+    {
+      "path": "packs/pf2e/actions/exploration/defend.json",
+      "sha256": "b90c4d21d25d0663a1d6ca13e5c7259ece6a54836ae64b4d0d5681cc8172ab49"
+    },
+    {
+      "path": "packs/pf2e/actions/exploration/detect-magic.json",
+      "sha256": "edeeab2d1e6db43873a326acb0bb414eb8e223b01a20aae64e610a1913df731f"
+    },
+    {
+      "path": "packs/pf2e/actions/exploration/follow-the-expert.json",
+      "sha256": "86e3596cd67ed1769a143c537b0d7b6231057523b2afcbeb9ab53277031c949e"
+    },
+    {
+      "path": "packs/pf2e/actions/exploration/hustle.json",
+      "sha256": "eed933137f83b9c3f0fdda7cab545ee42081d001d2e5749bf12fe02289b43263"
+    },
+    {
+      "path": "packs/pf2e/actions/exploration/investigate.json",
+      "sha256": "bc4f598f86271db2771d84da6ce0b93e61adcef2ef8a1b2bec547871503a22fa"
+    },
+    {
+      "path": "packs/pf2e/actions/exploration/refocus.json",
+      "sha256": "e00d9b47a5d0d981c7c6a867bde9476bb09e7defa49a7d52ce7eb9a300dd579a"
+    },
+    {
+      "path": "packs/pf2e/actions/exploration/repeat-a-spell.json",
+      "sha256": "9930610e754731cb5a54a7a6c7c913d570ae472acce77824348cae3494009441"
+    },
+    {
+      "path": "packs/pf2e/actions/exploration/scout.json",
+      "sha256": "1af881db6051b979895da7fe3668c28ccbf500f958d4df8df2b9ff10068ba369"
+    },
+    {
+      "path": "packs/pf2e/actions/exploration/search.json",
+      "sha256": "5d55b252c74166fbfedcc4bf2997c1918a2506bb436dc642edbd4bfd58320602"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/borrow-an-arcane-spell.json",
+      "sha256": "8270235e69b44273a284693a5fee02e6b88b2adff15b7bac7446e0ebf3319ed6"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/climb.json",
+      "sha256": "5dae1c8e8482a8bb4779aa7b8300719500af80848b67ef53440fc0f0e1322c3e"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/coerce.json",
+      "sha256": "65da5928cad9ec110b26ac46bba69871833e568c2bc493d7beeea6a85514e93f"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/command-an-animal.json",
+      "sha256": "87136dcbb991f3af4924bc6ba55eb83bb57eac81ed2990b06bb9255bbc73d3c6"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/conceal-an-object.json",
+      "sha256": "bc3b2e1454535588e0b72bf145ad167593c807b3d560a48d6c6792156db8dc8a"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/cover-tracks.json",
+      "sha256": "99abd0805ceb6d468f3957510d87c5f2a280c40dc1b51f269b0d81d1e258dc15"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/create-a-diversion.json",
+      "sha256": "49cfb20e4324354a4977d25d9300a958edba6de6faab06e5444ba37fec4d121f"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/create-forgery.json",
+      "sha256": "72a43756ae40e4df6c616de30dff250f4cd6a8110da59b173c187abc504fafd0"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/demoralize.json",
+      "sha256": "e76eec3248935022a5ed0df0e7849d87e7afb0e9262f9b275fcd7754475e41eb"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/disarm.json",
+      "sha256": "770337c740f378fc87e997c57de38dd6927a1bdbe3d29244e545887837987041"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/feint.json",
+      "sha256": "7a70b13b2dadd84b226a47c36bfed131eebb7cc1b2bcc88d94aa872cc20df1be"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/force-open.json",
+      "sha256": "7ad75dec7018817eac900445cfcd7f8de25e789d7d5dca88d6f0976b9b09c05b"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/gather-information.json",
+      "sha256": "e9464f74c1b168f51633fa33911bac1964d6d43f6d8e02cb98586dacac7f365c"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/grapple.json",
+      "sha256": "ac8c4dd10621c8be8cfcf0276edf9582f59312200b9ffe8b386525de9f459120"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/hide.json",
+      "sha256": "e6eb6653a2777a6390c9a4ad892d312fb3e14f6d4dbe7c2a23429dbb70fd95bb"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/high-jump.json",
+      "sha256": "7295ba408be9eaec6a06561dcdf5b2c1c5ed4b46a68f434ffc35fb148546762a"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/identify-magic.json",
+      "sha256": "2cfc8df2a0f4849319ebe8b0bf706c6988998ccacd8ce5a00d7aa1bfa3a8bb9f"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/lie.json",
+      "sha256": "4ad65b643dd116e8b490b27f679f878d874e04e00b5881c66edc2f2c47686165"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/long-jump.json",
+      "sha256": "426d052c44f8c81e23417dfb551a5651fd20f5a4db4b1955782a25e107096aff"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/make-an-impression.json",
+      "sha256": "049fbcfbc859742f00293ff236fcb7c82ee37fa1d6a611678798db8185c91427"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/maneuver-in-flight.json",
+      "sha256": "544681eb1d3340ae1ce3589e3f3fd61db3cfcd4d1c18907c69b28b175ac57d37"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/palm-an-object.json",
+      "sha256": "6439fd44494a3d0efab8f13d8982e7b9a3d9aa8ce5485efe797d2cfeb2083088"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/recall-knowledge.json",
+      "sha256": "43dc26ea5ed4ce7d959819b02da070c5142e0b41d17638dfe2699febec4bcf31"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/reposition.json",
+      "sha256": "dd50f8d649971dacf9fd0abcd602eee011b8cae89823017804bf10896f63f57d"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/request.json",
+      "sha256": "90eda6a8fe2b6e66d3df6f3f3cbc1328d4f46de4e56a1ed97e95525f64f27ec4"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/shove.json",
+      "sha256": "8316d3d40e10219c84893fc4667d71bf594b94b0d9486c57a8a17119c566248b"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/sneak.json",
+      "sha256": "ceff5bd457a41720a0bd1322c916de38992cdece2500ad491e5591e49b2b8ac6"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/squeeze.json",
+      "sha256": "5788bb3e1717c3c86952b5ffc0ab50dbe19e7f02d369737fa2a9ad98d8404247"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/steal.json",
+      "sha256": "41fd60deffed920158ae2dc667623335005f2980db095a7dae13a4d698c4ba36"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/swim.json",
+      "sha256": "ef056df61d8d854bb85a3a6bd8fabcbdc0025e94cccaf51179a8e8e4b2bc182a"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/track.json",
+      "sha256": "d7a7100e406fc11b40fac32e1e0a3435a8087b971d6204001c479a02e7849d10"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/trip.json",
+      "sha256": "f2a594d92ad144b5c763f0c1f016c42e9e4521f613c86546bd23092ffe50b1fa"
+    },
+    {
+      "path": "packs/pf2e/actions/skill/tumble-through.json",
+      "sha256": "2a90d50c18fabc0a70c56400999519c262fe37e8e1bd4a781347460cd9bc1af5"
+    },
+    {
+      "path": "packs/pf2e/actions/spells/foresight.json",
+      "sha256": "caa9563423af178c54fdb4d9831c545e5d4cc5e41a50366342a4c5496d38dc40"
+    },
+    {
+      "path": "packs/pf2e/conditions/blinded.json",
+      "sha256": "68b3f7dd973c35ab21c7acce1bf60e8188b658991a181aba78b2af7bc8d39b12"
+    },
+    {
+      "path": "packs/pf2e/conditions/broken.json",
+      "sha256": "6648c0bf77f2ea2f4f02897cb17944ba55f47b57988dbe8bcbaded27d720db25"
+    },
+    {
+      "path": "packs/pf2e/conditions/clumsy.json",
+      "sha256": "1dcfb3db6894c8536f5ad8241b7162db97b77262578d17fe1cf28ce5e08735de"
+    },
+    {
+      "path": "packs/pf2e/conditions/concealed.json",
+      "sha256": "45a2383e411125634799a071883edb7b6fa5b4c0f01397873664419d84f9075f"
+    },
+    {
+      "path": "packs/pf2e/conditions/confused.json",
+      "sha256": "9884a6662eff09faa93cdf2a81529da881d36ce6ace73501393af79010a5fb55"
+    },
+    {
+      "path": "packs/pf2e/conditions/controlled.json",
+      "sha256": "5e07a23f55ae22145342adb5cb61c89f035c0669975dac65e5ed3907a2911bf2"
+    },
+    {
+      "path": "packs/pf2e/conditions/dazzled.json",
+      "sha256": "cec4e54cf2dc43bd09cc1c4a724e694d326e9cbcc801f5f3e51b8201c22f3ccf"
+    },
+    {
+      "path": "packs/pf2e/conditions/deafened.json",
+      "sha256": "98bcc487459224f772ec838680db5ae2289625fef9f5c46f030740cb6f4a50af"
+    },
+    {
+      "path": "packs/pf2e/conditions/doomed.json",
+      "sha256": "56a6a4d189866074dc565d8532a3a28b6272c0df024f277fd007d487593bd431"
+    },
+    {
+      "path": "packs/pf2e/conditions/drained.json",
+      "sha256": "b257cf1c70620e4fa87d07825e876d189f32063d28efaa939faca01a9d50cca1"
+    },
+    {
+      "path": "packs/pf2e/conditions/dying.json",
+      "sha256": "d5bfae75626a5c4427f3fc8c49e779613430e33b0ed264680877f5ec18b10ddc"
+    },
+    {
+      "path": "packs/pf2e/conditions/encumbered.json",
+      "sha256": "fe03b38d88db45c2a9f4c73b29feab7fcbf21675a3679a9b969033618d054112"
+    },
+    {
+      "path": "packs/pf2e/conditions/enfeebled.json",
+      "sha256": "3633f06c66dd120971f79753e23234be6012e790bce3440b9c070b5e0f53a881"
+    },
+    {
+      "path": "packs/pf2e/conditions/fascinated.json",
+      "sha256": "45031f38b21987eaf8b605f55cdcc2169c7fccbc16aba247385c11b99b059951"
+    },
+    {
+      "path": "packs/pf2e/conditions/fatigued.json",
+      "sha256": "440ed3414df567f9d9cedb3eea92e9aa190d5ac48102f8d82aff7a935e48a9d1"
+    },
+    {
+      "path": "packs/pf2e/conditions/fleeing.json",
+      "sha256": "c0533ed45e1167b0980ad53f5960df367f59c188ca2b6f1c39dcdc0b883e1933"
+    },
+    {
+      "path": "packs/pf2e/conditions/friendly.json",
+      "sha256": "c2e0e71b6774b56461d469052e0120ec34547ea8352d8e91938c899465ef43b8"
+    },
+    {
+      "path": "packs/pf2e/conditions/frightened.json",
+      "sha256": "1c1f42f335b8e5dd55be8ff05444a98b53fc0bb79f39e41a76a45bfdb428d275"
+    },
+    {
+      "path": "packs/pf2e/conditions/grabbed.json",
+      "sha256": "4d1842d1a32c48555132fcc17f0211d438b103d7aa0249db7fa86bba7f03d173"
+    },
+    {
+      "path": "packs/pf2e/conditions/helpful.json",
+      "sha256": "42bbbb79fa65a4ec7c31c32d39e203f4344097e38f49bae1fe2d11dafd0d5be3"
+    },
+    {
+      "path": "packs/pf2e/conditions/hidden.json",
+      "sha256": "1db328f06c4cfd861caa501d141ed4fb8bfca02a441f78c0ad0a1e49ef91c7e3"
+    },
+    {
+      "path": "packs/pf2e/conditions/hostile.json",
+      "sha256": "bd6cb2fa7c29288088f1985faa9d3011b2cf937fcb7d7787c6592fc5aa1e6330"
+    },
+    {
+      "path": "packs/pf2e/conditions/immobilized.json",
+      "sha256": "edad5b11c3373de37092ef56ba911875d689f0cbd72d56005e9bdbec8b605875"
+    },
+    {
+      "path": "packs/pf2e/conditions/indifferent.json",
+      "sha256": "49c72cbfc61a41b141ed78c67f585d6448ea36a5ccccabdcf6bc0fb39a4546cf"
+    },
+    {
+      "path": "packs/pf2e/conditions/invisible.json",
+      "sha256": "657b333c96a8cab362932307ffb02bcfef40a6cd3d3b87411509b8649fb909d0"
+    },
+    {
+      "path": "packs/pf2e/conditions/observed.json",
+      "sha256": "195072f7ca74b513db0bffc6265c3176239dd21fac947b1e1d2326c564d58ed5"
+    },
+    {
+      "path": "packs/pf2e/conditions/off-guard.json",
+      "sha256": "a6410b4c2a73f63f9abe228250f48046d5cf32f0b9e73ebfc8e7b5472b67052e"
+    },
+    {
+      "path": "packs/pf2e/conditions/paralyzed.json",
+      "sha256": "5cad84175acda88ce6cd3bd72d85d374397cd505a88fa5bc6c33f649ae04b2a0"
+    },
+    {
+      "path": "packs/pf2e/conditions/persistent-damage.json",
+      "sha256": "43746c337fcd0f0934c29a747beedeb578e105c6526e81b857bd9b7125d0cf5d"
+    },
+    {
+      "path": "packs/pf2e/conditions/petrified.json",
+      "sha256": "921ae882499a6d699ae992b62bb852057fa262c8bcb222c00ebb803c08267b60"
+    },
+    {
+      "path": "packs/pf2e/conditions/prone.json",
+      "sha256": "0c9e58e57ca5ea3e072058bb8b0b6487f2e08e0c9f22d78270fb7e89f5e7b675"
+    },
+    {
+      "path": "packs/pf2e/conditions/quickened.json",
+      "sha256": "8389d715aa092160f98e504a7d0faa7e41fb1397e03ecac062b5a2fcdb23dd82"
+    },
+    {
+      "path": "packs/pf2e/conditions/restrained.json",
+      "sha256": "66d413fa89396efda7bb96fb1aa565b90b2701220974e0225caf9523c76cd102"
+    },
+    {
+      "path": "packs/pf2e/conditions/sickened.json",
+      "sha256": "c75c165b8e3daa629d0fb67da51527a94b5adf5eed6b9b2601c8aad52eed2d39"
+    },
+    {
+      "path": "packs/pf2e/conditions/slowed.json",
+      "sha256": "5e32cf3d75ddb6fb44d1f74627f8d44d0cbb96d0f355895763f7a8ebc2ba6924"
+    },
+    {
+      "path": "packs/pf2e/conditions/stunned.json",
+      "sha256": "ae3597255355cb795ca3a756d5bc730e23d663367efb99a0597e8dbbb6e86d2e"
+    },
+    {
+      "path": "packs/pf2e/conditions/stupefied.json",
+      "sha256": "18cef404da35f617bdfc72434b2abe124198e242b9936b62bb6f6338c7c4245e"
+    },
+    {
+      "path": "packs/pf2e/conditions/unconscious.json",
+      "sha256": "cf555a4db371c2d47292cb94ed04543f203467105643064eb097ce56551de7f3"
+    },
+    {
+      "path": "packs/pf2e/conditions/undetected.json",
+      "sha256": "101b4e61d0f29d6999764e4b0cd78633dbfb167e1e8bae2aee32754a97f119f4"
+    },
+    {
+      "path": "packs/pf2e/conditions/unfriendly.json",
+      "sha256": "b28cd48a7d226dece6fd9bd26e519e17511161da3a9e2954e2333ba0d32ed64d"
+    },
+    {
+      "path": "packs/pf2e/conditions/unnoticed.json",
+      "sha256": "d849a24eea1f827de918217d77af635a63699155c1df4fcb36bd6dc09933152c"
+    },
+    {
+      "path": "packs/pf2e/conditions/wounded.json",
+      "sha256": "faa450fc9db05c5fca6cefa67862f3651186d7941bef498d18d9270163f046fb"
+    },
+    {
+      "path": "packs/sf2e/actions/basic/area-fire.json",
+      "sha256": "e2b1c66638fc8df9fea811d59d4c31306293fc2b2435787ddcc89919fb2e1001"
+    },
+    {
+      "path": "packs/sf2e/actions/basic/auto-fire.json",
+      "sha256": "79624b0efd0d5ef3838231d2526c252855f8ccc95356767836ca68ca0c1fa7bb"
+    },
+    {
+      "path": "packs/sf2e/actions/basic/avert-gaze.json",
+      "sha256": "f151d8e2d5bac3f72a655be2a723ea0af048382ceb703ccba02e07be0b6e6c22"
+    },
+    {
+      "path": "packs/sf2e/actions/basic/push-off.json",
+      "sha256": "92397329d3fe1b4c1c76a2eeda105559bd37897146b3d2181cf826dc0fb75c7e"
+    },
+    {
+      "path": "packs/sf2e/actions/basic/stunt.json",
+      "sha256": "a163dc9dfe2031b1c56dac3d564585a42bb1dab990e21bc1927714c9b9692542"
+    },
+    {
+      "path": "packs/sf2e/actions/basic/switch-hands.json",
+      "sha256": "5a00282e0b20e5831b05241d1ac1553a8b0176d02711bc905d82f84c538a279b"
+    },
+    {
+      "path": "packs/sf2e/actions/downtime/craft.json",
+      "sha256": "88627aa21896450b7afd157e09477824c501663ee4737048df6fc10b3445cec5"
+    },
+    {
+      "path": "packs/sf2e/actions/exploration/analyze-environment.json",
+      "sha256": "ae34edff6d53be15155d7ffe713d0eae0e37749d7483a034e975e145b474cc69"
+    },
+    {
+      "path": "packs/sf2e/actions/exploration/implant-augmentation.json",
+      "sha256": "9697b24ef2398135637d4941274c39026832d761aa8b68324b8794b391a36b43"
+    },
+    {
+      "path": "packs/sf2e/actions/exploration/install-upgrade.json",
+      "sha256": "f3e8bb489efd6fa9da2eb9605d12cbc855d53202eb203e30b845992149117f95"
+    },
+    {
+      "path": "packs/sf2e/actions/exploration/livestream.json",
+      "sha256": "37e4b12da739e6476ab0904cdd8bca26b8fd616d932426b7c635720053db9484"
+    },
+    {
+      "path": "packs/sf2e/actions/exploration/recharge.json",
+      "sha256": "5d5dc43feb63c0158900c3854d98c1de76fb58b332431a6057716bafd7d9d357"
+    },
+    {
+      "path": "packs/sf2e/actions/exploration/treat-wounds.json",
+      "sha256": "bbed59a57a832c58745a5b5377a684f8b3e516fa0b22685ba5e0031999b5595e"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/administer-first-aid.json",
+      "sha256": "855d2920a1c46c1275edc2c2f7120cf1111f71bef25a07ca39150d62230b2c75"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/balance.json",
+      "sha256": "53848c199adac1dfd0e3919b0465e526b6cb5a07e0b5f00776a90ae7c3102628"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/computers/access-infosphere.json",
+      "sha256": "e933f1ed6a9cc2f42c9fe15763b1a9311af47574e6cfc2867b61bf078084a3f1"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/computers/hack.json",
+      "sha256": "5db3fa6b2f6a99c6fe761374c61a61181ef2db133678bbf6a05a6a9a44366200"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/computers/operate-device.json",
+      "sha256": "84893ea773434339b18caca6c242e9a52be3f4bdd2080072ac2b5400896729f4"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/decipher-writing.json",
+      "sha256": "b42b780819c3a8ed8ea5b2d755ffb877b3ade113b3ddcbf8d024169196294c27"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/disable-a-device.json",
+      "sha256": "d8d35658c7bea886f451b27aa213642316a10bfbd165750d4a7e040dbe173ea4"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/earn-income.json",
+      "sha256": "748cef6fbfdfe4d2bc79fbd656af5f21c4f73651f03918c3cb884018741cbb00"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/impersonate.json",
+      "sha256": "3648d0b2f7ba627cdc756cb7b1ded342e19a10b77ba958915e4ec2529c4e6b94"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/learn-a-spell.json",
+      "sha256": "e15264864ee687d6d97aaf21866e808b2a9035311e0c8fc0adc2af90c577fadd"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/perform.json",
+      "sha256": "4648c14cde2a474cef1316c05a09929b95c27011e6fcd8e692beb873f5b5b4d9"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/pick-a-lock.json",
+      "sha256": "a3d6f4945ddc31e974770961fee2da0205d3a59abe548dfacc3d7a62cde421a8"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/piloting/navigate.json",
+      "sha256": "41d3eca901f5ef49874d0d20710e7e94445a1bca81465fbbcc267e02e5f765fd"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/piloting/plot-course.json",
+      "sha256": "1ff1f53af61c778d0a60c58a43aa269d17cecf51f0ce084aba0753bb5c58daf9"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/piloting/punch-it.json",
+      "sha256": "1cbb98844906278315456ba187f75deba822d88f7486ce5652c451ba8b9781ed"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/repair.json",
+      "sha256": "3328da0cc2621fa84248666933f4c0e179ac869e6ecbdca9ff9a13edf4296f24"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/sense-direction.json",
+      "sha256": "96910547534c0ef0e48d51da41e25a3fd8632bf6d014ed78ad0f880158306331"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/subsist.json",
+      "sha256": "b12af7b688047708c4b75e1decfc31b6e416e7d2a246c0662a094fcbba736c29"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/treat-disease.json",
+      "sha256": "a0a19d8cab3f23b800dbef442f28df323ca6f362fbc6e26390ccad0918c2024c"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/treat-poison.json",
+      "sha256": "ee9d68ca6090e14bb549326fda2e4b1ccb09c15430eb35d0bb06eacb4374efba"
+    },
+    {
+      "path": "packs/sf2e/conditions/glitching.json",
+      "sha256": "fc3df8e81358a5ff3690f943897cff35ceb0f5eda3731a7a6bea1c97359ca3b6"
+    },
+    {
+      "path": "packs/sf2e/conditions/suppressed.json",
+      "sha256": "dc56689b1f3998819291df136cce854b407d59404f8f1563d1335803ce6c8e57"
+    },
+    {
+      "path": "packs/sf2e/conditions/untethered.json",
+      "sha256": "b92dae0c830bdf521fe3cd9eda6dcbbac27161c87357bc7ce084ad7c8fb1409c"
+    }
+  ],
+  "removed_sentences": [
+    {
+      "path": "packs/sf2e/actions/skill/earn-income.json",
+      "sentence": "- **Legendary** run an interplanetary pilot training program, argue a case against an Embri Speaker and their coterie in their own court"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/piloting/plot-course.json",
+      "sentence": "You prepare for a longer journey into the stars, likely making use of your starship's Drift Engine (or similar FTL device)."
+    },
+    {
+      "path": "packs/sf2e/actions/skill/subsist.json",
+      "sentence": "- **Untrained** forage on a lush planet with calm weather like Castrovel or panhandle at a busy space port with plentiful resources like Absalom Station"
+    },
+    {
+      "path": "packs/sf2e/actions/downtime/craft.json",
+      "sentence": "Many starships and Pact Worlds settlements have UPB printing kiosks you can use for this."
+    }
+  ],
+  "skipped": [
+    {
+      "path": "packs/pf2e/actions/ancestry/shared/change-shape.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/actions/skill/piloting/punch-it.json",
+      "reason": "not ORC Starfinder Player Core"
+    }
+  ],
+  "source": {
+    "commit": "cdd522a98af56a92a2218c8e04c24a0fe18d11a3",
+    "repository": "https://github.com/foundryvtt/pf2e"
+  }
+}

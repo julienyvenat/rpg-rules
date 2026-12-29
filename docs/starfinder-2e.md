@@ -1,0 +1,144 @@
+# Module Starfinder 2e (lot 4) — licence vérifiée et contenu importé
+
+Source : CDC « Systèmes de règles multiples » v1.0, lot 4 : SR-10 à SR-15. Ce
+document fixe d'abord la licence (SR-11, SR-15), vérifiée **avant** tout
+développement le 29/12/2026, puis ce que le module importe et ce qu'il laisse
+de côté.
+
+## 1. Licence vérifiée (SR-15)
+
+### Texte
+
+Les règles de Starfinder seconde édition sont publiées par Paizo Inc. sous
+l'**ORC License** (Open RPG Creative License), déposée à la Library of
+Congress sous le numéro **TX 9-307-067**. Copies : `paizo.com/orclicense`,
+`azoralaw.com/orclicense`. Texte lu : PDF de Paizo
+(`downloads.paizo.com/ORC_License_FINAL.pdf`, sha256
+`e03afd5ccdef506660b29291351035bb92fbf8c26bdc027bd06c9de0c30f1dcc`). La
+licence ne peut être ni modifiée ni révoquée (IV, V.b).
+
+### Ce qu'elle permet
+
+- **Licensed Material** (I.e) : les expressions nécessaires pour transmettre
+  les règles d'un jeu. Ce sont les caractéristiques, compétences, actions,
+  réactions, états, niveaux, XP, combat, initiative, déplacement, degrés de
+  difficulté, tests, jets de sauvegarde, la façon de déterminer la réussite
+  ou l'échec, les dés et les modificateurs. L'usage est mondial, gratuit,
+  irrévocable, sur tout support, modifications et traductions comprises
+  (II.a), et couvre aussi les droits sur les bases de données (II.c).
+- Pour Starfinder Player Core, Paizo n'a désigné aucun **Expressly
+  Designated Licensed Material**.
+
+### Conditions
+
+1. **Avis requis (III)**, affiché dans l'application avec les règles :
+   - **ORC Notice** : « This product is licensed under the ORC License
+     located at the Library of Congress at TX 9-307-067 and available online
+     at various locations including paizo.com/orclicense, azoralaw.com/orclicense,
+     and others. All warranties are disclaimed as set forth therein. »
+   - **Attribution** (III.b.i), avec la formule demandée par Paizo, ainsi que
+     les auteurs de la transcription d'où viennent les données (voir §2) :
+     - Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan,
+       Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight.
+     - Pathfinder Player Core © 2023, Paizo Inc.; Designers: Logan Bonner,
+       Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Les états
+       communs aux deux jeux sont transcrits depuis ce livre et repris tels
+       quels par Starfinder Player Core.
+   - **Crédit de rpg-rules** (III.b.ii) : « rpg-rules (JDR 4.0) ».
+   - **Reserved Material de rpg-rules** (III.c) : aucun dans les données du
+     module.
+   - **Expressly Designated Licensed Material** (III.d) : aucun.
+2. **Pas d'approbation implicite (II.d.i)** : l'application ne dit jamais, ni
+   ne laisse entendre, que Paizo approuve ou soutient la plateforme.
+3. **Partage à l'identique (II.b)** : les données que rpg-rules adapte depuis
+   le Licensed Material (traductions, restructuration en JSON) sont offertes
+   sous ORC à quiconque les reçoit. rpg-rules n'y ajoute aucune condition et
+   aucune mesure technique de protection. Le code du service n'est pas
+   concerné : il ne reprend pas le Licensed Material.
+4. **Résiliation (V.a)** : un manquement met fin à la licence, qui est
+   rétablie si l'on corrige dans les 60 jours après l'avoir découvert.
+
+### Contenu exclu
+
+- **Reserved Material de Paizo** (I.h et avis de Paizo). Il comprend les
+  marques, les noms propres (personnages, divinités, lieux, organisations)
+  et les adjectifs ou titres qui en dérivent, les illustrations, les
+  dialogues, les intrigues et l'habillage. L'univers de Starfinder (les
+  Mondes du Pacte, la station Absalom, la Dérive, les divinités…) en fait
+  partie. L'import l'écarte (§2).
+- **La marque « Starfinder »**. L'ORC ne donne aucun droit sur les marques
+  (I.b). La Fan Content Policy de Paizo (v1.0 du 22/07/2024, qui remplace la
+  Community Use Policy) exclut les compendiums de règles et les simulateurs,
+  donc elle ne s'applique pas ici. Le nom sert seulement à **désigner** le
+  système de règles que le module suit (usage nominatif), sans logo, sans
+  habillage et sans revendiquer de compatibilité officielle. L'avis affiché
+  le précise : « Starfinder is a trademark of Paizo Inc. rpg-rules is not
+  published, endorsed, or specifically approved by Paizo. » La Paizo
+  Compatibility License sur `paizo.com/licenses/compatibility` encadre
+  l'usage du logo et des mentions de compatibilité. Il faudrait y adhérer
+  si la plateforme était un jour proposée au public ou vendue.
+- **Les combats de vaisseaux** : exclus par le CDC (§4), même s'ils sont
+  sous ORC.
+- **Le code, les icônes et les automatisations de la transcription** (§2). Le
+  code est sous Apache 2.0, les icônes ont leurs propres licences, et les
+  « rule elements » sont l'automatisation propre à Foundry VTT. Rien de cela
+  n'est importé.
+
+### Langues (SR-10, exigence « Langues »)
+
+La traduction française officielle est celle de Black Book Éditions. Elle
+n'est pas publiée sous licence ouverte, et aucune traduction libre n'existe.
+Le texte des règles importées est donc **en anglais seulement**. L'édition et
+son module déclarent `languages: ["en"]`, et chaque page web de l'édition
+l'indique en français. Une réponse demandée en français rend le texte anglais. Les libellés du module
+(degrés de réussite, actions, caractéristiques, compétences) et le texte des
+règles de résolution embarquées dans le paquet sont traduits par rpg-rules
+(traduction de Licensed Material, permise par II.a), dans les deux langues.
+
+## 2. Données importées (SR-10)
+
+**Source** : la transcription communautaire des règles de Starfinder seconde
+édition pour Foundry VTT (système `sf2e`, développé par des bénévoles avec
+l'accord de Paizo). Dépôt `github.com/foundryvtt/pf2e`, commit épinglé
+`cdd522a98af56a92a2218c8e04c24a0fe18d11a3`. Chaque entrée porte
+`publication.license` et `publication.title`. L'import ne garde que :
+
+- les entrées sous licence `ORC` ;
+- celles de **Starfinder Player Core**, ou de **Pathfinder Player Core** pour
+  les états communs aux deux jeux ;
+- les entrées dont ni le nom ni le texte ne citent un terme réservé (liste
+  `RESERVED` du script). Une phrase qui en cite un est retirée, et une entrée
+  dont le nom en cite un est écartée.
+
+Ce qui est importé : les **états** (`condition/…`, y compris `glitching`,
+`suppressed` et `untethered`, propres à Starfinder) et les **actions** de
+Starfinder Player Core (`action/…`). Le balisage de Foundry (`@UUID`,
+`@Check`, `@Damage`, HTML) devient du Markdown. Le script :
+`scripts/build_sf2e.py` (voir l'en-tête). Le rapport `ingest_report.json`
+liste, pour chaque fichier source, son sha256 et ce qui a été retiré.
+
+Reste à importer pour la création de personnage (rpg-characters, hors du
+lot 4) : classes, ascendances, historiques, dons, sorts, équipement et
+créatures. Leur texte cite plus souvent l'univers, et il faudra relire le
+filtre des termes réservés entrée par entrée.
+
+## 3. Ce que le module fournit (SR-12, SR-14)
+
+Édition `sf2e-player-core`, module `data/sf2e/player-core/module.json`,
+paquet de résolution 1.0.0 avec le noyau `d20_degrees`
+(`rpg_rules/engine/kernels/degrees.py`) :
+
+| Facette | Starfinder 2e |
+|---|---|
+| `resolution` | 1d20 + modificateur, **aucun mode** autre que `normal` (pas d'avantage) ; **quatre degrés de réussite** (`critical_failure`, `failure`, `success`, `critical_success`) ; critique à **±10** de la difficulté ; 20 naturel : un degré de mieux, 1 naturel : un degré de moins ; bonus et malus **typés** (`circumstance`, `item`, `status` : seul le plus fort de chaque type compte, les malus sans type s'additionnent) ; DD simples par rang de maîtrise |
+| `action_economy` | **trois actions** (`action`, `count: 3`) et une **réaction** par tour ; le déplacement coûte une action (`movement.costs_action`) ; repos de 8 heures |
+| `abilities_skills` | six modificateurs de caractéristique (FOR … CHA), trois jets de sauvegarde (Vigueur, Réflexes, Volonté), dix-huit compétences (dont Informatique et Pilotage) |
+| `conditions` | états importés, en `text_only` : la table les affiche, le MJ les arbitre |
+| `currency` | crédits |
+| `reference` | états et actions importés (entités, sections) |
+| `zones`, `grid`, `progression`, `character_creation` | non fournies au lot 4 (`null`) : la table ne les propose pas pour cette campagne |
+
+Le contrat de résolution ne change que par ajouts compatibles. `Bonus.type`
+est facultatif. L'effet `outcome.d20_test` reçoit `degree` (vocabulaire 11).
+Un jet avec avantage, désavantage ou un mode autre que `normal` est refusé
+(422) dans un système qui ne déclare pas ces modes.

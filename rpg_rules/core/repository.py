@@ -36,6 +36,8 @@ def serialize(record, lang=None):
         for key in ("name", "title", "label", "text_md", "body_md", "page", "localized"):
             if isinstance(out.get(key), dict) and lang in out[key]:
                 out[key] = out[key][lang]
+            elif isinstance(out.get(key), dict) and set(out[key]) == {"en"}:
+                out[key] = out[key]["en"]  # édition en anglais seulement (languages de l'édition) : le texte anglais
     if isinstance(record, EntityType):
         out["schema"] = out.pop("data_schema")
     return out
@@ -70,7 +72,7 @@ class Repository:
         editions = [self.edition(edition)] if edition else sorted(self._records(Edition), key=lambda e: e.id)
         licenses = sorted({e.license for e in editions})
         attributions = {e.id: ({code: source["attribution"] for code, source in e.sources.items()} if lang is None
-                               else e.sources[lang]["attribution"]) for e in editions}
+                               else e.sources.get(lang, e.sources["en"])["attribution"]) for e in editions}
         return {"license": licenses[0] if len(licenses) == 1 else licenses,
                 "attribution": attributions[editions[0].id] if edition else attributions}
 

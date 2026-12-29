@@ -16,7 +16,7 @@ BASE = "/api/v1/editions/" + EDITION
 def service_db(tmp_path_factory):
     path = tmp_path_factory.mktemp("service") / "rules.sqlite"
     counts = build_database(DEFAULT_DATA, path)
-    assert counts["entities"] == 1324 and counts["documents"] == (1324 + 519) * 2
+    assert counts["entities"] == 1324 + 149 and counts["documents"] == (1324 + 519) * 2 + 149 + 2  # + Starfinder 2e, en anglais seulement
     return path
 
 
