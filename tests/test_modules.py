@@ -84,12 +84,16 @@ def test_module_gives_services_what_they_used_to_copy(client):
     assert {skill["id"]: skill["ability"] for skill in abilities["skills"]} == {
         key: long[value] for key, value in SKILL_ABILITIES.items()}
     assert {skill["id"]: skill["label"] for skill in abilities["skills"]} == CHECK_LABELS["fr"]
+    assert {skill["id"]: skill["label"] for skill in facet("abilities_skills", "en")["skills"]} == CHECK_LABELS["en"]
     resolution = facet("resolution")
     kernel = resolution["kernel"]
     wanted = set(kernel["modes"]) | set(kernel["degrees"]) | {
         result for faces in kernel["natural_results"].values() for result in faces.values()}
     assert wanted <= set(resolution["labels"]), wanted - set(resolution["labels"])
     assert resolution["labels"]["advantage"] == "Avantage" and resolution["labels"]["critical_hit"] == "Coup critique"
+    # Les libellés du paquet complètent ceux du module sans jamais s'écrire dans le manifeste gardé en mémoire.
+    manifest = client.app.state.engine.modules.manifests[EDITION]["facets"]["resolution"]["data"]["labels"]
+    assert "attack_roll" not in manifest and "normal" not in manifest
     economy = facet("action_economy")
     assert [(slot["id"], slot["timing"]) for slot in economy["per_turn"]] == [
         ("action", "own_turn"), ("bonus", "own_turn"), ("reaction", "any_time")]
