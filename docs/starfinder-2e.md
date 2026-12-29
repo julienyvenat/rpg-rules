@@ -107,7 +107,8 @@ l'accord de Paizo). Dépôt `github.com/foundryvtt/pf2e`, commit épinglé
 - celles de **Starfinder Player Core**, ou de **Pathfinder Player Core** pour
   les états communs aux deux jeux ;
 - les entrées dont ni le nom ni le texte ne citent un terme réservé (liste
-  `RESERVED` du script). Une phrase qui en cite un est retirée, et une entrée
+  `RESERVED` de `rpg_rules/ingest/foundry.py`, peuples de Starfinder compris,
+  sans tenir compte de la casse). Une phrase qui en cite un est retirée, et une entrée
   dont le nom en cite un est écartée.
 
 Ce qui est importé : les **états** (`condition/…`, y compris `glitching`,
@@ -137,7 +138,9 @@ Reserved Material. L'import ne prend donc que **38 créatures relues une à
 une** (liste `CREATURES` de `scripts/build_sf2e_bestiary.py`), au nom
 descriptif : robots, oozes, morts-vivants, bêtes, drakes, géants… Le texte
 d'ambiance des créatures n'est jamais repris ; le texte de leurs capacités
-passe par le filtre des termes réservés (`bestiary_report.json`). Les autres
+passe par le filtre des termes réservés, et une frappe ou une capacité dont le
+nom en cite un est écartée (`bestiary_report.json`). Le test
+`test_no_reserved_material_in_published_data` relit toutes les données publiées. Les autres
 créatures attendent une relecture.
 
 Chaque créature est une entité `monster/<slug>` (schéma

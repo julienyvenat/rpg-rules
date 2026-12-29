@@ -1284,7 +1284,7 @@
           },
           {
             "name": "Tongue Reel [1]",
-            "text_md": "**Requirements** The dust worm has Grabbed a creature with its tongue\n\n---\n\n**Effect** The diaspora worm attempts to Reposition the grabbed creature toward the worm. If the grabbed creature is brought to within 10 feet or less of the worm, the worm can attempt to Swallow Whole the creature."
+            "text_md": "**Requirements** The dust worm has Grabbed a creature with its tongue\n\n---\n\nIf the grabbed creature is brought to within 10 feet or less of the worm, the worm can attempt to Swallow Whole the creature."
           }
         ]
       }
@@ -1298,7 +1298,7 @@
     "refs": [],
     "section_id": "creatures",
     "text_md": {
-      "en": "Creature 8 (lg; amphibious, beast)\n\n**Perception** +16; **AC** 26; **Fort** +20, **Ref** +15, **Will** +13; **HP** 137\n\n**Speed** walk 25 feet, swim 40 feet, burrow 30 feet\n\n**Jaws** Strike +20 (reach-10), **Damage** 2d12+9 piercing\n\n**Tongue** Strike +20 (finesse, reach-30), **Damage** \n\n**Psammokinetic Blast** Strike +18 (occult, versatile-s), **Damage** 2d8+9 bludgeoning\n\n**Electrocommunication** Dust worms communicate by shaping and reading electromagnetic fields. This functions like telepathy with creatures that share this ability.\n\n**Electromagnetic Sight** Dust worms sense their surroundings by reading electromagnetic fields, including disruptions caused by creatures or objects. This is a precise sense within the listed range. Intense fields, such as areas emitting radiation or auras of electricity, make creatures within them Concealed to the dust worm.\n\n**Electromagnetic Blindness** Dust worms that take electricity damage must attempt a DC 23 fortitude save.\n\n---\n\n**Critical Success** The worm is unaffected.\n\n**Success** The worm is Dazzled for 1 round.\n\n**Failure** The worm is Blinded for 1 round.\n\n**Critical Failure** The worm is blinded for 1 round, then dazzled for 1 round.\n\n**Sandstorm Veil [2]** **Requirements** The dust worm is in a sandy or junk-ridden environment\n\n---\n\n**Effect** The dust worm uses its magnetic field to kick up a swirling shroud of sand and metallic bits in a 10-foot emanation around itself. This shroud moves with the worm and lasts for 1d6 rounds. The shroud grants the worm resistance 6 to physical damage, and any creature that ends its turn within the area takes 2d6 slashing damage (DC 24 reflex save).\n\n**Swallow Whole [1]** Medium, (1d12+9) bludgeoning, Rupture 14\n\n---\n\n**Tongue Grab** A creature hit by the dust worm's tongue becomes Grabbed. A creature can sever the tongue with a Strike against AC 21 that deals at least 14 slashing damage. This prevents the worm from using its tongue Strike until it regrows its tongue, which takes 1 day.\n\n**Tongue Reel [1]** **Requirements** The dust worm has Grabbed a creature with its tongue\n\n---\n\n**Effect** The diaspora worm attempts to Reposition the grabbed creature toward the worm. If the grabbed creature is brought to within 10 feet or less of the worm, the worm can attempt to Swallow Whole the creature."
+      "en": "Creature 8 (lg; amphibious, beast)\n\n**Perception** +16; **AC** 26; **Fort** +20, **Ref** +15, **Will** +13; **HP** 137\n\n**Speed** walk 25 feet, swim 40 feet, burrow 30 feet\n\n**Jaws** Strike +20 (reach-10), **Damage** 2d12+9 piercing\n\n**Tongue** Strike +20 (finesse, reach-30), **Damage** \n\n**Psammokinetic Blast** Strike +18 (occult, versatile-s), **Damage** 2d8+9 bludgeoning\n\n**Electrocommunication** Dust worms communicate by shaping and reading electromagnetic fields. This functions like telepathy with creatures that share this ability.\n\n**Electromagnetic Sight** Dust worms sense their surroundings by reading electromagnetic fields, including disruptions caused by creatures or objects. This is a precise sense within the listed range. Intense fields, such as areas emitting radiation or auras of electricity, make creatures within them Concealed to the dust worm.\n\n**Electromagnetic Blindness** Dust worms that take electricity damage must attempt a DC 23 fortitude save.\n\n---\n\n**Critical Success** The worm is unaffected.\n\n**Success** The worm is Dazzled for 1 round.\n\n**Failure** The worm is Blinded for 1 round.\n\n**Critical Failure** The worm is blinded for 1 round, then dazzled for 1 round.\n\n**Sandstorm Veil [2]** **Requirements** The dust worm is in a sandy or junk-ridden environment\n\n---\n\n**Effect** The dust worm uses its magnetic field to kick up a swirling shroud of sand and metallic bits in a 10-foot emanation around itself. This shroud moves with the worm and lasts for 1d6 rounds. The shroud grants the worm resistance 6 to physical damage, and any creature that ends its turn within the area takes 2d6 slashing damage (DC 24 reflex save).\n\n**Swallow Whole [1]** Medium, (1d12+9) bludgeoning, Rupture 14\n\n---\n\n**Tongue Grab** A creature hit by the dust worm's tongue becomes Grabbed. A creature can sever the tongue with a Strike against AC 21 that deals at least 14 slashing damage. This prevents the worm from using its tongue Strike until it regrows its tongue, which takes 1 day.\n\n**Tongue Reel [1]** **Requirements** The dust worm has Grabbed a creature with its tongue\n\n---\n\nIf the grabbed creature is brought to within 10 feet or less of the worm, the worm can attempt to Swallow Whole the creature."
     },
     "type": "monster"
   },
@@ -1425,7 +1425,7 @@
       },
       "ac": 27,
       "action_counts": {
-        "actions": 10
+        "actions": 9
       },
       "condition_immunities": [
         "condition/doomed",
@@ -1504,22 +1504,6 @@
             "reload-1",
             "tracking-1"
           ]
-        },
-        {
-          "bonus": 21,
-          "damage": "2d10+4 piercing",
-          "name": "Shirren-eye Rifle",
-          "traits": [
-            "analog",
-            "deadly-d12",
-            "expend-1",
-            "fatal-d12",
-            "kickback",
-            "reload-1",
-            "tracking-1",
-            "unwieldy",
-            "volley-30"
-          ]
         }
       ],
       "traits": [
@@ -1540,10 +1524,6 @@
           {
             "name": "Semi-Auto Pistol",
             "text_md": "Strike +21 (analog, expend-1, reload-1, tracking-1), **Damage** 2d6+4 piercing"
-          },
-          {
-            "name": "Shirren-eye Rifle",
-            "text_md": "Strike +21 (analog, deadly-d12, expend-1, fatal-d12, kickback, reload-1, tracking-1, unwieldy, volley-30), **Damage** 2d10+4 piercing"
           },
           {
             "name": "Accelerated Response [reaction]",
@@ -1585,7 +1565,7 @@
     "refs": [],
     "section_id": "creatures",
     "text_md": {
-      "en": "Creature 9 (med; construct, robot, tech)\n\n**Perception** +21; **AC** 27; **Fort** +18, **Ref** +21, **Will** +15; **HP** 190\n\n**Speed** walk 40 feet, climb 40 feet\n\n**Nano-edge Rapier** Strike +21 (analog, deadly-d8, disarm, finesse, tracking-1), **Damage** 2d6+7 piercing\n\n**Semi-Auto Pistol** Strike +21 (analog, expend-1, reload-1, tracking-1), **Damage** 2d6+4 piercing\n\n**Shirren-eye Rifle** Strike +21 (analog, deadly-d12, expend-1, fatal-d12, kickback, reload-1, tracking-1, unwieldy, volley-30), **Damage** 2d10+4 piercing\n\n**Accelerated Response [reaction]** **Trigger** The target of the elimination-class assassin robot's Target Tracking attempts a Strike against the robot\n\n---\n\n**Effect** The robot reads its target's movements, gaining a +2 circumstance bonus to AC against the triggering Strike.\n\n**Burn Protocol** The circuitry of an assassin robot self-destructs upon the robot's destruction, making tracing its owner extremely difficult. Add 10 to the DC of a Computers check to recover data from a destroyed assassin robot.\n\n**Holographic Camouflage [1]** **Frequency** once per hour\n\n---\n\n**Effect** The elimination-class assassin robot becomes invisible for 10 minutes. If the robot uses a hostile action or moves more than half its Speed in a single action, the robot becomes visible again after it completes that action.\n\n**Nanite Surge [2]** **Frequency** once per day\n\n---\n\n**Effect** The elimination-class assassin robot restores 45 healing Hit Points to one technological creature or item.\n\n**Retractable Weapons** The elimination-class assassin robot can Interact to draw or retract any of its integrated weapons as a free action. An observer must succeed at a DC 40 perception check to notice a retracted weapon.\n\n**Sneak Attack** The elimination-class assassin robot's Strikes deal an additional 3d6 precision damage to Off-Guard creatures.\n\n**Target Tracking [1]** The elimination-class assassin robot establishes a target lock on a creature it can see within 120 feet. The creature can't become Concealed against the robot or Create A Diversion against the robot. This ability lasts until the robot loses line of sight with the target or the target otherwise becomes hidden."
+      "en": "Creature 9 (med; construct, robot, tech)\n\n**Perception** +21; **AC** 27; **Fort** +18, **Ref** +21, **Will** +15; **HP** 190\n\n**Speed** walk 40 feet, climb 40 feet\n\n**Nano-edge Rapier** Strike +21 (analog, deadly-d8, disarm, finesse, tracking-1), **Damage** 2d6+7 piercing\n\n**Semi-Auto Pistol** Strike +21 (analog, expend-1, reload-1, tracking-1), **Damage** 2d6+4 piercing\n\n**Accelerated Response [reaction]** **Trigger** The target of the elimination-class assassin robot's Target Tracking attempts a Strike against the robot\n\n---\n\n**Effect** The robot reads its target's movements, gaining a +2 circumstance bonus to AC against the triggering Strike.\n\n**Burn Protocol** The circuitry of an assassin robot self-destructs upon the robot's destruction, making tracing its owner extremely difficult. Add 10 to the DC of a Computers check to recover data from a destroyed assassin robot.\n\n**Holographic Camouflage [1]** **Frequency** once per hour\n\n---\n\n**Effect** The elimination-class assassin robot becomes invisible for 10 minutes. If the robot uses a hostile action or moves more than half its Speed in a single action, the robot becomes visible again after it completes that action.\n\n**Nanite Surge [2]** **Frequency** once per day\n\n---\n\n**Effect** The elimination-class assassin robot restores 45 healing Hit Points to one technological creature or item.\n\n**Retractable Weapons** The elimination-class assassin robot can Interact to draw or retract any of its integrated weapons as a free action. An observer must succeed at a DC 40 perception check to notice a retracted weapon.\n\n**Sneak Attack** The elimination-class assassin robot's Strikes deal an additional 3d6 precision damage to Off-Guard creatures.\n\n**Target Tracking [1]** The elimination-class assassin robot establishes a target lock on a creature it can see within 120 feet. The creature can't become Concealed against the robot or Create A Diversion against the robot. This ability lasts until the robot loses line of sight with the target or the target otherwise becomes hidden."
     },
     "type": "monster"
   },

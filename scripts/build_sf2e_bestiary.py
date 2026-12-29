@@ -106,23 +106,23 @@ def creature(doc, conditions, report, relative):
     speeds = {entry["type"]: entry["value"] for entry in (attributes["speed"].get("otherSpeeds") or [])}
     statistic = (system.get("initiative") or {}).get("statistic") or "perception"
     initiative = system["perception"]["mod"] if statistic == "perception" else system["skills"][statistic]["base"]
-    strikes = [strike(item) for item in doc["items"] if item["type"] in ("melee", "ranged")]
     actions = []
     for item in doc["items"]:
+        if item["type"] in ("melee", "ranged", "action") and reserved_terms(item["name"]):
+            report["removed_abilities"].append({"path": relative, "name": item["name"]})
+            continue
         if item["type"] in ("melee", "ranged"):
             found = strike(item)
             traits = f" ({', '.join(found['traits'])})" if found["traits"] else ""
             actions.append({"name": item["name"], "text_md": f"Strike {signed(found['bonus'])}{traits}, **Damage** {found['damage']}"})
         elif item["type"] == "action":
-            if reserved_terms(item["name"]):
-                report["removed_abilities"].append({"path": relative, "name": item["name"]})
-                continue
             body, removed = drop_reserved(to_markdown((item["system"].get("description") or {}).get("value") or ""))
             report["removed_sentences"] += [{"path": relative, "sentence": sentence} for sentence in removed]
             kind = (item["system"].get("actionType") or {}).get("value")
             count = (item["system"].get("actions") or {}).get("value")
             cost = str(count) if kind == "action" and count else COSTS.get(kind)
             actions.append({"name": item["name"] + (f" [{cost}]" if cost else ""), "text_md": body or item["name"]})
+    strikes = [strike(item) for item in doc["items"] if item["type"] in ("melee", "ranged") and not reserved_terms(item["name"])]
     condition_immunities, damage_immunities = text_of(system, conditions)
     data = {
         "level": system["details"]["level"]["value"], "size": system["traits"]["size"]["value"],

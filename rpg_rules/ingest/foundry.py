@@ -11,14 +11,16 @@ import html
 import re
 from html.parser import HTMLParser
 
-# Noms propres de l'univers de Starfinder et de Golarion (Reserved Material de Paizo), recherchés comme mots entiers.
+# Noms propres de l'univers de Starfinder et de Golarion (Reserved Material de Paizo), dont les peuples propres à
+# Starfinder, recherchés comme mots entiers et sans tenir compte de la casse (« the diaspora worm »).
 RESERVED = (
-    "Absalom", "Akiton", "Aballon", "Apostae", "Azlant", "Bretheda", "Castrovel", "Desna", "Diaspora", "Drift Engine",
+    "Absalom", "Akiton", "Aballon", "Apostae", "Azlant", "Barathu", "Bretheda", "Castrovel", "Desna", "Diaspora",
+    "Drift Engine",
     "Drift beacon", "the Drift", "The Drift", "Embri", "Eox", "Golarion", "Hylax", "Ibra", "Idari", "Liavara", "Lost Omens",
     "Near Space", "Pact Worlds", "Pharasma", "Starfinder Society", "Starstone", "Talavet", "Triaxus", "Triune", "Verces",
-    "Weydan", "Yaraesa",
+    "Weydan", "Yaraesa", "Kasatha", "Lashunta", "Pahtra", "Shirren", "Skittermander", "Vesk", "Ysoki",
 )
-RESERVED_RE = re.compile(r"\b(" + "|".join(re.escape(term) for term in RESERVED) + r")\b")
+RESERVED_RE = re.compile(r"\b(" + "|".join(re.escape(term) for term in RESERVED) + r")\b", re.IGNORECASE)
 
 
 def reserved_terms(text):

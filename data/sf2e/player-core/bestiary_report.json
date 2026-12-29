@@ -156,8 +156,18 @@
       "sha256": "2f5e19853f2ee89e291b14aa23885280f862ee12884ffb151252a528b42dcc35"
     }
   ],
-  "removed_abilities": [],
-  "removed_sentences": [],
+  "removed_abilities": [
+    {
+      "name": "Shirren-eye Rifle",
+      "path": "packs/sf2e/alien-core-bestiary/elimination-class-assassin-robot.json"
+    }
+  ],
+  "removed_sentences": [
+    {
+      "path": "packs/sf2e/alien-core-bestiary/dust-worm.json",
+      "sentence": "**Effect** The diaspora worm attempts to Reposition the grabbed creature toward the worm."
+    }
+  ],
   "source": {
     "book": "Starfinder Alien Core",
     "commit": "cdd522a98af56a92a2218c8e04c24a0fe18d11a3",

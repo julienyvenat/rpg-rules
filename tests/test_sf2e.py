@@ -1,10 +1,11 @@
 """Module Starfinder 2e (CDC Systèmes de règles multiples, lot 4, SR-10 à SR-15) : licence ORC, import en anglais,
 trois actions, quatre degrés de réussite, aucun avantage."""
 import re
+from pathlib import Path
 
 import pytest
 
-from rpg_rules.ingest.foundry import drop_reserved, to_markdown
+from rpg_rules.ingest.foundry import drop_reserved, reserved_terms, to_markdown
 
 from .test_core_api import client, service_db  # noqa: F401
 
@@ -157,6 +158,14 @@ def test_foundry_markup_and_reserved_material():
         "| Task | DC |\n|---|---|\n| Climb | 15 |\n\n- **Trained** rope")
     text, removed = drop_reserved("Rules stay. Visit the Pact Worlds today. Drift is a stunt name.\n\nOther block.")
     assert text == "Rules stay. Drift is a stunt name.\n\nOther block." and removed == ["Visit the Pact Worlds today."]
+    assert reserved_terms("The diaspora worm attempts a Shirren-eye shot.") == ["Shirren", "diaspora"]
+
+
+def test_no_reserved_material_in_published_data():
+    """Aucun terme réservé, quelle que soit sa casse, dans les données publiées : noms, frappes et textes compris."""
+    data = Path(__file__).resolve().parent.parent / "data" / "sf2e" / "player-core"
+    for path in [*data.glob("entities/*.json"), *data.glob("resolution_versions/*.json")]:
+        assert reserved_terms(path.read_text(encoding="utf-8")) == [], path.name
 
 
 def test_web_pages_show_the_orc_notice(client):
