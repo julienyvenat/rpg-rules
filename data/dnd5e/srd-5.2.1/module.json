@@ -73,7 +73,7 @@
             "playing-the-game/combat/movement-and-position"
           ]
         },
-        "turn_rules": [
+        "rules": [
           "playing-the-game/combat/the-order-of-combat"
         ]
       },
@@ -102,36 +102,14 @@
     "zones": {
       "package": [
         "zones.shapes",
-        "zones.lingering_triggers"
+        "zones.lingering_triggers",
+        "labels.shape/cone",
+        "labels.shape/cube",
+        "labels.shape/cylinder",
+        "labels.shape/emanation",
+        "labels.shape/line",
+        "labels.shape/sphere"
       ],
-      "data": {
-        "shape_labels": {
-          "cone": {
-            "en": "Cone",
-            "fr": "Cône"
-          },
-          "cube": {
-            "en": "Cube",
-            "fr": "Cube"
-          },
-          "cylinder": {
-            "en": "Cylinder",
-            "fr": "Cylindre"
-          },
-          "emanation": {
-            "en": "Emanation",
-            "fr": "Émanation"
-          },
-          "line": {
-            "en": "Line",
-            "fr": "Ligne"
-          },
-          "sphere": {
-            "en": "Sphere",
-            "fr": "Sphère"
-          }
-        }
-      },
       "routes": [
         "resolve"
       ]

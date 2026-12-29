@@ -2,6 +2,7 @@
 import asyncio
 import json
 import shutil
+from pathlib import Path
 from time import perf_counter
 
 import pytest
@@ -61,7 +62,7 @@ def test_action_economy_currency_zones_and_grid_in_french(client):
     currency = facet("currency")
     assert currency["trade"]["coins"]["gp"] == 100 and currency["coin_labels"]["gp"] == {"name": "Pièce d’or", "abbreviation": "po"}
     zones = facet("zones")
-    assert set(zones["zones"]["shapes"]) == set(zones["shape_labels"]) and zones["shape_labels"]["cone"] == "Cône"
+    assert {f"shape/{key}" for key in zones["zones"]["shapes"]} <= set(zones["labels"]) and zones["labels"]["shape/cone"] == "Cône"
     grid = facet("grid")
     assert grid["zones"] == {"default_cell_feet": 5, "meters_per_foot": 0.3} and "diagonal_method" in grid["distances"]
     abilities = facet("abilities_skills")
@@ -140,6 +141,19 @@ def test_text_only_edition_must_not_provide_facets(data_copy):
     rewrite(data_copy / "text-only" / "v1" / "module.json", lambda m: m["facets"].__setitem__("grid", {"routes": ["sections"]}))
     with pytest.raises(ValueError, match="text-only edition provides no facet"):
         load_modules(data_copy, load_packages(data_copy))
+
+
+def test_rules_cited_by_module_data_exist(client):
+    manifest = json.loads((Path(DEFAULT_DATA) / "dnd5e" / EDITION.removeprefix("dnd5e-") / "module.json").read_text(encoding="utf-8"))
+
+    def rules(value):
+        if isinstance(value, dict):
+            return [*value.get("rules", []), *(r for k, v in value.items() if k != "rules" for r in rules(v))]
+        return [r for item in value for r in rules(item)] if isinstance(value, list) else []
+    cited = {rule for facet in manifest["facets"].values() if facet for rule in rules(facet.get("data", {}))}
+    assert len(cited) >= 5
+    for section in cited:
+        assert client.get(f"{BASE}/sections/{section}").status_code == 200, section
 
 
 def test_published_modules_are_valid():

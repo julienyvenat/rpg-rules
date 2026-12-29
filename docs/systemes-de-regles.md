@@ -44,7 +44,7 @@ dans cet ordre** :
 | `action_economy` | Économie d'action : ce qu'un personnage fait par tour, déplacement, durée du round |
 | `abilities_skills` | Caractéristiques et compétences |
 | `conditions` | États exécutables |
-| `zones` | Formes de zones et leurs libellés |
+| `zones` | Formes de zones (libellés lus dans le paquet) |
 | `grid` | Distances et grille : taille de case, conversion en mètres, diagonales, terrain, hauteur |
 | `progression` | XP, niveaux, montée de niveau |
 | `currency` | Monnaie (pièces, valeurs, libellés, abréviations) et prix |

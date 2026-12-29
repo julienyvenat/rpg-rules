@@ -14,7 +14,6 @@ from typing import Literal
 from pydantic import BaseModel, ConfigDict, Field
 
 from rpg_rules.core.repository import NotFound, language
-
 from rpg_rules.engine.package import content_hash
 
 # Facettes de SR-1, dans l'ordre du CDC.
@@ -123,8 +122,8 @@ def validate_manifest(value, edition, packages):
         unknown = set(facet["routes"]) - set(ROUTES)
         if unknown:
             raise ValueError(f"Unknown route {sorted(unknown)[0]} in facet {key} of module {edition['id']}")
-    if latest is not None and latest["kernel"]["id"] not in KERNELS:
-        raise ValueError(f"Unknown kernel for module {edition['id']}")
+    if latest is not None and not callable(getattr(KERNELS.get(latest["kernel"]["id"]), "describe", None)):
+        raise ValueError(f"Unknown kernel for module {edition['id']}, or kernel without describe()")
     manifest["sha256"] = content_hash(value)
     return manifest
 
@@ -161,7 +160,9 @@ class Modules:
         if key not in self.cache:
             if len(self.cache) >= MAX_CACHE:
                 self.cache.clear()
-            self.cache[key] = build()
+            value = build()
+            self.cache[key] = value  # routes synchrones dans un pool de threads : rendre la valeur construite, pas une relecture
+            return value
         return self.cache[key]
 
     def describe(self, edition, lang="en"):
@@ -205,8 +206,9 @@ class Modules:
                 from rpg_rules.engine.kernels import KERNELS
                 data["kernel"] = {"id": package["kernel"]["id"],
                                   **KERNELS[package["kernel"]["id"]].describe(package["kernel"]["params"])}
-            if package is not None and "labels" not in spec["package"]:
-                data["labels"] = {key: package["labels"][key] for key in sorted(labels_used(data, package["labels"]))}
+            if package is not None:
+                used = labels_used(data, package["labels"])
+                data.setdefault("labels", {}).update({key: package["labels"][key] for key in sorted(used)})
             return {"module": {"id": edition, "version": manifest["version"], "sha256": manifest["sha256"]},
                     "facet": facet, "name": FACETS[facet][lang], "catalog": catalog,
                     "data": localized(data, lang), "routes": self.routes(edition, spec["routes"])}
