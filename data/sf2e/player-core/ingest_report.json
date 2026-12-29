@@ -9,7 +9,7 @@
     "feat": 77,
     "feature": 68,
     "heritage": 7,
-    "weapon": 73
+    "weapon": 71
   },
   "files": [
     {
@@ -2087,8 +2087,16 @@
       "sentence": "*Humans are known for their ability to adapt and thrive in the most challenging situations, including the mysterious loss of their home world, Golarion."
     },
     {
+      "path": "packs/sf2e/backgrounds/player-core/cleaner.json",
+      "sentence": "Whether you worked under the table for legitimate clients like AbadarCorp or learned your trade working for shady organizations and crime bosses, you know how to leave a crime scene as good as new."
+    },
+    {
       "path": "packs/sf2e/backgrounds/player-core/dream-prophet.json",
       "sentence": "You might find meaning in the Liavaran Dreamers' songs, recognize potential for universal change in the Newborn's birth, or embrace some other cosmic mystery."
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/recluse.json",
+      "sentence": "You thought you put your past behind you, until a new disciple or an old enemy dragged you back into a life of adventure."
     },
     {
       "path": "packs/sf2e/backgrounds/player-core/street-rat.json",
@@ -2105,6 +2113,10 @@
     {
       "path": "packs/sf2e/class-features/soldier/fighting-styles/close-quarters.json",
       "sentence": "You might be a veteran Veskarium trooper who knows their way around a doshko or a devotee of Zon-Shelyn dealing holy wrath with a painglaive."
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/paradox.json",
+      "sentence": "Gap Influenced"
     },
     {
       "path": "packs/sf2e/equipment/armors/quilted-armor.json",
@@ -2498,15 +2510,15 @@
     },
     {
       "path": "packs/sf2e/backgrounds/player-core/brutaris-player.json",
-      "reason": "name of a sport of the setting"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/backgrounds/player-core/disciple.json",
-      "reason": "needs a deity (Reserved Material)"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/backgrounds/player-core/raised-by-belief.json",
-      "reason": "needs a deity (Reserved Material)"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/backgrounds/player-core/spacefarer.json",
@@ -2726,7 +2738,7 @@
     },
     {
       "path": "packs/sf2e/class-features/witchwarper/paradoxes/gap-influenced.json",
-      "reason": "named after an event of the setting (the Gap)"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/ancestry-equipment/armored-copi-exoskeleton.json",
@@ -2754,7 +2766,7 @@
     },
     {
       "path": "packs/sf2e/equipment/ancestry-equipment/vesk-scales.json",
-      "reason": "named after a people of the setting"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/armors/abadarcorp-travel-suit.json",
@@ -2774,15 +2786,15 @@
     },
     {
       "path": "packs/sf2e/equipment/armors/defrex-hide.json",
-      "reason": "named after a creature of the setting"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/armors/hidden-soldier-armor.json",
-      "reason": "named after an organization of the setting"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/armors/kyokor-plating.json",
-      "reason": "named after a creature of the setting"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/armors/lucidity-shawl.json",
@@ -2798,11 +2810,11 @@
     },
     {
       "path": "packs/sf2e/equipment/armors/shotalashu-armor.json",
-      "reason": "named after a creature of the setting"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/armors/skyfire-armor.json",
-      "reason": "named after an organization of the setting (Skyfire Legion)"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/armors/veskarium-brigandine.json",
@@ -2858,7 +2870,7 @@
     },
     {
       "path": "packs/sf2e/equipment/weapons/aucturnite-chakram.json",
-      "reason": "named after a planet of the setting"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/weapons/battlement-doshkalani.json",
@@ -2906,7 +2918,7 @@
     },
     {
       "path": "packs/sf2e/equipment/weapons/doshko.json",
-      "reason": "weapon of a people of the setting"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/weapons/grapnel-pick.json",
@@ -2950,15 +2962,23 @@
     },
     {
       "path": "packs/sf2e/equipment/weapons/plasma-doshko.json",
-      "reason": "weapon of a people of the setting"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/weapons/psyche-pistol.json",
       "reason": "not ORC Starfinder Player Core"
     },
     {
+      "path": "packs/sf2e/equipment/weapons/puzzleblade.json",
+      "reason": "item of a people of the setting"
+    },
+    {
       "path": "packs/sf2e/equipment/weapons/replica-zo-microphone.json",
       "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/shirren-eye-rifle.json",
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/weapons/shobhad-longrifle.json",
@@ -2966,7 +2986,7 @@
     },
     {
       "path": "packs/sf2e/equipment/weapons/skyfire-sword.json",
-      "reason": "named after an organization of the setting (Skyfire Legion)"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/equipment/weapons/syringe-skewer.json",
@@ -3026,7 +3046,7 @@
     },
     {
       "path": "packs/sf2e/feats/skill/level-7/religious-talisman.json",
-      "reason": "needs a deity (Reserved Material)"
+      "reason": "reserved name"
     },
     {
       "path": "packs/sf2e/feats/class/mystic/level-1/divine-bond.json",

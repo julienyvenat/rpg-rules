@@ -130,7 +130,13 @@ entrée par entrée, en plus de la liste `RESERVED` :
 - `EXCLUDED` écarte une entrée dont le nom vient de l'univers (organisation,
   planète, créature, peuple) ou dont la règle exige une divinité ;
 - un historique dont la connaissance (Lore) cite un terme réservé, ou dont
-  un don accordé est écarté, est écarté aussi.
+  un don accordé est écarté, est écarté aussi ;
+- les noms des peuples de l'univers (toutes les ascendances du paquet hors
+  noms communs) et des entrées écartées sont cherchés sans tenir compte de la
+  casse, adjectifs compris (« kasathan ») : une entrée qui en porte un dans son
+  nom est écartée, une arme ou armure dont le texte en cite un aussi (arme d'un
+  peuple), une phrase qui en cite un est retirée, un trait qui en est un est
+  retiré.
 
 Chaque écart est écrit dans `ingest_report.json` avec sa raison. Restent hors
 import : les sorts, les langues, les crédits de départ et les créatures.

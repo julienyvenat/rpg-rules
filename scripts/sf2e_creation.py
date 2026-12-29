@@ -26,6 +26,9 @@ REPRINTED_FROM = "Pathfinder Player Core"
 CLASSES = ("envoy", "mystic", "operative", "solarian", "soldier", "witchwarper")
 # Noms de peuples de l'univers (vesk, ysoki, lashunta…) : noms propres possibles, donc Reserved Material par prudence.
 ANCESTRIES = ("human", "android")
+# Ascendances du paquet au nom commun ; toutes les autres sont des peuples de l'univers, cherchés comme termes réservés
+# dans les noms, les textes et les traits de la référence de création (`setting_terms`).
+COMMON_ANCESTRIES = ("human", "android", "dwarf", "elf", "gnome", "goblin", "halfling", "orc")
 OPTION_TAGS = {"envoy-leadership-style": "envoy", "mystic-connection": "mystic", "operative-specialization": "operative",
                "soldier-fighting-style": "soldier", "witchwarper-paradox": "witchwarper",
                "witchwarper-anchor": "witchwarper"}
@@ -302,9 +305,20 @@ def prerequisites(texts):
     return needs
 
 
+def setting_terms(source):
+    """Noms des peuples de l'univers (ascendances du paquet hors `COMMON_ANCESTRIES`) et des entrées écartées par
+    `EXCLUDED` : une phrase qui les cite est retirée, une entrée ou un trait qui les porte est écarté."""
+    excluded = {ref.split("/", 1)[1] for ref in EXCLUDED}
+    names = {doc["name"] for pack, _, _, doc in source.docs
+             if (pack == "ancestries" and slugify(doc["name"]) not in COMMON_ANCESTRIES) or slugify(doc["name"]) in excluded}
+    return re.compile(r"\b(" + "|".join(re.escape(n) for n in sorted(names, key=len, reverse=True)) + r")(?:s|n|ns|an|ans)?\b", re.I), \
+        {slugify(name) for name in names}
+
+
 def build(root, edition, report):
     """-> (entités par type, schémas, sections, données de la facette character_creation)."""
     source = Source(root)
+    setting, setting_slugs = setting_terms(source)
     entities = {typ: {} for typ in SCHEMAS}
     creation = {"ancestries": {}, "heritages": {}, "backgrounds": {}, "classes": {}, "features": {}, "feats": {},
                 "armor": {}, "weapons": {}}
@@ -318,8 +332,10 @@ def build(root, edition, report):
         reason = None
         if not from_book(doc):
             reason = f"not ORC {BOOK}"
-        elif reserved_terms(doc["name"]):
+        elif reserved_terms(doc["name"]) or setting.search(doc["name"]):
             reason = "reserved name"
+        elif typ in ("armor", "weapon") and setting.search((doc["system"].get("description") or {}).get("value") or ""):
+            reason = "item of a people of the setting"
         elif ref in EXCLUDED:
             reason = EXCLUDED[ref]
         elif ref in entities[typ]:
@@ -328,12 +344,26 @@ def build(root, edition, report):
             report["skipped"].append({"path": relative, "reason": reason})
             return None
         text, removed = drop_reserved(to_markdown(((doc["system"].get("description") or {}).get("value")) or ""))
-        report["removed_sentences"] += [{"path": relative, "sentence": sentence} for sentence in removed]
+        text, more = drop_setting(text)
+        report["removed_sentences"] += [{"path": relative, "sentence": sentence} for sentence in removed + more]
+        if "traits" in data:
+            data["traits"] = [trait for trait in data["traits"] if trait not in setting_slugs]
         entities[typ][ref] = {"edition_id": edition, "id": ref, "type": typ, "section_id": SECTION_OF[typ],
                               "name": {"en": doc["name"]}, "data": data, "localized": {"en": {}},
                               "text_md": {"en": text}, "page": {"en": None}, "refs": []}
         names[ref] = doc["name"]
         return ref
+
+    def drop_setting(text):
+        """Retire chaque phrase (ou élément de liste) qui cite un peuple ou une entrée écartée de l'univers."""
+        kept_blocks, removed = [], []
+        for block in text.split("\n"):
+            sentences = re.split(r"(?<=[.!?])\s+", block)
+            removed += [s for s in sentences if setting.search(s)]
+            line = " ".join(s for s in sentences if not setting.search(s))
+            if line.strip() or not block.strip():
+                kept_blocks.append(line)
+        return re.sub(r"\n{3,}", "\n\n", "\n".join(kept_blocks)).strip(), removed
 
     paths = {id(doc): (path, raw) for _, path, raw, doc in source.docs}
 
@@ -373,6 +403,15 @@ def build(root, edition, report):
             value["affects"] = sorted(affects)
         return value
 
+    def own_rules(doc):
+        """Statistiques touchées par les règles portées par la classe ou l'ascendance elle-même (l'Envoy : une
+        compétence au choix). Aucune n'est calculée : un rang de compétence fixe ou une entrée accordée y est compté
+        comme touché, sans cas dans le paquet aujourd'hui."""
+        effects, granted, affects = analyse(source, doc)
+        affects |= {"skills"} if effects else set()
+        affects |= {"*"} if granted else set()
+        return {"affects": sorted(affects)} if affects else {}
+
     for pack, path, raw, doc in source.docs:
         system = doc["system"]
         traits = sorted((system.get("traits") or {}).get("value") or [])
@@ -383,7 +422,7 @@ def build(root, edition, report):
             ref = keep("ancestry", doc, path, raw, data)
             if ref:
                 creation["ancestries"][ref] = {k: data[k] for k in ("hp", "size", "speed", "boosts", "flaws", "vision")} \
-                    | {"heritages": [], "feats": []}
+                    | {"heritages": [], "feats": []} | own_rules(doc)
         elif pack == "ancestries" and publication(doc).get("title") == BOOK:
             report["skipped"].append({"path": str(path.relative_to(root)),
                                       "reason": "ancestry named after a people of the setting (possible proper noun)"})
@@ -408,7 +447,7 @@ def build(root, edition, report):
                 "skills": {"trained": [s for s in skills["value"] if s in SKILLS], "additional": skills["additional"]},
                 "defenses": {k: system["defenses"][k] for k in ("unarmored", "light", "medium", "heavy")},
                 "attacks": {k: system["attacks"][k] for k in ("unarmed", "simple", "martial", "advanced")},
-                "features": [], "options": {}, "feats": []}
+                "features": [], "options": {}, "feats": []} | own_rules(doc)
             for item in system["items"].values():
                 feature = source.resolve(item["uuid"])
                 if item["level"] != 1 or feature is None:
@@ -467,7 +506,8 @@ def build(root, edition, report):
                         "check_penalty": system.get("checkPenalty") or 0, "price": price(system), "traits": traits}
                 if (ref := keep("armor", doc, path, raw, data)):
                     creation["armor"][ref] = {k: data[k] for k in ("category", "ac_bonus", "dex_cap", "strength",
-                                                                   "speed_penalty", "price")}
+                                                                   "speed_penalty", "check_penalty", "price")}
+                    creation["armor"][ref]["flexible"] = "flexible" in traits
             else:
                 damage = system.get("damage") or {}
                 data = {"category": system["category"], "group": system.get("group"),
@@ -521,7 +561,10 @@ def build(root, edition, report):
             "speed": {"label": LABEL("Speed", "Vitesse")},
         },
         "skills": {"additional_attribute": "int", "lore_label": LABEL("Lore", "Connaissance")},
-        "armor_rules": {"strength_reduces_speed_penalty_ft": 5},
+        # Malus d'armure aux tests : sur les compétences de FOR et de DEX, sauf si la FOR atteint celle de l'armure ;
+        # une armure « flexible » n'en donne pas en Acrobaties ni en Athlétisme.
+        "armor_rules": {"strength_reduces_speed_penalty_ft": 5, "check_penalty_attributes": ["str", "dex"],
+                        "flexible_exempt_skills": ["acrobatics", "athletics"]},
         "scope": {"level": 1, "spells": False, "languages": False, "starting_credits": False,
                   "effects": "skill ranks granted by options; other effects are listed in `affects`, not computed"},
         **{key: {ref: creation[key][ref] for ref in sorted(creation[key])} for key in creation},

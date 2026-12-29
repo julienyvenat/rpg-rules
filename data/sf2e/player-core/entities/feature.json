@@ -872,18 +872,8 @@
       "class": null,
       "option_of": null,
       "traits": [
-        "barathu",
-        "contemplative",
-        "entu-colony",
-        "formian",
-        "hardor",
         "human",
-        "khizar",
-        "lashunta",
-        "mecenaic",
-        "orocoran",
-        "ratfolk",
-        "shirren"
+        "ratfolk"
       ]
     },
     "edition_id": "sf2e-player-core",
@@ -1081,7 +1071,7 @@
     "refs": [],
     "section_id": "features",
     "text_md": {
-      "en": "Your existence is contrary to the status quo of the universe, causing quantum ripples that empower your spellcasting talent and open doorways to other worlds. Perhaps you're from an alternate reality or a different timeline, or perhaps you experienced an unnatural phenomenon that altered your path, discovered a time-glitching alien device, or wrote a treatise on quantum magical theory. Whatever your story, you've become a living paradox.\n\nAt 1st level, choose your paradox. Your chosen paradox determines the tradition of your spells, additional trained skills, additional spells you learn, and the effects of your quantum field. You also gain Focus Points and special focus spells called warp spells based on your paradox.\n\nAnalyst\n\nAnomaly\n\nGap Influenced\n\nPrecog"
+      "en": "Your existence is contrary to the status quo of the universe, causing quantum ripples that empower your spellcasting talent and open doorways to other worlds. Perhaps you're from an alternate reality or a different timeline, or perhaps you experienced an unnatural phenomenon that altered your path, discovered a time-glitching alien device, or wrote a treatise on quantum magical theory. Whatever your story, you've become a living paradox.\n\nAt 1st level, choose your paradox. Your chosen paradox determines the tradition of your spells, additional trained skills, additional spells you learn, and the effects of your quantum field. You also gain Focus Points and special focus spells called warp spells based on your paradox.\n\nAnalyst\n\nAnomaly\n\nPrecog"
     },
     "type": "feature"
   },

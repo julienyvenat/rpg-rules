@@ -1,5 +1,6 @@
 """Module Starfinder 2e (CDC Systèmes de règles multiples, lot 4, SR-10 à SR-15) : licence ORC, import en anglais,
 trois actions, quatre degrés de réussite, aucun avantage."""
+import json
 import re
 
 import pytest
@@ -173,7 +174,7 @@ def test_web_pages_show_the_orc_notice(client):
 
 ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
 CREATION_TYPES = {"ancestry": 2, "heritage": 7, "background": 35, "class": 6, "feature": 68, "feat": 77, "armor": 13,
-                  "weapon": 73}
+                  "weapon": 71}
 
 
 def test_character_creation_facet_refers_to_imported_entries(client):
@@ -213,5 +214,41 @@ def test_creation_reference_is_filtered_and_clean(client):
             leftover = re.search(r"\[\[/|@[A-Za-z]+\[|\]\]\{|</?[a-z]+[ >/]", entity["text_md"])
             assert leftover is None, (item["id"], leftover and leftover.group(0))
             assert not reserved_terms(entity["name"] + "\n" + entity["text_md"]), item["id"]
-    for ref in ("ancestry/vesk", "ancestry/ysoki", "background/disciple", "armor/skyfire-armor", "weapon/doshko"):
+    for ref in ("ancestry/vesk", "ancestry/ysoki", "background/disciple", "armor/skyfire-armor", "weapon/doshko",
+                "weapon/shirren-eye-rifle", "weapon/puzzleblade", "feature/gap-influenced"):
         assert client.get(f"/api/v1/editions/{SF}/entities/{ref}").status_code == 404, ref
+
+
+# Peuples de l'univers : ascendances du paquet `packs/sf2e/ancestries` hors noms communs (liste tenue ici, à part du
+# filtre de l'import, pour qu'une erreur du filtre ne se cache pas derrière elle-même).
+SETTING_PEOPLES = (
+    "Astrazoan", "Atraxid", "Bantrid", "Barathu", "Binnaquid", "Brenneri", "Contemplative", "Copaxi", "Dragonkin",
+    "Elebrian", "Entu Colony", "Fonqugon", "Formian", "G'folian", "Gnarefuroid", "Hardor", "Ijtikri", "Ikeshti",
+    "Izalguun", "Kalo", "Kasatha", "Khizar", "Lashunta", "Leshy", "Living Hologram", "Madrosarai", "Maraquoi", "Mecenaic",
+    "Moyishuu", "Novian", "Nuar", "Ord", "Orocoran", "Osharu", "Pahtra", "Phasorq", "Raxilite", "Ryphorian", "SRO",
+    "Sarcesian", "Shirren", "Shobhad", "Skittermander", "Talphi", "Trox", "Urog", "Verthani", "Vesk", "Vlaka",
+    "Vulkarisu", "Worlanisi", "Ysoki")
+
+
+def test_creation_reference_names_no_people_of_the_setting(client):
+    """Revue YVE-505 : ni nom, ni texte, ni trait de la référence de création ne cite un peuple de l'univers, une
+    entrée écartée ou AbadarCorp (filtre insensible à la casse, adjectifs compris : kasathan)."""
+    terms = [re.escape(t) for t in SETTING_PEOPLES] + [re.escape(t.replace(" ", "-").replace("'", "").lower())
+                                                       for t in SETTING_PEOPLES] + ["AbadarCorp", "Gap Influenced", "doshko"]
+    pattern = re.compile(r"\b(" + "|".join(terms) + r")(s|n|ns|an|ans)?\b", re.I)
+    for typ in CREATION_TYPES:
+        items = client.get(f"/api/v1/editions/{SF}/entities", params={"type": typ, "limit": 200}).json()["items"]
+        for item in items:
+            entity = client.get(f"/api/v1/editions/{SF}/entities/{item['id']}").json()["data"]
+            found = pattern.search(json.dumps([entity["name"], entity["text_md"], entity["data"]], ensure_ascii=False))
+            assert found is None, (item["id"], found and found.group(0))
+    facet = client.get(f"/api/v1/editions/{SF}/module/character_creation").json()["data"]["data"]
+    assert facet["armor"]["armor/aegis-series"].items() >= {"check_penalty": -3, "strength": 3, "flexible": False}.items()
+
+
+def test_rules_on_the_class_itself_are_not_dropped(client):
+    """Revue YVE-505 : la classe Envoy porte elle-même un choix de compétence (Deception, Diplomacy ou Intimidation) ;
+    la facette le dit, pour que la fiche ne montre pas ses compétences comme calculées."""
+    facet = client.get(f"/api/v1/editions/{SF}/module/character_creation").json()["data"]["data"]
+    assert "skills" in facet["classes"]["class/envoy"]["affects"]
+    assert "affects" not in facet["classes"]["class/soldier"]

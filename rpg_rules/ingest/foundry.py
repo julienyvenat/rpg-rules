@@ -13,7 +13,7 @@ from html.parser import HTMLParser
 
 # Noms propres de l'univers de Starfinder et de Golarion (Reserved Material de Paizo), recherchés comme mots entiers.
 RESERVED = (
-    "Abadar", "Abadarcorp", "Absalom", "Akiton", "Aballon", "Apostae", "Aucturn", "Azlant", "Azlanti", "Bretheda",
+    "Abadar", "Abadarcorp", "AbadarCorp", "Absalom", "Akiton", "Aballon", "Apostae", "Aucturn", "Azlant", "Azlanti", "Bretheda",
     "Castrovel", "Daimalko", "Desna", "Diaspora", "Drift Engine", "Drift Lore", "Drift beacon", "the Drift", "The Drift",
     "Embri", "Eox", "the Gap", "The Gap", "Golarion", "Hylax", "Ibra", "Idari", "Liavara", "Liavaran", "Lost Omens",
     "Near Space", "the Newborn", "Pact Worlds", "Pharasma", "Pulonis", "Skyfire Legion", "Starfinder Society", "Starstone",

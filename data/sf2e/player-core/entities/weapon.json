@@ -1478,36 +1478,6 @@
   {
     "data": {
       "category": "simple",
-      "damage": "1d8 slashing",
-      "group": "sword",
-      "price": 15,
-      "range": null,
-      "traits": [
-        "analog",
-        "breakdown"
-      ]
-    },
-    "edition_id": "sf2e-player-core",
-    "id": "weapon/puzzleblade",
-    "localized": {
-      "en": {}
-    },
-    "name": {
-      "en": "Puzzleblade"
-    },
-    "page": {
-      "en": null
-    },
-    "refs": [],
-    "section_id": "weapons",
-    "text_md": {
-      "en": "**Upgrades:** 1\n\n---\n\nThis kasathan sword breaks down into interlocking pieces for storage and transport. Traditionalists practice the art of ritually assembling puzzleblades, with different pieces symbolizing the kasathan virtues of conviction, dedication, moderation, and tradition. Criminals and smugglers value the puzzleblade for its discreet design."
-    },
-    "type": "weapon"
-  },
-  {
-    "data": {
-      "category": "simple",
       "damage": "1d8 bludgeoning",
       "group": "projectile",
       "price": 45,
@@ -1718,39 +1688,6 @@
     "section_id": "weapons",
     "text_md": {
       "en": "**Upgrades:** 1\n\n---\n\nThis pistol automatically ejects used cartridges and loads new ammunition after every shot fired."
-    },
-    "type": "weapon"
-  },
-  {
-    "data": {
-      "category": "martial",
-      "damage": "1d8 piercing",
-      "group": "sniper",
-      "price": 80,
-      "range": 120,
-      "traits": [
-        "analog",
-        "fatal-d10",
-        "kickback",
-        "unwieldy",
-        "volley-30"
-      ]
-    },
-    "edition_id": "sf2e-player-core",
-    "id": "weapon/shirren-eye-rifle",
-    "localized": {
-      "en": {}
-    },
-    "name": {
-      "en": "Shirren-eye Rifle"
-    },
-    "page": {
-      "en": null
-    },
-    "refs": [],
-    "section_id": "weapons",
-    "text_md": {
-      "en": "**Upgrades:** 1\n\n---\n\nThis sniper rifle comes with a compound technological scope that allows snipers to adjust focus and magnification with natural eye movements instead of using moving parts that might disrupt their aim."
     },
     "type": "weapon"
   },

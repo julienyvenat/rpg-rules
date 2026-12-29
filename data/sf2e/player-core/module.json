@@ -468,7 +468,15 @@
           }
         },
         "armor_rules": {
-          "strength_reduces_speed_penalty_ft": 5
+          "strength_reduces_speed_penalty_ft": 5,
+          "check_penalty_attributes": [
+            "str",
+            "dex"
+          ],
+          "flexible_exempt_skills": [
+            "acrobatics",
+            "athletics"
+          ]
         },
         "scope": {
           "level": 1,
@@ -1517,6 +1525,9 @@
               "feat/size-up",
               "feat/take-em-alive",
               "feat/watch-out"
+            ],
+            "affects": [
+              "skills"
             ]
           },
           "class/mystic": {
@@ -2618,7 +2629,9 @@
             "dex_cap": 0,
             "strength": 3,
             "speed_penalty": -10,
-            "price": 300
+            "check_penalty": -3,
+            "price": 300,
+            "flexible": false
           },
           "armor/armored-coat": {
             "category": "light",
@@ -2626,7 +2639,9 @@
             "dex_cap": 2,
             "strength": 2,
             "speed_penalty": 0,
-            "price": 20
+            "check_penalty": -1,
+            "price": 20,
+            "flexible": true
           },
           "armor/carbon-skin": {
             "category": "light",
@@ -2634,7 +2649,9 @@
             "dex_cap": 4,
             "strength": 0,
             "speed_penalty": 0,
-            "price": 30
+            "check_penalty": -1,
+            "price": 30,
+            "flexible": false
           },
           "armor/defiance-series": {
             "category": "heavy",
@@ -2642,7 +2659,9 @@
             "dex_cap": 1,
             "strength": 3,
             "speed_penalty": -10,
-            "price": 200
+            "check_penalty": -3,
+            "price": 200,
+            "flexible": false
           },
           "armor/estex-suit": {
             "category": "light",
@@ -2650,7 +2669,9 @@
             "dex_cap": 3,
             "strength": 1,
             "speed_penalty": 0,
-            "price": 30
+            "check_penalty": -1,
+            "price": 30,
+            "flexible": true
           },
           "armor/freebooter-armor": {
             "category": "medium",
@@ -2658,7 +2679,9 @@
             "dex_cap": 1,
             "strength": 3,
             "speed_penalty": -5,
-            "price": 65
+            "check_penalty": -2,
+            "price": 65,
+            "flexible": false
           },
           "armor/hardlight-series": {
             "category": "light",
@@ -2666,7 +2689,9 @@
             "dex_cap": 3,
             "strength": 1,
             "speed_penalty": 0,
-            "price": 50
+            "check_penalty": -1,
+            "price": 50,
+            "flexible": true
           },
           "armor/microcord-armor": {
             "category": "light",
@@ -2674,7 +2699,9 @@
             "dex_cap": 3,
             "strength": 1,
             "speed_penalty": 0,
-            "price": 25
+            "check_penalty": -1,
+            "price": 25,
+            "flexible": false
           },
           "armor/quilted-armor": {
             "category": "light",
@@ -2682,7 +2709,9 @@
             "dex_cap": 2,
             "strength": 1,
             "speed_penalty": 0,
-            "price": 15
+            "check_penalty": -1,
+            "price": 15,
+            "flexible": false
           },
           "armor/second-skin": {
             "category": "light",
@@ -2690,7 +2719,9 @@
             "dex_cap": 4,
             "strength": 0,
             "speed_penalty": 0,
-            "price": 20
+            "check_penalty": -1,
+            "price": 20,
+            "flexible": true
           },
           "armor/swarmsuit": {
             "category": "medium",
@@ -2698,7 +2729,9 @@
             "dex_cap": 1,
             "strength": 3,
             "speed_penalty": -5,
-            "price": 75
+            "check_penalty": -2,
+            "price": 75,
+            "flexible": true
           },
           "armor/tempweave": {
             "category": "light",
@@ -2706,7 +2739,9 @@
             "dex_cap": 4,
             "strength": 0,
             "speed_penalty": 0,
-            "price": 45
+            "check_penalty": -1,
+            "price": 45,
+            "flexible": false
           },
           "armor/thinplate": {
             "category": "heavy",
@@ -2714,7 +2749,9 @@
             "dex_cap": 1,
             "strength": 3,
             "speed_penalty": -10,
-            "price": 275
+            "check_penalty": -3,
+            "price": 275,
+            "flexible": false
           }
         },
         "weapons": {
@@ -2906,10 +2943,6 @@
             "category": "simple",
             "price": 30
           },
-          "weapon/puzzleblade": {
-            "category": "simple",
-            "price": 15
-          },
           "weapon/reaction-breacher": {
             "category": "simple",
             "price": 45
@@ -2937,10 +2970,6 @@
           "weapon/semi-auto-pistol": {
             "category": "simple",
             "price": 30
-          },
-          "weapon/shirren-eye-rifle": {
-            "category": "martial",
-            "price": 80
           },
           "weapon/shock-pad": {
             "category": "simple",
@@ -3267,7 +3296,6 @@
           "weapon/polyglove": "Polyglove",
           "weapon/pulse-gauntlet": "Pulse Gauntlet",
           "weapon/pulsecaster-pistol": "Pulsecaster Pistol",
-          "weapon/puzzleblade": "Puzzleblade",
           "weapon/reaction-breacher": "Reaction Breacher",
           "weapon/rotating-pistol": "Rotating Pistol",
           "weapon/rotolaser": "Rotolaser",
@@ -3275,7 +3303,6 @@
           "weapon/screamer": "Screamer",
           "weapon/seeker-rifle": "Seeker Rifle",
           "weapon/semi-auto-pistol": "Semi-Auto Pistol",
-          "weapon/shirren-eye-rifle": "Shirren-eye Rifle",
           "weapon/shock-pad": "Shock Pad",
           "weapon/shock-truncheon": "Shock Truncheon",
           "weapon/shooting-starknife": "Shooting Starknife",

@@ -203,7 +203,7 @@
     "refs": [],
     "section_id": "backgrounds",
     "text_md": {
-      "en": "You know how to remove all traces of a crime. Whether you worked under the table for legitimate clients like AbadarCorp or learned your trade working for shady organizations and crime bosses, you know how to leave a crime scene as good as new.\n\nChoose two attribute boosts. One must be to **Dexterity** or **Charisma**, and one is a free attribute boost.\n\nYou're trained in the Deception skill and Underworld Lore skill. You gain the Without a Trace skill feat."
+      "en": "You know how to remove all traces of a crime.\n\nChoose two attribute boosts. One must be to **Dexterity** or **Charisma**, and one is a free attribute boost.\n\nYou're trained in the Deception skill and Underworld Lore skill. You gain the Without a Trace skill feat."
     },
     "type": "background"
   },
@@ -1031,7 +1031,7 @@
     "refs": [],
     "section_id": "backgrounds",
     "text_md": {
-      "en": "You used to be someone, but that was in another life. You keep to yourself these days, eking out an existence as a hermit in the wilderness or a loner in a rundown neighborhood. You thought you put your past behind you, until a new disciple or an old enemy dragged you back into a life of adventure.\n\nChoose two attribute boosts. One must be to **Constitution** or **Wisdom**, and one is a free attribute boost.\n\nYou're trained in the Survival skill and a Lore skill related to your former life. You gain the Dubious Knowledge skill feat."
+      "en": "You used to be someone, but that was in another life. You keep to yourself these days, eking out an existence as a hermit in the wilderness or a loner in a rundown neighborhood.\n\nChoose two attribute boosts. One must be to **Constitution** or **Wisdom**, and one is a free attribute boost.\n\nYou're trained in the Survival skill and a Lore skill related to your former life. You gain the Dubious Knowledge skill feat."
     },
     "type": "background"
   },
