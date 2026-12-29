@@ -162,6 +162,10 @@ briques.
 Le [contrat d’état de jeu](docs/game-state.md) détaille les ressources couvertes,
 les preuves serveur des repos et les effets explicitement refusés.
 
+[Systèmes de règles multiples](docs/systemes-de-regles.md) : la règle « rien de
+propre à la 5e n'est figé : tout vient du module de règles », la grille pour
+repérer en revue ce qui l'enfreint, et la relecture des CDC existants (lot 0).
+
 ## Tests de caractéristique (lot 2 JDR 4.0, FP-8)
 
 `GET /api/v1/editions/dnd5e-srd-5.2.1/check-rules?lang=fr` et l'outil MCP
