@@ -13,18 +13,19 @@ from html.parser import HTMLParser
 
 # Noms propres de l'univers de Starfinder et de Golarion (Reserved Material de Paizo), recherchés comme mots entiers.
 RESERVED = (
-    "Abadar", "Abadarcorp", "AbadarCorp", "Absalom", "Akiton", "Aballon", "Apostae", "Aucturn", "Azlant", "Azlanti", "Bretheda",
-    "Castrovel", "Daimalko", "Desna", "Drift Engine", "Drift Lore", "Drift beacon", "the Drift", "The Drift",
-    "Embri", "Eox", "the Gap", "The Gap", "Golarion", "Hylax", "Ibra", "Idari", "Liavara", "Liavaran", "Lost Omens",
-    "Near Space", "the Newborn", "Pact Worlds", "Pharasma", "Pulonis", "Skyfire Legion", "Starfinder Society", "Starstone",
-    "the Swarm", "The Swarm", "Talavet", "Triaxus", "Triune", "the Vast", "The Vast", "Verces", "Vesk-2", "Veskarium",
-    "Weydan", "Yaraesa",
+    "Abadar", "Abadarcorp", "AbadarCorp", "Absalom", "Absalomian", "Akiton", "Akitonian", "Aballon", "Apostae",
+    "Aucturn", "Azlant", "Azlanti", "Bretheda", "Castrovel", "Castrovelian", "Daimalko", "Desna", "Drift Engine",
+    "Drift Lore", "Drift beacon", "the Drift", "The Drift", "Embri", "Eox", "Eoxian", "the Gap", "The Gap",
+    "Golarion", "Hylax", "Ibra", "Idari", "Liavara", "Liavaran", "Lost Omens", "Near Space", "the Newborn",
+    "Pact Worlds", "Pharasma", "Pulonis", "Skyfire Legion", "Starfinder Society", "Starstone", "the Swarm",
+    "The Swarm", "Talavet", "Triaxus", "Triaxian", "Triune", "the Vast", "The Vast", "Verces", "Vercite", "Vesk-2",
+    "Veskarium", "Weydan", "Yaraesa",
 )
-# Peuples propres à Starfinder et la Diaspora, recherchés sans tenir compte de la casse (« the diaspora worm », « Shirren-eye ») ; les
-# expressions courantes de RESERVED (« the vast ») gardent leur casse.
+# Peuples propres à Starfinder et la Diaspora, recherchés sans tenir compte de la casse et avec leurs dérivés (« the
+# diaspora worm », « Shirren-eye », « kasathan ») ; les expressions courantes de RESERVED (« the vast ») gardent leur casse.
 PEOPLES = ("Barathu", "Diaspora", "Kasatha", "Lashunta", "Pahtra", "Shirren", "Skittermander", "Vesk", "Ysoki")
 RESERVED_RE = re.compile(
-    r"\b(" + "|".join([re.escape(term) for term in RESERVED] + [f"(?i:{re.escape(term)})" for term in PEOPLES]) + r")\b")
+    r"\b(" + "|".join([re.escape(term) for term in RESERVED] + [f"(?i:{re.escape(term)}\\w*)" for term in PEOPLES]) + r")\b")
 
 
 def reserved_terms(text):

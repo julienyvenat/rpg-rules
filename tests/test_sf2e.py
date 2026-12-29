@@ -161,6 +161,7 @@ def test_foundry_markup_and_reserved_material():
     text, removed = drop_reserved("Rules stay. Visit the Pact Worlds today. Drift is a stunt name.\n\nOther block.")
     assert text == "Rules stay. Drift is a stunt name.\n\nOther block." and removed == ["Visit the Pact Worlds today."]
     assert reserved_terms("The diaspora worm attempts a Shirren-eye shot.") == ["Shirren", "diaspora"]
+    assert reserved_terms("Akitonian revelers and kasathans; the vast majority.") == ["Akitonian", "kasathans"]
 
 
 def test_no_reserved_material_in_published_data():
