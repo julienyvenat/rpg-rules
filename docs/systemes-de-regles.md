@@ -148,9 +148,11 @@ dans le module pour jouer en Starfinder :
 | `grid` | `zones.meters_per_foot`, `zones.default_cell_feet` | Conversion des mètres de la carte en pieds (paquet 1.1.0, YVE-506) |
 | `zones` | `zones.shapes`, `labels.shape/…` | Formes de gabarit proposées (`burst`, `cone`, `emanation`, `line`) |
 
-Les facettes `progression` et `character_creation` valent `null`. Un service ne propose alors pas de montée de niveau
-pour une campagne Starfinder, au lieu de retomber sur la 5e. Les PNJ Starfinder reposent sur les créatures du module
-(`monster/<slug>`, `docs/starfinder-2e.md` §2 bis) : leur `initiative.mod` et leur `speed.walk` lancent le combat.
+La facette `progression` vaut `null`. Un service ne propose alors pas de montée de niveau pour une campagne
+Starfinder, au lieu de retomber sur la 5e. La facette `character_creation` de Starfinder (module 1.1.0, YVE-505) porte
+les règles de création du niveau 1 en données ; rpg-characters construit la fiche à partir d'elle (voir
+`docs/starfinder-2e.md`). Les PNJ Starfinder reposent sur les créatures du module (`monster/<slug>`,
+`docs/starfinder-2e.md` §2 bis) : leur `initiative.mod` et leur `speed.walk` lancent le combat.
 
 ## Détecter une règle propre à la 5e en revue
 

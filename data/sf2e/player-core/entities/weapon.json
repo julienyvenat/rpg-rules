@@ -1,0 +1,2230 @@
+[
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d8 acid",
+      "group": "corrosive",
+      "price": 40,
+      "range": 80,
+      "traits": [
+        "analog"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/acid-dart-rifle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Acid Dart Rifle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis rifle uses compressed air to shoot tiny, chambered darts loaded with components for a highly corrosive compound that remains separated until launched, allowing for nearly unlimited shelf life with minimal risk of accidental exposure."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d10 fire",
+      "group": "laser",
+      "price": 30,
+      "range": 60,
+      "traits": [
+        "aeon",
+        "caster",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/aeon-rifle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Aeon Rifle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 0\n\n---"
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d8 electricity",
+      "group": "shock",
+      "price": 95,
+      "range": 20,
+      "traits": [
+        "area-cone",
+        "nonlethal",
+        "tech",
+        "unwieldy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/arc-emitter",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Arc Emitter"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nComposed of two 4-foot-long protracting rails, this weapon shoots arcs of electricity at targets, emitted safely away from its wielder."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d4 electricity",
+      "group": "shock",
+      "price": 25,
+      "range": 30,
+      "traits": [
+        "arc",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/arc-pistol",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Arc Pistol"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nInstead of traditional ammunition, this bulky pistol contains a capacitor that generates arcs of electricity. Its stock is crafted from polycarbon or other synthetic insulators, often tinted bright yellow and inscribed with the universal bolt symbol for high voltage."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d6 electricity",
+      "group": "shock",
+      "price": 50,
+      "range": 50,
+      "traits": [
+        "arc",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/arc-rifle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Arc Rifle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis rifle's oversized body contains a larger version of an arc pistol capacitor, with a short barrel and polycarbon stock designed to insulate the wielder from high voltage. The arc rifle's larger capacitor allows it to produce a charge with enough power to subdue a rampaging renkroda."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d10 fire",
+      "group": "laser",
+      "price": 60,
+      "range": 60,
+      "traits": [
+        "critical-flame",
+        "forceful",
+        "razing",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/artillery-laser",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Artillery Laser"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThe fast-firing and continuous beams of this laser cannon converge on the target to create enough heat to melt a steel door into slag."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d10 piercing",
+      "group": "sniper",
+      "price": 100,
+      "range": 120,
+      "traits": [
+        "analog",
+        "backstabber",
+        "breakdown",
+        "deadly-d10",
+        "kickback",
+        "unwieldy",
+        "volley-30"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/assassin-rifle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Assassin Rifle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis sniper rifle breaks down into small parts, allowing its wielder to smuggle the weapon without attracting attention. Most assassin rifles are equipped with powerful scopes and digital sights."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d6 piercing",
+      "group": "projectile",
+      "price": 45,
+      "range": 30,
+      "traits": [
+        "analog",
+        "automatic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/autotarget-rifle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Autotarget Rifle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis short, bulky assault rifle incorporates a piston system that allows the user to switch to auto-fire and unload a magazine with one trigger squeeze."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d6 bludgeoning",
+      "group": "club",
+      "price": 2,
+      "range": null,
+      "traits": [
+        "analog",
+        "finesse",
+        "nonlethal",
+        "parry"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/baton",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Baton"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis reinforced rod is commonly made from metal alloys and designed to strike and parry incoming blows."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d4 slashing",
+      "group": "flail",
+      "price": 5,
+      "range": null,
+      "traits": [
+        "analog",
+        "disarm",
+        "finesse",
+        "reach",
+        "trip"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/battle-ribbon",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Battle Ribbon"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis sheer nanocarbon ribbon is sharp enough to cut through flesh without interrupting the traditional battle dances that make the weapon famous."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d4 bludgeoning",
+      "group": "brawling",
+      "price": 3,
+      "range": null,
+      "traits": [
+        "agile",
+        "analog",
+        "free-hand"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/battleglove",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Battleglove"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThese durable gloves fit over a wielder's hands (or other appendages) and feature weighted plates or spikes over the knuckles."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d6 cold",
+      "group": "club",
+      "price": 5,
+      "range": null,
+      "traits": [
+        "analog",
+        "modular"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/bone-scepter",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Bone Scepter"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis engraved club of solid bone is tempered using material from the void that can drain life energy."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d6 sonic",
+      "group": "sonic",
+      "price": 30,
+      "range": 40,
+      "traits": [
+        "boost-1d8",
+        "razing",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/boom-pistol",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Boom Pistol"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nA boom pistol resembles a megaphone with a trigger, emitting sudden bursts of sound capable of shattering bulletproof glass or rupturing organs."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d10 piercing",
+      "group": "projectile",
+      "price": 30,
+      "range": 15,
+      "traits": [
+        "analog",
+        "concussive",
+        "kickback",
+        "ranged-shove",
+        "razing"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/breaching-gun",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Breaching Gun"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis snub-nosed scattergun is commonly used to blast through doors and walls. Smaller than a reaction breacher, this scattergun is infamous for its mighty recoil."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d4 piercing",
+      "group": "dart",
+      "price": 26,
+      "range": 30,
+      "traits": [
+        "agile",
+        "concealable",
+        "deadly-d8",
+        "professional-deception",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/card-slinger",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Card Slinger"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrade:** 1\n\n---\n\nThis ceramic weapon sharpens and fires playing cards, such as those from an infinity deck. Their folding design and innocuous ammunition make it ideal for infiltrating secure locations, especially casinos. While the weapon often relies on lucky hits, in the hands of a gambler familiar with card trajectory, it can become deadly."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d10 piercing",
+      "group": "sniper",
+      "price": 100,
+      "range": 120,
+      "traits": [
+        "boost-1d10",
+        "kickback",
+        "tech",
+        "unwieldy",
+        "volley-30"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/coil-rifle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Coil Rifle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThe barrel of this rifle is surrounded by a coil that accelerates ammunition with power and accuracy using carefully aligned magnetic fields."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d10 piercing",
+      "group": "crossbow",
+      "price": 25,
+      "range": 100,
+      "traits": [
+        "analog"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/crossbolter",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Crossbolter"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis high-tech crossbow uses a series of pistons to propel bolts along its barrel. These quiet-firing semiautomatic weapons are popular in high-density settlements where gunfire might cause a panic."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d10 cold",
+      "group": "polearm",
+      "price": 20,
+      "range": null,
+      "traits": [
+        "modular",
+        "reach"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/cryopike",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Cryopike"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis polearm's shaft houses rapidly circulating supercooled gas that condenses and channels endothermic energy into a cryogenic blade."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d6 acid",
+      "group": "corrosive",
+      "price": 32,
+      "range": null,
+      "traits": [
+        "disarm",
+        "finesse",
+        "powered",
+        "razing",
+        "reach",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/disintegration-lash",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Disintegration Lash"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nAppearing as an undulating black snake when powered, this whip crackles with red-tinged energy that sunders whatever it strikes at the atomic level."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d8 slashing",
+      "group": "sword",
+      "price": 10,
+      "range": null,
+      "traits": [
+        "analog",
+        "versatile-p"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/dueling-sword",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Dueling Sword"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nComing in a variety of styles, these traditional and time-tested weapons have been honed with advanced smithing techniques and modern materials."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d8 electricity",
+      "group": "grenade",
+      "price": 10,
+      "range": 70,
+      "traits": [
+        "consumable",
+        "electricity",
+        "grenade",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/electromag-grenade-commercial",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Electromag Grenade (Commercial)"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Activate** 1 Area Fire\n\n**Critical** Glitching 1\n\n---\n\nThese grenades discharge a shocking field that deals 1d8 electricity damage in a 5-foot burst with a basic reflex save save. If you have access to the critical specialization effect of grenades, tech creatures and unattended tech items that critically fail their saving throw against electromag grenades become glitching."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d10 slashing",
+      "group": "axe",
+      "price": 27,
+      "range": null,
+      "traits": [
+        "backswing",
+        "boost-1d12",
+        "powered",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/fangblade",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Fangblade"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nDurable teeth line the edges of this motorized sword and spin with the force of an industrial chainsaw."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d10 fire",
+      "group": "flame",
+      "price": 75,
+      "range": 15,
+      "traits": [
+        "area-cone",
+        "tech",
+        "unwieldy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/flamethrower",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Flamethrower"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis bulky, rifle-shaped weapon spews flames using a tank of highly combustible, pressurized chemicals housed in its stock."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": null,
+      "group": "grenade",
+      "price": 10,
+      "range": 70,
+      "traits": [
+        "consumable",
+        "grenade",
+        "light",
+        "tech",
+        "visual"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/flash-grenade-commercial",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Flash Grenade (Commercial)"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Activate** 1 Area Fire\n\n---\n\nA flash grenade unleashes a blast of bright light that requires creatures in a 5-foot burst to attempt a fortitude save. On a failure, the creature is Dazzled for 1 round."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d4 piercing",
+      "group": "dart",
+      "price": 15,
+      "range": null,
+      "traits": [
+        "agile",
+        "backstabber",
+        "concealable",
+        "finesse",
+        "injection",
+        "ratfolk",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/force-needle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Force Needle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nWhen a full vial of liquid is inserted into the bottom of this weapon's hilt, it creates an energy needle to hold and inject its payload."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d8 piercing",
+      "group": "grenade",
+      "price": 10,
+      "range": 70,
+      "traits": [
+        "consumable",
+        "grenade",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/frag-grenade-commercial",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Frag Grenade (Commercial)"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Activate** 1 Area Fire\n\n**Critical** 1 bleed\n\n---\n\nThese fragmentary grenades explode in a cloud of shrapnel and deal 1d8 piercing damage in a 5-foot burst with a basic reflex save save."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d6 slashing",
+      "group": "grenade",
+      "price": 110,
+      "range": null,
+      "traits": [
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/grenade-launcher-commercial",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Grenade Launcher (Commercial)"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Activate** 2 Area Fire\n\n---\n\nThe rotating barrel of this automatic breechloading launcher holds up to six grenades of any variety with smart loading technology, allowing its wielder to choose a different grenade each time they fire. A grenade launcher is a martial ranged weapon, has a reload of 2, and a range 280 feet."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d8 slashing",
+      "group": "sword",
+      "price": 25,
+      "range": null,
+      "traits": [
+        "analog",
+        "critical-knife",
+        "fatal-d12"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/grindblade",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Grindblade"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThe edge of this broad-tipped sword is composed of micro-splitting nanoparticles that slice apart targets with surgical precision."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d6 bludgeoning",
+      "group": "projectile",
+      "price": 30,
+      "range": 40,
+      "traits": [
+        "analog",
+        "ranged-shove",
+        "ranged-trip"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/gyrojet-pistol",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Gyrojet Pistol"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nValued for its stopping power, this pistol sports a large caliber reinforced barrel designed to shoot tiny rockets capable of knocking enemies to the ground."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d8 bludgeoning",
+      "group": "hammer",
+      "price": 15,
+      "range": null,
+      "traits": [
+        "analog",
+        "professional-crafting",
+        "shove"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/hammer",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Hammer"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nValued as both a crafting tool and an effective weapon, this hammer uses specially weighted heads and handles to deliver maximum force with each strike."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "unarmed",
+      "damage": "1d6 slashing",
+      "group": "brawling",
+      "price": null,
+      "range": null,
+      "traits": [
+        "invested",
+        "magical",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/hardlight-handwraps-commercial",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Hardlight Handwraps (Commercial)"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades** 1\n\n---\n\nThese handwraps can be customized to shine in any color in the visible spectrum when used, and some manufacturers offer custom firmware that modifies their appearance to manifest as a claw, oversized fist, or hammerhead. They can even be worn in alternate ways on other parts of the body. These handwraps enhance your unarmed attacks as if they were manufactured weapons, allowing you to add an upgrade to your unarmed attacks. Treat the handwraps as melee weapons in the brawling group with light Bulk for these purposes."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d8 fire",
+      "group": "grenade",
+      "price": 10,
+      "range": 70,
+      "traits": [
+        "consumable",
+        "fire",
+        "grenade",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/incendiary-grenade-commercial",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Incendiary Grenade (Commercial)"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Activate** 1 Area Fire\n\n**Critical** 5 feet\n\n---\n\nThese grenades use an ignited chemical to explode in a blast of intense heat and deal 1d8 fire damage with a basic reflex save save (5-foot burst). If you have access to the critical specialization effect of grenades, creatures who critically fail their saving throw against incendiary grenades are knocked away from the grenade."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d4 piercing",
+      "group": "knife",
+      "price": 2,
+      "range": null,
+      "traits": [
+        "agile",
+        "analog",
+        "finesse",
+        "thrown-10",
+        "versatile-s"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/knife",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Knife"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nInvaluable as both a weapon and a tool, knives come in a variety of shapes, styles, and materials ranging from starmetals to ceramics."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d6 fire",
+      "group": "laser",
+      "price": 30,
+      "range": 40,
+      "traits": [
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/laser-pistol",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Laser Pistol"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nMost common laser pistols have a lightweight polycarbon body ending in a long, slim barrel."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d8 fire",
+      "group": "laser",
+      "price": 45,
+      "range": 100,
+      "traits": [
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/laser-rifle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Laser Rifle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThese dependable, mass-produced rifles shoot concentrated beams of energy out of square-shaped barrels."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d8 piercing",
+      "group": "projectile",
+      "price": 80,
+      "range": 40,
+      "traits": [
+        "analog",
+        "automatic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/machine-gun",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Machine Gun"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThese proven and reliable automatic weapons are capable of firing in short bursts or completely emptying their magazines to clear a battlefield."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d12 piercing",
+      "group": "projectile",
+      "price": 45,
+      "range": 60,
+      "traits": [
+        "analog",
+        "automatic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/magnetar-rifle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Magnetar Rifle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis rifle uses powerful electromagnets to accelerate simple slugs into deadly, highly accurate projectiles without the use of any moving parts."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d6 piercing",
+      "group": "sword",
+      "price": 25,
+      "range": null,
+      "traits": [
+        "analog",
+        "deadly-d8",
+        "disarm",
+        "finesse"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/nano-edge-rapier",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Nano-edge Rapier"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThe edge of this precision-crafted foil is sharpened to the thickness of a single atom, using regenerating nanites to maintain itself after countless strikes."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d8 mental",
+      "group": "flail",
+      "price": 10,
+      "range": null,
+      "traits": [
+        "analog",
+        "nonlethal",
+        "thought",
+        "unwieldy",
+        "versatile-s"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/neural-lash",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Neural Lash"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis whiplike tendril of electricity subtly responds to psychic signals. Telepaths who wield a properly calibrated neural lash treat it as an extension of their body."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d10 slashing",
+      "group": "polearm",
+      "price": 30,
+      "range": null,
+      "traits": [
+        "boost-1d10",
+        "powered",
+        "reach",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/painglaive",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Painglaive"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis fierce but deceptively elegant polearm rips apart enemies with a motor-powered fangblade. An adjustable pulse trigger allows the wielder to channel extra pain through the weapon."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d6 slashing",
+      "group": "sword",
+      "price": 18,
+      "range": null,
+      "traits": [
+        "agile",
+        "finesse",
+        "modular",
+        "sweep"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/phase-cutlass",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Phase Cutlass"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nA phase cutlass resembles a traditional curved sword until it's powered. Then its blade morphs into a shimmering void, with a tiny star for each life it ended."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d12 fire",
+      "group": "plasma",
+      "price": 80,
+      "range": 40,
+      "traits": [
+        "area-burst-10",
+        "tech",
+        "unwieldy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/plasma-cannon",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Plasma Cannon"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis long-barreled weapon shoots charges of ionized gas that explode in a blast of superheated plasma."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d8 fire",
+      "group": "plasma",
+      "price": 40,
+      "range": 60,
+      "traits": [
+        "boost-1d10",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/plasma-caster",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Plasma Caster"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis compact pistol shoots balls of condensed plasma. Holding down the trigger and safety clip at the same time before firing results in the barrel building up more plasma."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d8 fire",
+      "group": "sword",
+      "price": 15,
+      "range": null,
+      "traits": [
+        "critical-plasma",
+        "powered",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/plasma-sword",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Plasma Sword"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis sword generates a focused beam of plasma around a localized force field powered by a generator in the sword's hilt. The beam only blazes to life when the sword is powered."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d6 electricity",
+      "group": "shock",
+      "price": 20,
+      "range": null,
+      "traits": [
+        "arc",
+        "powered",
+        "professional-computers",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/polyglove",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Polyglove"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis glove features dozens of delicate tools for building or repairing computers and other technological items, requiring an entire hand (or suitable appendage) to manipulate. Overclocking the polyglove's components generates voltage between a wielder's fingertips."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d4 sonic",
+      "group": "sonic",
+      "price": 15,
+      "range": null,
+      "traits": [
+        "agile",
+        "critical-brawling",
+        "free-hand",
+        "powered",
+        "shove",
+        "tech",
+        "trip"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/pulse-gauntlet",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Pulse Gauntlet"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nPopularized in underground fighting circles, this heavy-duty nanocarbon glove amplifies and weaponizes sounds made by its wielder, generating a sonic boom strong enough to knock an enemy off their feet."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d6 electricity",
+      "group": "shock",
+      "price": 30,
+      "range": 30,
+      "traits": [
+        "nonlethal",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/pulsecaster-pistol",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Pulsecaster Pistol"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis imposing pistol fires a jolt of paralyzing electricity from its barrel. Its remaining charges are visible as glowing lines of energy radiating down its body. Pulsecaster pistols are often used by bounty hunters and law enforcement who need to keep their targets alive."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d8 bludgeoning",
+      "group": "projectile",
+      "price": 45,
+      "range": 100,
+      "traits": [
+        "concussive",
+        "razing",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/reaction-breacher",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Reaction Breacher"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis portable reaction cannon launches flak from miniature cluster missiles that rip through a fortified structure and anyone unfortunate enough to be inside."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d6 piercing",
+      "group": "projectile",
+      "price": 30,
+      "range": 60,
+      "traits": [
+        "agile",
+        "analog",
+        "concealable",
+        "concussive"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/rotating-pistol",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Rotating Pistol"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nA time-tested design favored by traditional gunslingers, the multiple barrels on this pistol mechanically rotate while firing, making it less likely to malfunction."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d8 fire",
+      "group": "laser",
+      "price": 60,
+      "range": 30,
+      "traits": [
+        "automatic",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/rotolaser",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Rotolaser"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nA rotolaser fires multiple beams of plasma at once. This massive assault rifle has a set of rotating barrels that prevent overheating when spewing auto-fire."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d8 piercing",
+      "group": "projectile",
+      "price": 40,
+      "range": 15,
+      "traits": [
+        "analog",
+        "area-cone",
+        "concussive",
+        "unwieldy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/scattergun",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Scattergun"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nA scattergun is a long-barreled firearm that fires numerous spherical projectiles to hit multiple targets."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d12 sonic",
+      "group": "sonic",
+      "price": 80,
+      "range": 15,
+      "traits": [
+        "area-cone",
+        "tech",
+        "unwieldy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/screamer",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Screamer"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nResembling a large directional speaker held in two hands, a screamer produces a deafening boom. At lower volumes, a screamer functions as a portable loudspeaker."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d10 piercing",
+      "group": "sniper",
+      "price": 60,
+      "range": 120,
+      "traits": [
+        "analog",
+        "kickback",
+        "volley-30"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/seeker-rifle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Seeker Rifle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---"
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d6 piercing",
+      "group": "projectile",
+      "price": 30,
+      "range": 60,
+      "traits": [
+        "analog"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/semi-auto-pistol",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Semi-Auto Pistol"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis pistol automatically ejects used cartridges and loads new ammunition after every shot fired."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d4 electricity",
+      "group": "shock",
+      "price": 10,
+      "range": null,
+      "traits": [
+        "agile",
+        "free-hand",
+        "powered",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/shock-pad",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Shock Pad"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis flexible nanocarbon circuit can be installed as an upgrade into gloves, kneepads, or similar appendage protectors to emit a powerful electric shock when forcefully applied to a target."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d6 electricity",
+      "group": "club",
+      "price": 16,
+      "range": null,
+      "traits": [
+        "disarm",
+        "modular",
+        "powered",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/shock-truncheon",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Shock Truncheon"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nPopular among security forces, this retractable baton discharges electricity with each Strike. A whirring device inside the grip generates voltage, creating a sound like a swarm of buzzing insects when it's fully charged."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d4 piercing",
+      "group": "knife",
+      "price": 17,
+      "range": null,
+      "traits": [
+        "agile",
+        "analog",
+        "deadly-d6",
+        "finesse",
+        "thrown-20",
+        "versatile-s"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/shooting-starknife",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Shooting Starknife"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nWhen properly balanced and honed, a shooting starknife sings as it slices through the air."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d4 piercing",
+      "group": "dart",
+      "price": 5,
+      "range": 40,
+      "traits": [
+        "agile",
+        "recovery",
+        "tech",
+        "thrown"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/shuriken-drone",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Shuriken Drone"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis star-shaped weapon surrounds a tiny single rotor drone designed to return to its thrower if it doesn't hit its target."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d8 electricity",
+      "group": "shock",
+      "price": 70,
+      "range": 40,
+      "traits": [
+        "area-line",
+        "professional-performance",
+        "tech",
+        "unwieldy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/singing-coil",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Singing Coil"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nResembling a resonant transformer circuit, this weaponized stringed instrument produces sound by using high-frequency alternating currents to cause air molecules to vibrate."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d6 sonic",
+      "group": "spear",
+      "price": 20,
+      "range": null,
+      "traits": [
+        "modular"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/singing-spear",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Singing Spear"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nClassically shaped like an oversized musical note, this spear intones melodious pitches when it strikes, creating a new song with each battle."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": null,
+      "group": "grenade",
+      "price": 10,
+      "range": 70,
+      "traits": [
+        "consumable",
+        "grenade",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/smoke-grenade-commercial",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Smoke Grenade (Commercial)"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Activate** 1 Area Fire\n\n---\n\nThis grenade unleashes a cloud of concealing smoke in a 5-foot burst. Creatures within the area have the Concealed condition, and all other creatures are concealed to them. The smoke lasts for 1 minute or until dissipated by a strong wind or similar effect."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d6 sonic",
+      "group": "sonic",
+      "price": 40,
+      "range": 40,
+      "traits": [
+        "boost-1d8",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/sonic-rifle",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Sonic Rifle"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nA sonic rifle creates a narrow beam of ultrasound that effectively turns whatever it hits into a speaker, breaking its targets apart with hypersonic vibrations."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d6 fire",
+      "group": "plasma",
+      "price": 30,
+      "range": 20,
+      "traits": [
+        "area-line",
+        "tech",
+        "unwieldy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/starfall-pistol",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Starfall Pistol"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nWhile originally a kit-bashed plasma caster, the commercial models fire streams of superheated plasma. Akitonian revelers enjoy discharging these pistols into the air during outdoor celebrations."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d10 piercing",
+      "group": "projectile",
+      "price": 40,
+      "range": 50,
+      "traits": [
+        "analog",
+        "area-burst-10",
+        "unwieldy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/stellar-cannon",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Stellar Cannon"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThe rounds of this portable cannon are loaded with carefully positioned mini-missiles packed with flechettes that shred anyone too close to the blast."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d10 sonic",
+      "group": "sonic",
+      "price": 60,
+      "range": 40,
+      "traits": [
+        "boost-1d10",
+        "ranged-trip",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/streetsweeper",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Streetsweeper"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis enormous portable cannon uses speakers to broadcast dense ultrasonic waves powerful enough to sweep a street clean of anything in its path."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d4 slashing",
+      "group": "knife",
+      "price": 10,
+      "range": null,
+      "traits": [
+        "agile",
+        "analog",
+        "finesse",
+        "free-hand"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/tailblade",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Tailblade"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nAdjustable bands secure this lightweight blade to a tail, tentacle, or similar appendage."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d6 acid",
+      "group": "knife",
+      "price": 20,
+      "range": null,
+      "traits": [
+        "agile",
+        "finesse",
+        "modular"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/talon",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Talon"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis stylized knife tapers into a curved and serrated blade."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "advanced",
+      "damage": "1d6 cold",
+      "group": "cryo",
+      "price": 15,
+      "range": null,
+      "traits": [
+        "agile",
+        "concealable",
+        "finesse",
+        "modular",
+        "powered",
+        "tech",
+        "twin"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/thermal-dynafan",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Thermal Dynafan"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis warfan is a modified handheld environmental comfort device that changes the pressure in the air to create a frigid chill or a brilliant plume of fire."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "martial",
+      "damage": "1d10 cold",
+      "group": "cryo",
+      "price": 80,
+      "range": 40,
+      "traits": [
+        "area-line",
+        "tech",
+        "unwieldy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/zero-cannon",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Zero Cannon"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis triple-barreled cannon's generator churns rapidly, circulating coolant into a blast of endothermic energy. While powered, frost rimes the barrel and stock of this weapon, causing experienced wielders to wear thermal gloves."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d4 cold",
+      "group": "cryo",
+      "price": 12,
+      "range": null,
+      "traits": [
+        "agile",
+        "finesse",
+        "powered",
+        "tech",
+        "versatile-p"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/zero-knife",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Zero Knife"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nUnfolding like a switchblade, a supercooled chamber within this weapon instantly forms a blade of ice."
+    },
+    "type": "weapon"
+  },
+  {
+    "data": {
+      "category": "simple",
+      "damage": "1d6 cold",
+      "group": "cryo",
+      "price": 30,
+      "range": 30,
+      "traits": [
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "weapon/zero-pistol",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Zero Pistol"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "weapons",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nZero pistols use transparent canisters of supercooled liquid as ammunition."
+    },
+    "type": "weapon"
+  }
+]

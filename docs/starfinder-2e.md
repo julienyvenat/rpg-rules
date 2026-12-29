@@ -107,8 +107,8 @@ l'accord de Paizo). Dépôt `github.com/foundryvtt/pf2e`, commit épinglé
 - celles de **Starfinder Player Core**, ou de **Pathfinder Player Core** pour
   les états communs aux deux jeux ;
 - les entrées dont ni le nom ni le texte ne citent un terme réservé (liste
-  `RESERVED` de `rpg_rules/ingest/foundry.py`, peuples de Starfinder compris,
-  sans tenir compte de la casse). Une phrase qui en cite un est retirée, et une entrée
+  `RESERVED` de `rpg_rules/ingest/foundry.py` ; les peuples de Starfinder et la
+  Diaspora, liste `PEOPLES`, sans tenir compte de la casse). Une phrase qui en cite un est retirée, et une entrée
   dont le nom en cite un est écartée.
 
 Ce qui est importé : les **états** (`condition/…`, y compris `glitching`,
@@ -118,10 +118,30 @@ Starfinder Player Core (`action/…`). Le balisage de Foundry (`@UUID`,
 `scripts/build_sf2e.py` (voir l'en-tête). Le rapport `ingest_report.json`
 liste, pour chaque fichier source, son sha256 et ce qui a été retiré.
 
-Reste à importer pour la création de personnage (rpg-characters, hors du
-lot 4) : classes, ascendances, historiques, dons, sorts et équipement. Leur
-texte cite plus souvent l'univers, et il faudra relire le filtre des termes
-réservés entrée par entrée.
+**Référence de création** (YVE-505, `scripts/sf2e_creation.py`, appelé par
+`build_sf2e.py`) : les six classes, les ascendances, leurs héritages, les
+historiques, les aptitudes et options de classe du niveau 1, les dons
+d'ascendance et de classe du niveau 1 (plus ceux qu'accorde un historique),
+les armures et armes courantes de niveau 0. Le Reserved Material est relu
+entrée par entrée, en plus de la liste `RESERVED` :
+
+- seules les ascendances au **nom commun** sont importées (Human, Android) :
+  les noms des peuples de l'univers sont des noms propres possibles, ils sont
+  écartés et listés dans le rapport ;
+- `EXCLUDED` écarte une entrée dont le nom vient de l'univers (organisation,
+  planète, créature, peuple) ou dont la règle exige une divinité ;
+- un historique dont la connaissance (Lore) cite un terme réservé, ou dont
+  un don accordé est écarté, est écarté aussi ;
+- les noms des peuples de l'univers (toutes les ascendances du paquet hors
+  noms communs) et des entrées écartées sont cherchés sans tenir compte de la
+  casse, adjectifs compris (« kasathan ») : une entrée qui en porte un dans son
+  nom est écartée, une arme ou armure dont le texte en cite un aussi (arme d'un
+  peuple), une phrase qui en cite un est retirée, un trait qui en est un est
+  retiré.
+
+Chaque écart est écrit dans `ingest_report.json` avec sa raison. Restent hors
+import : les sorts, les langues et les crédits de départ. Les créatures
+viennent d'*Alien Core* (§2 bis).
 
 ### 2 bis. Créatures (YVE-506)
 
@@ -155,8 +175,8 @@ pour lancer un combat. Son profil de règles est dans le paquet 1.1.0
 
 ## 3. Ce que le module fournit (SR-12, SR-14)
 
-Édition `sf2e-player-core`, module `data/sf2e/player-core/module.json`,
-paquet de résolution 1.1.0 (1.0.0 au lot 4) avec le noyau `d20_degrees`
+Édition `sf2e-player-core`, module `data/sf2e/player-core/module.json`
+(1.2.0), paquet de résolution 1.1.0 (1.0.0 au lot 4) avec le noyau `d20_degrees`
 (`rpg_rules/engine/kernels/degrees.py`) :
 
 | Facette | Starfinder 2e |
@@ -166,10 +186,11 @@ paquet de résolution 1.1.0 (1.0.0 au lot 4) avec le noyau `d20_degrees`
 | `abilities_skills` | six modificateurs de caractéristique (FOR … CHA), trois jets de sauvegarde (Vigueur, Réflexes, Volonté), dix-huit compétences (dont Informatique et Pilotage) |
 | `conditions` | états importés ; ceux qui changent un test sont appliqués par le moteur (off-guard, frightened, sickened, clumsy, enfeebled, drained, stupefied, prone, immobilized, grabbed, restrained, voir `docs/resolution-contract.md`), les autres sont en `text_only` : la table les affiche, le MJ les arbitre |
 | `currency` | crédits |
-| `reference` | états, actions et créatures importés (entités, sections) |
-| `grid` | cases de 5 pieds, 0,3 m par pied (1,5 m la case) |
-| `zones` | formes `burst` (explosion), `cone`, `emanation`, `line` ; aucune action de zone encore |
-| `progression`, `character_creation` | non fournies (`null`) : la table ne les propose pas pour cette campagne |
+| `reference` | états, actions, référence de création et créatures importés (entités, sections) |
+| `character_creation` | création au niveau 1 (module 1.1.0, YVE-505) : étapes, primes et pénalités de caractéristique, rangs de maîtrise, Perception, sauvegardes, CA, PV, vitesse, initiative = Perception ; options (ascendances, héritages, historiques, classes et leurs options, dons, armures, armes) citées par identifiant, avec leur nom anglais (`names`). Une option dont l'effet n'est pas calculé liste les statistiques qu'elle touche (`affects`) : un service ne présente pas ces valeurs comme calculées |
+| `grid` | cases de 5 pieds, 0,3 m par pied (1,5 m la case) (module 1.2.0, YVE-506) |
+| `zones` | formes `burst` (explosion), `cone`, `emanation`, `line` ; aucune action de zone encore (module 1.2.0, YVE-506) |
+| `progression` | non fournie (`null`) : la table ne propose pas de montée de niveau pour cette campagne |
 
 Le contrat de résolution ne change que par ajouts compatibles. `Bonus.type`
 est facultatif. L'effet `outcome.d20_test` reçoit `degree` (vocabulaire 11).

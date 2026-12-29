@@ -1,0 +1,44 @@
+{
+  "$id": "rpg-rules:sf2e-player-core:feature",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "class": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "option_of": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "traits": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "class",
+    "option_of",
+    "traits"
+  ],
+  "title": "feature",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "class",
+      "name": "class",
+      "op": "eq",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Class feature",
+    "fr": "Aptitude de classe"
+  }
+}

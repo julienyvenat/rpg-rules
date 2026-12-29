@@ -1,11 +1,13 @@
 """Importe les règles de Starfinder seconde édition (CDC Systèmes de règles multiples, lot 4, SR-10) : états et actions
-de Starfinder Player Core, depuis la transcription Foundry VTT sous licence ORC (docs/starfinder-2e.md).
+de Starfinder Player Core, depuis la transcription Foundry VTT sous licence ORC (docs/starfinder-2e.md) ; puis la
+référence de création de personnage et la facette `character_creation` du module (YVE-505, scripts/sf2e_creation.py).
 
     curl -sL https://codeload.github.com/foundryvtt/pf2e/tar.gz/cdd522a98af56a92a2218c8e04c24a0fe18d11a3 | tar xz
     python scripts/build_sf2e.py pf2e-cdd522a98af56a92a2218c8e04c24a0fe18d11a3
 
-Écrit sections.json, entity_types/, entities/ et ingest_report.json dans data/sf2e/player-core/. Les autres fichiers
-de l'édition (edition.json, module.json, paquet de résolution) sont écrits à la main ou par scripts/build_sf2e_package.py.
+Écrit sections.json, entity_types/, entities/, ingest_report.json et la facette `character_creation` de module.json
+dans data/sf2e/player-core/. Les autres fichiers de l'édition (edition.json, le reste de module.json, paquet de
+résolution) sont écrits à la main ou par scripts/build_sf2e_package.py.
 """
 import hashlib
 import json
@@ -14,6 +16,7 @@ from pathlib import Path
 
 from rpg_rules.core.slug import slugify
 from rpg_rules.ingest.foundry import drop_reserved, reserved_terms, to_markdown
+from sf2e_creation import build as build_creation
 
 COMMIT = "cdd522a98af56a92a2218c8e04c24a0fe18d11a3"
 EDITION = "sf2e-player-core"
@@ -32,10 +35,11 @@ SECTIONS = [
     ("actions", "Actions",
      "Basic, skill, exploration and downtime actions from Starfinder Player Core. Each turn you have three actions "
      "and one reaction."),
-    ("creatures", "Creatures",
-     "Creatures from Starfinder Alien Core, usable as the stat block of a non-player character (imported by "
-     "scripts/build_sf2e_bestiary.py)."),
 ]
+# Après les sections de la référence de création (YVE-505), pour garder leur ordre.
+CREATURES = [("creatures", "Creatures",
+              "Creatures from Starfinder Alien Core, usable as the stat block of a non-player character (imported by "
+              "scripts/build_sf2e_bestiary.py).")]
 
 SCHEMAS = {
     "condition": {
@@ -111,14 +115,20 @@ def main(root):
                               "name": {"en": doc["name"]}, "data": data, "localized": {"en": {}},
                               "text_md": {"en": text}, "page": {"en": None}, "refs": []}
 
-    for typ, schema in SCHEMAS.items():
+    more, schemas, sections, creation = build_creation(root, EDITION, report)
+    entities.update(more)
+    for typ, schema in (SCHEMAS | schemas).items():
         write(OUT / "entity_types" / f"{typ}.schema.json",
               {"$id": f"rpg-rules:{EDITION}:{typ}", "$schema": "https://json-schema.org/draft/2020-12/schema",
                "additionalProperties": False, "title": typ, "type": "object", **schema})
         write(OUT / "entities" / f"{typ}.json", [entities[typ][ref] for ref in sorted(entities[typ])])
     write(OUT / "sections.json", [{"edition_id": EDITION, "id": sid, "parent_id": None, "order": order, "depth": 1,
                                    "title": {"en": title}, "body_md": {"en": body}, "page": {"en": None}}
-                                  for order, (sid, title, body) in enumerate(SECTIONS, start=1)])
+                                  for order, (sid, title, body) in enumerate(SECTIONS + sections + CREATURES, start=1)])
+    module = json.loads((OUT / "module.json").read_text(encoding="utf-8"))
+    module["facets"]["character_creation"] = {"package": [], "data": creation, "routes": ["entities"]}
+    # Ordre des facettes imposé (SR-1) : pas de tri des clés ici.
+    (OUT / "module.json").write_text(json.dumps(module, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     report["files"].sort(key=lambda item: item["path"])
     report["counts"] = {typ: len(items) for typ, items in entities.items()}
     write(OUT / "ingest_report.json", report)

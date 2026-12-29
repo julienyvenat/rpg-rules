@@ -1,0 +1,417 @@
+[
+  {
+    "data": {
+      "ac_bonus": 6,
+      "category": "heavy",
+      "check_penalty": -3,
+      "dex_cap": 0,
+      "price": 300,
+      "speed_penalty": -10,
+      "strength": 3,
+      "traits": [
+        "bulwark",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/aegis-series",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Aegis Series"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 0\n\n---\n\nAegis armor suits are starmetal-infused shells that encase the wearer entirely, including an attached visorless helmet that's often sculpted into a custom style. Sensors built into the suit feed sensory information to the wearer, and powered limbs aid maneuvers. Movement in an aegis suit is clumsy, but powerful."
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 2,
+      "category": "light",
+      "check_penalty": -1,
+      "dex_cap": 2,
+      "price": 20,
+      "speed_penalty": 0,
+      "strength": 2,
+      "traits": [
+        "comfort",
+        "flexible",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/armored-coat",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Armored Coat"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis overcoat is made of real or synthetic leather and reinforced with armored plates. Armored coats are often tailor-made to match the wearer's personal style. Standard versions are issued to military officers as part of their uniforms."
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 1,
+      "category": "light",
+      "check_penalty": -1,
+      "dex_cap": 4,
+      "price": 30,
+      "speed_penalty": 0,
+      "strength": 0,
+      "traits": [
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/carbon-skin",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Carbon Skin"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis form-fitting suit of carbon fiber encases the body. Most are usually dull-gray, functional garments, while pricier, bespoke suits dazzle like diamonds."
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 5,
+      "category": "heavy",
+      "check_penalty": -3,
+      "dex_cap": 1,
+      "price": 200,
+      "speed_penalty": -10,
+      "strength": 3,
+      "traits": [
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/defiance-series",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Defiance Series"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis squad armor is a molded shell of reinforced polycarbon with a helmet and retractable visor."
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 1,
+      "category": "light",
+      "check_penalty": -1,
+      "dex_cap": 3,
+      "price": 30,
+      "speed_penalty": 0,
+      "strength": 1,
+      "traits": [
+        "comfort",
+        "flexible",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/estex-suit",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Estex Suit"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis bulky flight suit is reinforced with thin polycarbon panels sewn between layers of tactical fabric."
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 4,
+      "category": "medium",
+      "check_penalty": -2,
+      "dex_cap": 1,
+      "price": 65,
+      "speed_penalty": -5,
+      "strength": 3,
+      "traits": [
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/freebooter-armor",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Freebooter Armor"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nFreebooter armor is named for the pirates and outlaws who often wear these outfits. Freebooter armor typically consists of a breastplate worn under a jacket or flight suit, heavy boots and gloves, a helmet, and hidden straps and holsters for concealing weapons."
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 2,
+      "category": "light",
+      "check_penalty": -1,
+      "dex_cap": 3,
+      "price": 50,
+      "speed_penalty": 0,
+      "strength": 1,
+      "traits": [
+        "flexible",
+        "noisy",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/hardlight-series",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Hardlight Series"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nA projector fastened to a belt or lapel encases the wearer's body in this shimmering hardlight shell. Military-issue hardlight armor follows a predictable standard, but private users enjoy a range of customizable fashion options."
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 2,
+      "category": "light",
+      "check_penalty": -1,
+      "dex_cap": 3,
+      "price": 25,
+      "speed_penalty": 0,
+      "strength": 1,
+      "traits": [
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/microcord-armor",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Microcord Armor"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis light armor is woven from ultralight fibers that flex with a wearer's movements but turn hard as steel on impact."
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 2,
+      "category": "light",
+      "check_penalty": -1,
+      "dex_cap": 2,
+      "price": 15,
+      "speed_penalty": 0,
+      "strength": 1,
+      "traits": [
+        "comfort",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/quilted-armor",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Quilted Armor"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis armor is made of layered fabrics stitched together and is popular with scavengers."
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 1,
+      "category": "light",
+      "check_penalty": -1,
+      "dex_cap": 4,
+      "price": 20,
+      "speed_penalty": 0,
+      "strength": 0,
+      "traits": [
+        "comfort",
+        "flexible",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/second-skin",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Second Skin"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 0\n\n---\n\nSoft but resilient fabric contours perfectly to the wearer's body, offering basic protection without sacrificing comfort. Second skin is commonly worn underneath casual clothing."
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 4,
+      "category": "medium",
+      "check_penalty": -2,
+      "dex_cap": 1,
+      "price": 75,
+      "speed_penalty": -5,
+      "strength": 3,
+      "traits": [
+        "flexible",
+        "noisy",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/swarmsuit",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Swarmsuit"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nSpecialized nanites form a mesh suit that shifts to fit wearers with unique or transformable physiologies."
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 1,
+      "category": "light",
+      "check_penalty": -1,
+      "dex_cap": 4,
+      "price": 45,
+      "speed_penalty": 0,
+      "strength": 0,
+      "traits": [
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/tempweave",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Tempweave"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---"
+    },
+    "type": "armor"
+  },
+  {
+    "data": {
+      "ac_bonus": 5,
+      "category": "heavy",
+      "check_penalty": -3,
+      "dex_cap": 1,
+      "price": 275,
+      "speed_penalty": -10,
+      "strength": 3,
+      "traits": [
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "armor/thinplate",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Thinplate"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "armor",
+    "text_md": {
+      "en": "**Upgrades:** 1\n\n---\n\nThis sleek but rigid plate armor is often constructed from translucent materials to show off a wearer's dermal circuitry and worn under baggy clothing."
+    },
+    "type": "armor"
+  }
+]

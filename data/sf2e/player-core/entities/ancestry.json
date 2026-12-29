@@ -1,0 +1,100 @@
+[
+  {
+    "data": {
+      "boosts": [
+        [
+          "dex"
+        ],
+        [
+          "int"
+        ],
+        [
+          "str",
+          "dex",
+          "con",
+          "int",
+          "wis",
+          "cha"
+        ]
+      ],
+      "flaws": [
+        [
+          "cha"
+        ]
+      ],
+      "hp": 8,
+      "size": "medium",
+      "speed": 25,
+      "traits": [
+        "android",
+        "humanoid"
+      ],
+      "vision": "low-light-vision"
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "ancestry/android",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Android"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "ancestries",
+    "text_md": {
+      "en": "*Androids first emerged as synthetic beings crafted by many technologically advanced civilizations throughout the galaxy. The first androids were created by humanoid peoples in their own images, but after the technology that animated the living constructs spread, androids began displaying a fantastic diversity of forms. Unlike many other technological constructs, androids are more than intricate synthetic organs and complex programming, and each possesses their own soul.*\n\nAndroid"
+    },
+    "type": "ancestry"
+  },
+  {
+    "data": {
+      "boosts": [
+        [
+          "str",
+          "dex",
+          "con",
+          "int",
+          "wis",
+          "cha"
+        ],
+        [
+          "str",
+          "dex",
+          "con",
+          "int",
+          "wis",
+          "cha"
+        ]
+      ],
+      "flaws": [],
+      "hp": 8,
+      "size": "medium",
+      "speed": 25,
+      "traits": [
+        "human",
+        "humanoid"
+      ],
+      "vision": null
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "ancestry/human",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Human"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "ancestries",
+    "text_md": {
+      "en": "Ambitious, creative, and endlessly curious, humans maintain a robust presence in the galaxy, often taking on positions of leadership or acting at the forefront of exploration. Humans can be found almost anywhere, doing almost anything.*\n\nHuman"
+    },
+    "type": "ancestry"
+  }
+]

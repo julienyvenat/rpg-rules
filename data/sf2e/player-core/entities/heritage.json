@@ -1,0 +1,163 @@
+[
+  {
+    "data": {
+      "ancestry": "ancestry/android",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "heritage/artificial-scion-android",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Artificial Scion Android"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "heritages",
+    "text_md": {
+      "en": "Your body wasn't created in the image of a biological creature; a powerful artificial intelligence created you to interface with other machines. Your physiology is nearly identical to other androids, but uncanny details give away your non-standard origins (for example, you might have impossibly symmetrical features, extra fingers, or double pupils). You become trained in Computers, and you gain the Phreaker skill feat."
+    },
+    "type": "heritage"
+  },
+  {
+    "data": {
+      "ancestry": "ancestry/android",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "heritage/mod-fanatic-android",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Mod Fanatic Android"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "heritages",
+    "text_md": {
+      "en": "You or your previous iterations have modified your body to be compatible with armor upgrades, enabling you to personally customize your body and its capabilities. Your body has one armor upgrade slot that you can use to install armor upgrades and that doesn't count toward your armor's total number of upgrades. You can install and uninstall armor upgrades into your personal upgrade slot using the Install Upgrade activity. Choose one common armor upgrade with an item level of 1 or less. You begin with this armor upgrade already installed in your upgrade slot (you don't need to pay the credits to purchase this starting upgrade)."
+    },
+    "type": "heritage"
+  },
+  {
+    "data": {
+      "ancestry": "ancestry/android",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "heritage/networked-android",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Networked Android"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "heritages",
+    "text_md": {
+      "en": "Your body was modified to network seamlessly with other tech creatures. You gain shortwave, allowing you to communicate wirelessly with any creatures within 30 feet, as long as they have shortwave or are a construct with the tech trait. This doesn't give any special access to their thoughts or programming and communicates no more information than normal speech would. You can attempt Computers checks to Hack systems, Combat Hack, create a Digital Diversion, Disable a Device, or Pick a Lock without a hacker's toolkit or free hand at a range of 30 feet."
+    },
+    "type": "heritage"
+  },
+  {
+    "data": {
+      "ancestry": "ancestry/android",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "heritage/renewed-android",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Renewed Android"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "heritages",
+    "text_md": {
+      "en": "Many souls have inhabited your synthetic body before you, and you might incorporate a number into your name to honor them. You might know your body's history and work toward a goal bequeathed to you by a departed soul, or you might seek to learn the mystery of a forgotten legacy. Muscle memory hints at your body's past, and people you've never met sometimes recognize your face. The first time in a day that you lose the dying condition, you don't gain the wounded condition. You become trained in a skill of your choice that has the Recall Knowledge action, and you gain the Dubious Knowledge skill feat."
+    },
+    "type": "heritage"
+  },
+  {
+    "data": {
+      "ancestry": "ancestry/human",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "heritage/skilled-human",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Skilled Human"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "heritages",
+    "text_md": {
+      "en": "Your ingenuity allows you to train in a wide variety of skills. You become trained in one skill of your choice. At 5th level, you become an expert in the chosen skill."
+    },
+    "type": "heritage"
+  },
+  {
+    "data": {
+      "ancestry": "ancestry/human",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "heritage/urbanite-human",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Urbanite Human"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "heritages",
+    "text_md": {
+      "en": "You have grown up in a big city and are accustomed to the press and pull of the largest crowds, the electric buzz and tangle of streets, or the dense nature of vertical living on a station or megaplex. You ignore difficult terrain from crowds and lesser cover from crowds. You become trained in a Lore skill for one specific city of your choice."
+    },
+    "type": "heritage"
+  },
+  {
+    "data": {
+      "ancestry": "ancestry/human",
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "heritage/versatile-human",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Versatile Human"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "heritages",
+    "text_md": {
+      "en": "Select a general feat of your choice for which you meet the prerequisites (as with your ancestry feat, you can select this general feat at any point during character creation)."
+    },
+    "type": "heritage"
+  }
+]

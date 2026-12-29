@@ -11,16 +11,20 @@ import html
 import re
 from html.parser import HTMLParser
 
-# Noms propres de l'univers de Starfinder et de Golarion (Reserved Material de Paizo), dont les peuples propres à
-# Starfinder, recherchés comme mots entiers et sans tenir compte de la casse (« the diaspora worm »).
+# Noms propres de l'univers de Starfinder et de Golarion (Reserved Material de Paizo), recherchés comme mots entiers.
 RESERVED = (
-    "Absalom", "Akiton", "Aballon", "Apostae", "Azlant", "Barathu", "Bretheda", "Castrovel", "Desna", "Diaspora",
-    "Drift Engine",
-    "Drift beacon", "the Drift", "The Drift", "Embri", "Eox", "Golarion", "Hylax", "Ibra", "Idari", "Liavara", "Lost Omens",
-    "Near Space", "Pact Worlds", "Pharasma", "Starfinder Society", "Starstone", "Talavet", "Triaxus", "Triune", "Verces",
-    "Weydan", "Yaraesa", "Kasatha", "Lashunta", "Pahtra", "Shirren", "Skittermander", "Vesk", "Ysoki",
+    "Abadar", "Abadarcorp", "AbadarCorp", "Absalom", "Akiton", "Aballon", "Apostae", "Aucturn", "Azlant", "Azlanti", "Bretheda",
+    "Castrovel", "Daimalko", "Desna", "Drift Engine", "Drift Lore", "Drift beacon", "the Drift", "The Drift",
+    "Embri", "Eox", "the Gap", "The Gap", "Golarion", "Hylax", "Ibra", "Idari", "Liavara", "Liavaran", "Lost Omens",
+    "Near Space", "the Newborn", "Pact Worlds", "Pharasma", "Pulonis", "Skyfire Legion", "Starfinder Society", "Starstone",
+    "the Swarm", "The Swarm", "Talavet", "Triaxus", "Triune", "the Vast", "The Vast", "Verces", "Vesk-2", "Veskarium",
+    "Weydan", "Yaraesa",
 )
-RESERVED_RE = re.compile(r"\b(" + "|".join(re.escape(term) for term in RESERVED) + r")\b", re.IGNORECASE)
+# Peuples propres à Starfinder et la Diaspora, recherchés sans tenir compte de la casse (« the diaspora worm », « Shirren-eye ») ; les
+# expressions courantes de RESERVED (« the vast ») gardent leur casse.
+PEOPLES = ("Barathu", "Diaspora", "Kasatha", "Lashunta", "Pahtra", "Shirren", "Skittermander", "Vesk", "Ysoki")
+RESERVED_RE = re.compile(
+    r"\b(" + "|".join([re.escape(term) for term in RESERVED] + [f"(?i:{re.escape(term)})" for term in PEOPLES]) + r")\b")
 
 
 def reserved_terms(text):
