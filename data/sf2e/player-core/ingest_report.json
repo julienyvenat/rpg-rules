@@ -2147,6 +2147,10 @@
       "sentence": "This traditional star-shaped blade design of lost Golarion is often forged from reinforced carbon steel and treated with chemicals that create an iridescent sheen."
     },
     {
+      "path": "packs/sf2e/equipment/weapons/starfall-pistol.json",
+      "sentence": "Akitonian revelers enjoy discharging these pistols into the air during outdoor celebrations."
+    },
+    {
       "path": "packs/sf2e/equipment/weapons/talon.json",
       "sentence": "When powered, it spews a highly corrosive acid inspired by the armor-melting talons evolved by several species of the Swarm."
     },

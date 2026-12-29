@@ -1,0 +1,177 @@
+{
+  "counts": {
+    "monster": 38
+  },
+  "files": [
+    {
+      "path": "packs/sf2e/alien-core-bestiary/animated-firearm.json",
+      "sha256": "ff422ea70b6c9c7a7a8b9aacefd6fadb212dcaecf3872bf5f13362f39f74a1a2"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/animated-tech-armor.json",
+      "sha256": "8b697d31d907d43b4d973a7df791f846b8ca7af75334a82ebddfbe74a5113b4a"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/assembly-ooze.json",
+      "sha256": "fd5278968f0e10c3e66331db5da9f81407043c61c354fc69baa83d8236b75dbc"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/biotech-giant.json",
+      "sha256": "f84809b34ae0d73e2d6bc0f3dc6ab25b3fded1e7cb271eb8739a7843640a31dc"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/blight-drake.json",
+      "sha256": "6ba30b9af48146962a5f25671f794e84e7c5a8caa69d8ea38ae9af0d421698be"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/cloud-ray.json",
+      "sha256": "6f3eb7e56eb219db7cdfefc16fb415a718ebd5da6e6332f927e82ba72c628341"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/cloud-skate.json",
+      "sha256": "96f842951c6f4ba2cbe12c20b2cf56b499ef7aa7c670ff17373f1cc648dece07"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/cybernetic-zombie.json",
+      "sha256": "b4103e01b9c8f7142a22b8a562b505dfbd87075348ea0a63a4727fe36bdba317"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/demolition-class-assassin-robot.json",
+      "sha256": "14b7e77d2965dc3b1155af0c1a2016013f297823adb298b9831c5a8da3f8ff5a"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/dust-manta.json",
+      "sha256": "e7301344db77382830a7240ad027c763911d5b42c3e5f0924dfac997f3b274ea"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/dust-worm.json",
+      "sha256": "910cfda3fa3a32f3ce2f4da75e8f3716fe0e82beb01a7bb86654e2eafa3c95b2"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/electrovore.json",
+      "sha256": "7716fd3bcc1a97f5750b37c4071f8232cbf4f03efb4002d0b62a4ea6761eb824"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/elimination-class-assassin-robot.json",
+      "sha256": "190d01be49e5ffcb7679bdad2c30b163918d0047cec59d37c8547d2f937ef2aa"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/ferrofluid-ooze.json",
+      "sha256": "10c630d97d347d6be5d672865ba26ca32ccfa3d70bed6335f7b5db158c1e6d45"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/flayer-leech.json",
+      "sha256": "71f80220482da59e2d8f4e40c072efd6644dcdd5cac14ef706616fcc47c5ade5"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/glass-serpent.json",
+      "sha256": "1412a1b74b55b7f23540607da9d46d5ad67c0b72ebbc0cc49c134d1575732ef5"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/hardlight-havoc.json",
+      "sha256": "9fa62cbd83ae048e3b2ff1ba934589aa84818c8294025545bf3cf500da93c442"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/hardlight-mascot.json",
+      "sha256": "3ee010f043eaa6461163404b63d90168d3ee7f531756b28c86ebc47bda0c64e8"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/hardlight-scamp.json",
+      "sha256": "01ba50c9893175f87ce192e7454efd6418a265f9326c4d15767cbc269a1c69e0"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/irradiated-undead-charger.json",
+      "sha256": "89cee2965a2889a3675d71082bb3d51c94b066fb1c809ace42dad28c9ec426a5"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/line-class-soldier-robot.json",
+      "sha256": "9bd92fafe01448894877619f476b68eb17fe6c6d4eddf75914da6004ce9f8fef"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/malevolent-ai.json",
+      "sha256": "e42b0a549613b46875518076815d65f937f1ab18c3912dd3e3162c285f7400b0"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/moon-giant.json",
+      "sha256": "69dd8d986c3b91c7ca1f8f0b21c2137ea988e2c662aba577ebec2bb593643e12"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/mutant-troll.json",
+      "sha256": "2fc97601e1fb8d1e7a2d570b7f852cd74b2efee6ce80e5f91ae353777f7bdd83"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/observer-class-security-robot.json",
+      "sha256": "d9306bbc27140a9a385ac30691b02b76d11c0c6d71ba47ef9a52c696038dbc26"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/plasma-ooze.json",
+      "sha256": "15c8882d924b894abe45f5f2bad53c6d8abdd824d2e8ff893931c743616f74fb"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/protection-class-security-robot.json",
+      "sha256": "b94e785ca2d3b5c91830869cac36e5cee239bae32f11e38e30761927ac55d319"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/ravenous-drake.json",
+      "sha256": "eeb8f304d520ab28ca3bec8e9ce2ecc905d91747c8c72f7300652f0b4784eb47"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/repair-class-security-robot.json",
+      "sha256": "9018d2774bbd94a665844fc6a91f8c376b73ecefcb00608683f6fe3b37d286b9"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/scavenger-slime.json",
+      "sha256": "3042374545ce0238c3b55e2dbad55634baddafa079a3d8093c09905d281732a4"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/scrap-rat.json",
+      "sha256": "0b6432570653c2776598296442463d2f8e3b6a7c06cc43466130699cc59ecf07"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/shipbreaker.json",
+      "sha256": "f60c4b1667c2f4889ec24d6049357a417a0323a445114f7363f5b95bdc09e289"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/snoop-class-infiltrator-robot.json",
+      "sha256": "fc38446bb4d977b73c86442b6eb2ec9de82d6442b9776d28d86c2df23788f1f0"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/tool-rat.json",
+      "sha256": "2773f70fa955152963245355af30e5bf6d7e32963d3b04d9da478e65f7a97cee"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/vanguard-class-soldier-robot.json",
+      "sha256": "7361d7e0a3733b771eb99514b5ca87eb6752099a22915c92f81df4e261aea72b"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/void-ooze.json",
+      "sha256": "ef033faeb4a136378f72ac0671801ef9eebf0db9d0caa25dc28b70ba49734a41"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/void-zombie.json",
+      "sha256": "53928eea13c9eb40342dc1bb32f154db0d179b9208047dfc14d604cb88b257c8"
+    },
+    {
+      "path": "packs/sf2e/alien-core-bestiary/warp-troll.json",
+      "sha256": "2f5e19853f2ee89e291b14aa23885280f862ee12884ffb151252a528b42dcc35"
+    }
+  ],
+  "removed_abilities": [
+    {
+      "name": "Shirren-eye Rifle",
+      "path": "packs/sf2e/alien-core-bestiary/elimination-class-assassin-robot.json"
+    }
+  ],
+  "removed_sentences": [
+    {
+      "path": "packs/sf2e/alien-core-bestiary/dust-worm.json",
+      "sentence": "**Effect** The diaspora worm attempts to Reposition the grabbed creature toward the worm."
+    }
+  ],
+  "source": {
+    "book": "Starfinder Alien Core",
+    "commit": "cdd522a98af56a92a2218c8e04c24a0fe18d11a3",
+    "pack": "packs/sf2e/alien-core-bestiary",
+    "repository": "https://github.com/foundryvtt/pf2e"
+  }
+}

@@ -2,10 +2,11 @@
 trois actions, quatre degrés de réussite, aucun avantage."""
 import json
 import re
+from pathlib import Path
 
 import pytest
 
-from rpg_rules.ingest.foundry import drop_reserved, to_markdown
+from rpg_rules.ingest.foundry import drop_reserved, reserved_terms, to_markdown
 
 from .test_core_api import client, service_db  # noqa: F401
 
@@ -33,7 +34,7 @@ def test_module_identity_license_and_english_only(client):
     assert module["name"] == "Starfinder seconde édition (Player Core)"
     provided = {facet["id"] for facet in module["facets"] if facet["provided"]}
     assert provided == {"resolution", "action_economy", "abilities_skills", "conditions", "currency", "character_creation",
-                        "reference"}
+                        "reference", "grid", "zones"}
     # Licence et attribution ORC dans l'enveloppe, même en français (texte anglais seulement, SR-11, SR-15).
     assert body["license"] == "ORC"
     assert "TX 9-307-067" in body["attribution"] and "Starfinder Player Core © 2025 Paizo Inc." in body["attribution"]
@@ -104,9 +105,9 @@ def test_attack_saving_throw_and_referrals(client):
     creatures = [{"id": "pc-1", "saving_throws": {"reflex": 7}}]
     data = resolve(client, save, [{"id": "saving_throw:pc-1", "dice": [8]}], creatures=creatures).json()["data"]
     assert data["effects"][0]["target"] == {"kind": "dc", "value": 15, "label": "trained"} and data["effects"][0]["degree"] == "success"
-    # Une caractéristique de la 5e n'est pas une sauvegarde de Starfinder ; un état non traduit renvoie au MJ.
+    # Une caractéristique de la 5e n'est pas une sauvegarde de Starfinder ; un état sans recette renvoie au MJ.
     assert resolve(client, {**save, "ability": "dex"}, creatures=creatures).status_code == 422
-    frightened = [{"id": "pc-1", "saving_throws": {"reflex": 7}, "conditions": [{"id": "frightened"}]}]
+    frightened = [{"id": "pc-1", "saving_throws": {"reflex": 7}, "conditions": [{"id": "blinded"}]}]
     referral = resolve(client, save, creatures=frightened).json()["data"]
     assert referral["outcome"] == "gm_referral" and referral["referral"]["reason"] == "condition_not_encoded"
     skill = {"kind": "ability_check", "ability": "int", "skill": "computers", "dc": 20, "rollers": ["pc-1"]}
@@ -120,7 +121,8 @@ def test_imported_conditions_actions_and_skills(client):
     conditions = client.get(f"/api/v1/editions/{SF}/resolution/conditions", params={"lang": "fr"}).json()["data"]
     by_id = {c["id"]: c for c in conditions["conditions"]}
     assert len(by_id) == 45 and {"condition/off-guard", "condition/glitching", "condition/untethered"} <= set(by_id)
-    assert by_id["condition/frightened"]["status"] == "text_only" and by_id["condition/frightened"]["executable"] is False
+    assert by_id["condition/blinded"]["status"] == "text_only" and by_id["condition/blinded"]["executable"] is False
+    assert by_id["condition/frightened"]["status"] == "validated" and by_id["condition/frightened"]["executable"] is True
     assert by_id["condition/frightened"]["name"] == "Frightened"  # texte anglais seulement, aussi en français
     assert "status penalty" in by_id["condition/frightened"]["text_md"]
     assert [a["name"] for a in conditions["abilities"]][0] == "Force"
@@ -158,6 +160,15 @@ def test_foundry_markup_and_reserved_material():
         "| Task | DC |\n|---|---|\n| Climb | 15 |\n\n- **Trained** rope")
     text, removed = drop_reserved("Rules stay. Visit the Pact Worlds today. Drift is a stunt name.\n\nOther block.")
     assert text == "Rules stay. Drift is a stunt name.\n\nOther block." and removed == ["Visit the Pact Worlds today."]
+    assert reserved_terms("The diaspora worm attempts a Shirren-eye shot.") == ["Shirren", "diaspora"]
+    assert reserved_terms("Akitonian revelers and kasathans; the vast majority.") == ["Akitonian", "kasathans"]
+
+
+def test_no_reserved_material_in_published_data():
+    """Aucun terme réservé, quelle que soit sa casse, dans les données publiées : noms, frappes et textes compris."""
+    data = Path(__file__).resolve().parent.parent / "data" / "sf2e" / "player-core"
+    for path in [*data.glob("entities/*.json"), *data.glob("resolution_versions/*.json")]:
+        assert reserved_terms(path.read_text(encoding="utf-8")) == [], path.name
 
 
 def test_web_pages_show_the_orc_notice(client):

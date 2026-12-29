@@ -1,0 +1,4610 @@
+[
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 0,
+        "dex": 4,
+        "int": -5,
+        "str": 0,
+        "wis": 3
+      },
+      "ac": 16,
+      "action_counts": {
+        "actions": 6
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 15
+      },
+      "initiative": {
+        "mod": 7,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 1,
+      "perception": 7,
+      "saves": {
+        "fortitude": 5,
+        "reflex": 7,
+        "will": 6
+      },
+      "size": "tiny",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 6,
+        "stealth": 8
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 20,
+        "swim": null,
+        "walk": 5
+      },
+      "strikes": [
+        {
+          "bonus": 9,
+          "damage": "1d6 fire plus 1 fire",
+          "name": "Laser Pistol",
+          "traits": [
+            "magical"
+          ]
+        },
+        {
+          "bonus": 9,
+          "damage": "1d6 electricity",
+          "name": "Stun Gun",
+          "traits": [
+            "magical",
+            "nonlethal"
+          ]
+        }
+      ],
+      "traits": [
+        "construct",
+        "mindless",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/animated-firearm",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Laser Pistol",
+            "text_md": "Strike +9 (magical), **Damage** 1d6 fire plus 1 fire"
+          },
+          {
+            "name": "Stun Gun",
+            "text_md": "Strike +9 (magical, nonlethal), **Damage** 1d6 electricity"
+          },
+          {
+            "name": "Unreliable Tech",
+            "text_md": "Once an animated firearm is reduced to less than half its Hit Points, or immediately upon being damaged by a critical hit, it becomes permanently Glitching 1 until its Hit Points are fully restored (such as by being Repaired)."
+          },
+          {
+            "name": "Weapon Mode",
+            "text_md": "In the hands of its creator, an animated firearm is a commercial laser pistol. The creator can Interact to release the firearm into an adjacent space to act on its own, or to retrieve it from an adjacent space and use it as a weapon."
+          },
+          {
+            "name": "Hover",
+            "text_md": "Hover"
+          },
+          {
+            "name": "Stun",
+            "text_md": "A creature that takes damage from the animated firearm's stun gun must succeed at a DC 15 fortitude save or become Stunned 1 (Stunned 2 on a critical failure).\n\nOn a critical hit, the target creature uses the outcome one degree of success worse than the result of its roll. On a success, the target is immune to stun for 1 minute."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Animated Firearm"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 1 (tiny; construct, mindless, tech)\n\n**Perception** +7; **AC** 16; **Fort** +5, **Ref** +7, **Will** +6; **HP** 15\n\n**Speed** walk 5 feet, fly 20 feet\n\n**Laser Pistol** Strike +9 (magical), **Damage** 1d6 fire plus 1 fire\n\n**Stun Gun** Strike +9 (magical, nonlethal), **Damage** 1d6 electricity\n\n**Unreliable Tech** Once an animated firearm is reduced to less than half its Hit Points, or immediately upon being damaged by a critical hit, it becomes permanently Glitching 1 until its Hit Points are fully restored (such as by being Repaired).\n\n**Weapon Mode** In the hands of its creator, an animated firearm is a commercial laser pistol. The creator can Interact to release the firearm into an adjacent space to act on its own, or to retrieve it from an adjacent space and use it as a weapon.\n\n**Hover** Hover\n\n**Stun** A creature that takes damage from the animated firearm's stun gun must succeed at a DC 15 fortitude save or become Stunned 1 (Stunned 2 on a critical failure).\n\nOn a critical hit, the target creature uses the outcome one degree of success worse than the result of its roll. On a success, the target is immune to stun for 1 minute."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 4,
+        "dex": 1,
+        "int": -5,
+        "str": 4,
+        "wis": 3
+      },
+      "ac": 21,
+      "action_counts": {
+        "actions": 3
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 41
+      },
+      "initiative": {
+        "mod": 10,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 4,
+      "perception": 10,
+      "saves": {
+        "fortitude": 14,
+        "reflex": 8,
+        "will": 6
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "athletics": 12
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 20
+      },
+      "strikes": [
+        {
+          "bonus": 14,
+          "damage": "2d8+4 bludgeoning",
+          "name": "Body Check",
+          "traits": [
+            "magical"
+          ]
+        }
+      ],
+      "traits": [
+        "construct",
+        "mindless",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/animated-tech-armor",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Body Check",
+            "text_md": "Strike +14 (magical), **Damage** 2d8+4 bludgeoning"
+          },
+          {
+            "name": "Unreliable Tech",
+            "text_md": "Once an animated firearm is reduced to less than half its Hit Points, or immediately upon being damaged by a critical hit, it becomes permanently Glitching 1 until its Hit Points are fully restored (such as by being Repaired)."
+          },
+          {
+            "name": "Jetpack Tackle [2]",
+            "text_md": "Using a built-in thruster pack, the animated armor Strides and then attempts a Shove, moving with the target on a success or critical success. After resolving the Shove, the animated tech armor attempts to Trip the target using the same multiple attack penalty as the Shove. The animated armor then falls Prone."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Animated Tech Armor"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 4 (med; construct, mindless, tech)\n\n**Perception** +10; **AC** 21; **Fort** +14, **Ref** +8, **Will** +6; **HP** 41\n\n**Speed** walk 20 feet\n\n**Body Check** Strike +14 (magical), **Damage** 2d8+4 bludgeoning\n\n**Unreliable Tech** Once an animated firearm is reduced to less than half its Hit Points, or immediately upon being damaged by a critical hit, it becomes permanently Glitching 1 until its Hit Points are fully restored (such as by being Repaired).\n\n**Jetpack Tackle [2]** Using a built-in thruster pack, the animated armor Strides and then attempts a Shove, moving with the target on a success or critical success. After resolving the Shove, the animated tech armor attempts to Trip the target using the same multiple attack penalty as the Shove. The animated armor then falls Prone."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 2,
+        "dex": 0,
+        "int": -5,
+        "str": 4,
+        "wis": 0
+      },
+      "ac": 11,
+      "action_counts": {
+        "actions": 5
+      },
+      "condition_immunities": [
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "acid",
+        "bleed",
+        "critical-hits",
+        "precision",
+        "visual"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "electricity 3"
+      ],
+      "hp": {
+        "average": 54
+      },
+      "initiative": {
+        "mod": 7,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 1,
+      "perception": 7,
+      "saves": {
+        "fortitude": 12,
+        "reflex": 1,
+        "will": 4
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "athletics": 8,
+        "stealth": 6
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 15
+      },
+      "strikes": [
+        {
+          "bonus": 9,
+          "damage": "1d6 bludgeoning plus 1d4 acid",
+          "name": "Pseudopod",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "mindless",
+        "ooze",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/assembly-ooze",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Pseudopod",
+            "text_md": "Strike +9, **Damage** 1d6 bludgeoning plus 1d4 acid"
+          },
+          {
+            "name": "Techsense",
+            "text_md": "An assembly ooze can detect creatures and objects with the tech trait as a precise sense within the listed range."
+          },
+          {
+            "name": "Assemble",
+            "text_md": "Over the course of 1 minute, the assembly ooze crafts a random piece of gear (rolling a 1d6: 1–armor, 2–shield, 3–weapon, 4–armor upgrade, 5–weapon upgrade, or 6–tech item) using the UPBs stored inside of it. An assembly ooze can craft items with a cost up to the UPBs stored, but with an item level and Bulk of no greater than 4 each."
+          },
+          {
+            "name": "Disassemble [2]",
+            "text_md": "The assembly ooze engulfs an adjacent, unattended piece of gear of no more than 4 Bulk, deconstructing it into its component parts. The ooze gains a number of UPBs equal to the item's price in credits. An assembly ooze can hold up to 1,000 UPBs at a time."
+          },
+          {
+            "name": "Sticky Disarm [1]",
+            "text_md": "**Requirements** The assembly ooze's last action was a successful pseudopod Strike\n\n---\n\n**Effect** The ooze attempts to Disarm the creature it hit. It gains a +4 status bonus to the Athletics check. This attempt neither applies nor counts toward the ooze's multiple attack penalty."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Assembly Ooze"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 1 (med; mindless, ooze, tech)\n\n**Perception** +7; **AC** 11; **Fort** +12, **Ref** +1, **Will** +4; **HP** 54\n\n**Speed** walk 15 feet\n\n**Pseudopod** Strike +9, **Damage** 1d6 bludgeoning plus 1d4 acid\n\n**Techsense** An assembly ooze can detect creatures and objects with the tech trait as a precise sense within the listed range.\n\n**Assemble** Over the course of 1 minute, the assembly ooze crafts a random piece of gear (rolling a 1d6: 1–armor, 2–shield, 3–weapon, 4–armor upgrade, 5–weapon upgrade, or 6–tech item) using the UPBs stored inside of it. An assembly ooze can craft items with a cost up to the UPBs stored, but with an item level and Bulk of no greater than 4 each.\n\n**Disassemble [2]** The assembly ooze engulfs an adjacent, unattended piece of gear of no more than 4 Bulk, deconstructing it into its component parts. The ooze gains a number of UPBs equal to the item's price in credits. An assembly ooze can hold up to 1,000 UPBs at a time.\n\n**Sticky Disarm [1]** **Requirements** The assembly ooze's last action was a successful pseudopod Strike\n\n---\n\n**Effect** The ooze attempts to Disarm the creature it hit. It gains a +4 status bonus to the Athletics check. This attempt neither applies nor counts toward the ooze's multiple attack penalty."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 4,
+        "con": 2,
+        "dex": 2,
+        "int": 7,
+        "str": 1,
+        "wis": 4
+      },
+      "ac": 30,
+      "action_counts": {
+        "actions": 5
+      },
+      "condition_immunities": [],
+      "damage_immunities": [
+        "electricity"
+      ],
+      "damage_resistances": [
+        "poison 10"
+      ],
+      "damage_weaknesses": [
+        "fire 10"
+      ],
+      "hp": {
+        "average": 195
+      },
+      "initiative": {
+        "mod": 23,
+        "statistic": "perception"
+      },
+      "languages": [
+        "common",
+        "jotun"
+      ],
+      "level": 11,
+      "perception": 23,
+      "saves": {
+        "fortitude": 21,
+        "reflex": 19,
+        "will": 21
+      },
+      "size": "lg",
+      "size_cells": 2,
+      "skills": {
+        "athletics": 18,
+        "computers": 22,
+        "crafting": 22,
+        "medicine": 23,
+        "nature": 21,
+        "society": 18
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 20,
+        "fly": null,
+        "swim": null,
+        "walk": 30
+      },
+      "strikes": [
+        {
+          "bonus": 21,
+          "damage": "2d12+8 slashing plus 2d6 electricity",
+          "name": "Mycelial Whip",
+          "traits": [
+            "finesse",
+            "reach-20"
+          ]
+        },
+        {
+          "bonus": 21,
+          "damage": "2d10+8 poison",
+          "name": "Spore Cannon",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "giant",
+        "humanoid"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/biotech-giant",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Mycelial Whip",
+            "text_md": "Strike +21 (finesse, reach-20), **Damage** 2d12+8 slashing plus 2d6 electricity"
+          },
+          {
+            "name": "Spore Cannon",
+            "text_md": "Strike +21, **Damage** 2d10+8 poison"
+          },
+          {
+            "name": "Electrified Mycelium",
+            "text_md": "10 feet. At the beginning of their turn, while the biotech giant is in contact with the ground, they can extend fungal tendrils from their body, starting as a 10-foot aura and increasing or decreasing by an additional 5 feet per turn as the giant wishes at the start of their turn. Any creature entering or starting its turn in the aura takes 5d8 electricity damage (DC 28 fortitude save). When the giant Steps or Strides, they end their current aura and leave behind fungal ground cover in those spaces, starting a new aura at the beginning of their next turn."
+          },
+          {
+            "name": "Fungal Ground Cover",
+            "text_md": "Any creature that starts its turn in an area of fungal ground cover must succeed at a DC 26 reflex save or take 3d8 electricity damage. This area is also difficult terrain for creatures other than biotech giants and fungus. Any amount of fire damage automatically destroys a square of fungal ground cover."
+          },
+          {
+            "name": "Mycelial Rewiring",
+            "text_md": "When the biotech giant Strikes a creature with their mycelial whip or spore cannon, they leave some of the fungus behind, which immediately attempts to graft itself onto the targeted creature. The affected creature must attempt a DC 28 fortitude save; on a failure, its implanted augmentations that count toward its implant limit cease to function for 1d4 rounds."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Biotech Giant"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 11 (lg; giant, humanoid)\n\n**Perception** +23; **AC** 30; **Fort** +21, **Ref** +19, **Will** +21; **HP** 195\n\n**Speed** walk 30 feet, climb 20 feet\n\n**Mycelial Whip** Strike +21 (finesse, reach-20), **Damage** 2d12+8 slashing plus 2d6 electricity\n\n**Spore Cannon** Strike +21, **Damage** 2d10+8 poison\n\n**Electrified Mycelium** 10 feet. At the beginning of their turn, while the biotech giant is in contact with the ground, they can extend fungal tendrils from their body, starting as a 10-foot aura and increasing or decreasing by an additional 5 feet per turn as the giant wishes at the start of their turn. Any creature entering or starting its turn in the aura takes 5d8 electricity damage (DC 28 fortitude save). When the giant Steps or Strides, they end their current aura and leave behind fungal ground cover in those spaces, starting a new aura at the beginning of their next turn.\n\n**Fungal Ground Cover** Any creature that starts its turn in an area of fungal ground cover must succeed at a DC 26 reflex save or take 3d8 electricity damage. This area is also difficult terrain for creatures other than biotech giants and fungus. Any amount of fire damage automatically destroys a square of fungal ground cover.\n\n**Mycelial Rewiring** When the biotech giant Strikes a creature with their mycelial whip or spore cannon, they leave some of the fungus behind, which immediately attempts to graft itself onto the targeted creature. The affected creature must attempt a DC 28 fortitude save; on a failure, its implanted augmentations that count toward its implant limit cease to function for 1d4 rounds."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 4,
+        "dex": 2,
+        "int": 0,
+        "str": 6,
+        "wis": 2
+      },
+      "ac": 27,
+      "action_counts": {
+        "actions": 6
+      },
+      "condition_immunities": [],
+      "damage_immunities": [
+        "fire",
+        "poison"
+      ],
+      "damage_resistances": [
+        "acid 10"
+      ],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 165
+      },
+      "initiative": {
+        "mod": 17,
+        "statistic": "perception"
+      },
+      "languages": [
+        "common",
+        "draconic"
+      ],
+      "level": 9,
+      "perception": 17,
+      "saves": {
+        "fortitude": 21,
+        "reflex": 18,
+        "will": 15
+      },
+      "size": "lg",
+      "size_cells": 2,
+      "skills": {
+        "acrobatics": 19,
+        "athletics": 20,
+        "intimidation": 14,
+        "stealth": 16,
+        "survival": 16
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 50,
+        "swim": null,
+        "walk": 20
+      },
+      "strikes": [
+        {
+          "bonus": 20,
+          "damage": "1d6 poison plus 2d12+10 piercing",
+          "name": "Jaws",
+          "traits": []
+        },
+        {
+          "bonus": 20,
+          "damage": "2d10+10 bludgeoning",
+          "name": "Tail",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "dragon"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/blight-drake",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Jaws",
+            "text_md": "Strike +20, **Damage** 1d6 poison plus 2d12+10 piercing"
+          },
+          {
+            "name": "Tail",
+            "text_md": "Strike +20, **Damage** 2d10+10 bludgeoning"
+          },
+          {
+            "name": "Wing Deflection [reaction]",
+            "text_md": "**Trigger** The blight drake is targeted with an attack from a creature they can see\n\n---\n\n**Effect** The blight drake raises their wing, gaining a +2 circumstance bonus to AC against the triggering attack. If the blight drake is flying, they descend 10 feet after the attack is complete."
+          },
+          {
+            "name": "Draconic Frenzy [2]",
+            "text_md": "The drake makes two jaws Strikes and one tail Strike in any order."
+          },
+          {
+            "name": "Smokestack [1]",
+            "text_md": "The blight drake blasts a thick, fetid smog from slits around their neck, creating a cloud of smoke in a 20-foot burst within 120 feet and that remains for 1d4 rounds. All creatures within the cloud become Concealed, and all creatures outside the cloud become concealed to creatures in it.\n\nEach creature that begins its turn inside the cloud takes 5d6 poison damage (DC 28 fortitude save). A creature that fails the save is also Sickened 1 (Sickened 2 on a critical failure)."
+          },
+          {
+            "name": "Toxic Breath [2]",
+            "text_md": "The blight drake spews a fetid ball of polluted putrescence up to a range of 60 feet that explodes in a 15-foot burst. Creatures within the burst take 4d8 acid plus 4d8 poison damage (DC 28 reflex save). The blight drake can't use Toxic Breath again for 1d4 rounds."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Blight Drake"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 9 (lg; dragon)\n\n**Perception** +17; **AC** 27; **Fort** +21, **Ref** +18, **Will** +15; **HP** 165\n\n**Speed** walk 20 feet, fly 50 feet\n\n**Jaws** Strike +20, **Damage** 1d6 poison plus 2d12+10 piercing\n\n**Tail** Strike +20, **Damage** 2d10+10 bludgeoning\n\n**Wing Deflection [reaction]** **Trigger** The blight drake is targeted with an attack from a creature they can see\n\n---\n\n**Effect** The blight drake raises their wing, gaining a +2 circumstance bonus to AC against the triggering attack. If the blight drake is flying, they descend 10 feet after the attack is complete.\n\n**Draconic Frenzy [2]** The drake makes two jaws Strikes and one tail Strike in any order.\n\n**Smokestack [1]** The blight drake blasts a thick, fetid smog from slits around their neck, creating a cloud of smoke in a 20-foot burst within 120 feet and that remains for 1d4 rounds. All creatures within the cloud become Concealed, and all creatures outside the cloud become concealed to creatures in it.\n\nEach creature that begins its turn inside the cloud takes 5d6 poison damage (DC 28 fortitude save). A creature that fails the save is also Sickened 1 (Sickened 2 on a critical failure).\n\n**Toxic Breath [2]** The blight drake spews a fetid ball of polluted putrescence up to a range of 60 feet that explodes in a 15-foot burst. Creatures within the burst take 4d8 acid plus 4d8 poison damage (DC 28 reflex save). The blight drake can't use Toxic Breath again for 1d4 rounds."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": -1,
+        "con": 3,
+        "dex": 6,
+        "int": -4,
+        "str": 8,
+        "wis": 4
+      },
+      "ac": 34,
+      "action_counts": {
+        "actions": 6
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "electricity 12"
+      ],
+      "damage_weaknesses": [
+        "fire 12"
+      ],
+      "hp": {
+        "average": 180
+      },
+      "initiative": {
+        "mod": 21,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 13,
+      "perception": 21,
+      "saves": {
+        "fortitude": 22,
+        "reflex": 26,
+        "will": 19
+      },
+      "size": "grg",
+      "size_cells": 4,
+      "skills": {
+        "acrobatics": 25,
+        "athletics": 27,
+        "stealth": 23
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 80,
+        "swim": null,
+        "walk": 5
+      },
+      "strikes": [
+        {
+          "bonus": 26,
+          "damage": "3d6 electricity plus 3d10+8 slashing",
+          "name": "Tail",
+          "traits": [
+            "reach-20"
+          ]
+        }
+      ],
+      "traits": [
+        "animal"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/cloud-ray",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Tail",
+            "text_md": "Strike +26 (reach-20), **Damage** 3d6 electricity plus 3d10+8 slashing"
+          },
+          {
+            "name": "Explosive Death",
+            "text_md": "If a cloud ray dies due to fire or electricity damage, its internal reservoirs of explosive gases and combustible fluids detonate in a 20-foot emanation that deals 11d8 fire damage (DC 30 reflex save)."
+          },
+          {
+            "name": "Engulf [2]",
+            "text_md": "DC 30 reflex, (3d8+8) bludgeoning damage, Escape, Rupture 25\n\n---"
+          },
+          {
+            "name": "Lash Out [2]",
+            "text_md": "The cloud ray makes two consecutive tail lash Strikes at a –2 penalty against any targets within reach. These attacks count toward the cloud ray's multiple attack penalty, but the multiple attack penalty doesn't increase until after it makes all its attacks."
+          },
+          {
+            "name": "Natural Thruster [free]",
+            "text_md": "**Frequency** once per hour\n\n---\n\n**Effect** Until the beginning of its next turn, the cloud ray gains a +80-foot status bonus to its fly Speed and deals an additional 1d10 slashing damage with its tail Strikes."
+          },
+          {
+            "name": "Stunning Lash",
+            "text_md": "A creature that takes electricity damage from a cloud ray's tail Strike is Stunned 1 (Stunned 2 on a critical hit), then becomes temporarily immune to stunning lash for 1 minute. Creatures with a weakness to electricity don't become temporarily immune."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Cloud Ray"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 13 (grg; animal)\n\n**Perception** +21; **AC** 34; **Fort** +22, **Ref** +26, **Will** +19; **HP** 180\n\n**Speed** walk 5 feet, fly 80 feet\n\n**Tail** Strike +26 (reach-20), **Damage** 3d6 electricity plus 3d10+8 slashing\n\n**Explosive Death** If a cloud ray dies due to fire or electricity damage, its internal reservoirs of explosive gases and combustible fluids detonate in a 20-foot emanation that deals 11d8 fire damage (DC 30 reflex save).\n\n**Engulf [2]** DC 30 reflex, (3d8+8) bludgeoning damage, Escape, Rupture 25\n\n---\n\n**Lash Out [2]** The cloud ray makes two consecutive tail lash Strikes at a –2 penalty against any targets within reach. These attacks count toward the cloud ray's multiple attack penalty, but the multiple attack penalty doesn't increase until after it makes all its attacks.\n\n**Natural Thruster [free]** **Frequency** once per hour\n\n---\n\n**Effect** Until the beginning of its next turn, the cloud ray gains a +80-foot status bonus to its fly Speed and deals an additional 1d10 slashing damage with its tail Strikes.\n\n**Stunning Lash** A creature that takes electricity damage from a cloud ray's tail Strike is Stunned 1 (Stunned 2 on a critical hit), then becomes temporarily immune to stunning lash for 1 minute. Creatures with a weakness to electricity don't become temporarily immune."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": -1,
+        "con": 1,
+        "dex": 5,
+        "int": -4,
+        "str": 3,
+        "wis": 2
+      },
+      "ac": 24,
+      "action_counts": {
+        "actions": 4
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "electricity 6"
+      ],
+      "damage_weaknesses": [
+        "fire 6"
+      ],
+      "hp": {
+        "average": 93
+      },
+      "initiative": {
+        "mod": 12,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 6,
+      "perception": 12,
+      "saves": {
+        "fortitude": 15,
+        "reflex": 17,
+        "will": 10
+      },
+      "size": "lg",
+      "size_cells": 2,
+      "skills": {
+        "acrobatics": 13,
+        "athletics": 15,
+        "stealth": 13
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 75,
+        "swim": null,
+        "walk": 5
+      },
+      "strikes": [
+        {
+          "bonus": 15,
+          "damage": "2d6 electricity plus 2d10+5 slashing",
+          "name": "Tail",
+          "traits": [
+            "reach-10"
+          ]
+        }
+      ],
+      "traits": [
+        "animal"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/cloud-skate",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Tail",
+            "text_md": "Strike +15 (reach-10), **Damage** 2d6 electricity plus 2d10+5 slashing"
+          },
+          {
+            "name": "Explosive Death",
+            "text_md": "If a cloud skate dies due to fire or electricity damage, its internal reservoirs of explosive gases and combustible fluids detonate in a 20-foot emanation that deals 6d8 fire damage (DC 21 reflex save)."
+          },
+          {
+            "name": "Engulf [2]",
+            "text_md": "DC 21 reflex, (2d6+3) bludgeoning damage, Escape, Rupture 12\n\n---"
+          },
+          {
+            "name": "Natural Thruster [free]",
+            "text_md": "**Frequency** once per hour\n\n---\n\n**Effect** Until the beginning of its next turn, the cloud skate gains a +75-foot status bonus to its fly Speed and deals an additional 1d10 slashing damage with its tail Strikes."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Cloud Skate"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 6 (lg; animal)\n\n**Perception** +12; **AC** 24; **Fort** +15, **Ref** +17, **Will** +10; **HP** 93\n\n**Speed** walk 5 feet, fly 75 feet\n\n**Tail** Strike +15 (reach-10), **Damage** 2d6 electricity plus 2d10+5 slashing\n\n**Explosive Death** If a cloud skate dies due to fire or electricity damage, its internal reservoirs of explosive gases and combustible fluids detonate in a 20-foot emanation that deals 6d8 fire damage (DC 21 reflex save).\n\n**Engulf [2]** DC 21 reflex, (2d6+3) bludgeoning damage, Escape, Rupture 12\n\n---\n\n**Natural Thruster [free]** **Frequency** once per hour\n\n---\n\n**Effect** Until the beginning of its next turn, the cloud skate gains a +75-foot status bonus to its fly Speed and deals an additional 1d10 slashing damage with its tail Strikes."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": -2,
+        "con": 3,
+        "dex": 4,
+        "int": -5,
+        "str": 2,
+        "wis": 0
+      },
+      "ac": 15,
+      "action_counts": {
+        "actions": 5
+      },
+      "condition_immunities": [
+        "condition/paralyzed",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "death-effects",
+        "disease",
+        "mental",
+        "poison"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "electricity 10",
+        "slashing 10"
+      ],
+      "hp": {
+        "average": 40
+      },
+      "initiative": {
+        "mod": 3,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": -1,
+      "perception": 3,
+      "saves": {
+        "fortitude": 5,
+        "reflex": 6,
+        "will": 2
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "athletics": 5
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 20
+      },
+      "strikes": [
+        {
+          "bonus": 6,
+          "damage": "1d6 fire",
+          "name": "Laser Pistol",
+          "traits": [
+            "expend-2",
+            "reload-1",
+            "tech"
+          ]
+        },
+        {
+          "bonus": 4,
+          "damage": "1d6+2 bludgeoning",
+          "name": "Fist",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "mindless",
+        "tech",
+        "undead",
+        "zombie"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/cybernetic-zombie",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Laser Pistol",
+            "text_md": "Strike +6 (expend-2, reload-1, tech), **Damage** 1d6 fire"
+          },
+          {
+            "name": "Fist",
+            "text_md": "Strike +4, **Damage** 1d6+2 bludgeoning"
+          },
+          {
+            "name": "Cybernetics",
+            "text_md": "A cybernetic zombie's cybernetics can be disabled for 1 hour by a creature that succeeds at a DC 15 check to Disable Device or Disable a System. Attempting to do so can typically be done only while within reach of the zombie and is a 2-action activity that has the manipulate trait. The cybernetics are also disabled for 1 hour if the zombie takes any electricity damage. A cybernetic zombie with disabled cybernetics is Slowed 1 and can't use any reactions."
+          },
+          {
+            "name": "Self-Destruct [reaction]",
+            "text_md": "A cybernetic zombie must use this reaction unless its cybernetics are disabled\n\n**Trigger** The cybernetic zombie is reduced to 0 Hit Points\n\n---\n\n**Effect** The zombie's damaged cybernetics explode, dealing 1d8 electricity damage in a 10-foot emanation (DC 15 reflex save). This ability destroys the zombie's integrated items and any tech items on the zombie of 1st level or lower."
+          },
+          {
+            "name": "Void Healing",
+            "text_md": "Void Healing"
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Cybernetic Zombie"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature -1 (med; mindless, tech, undead, zombie)\n\n**Perception** +3; **AC** 15; **Fort** +5, **Ref** +6, **Will** +2; **HP** 40\n\n**Speed** walk 20 feet\n\n**Laser Pistol** Strike +6 (expend-2, reload-1, tech), **Damage** 1d6 fire\n\n**Fist** Strike +4, **Damage** 1d6+2 bludgeoning\n\n**Cybernetics** A cybernetic zombie's cybernetics can be disabled for 1 hour by a creature that succeeds at a DC 15 check to Disable Device or Disable a System. Attempting to do so can typically be done only while within reach of the zombie and is a 2-action activity that has the manipulate trait. The cybernetics are also disabled for 1 hour if the zombie takes any electricity damage. A cybernetic zombie with disabled cybernetics is Slowed 1 and can't use any reactions.\n\n**Self-Destruct [reaction]** A cybernetic zombie must use this reaction unless its cybernetics are disabled\n\n**Trigger** The cybernetic zombie is reduced to 0 Hit Points\n\n---\n\n**Effect** The zombie's damaged cybernetics explode, dealing 1d8 electricity damage in a 10-foot emanation (DC 15 reflex save). This ability destroys the zombie's integrated items and any tech items on the zombie of 1st level or lower.\n\n**Void Healing** Void Healing"
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 1,
+        "con": 4,
+        "dex": 3,
+        "int": 2,
+        "str": 5,
+        "wis": -3
+      },
+      "ac": 21,
+      "action_counts": {
+        "actions": 7
+      },
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "void",
+        "vitality"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "electricity 6"
+      ],
+      "hp": {
+        "average": 95
+      },
+      "initiative": {
+        "mod": 15,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 5,
+      "perception": 15,
+      "saves": {
+        "fortitude": 15,
+        "reflex": 12,
+        "will": 7
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "athletics": 13,
+        "deception": 13,
+        "stealth": 12,
+        "survival": 12
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 40
+      },
+      "strikes": [
+        {
+          "bonus": 13,
+          "damage": "1d10+2 piercing",
+          "name": "Breaching Gun",
+          "traits": [
+            "analog",
+            "concussive",
+            "expend-1",
+            "kickback",
+            "ranged-shove",
+            "razing",
+            "reload-1"
+          ]
+        },
+        {
+          "bonus": 15,
+          "damage": "1d8+7 slashing",
+          "name": "Blade Arm",
+          "traits": [
+            "analog",
+            "versatile-p"
+          ]
+        }
+      ],
+      "traits": [
+        "construct",
+        "robot",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/demolition-class-assassin-robot",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Breaching Gun",
+            "text_md": "Strike +13 (analog, concussive, expend-1, kickback, ranged-shove, razing, reload-1), **Damage** 1d10+2 piercing"
+          },
+          {
+            "name": "Blade Arm",
+            "text_md": "Strike +15 (analog, versatile-p), **Damage** 1d8+7 slashing"
+          },
+          {
+            "name": "Burn Protocol",
+            "text_md": "The circuitry of an assassin robot self-destructs upon the robot's destruction, making tracing its owner extremely difficult. Add 10 to the DC of a Computers check to recover data from a destroyed assassin robot."
+          },
+          {
+            "name": "Breaching Rush [3]",
+            "text_md": "The demolition-class assassin robot attempts to close the distance between it and its target, removing all obstacles in its way. The robot makes a ranged Strike with its breaching gun against the Force Open DC of a door or other obstacle. If successful, the obstacle gains the broken condition. The robot then Strides twice toward (and even through) the obstacle, but if the obstacle still bars the robot's movement, it stops adjacent to the obstacle and attempts an Athletics check to Force Open the obstacle with a +4 circumstance bonus."
+          },
+          {
+            "name": "Disguise Shell [1]",
+            "text_md": "The demolition-class assassin robot enters or leaves its disguised form. While in its disguised form, it loses the ability to make Strikes or use its Breaching Rush ability, but it becomes indistinguishable from a noncombatant robot or drone model that it's based on; it gets an automatic result of 33 on Deception checks and DCs to pass as a robot of that model. Damage to the robot can prevent this disguise from being effective at the GM's discretion."
+          },
+          {
+            "name": "Sneak Attack",
+            "text_md": "The demolition-class assassin robot's Strikes deal an additional 2d6 precision damage to Off-Guard creatures."
+          },
+          {
+            "name": "Target Tracking [1]",
+            "text_md": "The demolition-class assassin robot establishes a target lock on a creature it can see within 120 feet. The creature can't become Concealed against the robot or Create A Diversion against the robot. This ability lasts until the robot loses line of sight with the target or the target otherwise becomes Hidden."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Demolition-Class Assassin Robot"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 5 (med; construct, robot, tech)\n\n**Perception** +15; **AC** 21; **Fort** +15, **Ref** +12, **Will** +7; **HP** 95\n\n**Speed** walk 40 feet\n\n**Breaching Gun** Strike +13 (analog, concussive, expend-1, kickback, ranged-shove, razing, reload-1), **Damage** 1d10+2 piercing\n\n**Blade Arm** Strike +15 (analog, versatile-p), **Damage** 1d8+7 slashing\n\n**Burn Protocol** The circuitry of an assassin robot self-destructs upon the robot's destruction, making tracing its owner extremely difficult. Add 10 to the DC of a Computers check to recover data from a destroyed assassin robot.\n\n**Breaching Rush [3]** The demolition-class assassin robot attempts to close the distance between it and its target, removing all obstacles in its way. The robot makes a ranged Strike with its breaching gun against the Force Open DC of a door or other obstacle. If successful, the obstacle gains the broken condition. The robot then Strides twice toward (and even through) the obstacle, but if the obstacle still bars the robot's movement, it stops adjacent to the obstacle and attempts an Athletics check to Force Open the obstacle with a +4 circumstance bonus.\n\n**Disguise Shell [1]** The demolition-class assassin robot enters or leaves its disguised form. While in its disguised form, it loses the ability to make Strikes or use its Breaching Rush ability, but it becomes indistinguishable from a noncombatant robot or drone model that it's based on; it gets an automatic result of 33 on Deception checks and DCs to pass as a robot of that model. Damage to the robot can prevent this disguise from being effective at the GM's discretion.\n\n**Sneak Attack** The demolition-class assassin robot's Strikes deal an additional 2d6 precision damage to Off-Guard creatures.\n\n**Target Tracking [1]** The demolition-class assassin robot establishes a target lock on a creature it can see within 120 feet. The creature can't become Concealed against the robot or Create A Diversion against the robot. This ability lasts until the robot loses line of sight with the target or the target otherwise becomes Hidden."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 3,
+        "dex": 5,
+        "int": -1,
+        "str": 4,
+        "wis": 4
+      },
+      "ac": 23,
+      "action_counts": {
+        "actions": 6
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 90
+      },
+      "initiative": {
+        "mod": 14,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 6,
+      "perception": 14,
+      "saves": {
+        "fortitude": 13,
+        "reflex": 17,
+        "will": 11
+      },
+      "size": "lg",
+      "size_cells": 2,
+      "skills": {
+        "acrobatics": 15,
+        "athletics": 13,
+        "stealth": 18,
+        "survival": 13
+      },
+      "speed": {
+        "burrow": 40,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 15
+      },
+      "strikes": [
+        {
+          "bonus": 17,
+          "damage": "2d6+6 piercing",
+          "name": "Stinger",
+          "traits": [
+            "agile",
+            "finesse",
+            "reach-10"
+          ]
+        }
+      ],
+      "traits": [
+        "beast"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/dust-manta",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Stinger",
+            "text_md": "Strike +17 (agile, finesse, reach-10), **Damage** 2d6+6 piercing"
+          },
+          {
+            "name": "Sandsense",
+            "text_md": "The dust manta can feel the slightest disturbance in nearby sand, granting it the ability to sense other creatures moving through or on top of the same body of sand that it's in. In addition, the dust manta ignores Concealment from sandstorms, and they're immune to being Dazzled by sand or other grit."
+          },
+          {
+            "name": "Burrowing Charge [2]",
+            "text_md": "The dust manta surges through sand to attack unwary prey. It Burrows up to twice its burrow Speed, then Leaps vertically up to 25 feet high, making a stinger Strike against a creature at any point during the jump (this lets it attack a creature within 35 feet of the surface). After the Leap, the dust manta falls to the ground but takes no damage from the fall if it lands on sand."
+          },
+          {
+            "name": "Disappear in Dust",
+            "text_md": "The dust manta's sand-colored hide allows it to Hide in sand or any other fine, similarly colored substance even without cover or concealment."
+          },
+          {
+            "name": "Dust Manta Toxin",
+            "text_md": "**Saving Throw** DC 24 fortitude\n\n**Maximum Duration** 6 rounds\n\n**Stage 1** 2d4 poison damage (1 round)\n\n**Stage 2** 3d4 poison damage and Enfeebled 1 (1 round)\n\n**Stage 3** 3d4 poison damage and Enfeebled 2 (1 round)\n\n**Stage 4** 4d4 poison damage and Enfeebled 3 (1 round)\n\n**Stage 5** death, and the victim's body disintegrates into dust and can only be brought back via a wish ritual or similarly powerful magic"
+          },
+          {
+            "name": "Spray Sand [2]",
+            "text_md": "The dust manta sprays a cloud of sand from its gills in a 30-foot burst. All creatures in the cloud become Concealed, and all creatures outside the cloud become concealed to creatures within it. The cloud lasts until the end of the dust manta's next turn. The dust manta can't use Spray Sand again for 1d4 rounds. A non-dust manta creature that enters or starts its turn in the cloud must attempt a DC 24 fortitude save.\n\n**Success** The creature is unaffected.\n\n**Failure** The creature is Dazzled for 1 minute or until it spends an Interact action to wipe the dirt and grit from its eyes.\n\n**Critical Failure** The creature is Blinded for 1 round, after which it's dazzled for 1 minute or until it spends an Interact action to wipe its eyes."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Dust Manta"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 6 (lg; beast)\n\n**Perception** +14; **AC** 23; **Fort** +13, **Ref** +17, **Will** +11; **HP** 90\n\n**Speed** walk 15 feet, burrow 40 feet\n\n**Stinger** Strike +17 (agile, finesse, reach-10), **Damage** 2d6+6 piercing\n\n**Sandsense** The dust manta can feel the slightest disturbance in nearby sand, granting it the ability to sense other creatures moving through or on top of the same body of sand that it's in. In addition, the dust manta ignores Concealment from sandstorms, and they're immune to being Dazzled by sand or other grit.\n\n**Burrowing Charge [2]** The dust manta surges through sand to attack unwary prey. It Burrows up to twice its burrow Speed, then Leaps vertically up to 25 feet high, making a stinger Strike against a creature at any point during the jump (this lets it attack a creature within 35 feet of the surface). After the Leap, the dust manta falls to the ground but takes no damage from the fall if it lands on sand.\n\n**Disappear in Dust** The dust manta's sand-colored hide allows it to Hide in sand or any other fine, similarly colored substance even without cover or concealment.\n\n**Dust Manta Toxin** **Saving Throw** DC 24 fortitude\n\n**Maximum Duration** 6 rounds\n\n**Stage 1** 2d4 poison damage (1 round)\n\n**Stage 2** 3d4 poison damage and Enfeebled 1 (1 round)\n\n**Stage 3** 3d4 poison damage and Enfeebled 2 (1 round)\n\n**Stage 4** 4d4 poison damage and Enfeebled 3 (1 round)\n\n**Stage 5** death, and the victim's body disintegrates into dust and can only be brought back via a wish ritual or similarly powerful magic\n\n**Spray Sand [2]** The dust manta sprays a cloud of sand from its gills in a 30-foot burst. All creatures in the cloud become Concealed, and all creatures outside the cloud become concealed to creatures within it. The cloud lasts until the end of the dust manta's next turn. The dust manta can't use Spray Sand again for 1d4 rounds. A non-dust manta creature that enters or starts its turn in the cloud must attempt a DC 24 fortitude save.\n\n**Success** The creature is unaffected.\n\n**Failure** The creature is Dazzled for 1 minute or until it spends an Interact action to wipe the dirt and grit from its eyes.\n\n**Critical Failure** The creature is Blinded for 1 round, after which it's dazzled for 1 minute or until it spends an Interact action to wipe its eyes."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": -1,
+        "con": 5,
+        "dex": 4,
+        "int": -2,
+        "str": 6,
+        "wis": 2
+      },
+      "ac": 26,
+      "action_counts": {
+        "actions": 10
+      },
+      "condition_immunities": [
+        "condition/paralyzed"
+      ],
+      "damage_immunities": [
+        "radiation",
+        "sleep"
+      ],
+      "damage_resistances": [
+        "cold 10",
+        "fire 5"
+      ],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 137
+      },
+      "initiative": {
+        "mod": 16,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 8,
+      "perception": 16,
+      "saves": {
+        "fortitude": 20,
+        "reflex": 15,
+        "will": 13
+      },
+      "size": "lg",
+      "size_cells": 2,
+      "skills": {
+        "athletics": 18,
+        "stealth": 13,
+        "survival": 16
+      },
+      "speed": {
+        "burrow": 30,
+        "climb": null,
+        "fly": null,
+        "swim": 40,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 20,
+          "damage": "2d12+9 piercing",
+          "name": "Jaws",
+          "traits": [
+            "reach-10"
+          ]
+        },
+        {
+          "bonus": 20,
+          "damage": "",
+          "name": "Tongue",
+          "traits": [
+            "finesse",
+            "reach-30"
+          ]
+        },
+        {
+          "bonus": 18,
+          "damage": "2d8+9 bludgeoning",
+          "name": "Psammokinetic Blast",
+          "traits": [
+            "occult",
+            "versatile-s"
+          ]
+        }
+      ],
+      "traits": [
+        "amphibious",
+        "beast"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/dust-worm",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Jaws",
+            "text_md": "Strike +20 (reach-10), **Damage** 2d12+9 piercing"
+          },
+          {
+            "name": "Tongue",
+            "text_md": "Strike +20 (finesse, reach-30), **Damage** "
+          },
+          {
+            "name": "Psammokinetic Blast",
+            "text_md": "Strike +18 (occult, versatile-s), **Damage** 2d8+9 bludgeoning"
+          },
+          {
+            "name": "Electrocommunication",
+            "text_md": "Dust worms communicate by shaping and reading electromagnetic fields. This functions like telepathy with creatures that share this ability."
+          },
+          {
+            "name": "Electromagnetic Sight",
+            "text_md": "Dust worms sense their surroundings by reading electromagnetic fields, including disruptions caused by creatures or objects. This is a precise sense within the listed range. Intense fields, such as areas emitting radiation or auras of electricity, make creatures within them Concealed to the dust worm."
+          },
+          {
+            "name": "Electromagnetic Blindness",
+            "text_md": "Dust worms that take electricity damage must attempt a DC 23 fortitude save.\n\n---\n\n**Critical Success** The worm is unaffected.\n\n**Success** The worm is Dazzled for 1 round.\n\n**Failure** The worm is Blinded for 1 round.\n\n**Critical Failure** The worm is blinded for 1 round, then dazzled for 1 round."
+          },
+          {
+            "name": "Sandstorm Veil [2]",
+            "text_md": "**Requirements** The dust worm is in a sandy or junk-ridden environment\n\n---\n\n**Effect** The dust worm uses its magnetic field to kick up a swirling shroud of sand and metallic bits in a 10-foot emanation around itself. This shroud moves with the worm and lasts for 1d6 rounds. The shroud grants the worm resistance 6 to physical damage, and any creature that ends its turn within the area takes 2d6 slashing damage (DC 24 reflex save)."
+          },
+          {
+            "name": "Swallow Whole [1]",
+            "text_md": "Medium, (1d12+9) bludgeoning, Rupture 14\n\n---"
+          },
+          {
+            "name": "Tongue Grab",
+            "text_md": "A creature hit by the dust worm's tongue becomes Grabbed. A creature can sever the tongue with a Strike against AC 21 that deals at least 14 slashing damage. This prevents the worm from using its tongue Strike until it regrows its tongue, which takes 1 day."
+          },
+          {
+            "name": "Tongue Reel [1]",
+            "text_md": "**Requirements** The dust worm has Grabbed a creature with its tongue\n\n---\n\nIf the grabbed creature is brought to within 10 feet or less of the worm, the worm can attempt to Swallow Whole the creature."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Dust Worm"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 8 (lg; amphibious, beast)\n\n**Perception** +16; **AC** 26; **Fort** +20, **Ref** +15, **Will** +13; **HP** 137\n\n**Speed** walk 25 feet, swim 40 feet, burrow 30 feet\n\n**Jaws** Strike +20 (reach-10), **Damage** 2d12+9 piercing\n\n**Tongue** Strike +20 (finesse, reach-30), **Damage** \n\n**Psammokinetic Blast** Strike +18 (occult, versatile-s), **Damage** 2d8+9 bludgeoning\n\n**Electrocommunication** Dust worms communicate by shaping and reading electromagnetic fields. This functions like telepathy with creatures that share this ability.\n\n**Electromagnetic Sight** Dust worms sense their surroundings by reading electromagnetic fields, including disruptions caused by creatures or objects. This is a precise sense within the listed range. Intense fields, such as areas emitting radiation or auras of electricity, make creatures within them Concealed to the dust worm.\n\n**Electromagnetic Blindness** Dust worms that take electricity damage must attempt a DC 23 fortitude save.\n\n---\n\n**Critical Success** The worm is unaffected.\n\n**Success** The worm is Dazzled for 1 round.\n\n**Failure** The worm is Blinded for 1 round.\n\n**Critical Failure** The worm is blinded for 1 round, then dazzled for 1 round.\n\n**Sandstorm Veil [2]** **Requirements** The dust worm is in a sandy or junk-ridden environment\n\n---\n\n**Effect** The dust worm uses its magnetic field to kick up a swirling shroud of sand and metallic bits in a 10-foot emanation around itself. This shroud moves with the worm and lasts for 1d6 rounds. The shroud grants the worm resistance 6 to physical damage, and any creature that ends its turn within the area takes 2d6 slashing damage (DC 24 reflex save).\n\n**Swallow Whole [1]** Medium, (1d12+9) bludgeoning, Rupture 14\n\n---\n\n**Tongue Grab** A creature hit by the dust worm's tongue becomes Grabbed. A creature can sever the tongue with a Strike against AC 21 that deals at least 14 slashing damage. This prevents the worm from using its tongue Strike until it regrows its tongue, which takes 1 day.\n\n**Tongue Reel [1]** **Requirements** The dust worm has Grabbed a creature with its tongue\n\n---\n\nIf the grabbed creature is brought to within 10 feet or less of the worm, the worm can attempt to Swallow Whole the creature."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": -1,
+        "con": 1,
+        "dex": 4,
+        "int": -3,
+        "str": 2,
+        "wis": 1
+      },
+      "ac": 17,
+      "action_counts": {
+        "actions": 5
+      },
+      "condition_immunities": [],
+      "damage_immunities": [
+        "electricity"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 30
+      },
+      "initiative": {
+        "mod": 7,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 2,
+      "perception": 7,
+      "saves": {
+        "fortitude": 7,
+        "reflex": 10,
+        "will": 5
+      },
+      "size": "sm",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 8,
+        "athletics": 6,
+        "stealth": 8,
+        "survival": 5
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 20,
+        "swim": null,
+        "walk": 20
+      },
+      "strikes": [
+        {
+          "bonus": 8,
+          "damage": "2d4+2 piercing",
+          "name": "Tail",
+          "traits": [
+            "agile"
+          ]
+        },
+        {
+          "bonus": 10,
+          "damage": "1d12+1 electricity",
+          "name": "Zap",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "beast"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/electrovore",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Tail",
+            "text_md": "Strike +8 (agile), **Damage** 2d4+2 piercing"
+          },
+          {
+            "name": "Zap",
+            "text_md": "Strike +10, **Damage** 1d12+1 electricity"
+          },
+          {
+            "name": "Electricsense",
+            "text_md": "An electrovore can sense electricity, including the electrical impulses found in most living creatures' nervous systems, as an imprecise sense at the listed range."
+          },
+          {
+            "name": "Electrical Discharge [2]",
+            "text_md": "**Effect** The electrovore unleashes a shock wave that deals 2d6 electricity damage to creatures in a 10-foot emanation (DC 15 reflex). It can't use Electrical Discharge again for 1d4 rounds.\n\n---\n\n**Critical Success** The target is unaffected.\n\n**Success** The target takes half damage. Items in its possession with the tech trait becomes glitching 1. If the target has the tech trait, it becomes Glitching 1.\n\n**Failure** As success, but full damage and Glitching 2.\n\n**Critical Failure** As success, but double damage and Glitching 3."
+          },
+          {
+            "name": "Siphon",
+            "text_md": "When an electrovore scores a critical hit with a tail Strike against a living creature wielding or wearing tech gear or a creature with the tech trait, it siphons off a portion of the target's electrical energy. This restores 5 healing Hit Points to the electrovore immediately, plus 1 Hit Point per minute for the next 10 minutes; the additional healing doesn't increase if the electrovore siphons multiple times."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Electrovore"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 2 (sm; beast)\n\n**Perception** +7; **AC** 17; **Fort** +7, **Ref** +10, **Will** +5; **HP** 30\n\n**Speed** walk 20 feet, fly 20 feet\n\n**Tail** Strike +8 (agile), **Damage** 2d4+2 piercing\n\n**Zap** Strike +10, **Damage** 1d12+1 electricity\n\n**Electricsense** An electrovore can sense electricity, including the electrical impulses found in most living creatures' nervous systems, as an imprecise sense at the listed range.\n\n**Electrical Discharge [2]** **Effect** The electrovore unleashes a shock wave that deals 2d6 electricity damage to creatures in a 10-foot emanation (DC 15 reflex). It can't use Electrical Discharge again for 1d4 rounds.\n\n---\n\n**Critical Success** The target is unaffected.\n\n**Success** The target takes half damage. Items in its possession with the tech trait becomes glitching 1. If the target has the tech trait, it becomes Glitching 1.\n\n**Failure** As success, but full damage and Glitching 2.\n\n**Critical Failure** As success, but double damage and Glitching 3.\n\n**Siphon** When an electrovore scores a critical hit with a tail Strike against a living creature wielding or wearing tech gear or a creature with the tech trait, it siphons off a portion of the target's electrical energy. This restores 5 healing Hit Points to the electrovore immediately, plus 1 Hit Point per minute for the next 10 minutes; the additional healing doesn't increase if the electrovore siphons multiple times."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 1,
+        "con": 4,
+        "dex": 6,
+        "int": 1,
+        "str": 3,
+        "wis": -3
+      },
+      "ac": 27,
+      "action_counts": {
+        "actions": 9
+      },
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "void",
+        "vitality"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "electricity 10"
+      ],
+      "hp": {
+        "average": 190
+      },
+      "initiative": {
+        "mod": 21,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 9,
+      "perception": 21,
+      "saves": {
+        "fortitude": 18,
+        "reflex": 21,
+        "will": 15
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 18,
+        "deception": 20,
+        "stealth": 20,
+        "survival": 18
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 40,
+        "fly": null,
+        "swim": null,
+        "walk": 40
+      },
+      "strikes": [
+        {
+          "bonus": 21,
+          "damage": "2d6+7 piercing",
+          "name": "Nano-edge Rapier",
+          "traits": [
+            "analog",
+            "deadly-d8",
+            "disarm",
+            "finesse",
+            "tracking-1"
+          ]
+        },
+        {
+          "bonus": 21,
+          "damage": "2d6+4 piercing",
+          "name": "Semi-Auto Pistol",
+          "traits": [
+            "analog",
+            "expend-1",
+            "reload-1",
+            "tracking-1"
+          ]
+        }
+      ],
+      "traits": [
+        "construct",
+        "robot",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/elimination-class-assassin-robot",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Nano-edge Rapier",
+            "text_md": "Strike +21 (analog, deadly-d8, disarm, finesse, tracking-1), **Damage** 2d6+7 piercing"
+          },
+          {
+            "name": "Semi-Auto Pistol",
+            "text_md": "Strike +21 (analog, expend-1, reload-1, tracking-1), **Damage** 2d6+4 piercing"
+          },
+          {
+            "name": "Accelerated Response [reaction]",
+            "text_md": "**Trigger** The target of the elimination-class assassin robot's Target Tracking attempts a Strike against the robot\n\n---\n\n**Effect** The robot reads its target's movements, gaining a +2 circumstance bonus to AC against the triggering Strike."
+          },
+          {
+            "name": "Burn Protocol",
+            "text_md": "The circuitry of an assassin robot self-destructs upon the robot's destruction, making tracing its owner extremely difficult. Add 10 to the DC of a Computers check to recover data from a destroyed assassin robot."
+          },
+          {
+            "name": "Holographic Camouflage [1]",
+            "text_md": "**Frequency** once per hour\n\n---\n\n**Effect** The elimination-class assassin robot becomes invisible for 10 minutes. If the robot uses a hostile action or moves more than half its Speed in a single action, the robot becomes visible again after it completes that action."
+          },
+          {
+            "name": "Nanite Surge [2]",
+            "text_md": "**Frequency** once per day\n\n---\n\n**Effect** The elimination-class assassin robot restores 45 healing Hit Points to one technological creature or item."
+          },
+          {
+            "name": "Retractable Weapons",
+            "text_md": "The elimination-class assassin robot can Interact to draw or retract any of its integrated weapons as a free action. An observer must succeed at a DC 40 perception check to notice a retracted weapon."
+          },
+          {
+            "name": "Sneak Attack",
+            "text_md": "The elimination-class assassin robot's Strikes deal an additional 3d6 precision damage to Off-Guard creatures."
+          },
+          {
+            "name": "Target Tracking [1]",
+            "text_md": "The elimination-class assassin robot establishes a target lock on a creature it can see within 120 feet. The creature can't become Concealed against the robot or Create A Diversion against the robot. This ability lasts until the robot loses line of sight with the target or the target otherwise becomes hidden."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Elimination-Class Assassin Robot"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 9 (med; construct, robot, tech)\n\n**Perception** +21; **AC** 27; **Fort** +18, **Ref** +21, **Will** +15; **HP** 190\n\n**Speed** walk 40 feet, climb 40 feet\n\n**Nano-edge Rapier** Strike +21 (analog, deadly-d8, disarm, finesse, tracking-1), **Damage** 2d6+7 piercing\n\n**Semi-Auto Pistol** Strike +21 (analog, expend-1, reload-1, tracking-1), **Damage** 2d6+4 piercing\n\n**Accelerated Response [reaction]** **Trigger** The target of the elimination-class assassin robot's Target Tracking attempts a Strike against the robot\n\n---\n\n**Effect** The robot reads its target's movements, gaining a +2 circumstance bonus to AC against the triggering Strike.\n\n**Burn Protocol** The circuitry of an assassin robot self-destructs upon the robot's destruction, making tracing its owner extremely difficult. Add 10 to the DC of a Computers check to recover data from a destroyed assassin robot.\n\n**Holographic Camouflage [1]** **Frequency** once per hour\n\n---\n\n**Effect** The elimination-class assassin robot becomes invisible for 10 minutes. If the robot uses a hostile action or moves more than half its Speed in a single action, the robot becomes visible again after it completes that action.\n\n**Nanite Surge [2]** **Frequency** once per day\n\n---\n\n**Effect** The elimination-class assassin robot restores 45 healing Hit Points to one technological creature or item.\n\n**Retractable Weapons** The elimination-class assassin robot can Interact to draw or retract any of its integrated weapons as a free action. An observer must succeed at a DC 40 perception check to notice a retracted weapon.\n\n**Sneak Attack** The elimination-class assassin robot's Strikes deal an additional 3d6 precision damage to Off-Guard creatures.\n\n**Target Tracking [1]** The elimination-class assassin robot establishes a target lock on a creature it can see within 120 feet. The creature can't become Concealed against the robot or Create A Diversion against the robot. This ability lasts until the robot loses line of sight with the target or the target otherwise becomes hidden."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 1,
+        "dex": 2,
+        "int": -5,
+        "str": 4,
+        "wis": 0
+      },
+      "ac": 13,
+      "action_counts": {
+        "actions": 6
+      },
+      "condition_immunities": [
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "critical-hits",
+        "precision",
+        "visual"
+      ],
+      "damage_resistances": [
+        "electricity 3",
+        "physical 3"
+      ],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 60
+      },
+      "initiative": {
+        "mod": 8,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 2,
+      "perception": 8,
+      "saves": {
+        "fortitude": 11,
+        "reflex": 2,
+        "will": 4
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "athletics": 9,
+        "stealth": 7
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 20,
+        "fly": null,
+        "swim": null,
+        "walk": 20
+      },
+      "strikes": [
+        {
+          "bonus": 10,
+          "damage": "1d8+4 bludgeoning",
+          "name": "Pseudopod",
+          "traits": [
+            "versatile-p"
+          ]
+        }
+      ],
+      "traits": [
+        "cosmic",
+        "metal",
+        "mindless",
+        "ooze"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/ferrofluid-ooze",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Pseudopod",
+            "text_md": "Strike +10 (versatile-p), **Damage** 1d8+4 bludgeoning"
+          },
+          {
+            "name": "Magnetic Sense",
+            "text_md": "A ferrofluid ooze can feel magnetic fields, allowing it to detect large sources of magnetic metal (Bulk 1 or greater) and items with the tech trait within the listed range."
+          },
+          {
+            "name": "Magnetic Field",
+            "text_md": "30 feet. A ferrofluid ooze is surrounded by a constant field that interferes with nearby equipment. Items with the tech trait inside the aura take a –1 circumstance penalty to all checks using them. Unattended metal objects in the aura of 1 Bulk or less are pulled adjacent to the ooze."
+          },
+          {
+            "name": "Attach",
+            "text_md": "A ferrofluid ooze can attach itself to any creature its size or larger that has the tech trait or is wearing or wielding items with the tech trait. This is similar to Grab, but the ooze moves with that creature rather than holding it in place.\n\nAs long as the ooze is attached, it's Off-Guard, and the creature it's attached to must succeed at a DC 11 flat check to Interact with items with the tech trait. On a failure, the item becomes attached to the ooze (treat as if being held by the ooze)."
+          },
+          {
+            "name": "Demagnetization",
+            "text_md": "A ferrofluid ooze that takes fire damage has its magnetic field deactivated until the end of the ooze's next turn. It releases itself from any creature it was attached to, drops any held items, and can't use Magnetic Leap or Attach until its magnetic field returns."
+          },
+          {
+            "name": "Magnetic Leap [1]",
+            "text_md": "The ferrofluid ooze instantly Attaches to a creature within its magnetic field that meets the requirements of that ability. A ferrofluid ooze can't use this ability again for 1d4 rounds."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Ferrofluid Ooze"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 2 (med; cosmic, metal, mindless, ooze)\n\n**Perception** +8; **AC** 13; **Fort** +11, **Ref** +2, **Will** +4; **HP** 60\n\n**Speed** walk 20 feet, climb 20 feet\n\n**Pseudopod** Strike +10 (versatile-p), **Damage** 1d8+4 bludgeoning\n\n**Magnetic Sense** A ferrofluid ooze can feel magnetic fields, allowing it to detect large sources of magnetic metal (Bulk 1 or greater) and items with the tech trait within the listed range.\n\n**Magnetic Field** 30 feet. A ferrofluid ooze is surrounded by a constant field that interferes with nearby equipment. Items with the tech trait inside the aura take a –1 circumstance penalty to all checks using them. Unattended metal objects in the aura of 1 Bulk or less are pulled adjacent to the ooze.\n\n**Attach** A ferrofluid ooze can attach itself to any creature its size or larger that has the tech trait or is wearing or wielding items with the tech trait. This is similar to Grab, but the ooze moves with that creature rather than holding it in place.\n\nAs long as the ooze is attached, it's Off-Guard, and the creature it's attached to must succeed at a DC 11 flat check to Interact with items with the tech trait. On a failure, the item becomes attached to the ooze (treat as if being held by the ooze).\n\n**Demagnetization** A ferrofluid ooze that takes fire damage has its magnetic field deactivated until the end of the ooze's next turn. It releases itself from any creature it was attached to, drops any held items, and can't use Magnetic Leap or Attach until its magnetic field returns.\n\n**Magnetic Leap [1]** The ferrofluid ooze instantly Attaches to a creature within its magnetic field that meets the requirements of that ability. A ferrofluid ooze can't use this ability again for 1d4 rounds."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 1,
+        "con": 2,
+        "dex": 5,
+        "int": -3,
+        "str": 3,
+        "wis": 0
+      },
+      "ac": 21,
+      "action_counts": {
+        "actions": 9
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 55
+      },
+      "initiative": {
+        "mod": 11,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 4,
+      "perception": 11,
+      "saves": {
+        "fortitude": 14,
+        "reflex": 11,
+        "will": 8
+      },
+      "size": "tiny",
+      "size_cells": 1,
+      "skills": {
+        "athletics": 10,
+        "stealth": 14
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 13,
+          "damage": "2d6+5 piercing",
+          "name": "Proboscis",
+          "traits": [
+            "finesse"
+          ]
+        },
+        {
+          "bonus": 13,
+          "damage": "2d6+2 sonic",
+          "name": "Subsonic Blast",
+          "traits": [
+            "sonic"
+          ]
+        }
+      ],
+      "traits": [
+        "animal"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/flayer-leech",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Proboscis",
+            "text_md": "Strike +13 (finesse), **Damage** 2d6+5 piercing"
+          },
+          {
+            "name": "Subsonic Blast",
+            "text_md": "Strike +13 (sonic), **Damage** 2d6+2 sonic"
+          },
+          {
+            "name": "Effigy Identity",
+            "text_md": "While a flayer leech is in an effigy, it gains the ability to understand and speak all languages known by the corpse as well as knowledge of the corpse's physical abilities, identity, role in society, and personality. However, it doesn't gain the specific memories or knowledge of the corpse."
+          },
+          {
+            "name": "Regeneration 5 (deactivated by acid or sonic)",
+            "text_md": "Regeneration 5 (deactivated by acid or sonic)"
+          },
+          {
+            "name": "Light Blindness",
+            "text_md": "Light Blindness"
+          },
+          {
+            "name": "Create Effigy [3]",
+            "text_md": "A flayer leech consumes the brain of the corpse of a Medium or Small creature dead for no longer than an hour, taking over its body. It also stitches together any wounds the corpse might have, presenting only barely visible lines. It can use Stealth to Impersonate and doesn't need a disguise kit to do so, but it takes a –2 circumstance penalty to the check if any creature engages the flayer leech in conversation for 1 minute. When in this effigy form, it loses its weakness to bludgeoning and gains weakness 5 to sonic damage. It can make proboscis melee Strikes through extension in its wrists, but it can't make subsonic blast ranged Strikes. A flayer leech can Dismiss the effigy."
+          },
+          {
+            "name": "Drink Marrow [1]",
+            "text_md": "**Requirements** The flayer leech's last action was a successful proboscis Strike against a living creature\n\n---\n\n**Effect** The flayer leech vibrates its proboscis at subsonic speed, drilling into a creature's marrow or equivalent bone structure. The required creature must succeed at a DC 21 fortitude saving throw or become Sickened 1. On a critical failure, it can't reduce this sickened condition for 1 minute."
+          },
+          {
+            "name": "Mandible Dance [2]",
+            "text_md": "**Requirements** The flayer leech isn't currently in an effigy\n\n---\n\n**Effect** The flayer leech wriggles its facial tendrils in a tantalizing way. Each creature within 30 feet that can see the flayer leech must attempt a DC 21 will saving throw or be Fascinated by the flayer leech for 1 minute."
+          },
+          {
+            "name": "Warp Bones [2]",
+            "text_md": "**Requirements** The flayer leech is in an effigy\n\n---\n\n**Effect** The flayer leech has a link to any marrow it's tasted. It sends out subsonic waves to vibrate its enemies' skeletal structures, causing immense pain. Any creature within 40 feet with the sickened condition from the flayer leech's Drink Marrow ability takes 3d8 sonic damage (DC 21 fortitude save)."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Flayer Leech"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 4 (tiny; animal)\n\n**Perception** +11; **AC** 21; **Fort** +14, **Ref** +11, **Will** +8; **HP** 55\n\n**Speed** walk 25 feet\n\n**Proboscis** Strike +13 (finesse), **Damage** 2d6+5 piercing\n\n**Subsonic Blast** Strike +13 (sonic), **Damage** 2d6+2 sonic\n\n**Effigy Identity** While a flayer leech is in an effigy, it gains the ability to understand and speak all languages known by the corpse as well as knowledge of the corpse's physical abilities, identity, role in society, and personality. However, it doesn't gain the specific memories or knowledge of the corpse.\n\n**Regeneration 5 (deactivated by acid or sonic)** Regeneration 5 (deactivated by acid or sonic)\n\n**Light Blindness** Light Blindness\n\n**Create Effigy [3]** A flayer leech consumes the brain of the corpse of a Medium or Small creature dead for no longer than an hour, taking over its body. It also stitches together any wounds the corpse might have, presenting only barely visible lines. It can use Stealth to Impersonate and doesn't need a disguise kit to do so, but it takes a –2 circumstance penalty to the check if any creature engages the flayer leech in conversation for 1 minute. When in this effigy form, it loses its weakness to bludgeoning and gains weakness 5 to sonic damage. It can make proboscis melee Strikes through extension in its wrists, but it can't make subsonic blast ranged Strikes. A flayer leech can Dismiss the effigy.\n\n**Drink Marrow [1]** **Requirements** The flayer leech's last action was a successful proboscis Strike against a living creature\n\n---\n\n**Effect** The flayer leech vibrates its proboscis at subsonic speed, drilling into a creature's marrow or equivalent bone structure. The required creature must succeed at a DC 21 fortitude saving throw or become Sickened 1. On a critical failure, it can't reduce this sickened condition for 1 minute.\n\n**Mandible Dance [2]** **Requirements** The flayer leech isn't currently in an effigy\n\n---\n\n**Effect** The flayer leech wriggles its facial tendrils in a tantalizing way. Each creature within 30 feet that can see the flayer leech must attempt a DC 21 will saving throw or be Fascinated by the flayer leech for 1 minute.\n\n**Warp Bones [2]** **Requirements** The flayer leech is in an effigy\n\n---\n\n**Effect** The flayer leech has a link to any marrow it's tasted. It sends out subsonic waves to vibrate its enemies' skeletal structures, causing immense pain. Any creature within 40 feet with the sickened condition from the flayer leech's Drink Marrow ability takes 3d8 sonic damage (DC 21 fortitude save)."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 2,
+        "dex": 4,
+        "int": -4,
+        "str": 5,
+        "wis": 1
+      },
+      "ac": 21,
+      "action_counts": {
+        "actions": 6
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 72
+      },
+      "initiative": {
+        "mod": 14,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 5,
+      "perception": 14,
+      "saves": {
+        "fortitude": 11,
+        "reflex": 11,
+        "will": 8
+      },
+      "size": "huge",
+      "size_cells": 3,
+      "skills": {
+        "acrobatics": 11,
+        "athletics": 14,
+        "stealth": 13
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 30,
+        "fly": null,
+        "swim": 30,
+        "walk": 45
+      },
+      "strikes": [
+        {
+          "bonus": 14,
+          "damage": "2d8+5 bludgeoning",
+          "name": "Jaws",
+          "traits": [
+            "reach-15"
+          ]
+        },
+        {
+          "bonus": 14,
+          "damage": "2d6+5 bludgeoning",
+          "name": "Tail Whip",
+          "traits": [
+            "agile",
+            "reach-15"
+          ]
+        }
+      ],
+      "traits": [
+        "beast",
+        "cosmic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/glass-serpent",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Jaws",
+            "text_md": "Strike +14 (reach-15), **Damage** 2d8+5 bludgeoning"
+          },
+          {
+            "name": "Tail Whip",
+            "text_md": "Strike +14 (agile, reach-15), **Damage** 2d6+5 bludgeoning"
+          },
+          {
+            "name": "Ambush [reaction]",
+            "text_md": "**Trigger** A creature passes within 20 feet of the glass serpent and hasn't detected it\n\n---\n\n**Effect** The glass serpent lunges out of hiding. It Strides directly toward the triggering creature and makes a jaws Strike against it. The target creature is Off-Guard to this attack."
+          },
+          {
+            "name": "Ravenous Invisibility",
+            "text_md": "The glass serpent is naturally invisible. When a glass serpent takes a hostile action of any kind, it is hidden instead of undetected until the start of its next turn, as parts of its body become momentarily tangible. A glass serpent that has swallowed a creature becomes visible for the next day as its meal is being digested. If the swallowed creature escapes or is otherwise removed, the glass serpent immediately returns to being invisible."
+          },
+          {
+            "name": "Concealing Coil [1]",
+            "text_md": "**Requirements** The glass serpent's last action was a successful tail whip Strike\n\n---\n\n**Effect** The creature the glass serpent hit is Concealed from all creatures except the glass serpent until that creature moves out of the glass serpent's reach or until the start of the glass serpent's next turn."
+          },
+          {
+            "name": "Swallow Whole [1]",
+            "text_md": "Large, (2d8+6) bludgeoning, Rupture 12\n\n---"
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Glass Serpent"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 5 (huge; beast, cosmic)\n\n**Perception** +14; **AC** 21; **Fort** +11, **Ref** +11, **Will** +8; **HP** 72\n\n**Speed** walk 45 feet, climb 30 feet, swim 30 feet\n\n**Jaws** Strike +14 (reach-15), **Damage** 2d8+5 bludgeoning\n\n**Tail Whip** Strike +14 (agile, reach-15), **Damage** 2d6+5 bludgeoning\n\n**Ambush [reaction]** **Trigger** A creature passes within 20 feet of the glass serpent and hasn't detected it\n\n---\n\n**Effect** The glass serpent lunges out of hiding. It Strides directly toward the triggering creature and makes a jaws Strike against it. The target creature is Off-Guard to this attack.\n\n**Ravenous Invisibility** The glass serpent is naturally invisible. When a glass serpent takes a hostile action of any kind, it is hidden instead of undetected until the start of its next turn, as parts of its body become momentarily tangible. A glass serpent that has swallowed a creature becomes visible for the next day as its meal is being digested. If the swallowed creature escapes or is otherwise removed, the glass serpent immediately returns to being invisible.\n\n**Concealing Coil [1]** **Requirements** The glass serpent's last action was a successful tail whip Strike\n\n---\n\n**Effect** The creature the glass serpent hit is Concealed from all creatures except the glass serpent until that creature moves out of the glass serpent's reach or until the start of the glass serpent's next turn.\n\n**Swallow Whole [1]** Large, (2d8+6) bludgeoning, Rupture 12\n\n---"
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 3,
+        "dex": 2,
+        "int": 2,
+        "str": 5,
+        "wis": 1
+      },
+      "ac": 21,
+      "action_counts": {
+        "actions": 4
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "physical 4"
+      ],
+      "damage_weaknesses": [
+        "electricity 4",
+        "force 4"
+      ],
+      "hp": {
+        "average": 76
+      },
+      "initiative": {
+        "mod": 12,
+        "statistic": "perception"
+      },
+      "languages": [
+        "common"
+      ],
+      "level": 5,
+      "perception": 12,
+      "saves": {
+        "fortitude": 14,
+        "reflex": 11,
+        "will": 8
+      },
+      "size": "lg",
+      "size_cells": 2,
+      "skills": {
+        "athletics": 14,
+        "intimidation": 13,
+        "society": 11
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 14,
+          "damage": "2d8+5 force",
+          "name": "Hardlight Punch",
+          "traits": [
+            "reach-10"
+          ]
+        }
+      ],
+      "traits": [
+        "construct",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/hardlight-havoc",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Hardlight Punch",
+            "text_md": "Strike +14 (reach-10), **Damage** 2d8+5 force"
+          },
+          {
+            "name": "Error State",
+            "text_md": "Before the hardlight havoc begins its turn in combat, it gains one of the following error states at random, losing any previous error state.\n\n**Change Character** The hardlight havoc regains 2d8 healing Hit Points.\n\n**Pixelation** The hardlight havoc is Concealed from all creatures.\n\n**Power Leak** The hardlight havoc is Stunned 1. At the end of its turn, it deals 4d6 electricity damage to creatures in a 10-foot emanation (DC 22 reflex save).\n\n**Surge** The hardlight havoc is Quickened until the end of its turn and can use the extra action to Stride or Strike."
+          },
+          {
+            "name": "Tethered 120 feet",
+            "text_md": "A hardlight life-form can't travel more than the indicated number of feet from its projector. A hardlight life-form reduced to 0 HP vanishes, though its projector reconstructs it in 1d4 hours. The only way to permanently destroy a hardlight life-form is to find its projector and either repair or destroy it."
+          },
+          {
+            "name": "Flicker [2]",
+            "text_md": "The hardlight havoc teleports up to 40 feet. If the destination is within melee reach of an enemy, it can make a melee Strike against that enemy. If it teleports to a square without a surface to stand on, it falls after attempting a Strike and takes no damage from falling."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Hardlight Havoc"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 5 (lg; construct, tech)\n\n**Perception** +12; **AC** 21; **Fort** +14, **Ref** +11, **Will** +8; **HP** 76\n\n**Speed** walk 25 feet\n\n**Hardlight Punch** Strike +14 (reach-10), **Damage** 2d8+5 force\n\n**Error State** Before the hardlight havoc begins its turn in combat, it gains one of the following error states at random, losing any previous error state.\n\n**Change Character** The hardlight havoc regains 2d8 healing Hit Points.\n\n**Pixelation** The hardlight havoc is Concealed from all creatures.\n\n**Power Leak** The hardlight havoc is Stunned 1. At the end of its turn, it deals 4d6 electricity damage to creatures in a 10-foot emanation (DC 22 reflex save).\n\n**Surge** The hardlight havoc is Quickened until the end of its turn and can use the extra action to Stride or Strike.\n\n**Tethered 120 feet** A hardlight life-form can't travel more than the indicated number of feet from its projector. A hardlight life-form reduced to 0 HP vanishes, though its projector reconstructs it in 1d4 hours. The only way to permanently destroy a hardlight life-form is to find its projector and either repair or destroy it.\n\n**Flicker [2]** The hardlight havoc teleports up to 40 feet. If the destination is within melee reach of an enemy, it can make a melee Strike against that enemy. If it teleports to a square without a surface to stand on, it falls after attempting a Strike and takes no damage from falling."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 4,
+        "con": 2,
+        "dex": 3,
+        "int": -1,
+        "str": 2,
+        "wis": 0
+      },
+      "ac": 18,
+      "action_counts": {
+        "actions": 6
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "physical 3"
+      ],
+      "damage_weaknesses": [
+        "electricity 3",
+        "force 3"
+      ],
+      "hp": {
+        "average": 45
+      },
+      "initiative": {
+        "mod": 9,
+        "statistic": "perception"
+      },
+      "languages": [
+        "common"
+      ],
+      "level": 3,
+      "perception": 9,
+      "saves": {
+        "fortitude": 7,
+        "reflex": 10,
+        "will": 11
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "athletics": 10,
+        "performance": 11,
+        "society": 6,
+        "stealth": 8
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 10,
+          "damage": "2d6+2 force",
+          "name": "Kick",
+          "traits": []
+        },
+        {
+          "bonus": 12,
+          "damage": "3d4+2 force",
+          "name": "Pixel Blast",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "construct",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/hardlight-mascot",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Kick",
+            "text_md": "Strike +10, **Damage** 2d6+2 force"
+          },
+          {
+            "name": "Pixel Blast",
+            "text_md": "Strike +12, **Damage** 3d4+2 force"
+          },
+          {
+            "name": "Tethered 90 feet",
+            "text_md": "A hardlight life-form can't travel more than the indicated number of feet from its projector. A hardlight life-form reduced to 0 HP vanishes, though its projector reconstructs it in 1d4 hours. The only way to permanently destroy a hardlight life-form is to find its projector and either repair or destroy it."
+          },
+          {
+            "name": "Arcade Leap [1]",
+            "text_md": "The hardlight mascot can make a special Leap up to 15 feet vertically and up to 20 feet horizontally without a check."
+          },
+          {
+            "name": "Stomp [2]",
+            "text_md": "The hardlight mascot Leaps adjacent to a Medium or smaller creature, then makes a kick Strike against it. On a successful attack, it deals kick damage plus an additional 1d8 force damage. On a critical hit, the target is also knocked Prone."
+          },
+          {
+            "name": "Taunt [2]",
+            "text_md": "The hardlight mascot sings a jingle to a creature within 60 feet, dealing 4d6 mental damage (DC 19 will save)."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Hardlight Mascot"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 3 (med; construct, tech)\n\n**Perception** +9; **AC** 18; **Fort** +7, **Ref** +10, **Will** +11; **HP** 45\n\n**Speed** walk 25 feet\n\n**Kick** Strike +10, **Damage** 2d6+2 force\n\n**Pixel Blast** Strike +12, **Damage** 3d4+2 force\n\n**Tethered 90 feet** A hardlight life-form can't travel more than the indicated number of feet from its projector. A hardlight life-form reduced to 0 HP vanishes, though its projector reconstructs it in 1d4 hours. The only way to permanently destroy a hardlight life-form is to find its projector and either repair or destroy it.\n\n**Arcade Leap [1]** The hardlight mascot can make a special Leap up to 15 feet vertically and up to 20 feet horizontally without a check.\n\n**Stomp [2]** The hardlight mascot Leaps adjacent to a Medium or smaller creature, then makes a kick Strike against it. On a successful attack, it deals kick damage plus an additional 1d8 force damage. On a critical hit, the target is also knocked Prone.\n\n**Taunt [2]** The hardlight mascot sings a jingle to a creature within 60 feet, dealing 4d6 mental damage (DC 19 will save)."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 4,
+        "con": 0,
+        "dex": 4,
+        "int": -1,
+        "str": 0,
+        "wis": 2
+      },
+      "ac": 15,
+      "action_counts": {
+        "actions": 4
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "physical 2"
+      ],
+      "damage_weaknesses": [
+        "electricity 2",
+        "force 2"
+      ],
+      "hp": {
+        "average": 16
+      },
+      "initiative": {
+        "mod": 3,
+        "statistic": "perception"
+      },
+      "languages": [
+        "common"
+      ],
+      "level": 1,
+      "perception": 3,
+      "saves": {
+        "fortitude": 2,
+        "reflex": 7,
+        "will": 5
+      },
+      "size": "tiny",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 7,
+        "performance": 7,
+        "society": 3,
+        "stealth": 7
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 30,
+        "swim": null,
+        "walk": 20
+      },
+      "strikes": [
+        {
+          "bonus": 9,
+          "damage": "1d4+2 force",
+          "name": "Hardlight Beam",
+          "traits": [
+            "agile"
+          ]
+        }
+      ],
+      "traits": [
+        "construct",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/hardlight-scamp",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Hardlight Beam",
+            "text_md": "Strike +9 (agile), **Damage** 1d4+2 force"
+          },
+          {
+            "name": "Tethered 100 feet",
+            "text_md": "A hardlight life-form can't travel more than the indicated number of feet from its projector. A hardlight life-form reduced to 0 HP vanishes, though its projector reconstructs it in 1d4 hours. The only way to permanently destroy a hardlight life-form is to find its projector and either repair or destroy it."
+          },
+          {
+            "name": "Freeze [3]",
+            "text_md": "The hardlight scamp holds perfectly still so it appears as a normal hologram and becomes hidden. A hardlight scamp can Freeze even while being observed and counts as being Concealed."
+          },
+          {
+            "name": "Holospark [1]",
+            "text_md": "The hardlight scamp shoots sparks at a creature within 60 feet. The target must succeed at a DC 17 fortitude save or be Dazzled for 1 round (1 minute on a critical failure)."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Hardlight Scamp"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 1 (tiny; construct, tech)\n\n**Perception** +3; **AC** 15; **Fort** +2, **Ref** +7, **Will** +5; **HP** 16\n\n**Speed** walk 20 feet, fly 30 feet\n\n**Hardlight Beam** Strike +9 (agile), **Damage** 1d4+2 force\n\n**Tethered 100 feet** A hardlight life-form can't travel more than the indicated number of feet from its projector. A hardlight life-form reduced to 0 HP vanishes, though its projector reconstructs it in 1d4 hours. The only way to permanently destroy a hardlight life-form is to find its projector and either repair or destroy it.\n\n**Freeze [3]** The hardlight scamp holds perfectly still so it appears as a normal hologram and becomes hidden. A hardlight scamp can Freeze even while being observed and counts as being Concealed.\n\n**Holospark [1]** The hardlight scamp shoots sparks at a creature within 60 feet. The target must succeed at a DC 17 fortitude save or be Dazzled for 1 round (1 minute on a critical failure)."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 4,
+        "dex": 2,
+        "int": -5,
+        "str": 4,
+        "wis": 2
+      },
+      "ac": 25,
+      "action_counts": {
+        "actions": 7
+      },
+      "condition_immunities": [
+        "condition/paralyzed",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "mental",
+        "poison",
+        "radiation"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 165
+      },
+      "initiative": {
+        "mod": 15,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 8,
+      "perception": 15,
+      "saves": {
+        "fortitude": 21,
+        "reflex": 13,
+        "will": 15
+      },
+      "size": "lg",
+      "size_cells": 2,
+      "skills": {
+        "athletics": 18
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 30
+      },
+      "strikes": [
+        {
+          "bonus": 20,
+          "damage": "2d12+6 piercing",
+          "name": "Tusk",
+          "traits": []
+        },
+        {
+          "bonus": 14,
+          "damage": "2d10+4 void",
+          "name": "Projectile Vomit",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "cosmic",
+        "mindless",
+        "undead"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/irradiated-undead-charger",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Tusk",
+            "text_md": "Strike +20, **Damage** 2d12+6 piercing"
+          },
+          {
+            "name": "Projectile Vomit",
+            "text_md": "Strike +14, **Damage** 2d10+4 void"
+          },
+          {
+            "name": "Meltdown [reaction]",
+            "text_md": "**Trigger** The irradiated undead plant is reduced to 0 Hit Points by energy damage of any kind\n\n---\n\n**Effect** The energy acts as a catalyst for a nuclear reaction, causing the plant to explode and dealing 9d6 poison damage to all creatures in a 20-foot emanation with a DC 24 reflex save."
+          },
+          {
+            "name": "Radioactive Remains",
+            "text_md": "20 feet. A creature entering or starting its turn inside the aura is exposed to extreme radiation."
+          },
+          {
+            "name": "Void Healing",
+            "text_md": "Void Healing"
+          },
+          {
+            "name": "Charged Burst [2]",
+            "text_md": "The irradiated charger triggers a localized radioactive reaction as it charges. It Strides once and then Strikes. A creature damaged by this attack takes 1 additional point of void damage for every space the charger moved prior to making its Strike. On a critical hit, the creature is also knocked Prone."
+          },
+          {
+            "name": "Trample [3]",
+            "text_md": "Medium or smaller, Tusk, DC 24 reflex\n\n---"
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Irradiated Undead Charger"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 8 (lg; cosmic, mindless, undead)\n\n**Perception** +15; **AC** 25; **Fort** +21, **Ref** +13, **Will** +15; **HP** 165\n\n**Speed** walk 30 feet\n\n**Tusk** Strike +20, **Damage** 2d12+6 piercing\n\n**Projectile Vomit** Strike +14, **Damage** 2d10+4 void\n\n**Meltdown [reaction]** **Trigger** The irradiated undead plant is reduced to 0 Hit Points by energy damage of any kind\n\n---\n\n**Effect** The energy acts as a catalyst for a nuclear reaction, causing the plant to explode and dealing 9d6 poison damage to all creatures in a 20-foot emanation with a DC 24 reflex save.\n\n**Radioactive Remains** 20 feet. A creature entering or starting its turn inside the aura is exposed to extreme radiation.\n\n**Void Healing** Void Healing\n\n**Charged Burst [2]** The irradiated charger triggers a localized radioactive reaction as it charges. It Strides once and then Strikes. A creature damaged by this attack takes 1 additional point of void damage for every space the charger moved prior to making its Strike. On a critical hit, the creature is also knocked Prone.\n\n**Trample [3]** Medium or smaller, Tusk, DC 24 reflex\n\n---"
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 2,
+        "dex": 4,
+        "int": -1,
+        "str": 3,
+        "wis": 1
+      },
+      "ac": 17,
+      "action_counts": {
+        "actions": 4
+      },
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "vitality",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "electricity 5"
+      ],
+      "hp": {
+        "average": 56
+      },
+      "initiative": {
+        "mod": 6,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 3,
+      "perception": 6,
+      "saves": {
+        "fortitude": 12,
+        "reflex": 9,
+        "will": 5
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 10,
+        "athletics": 9
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 30
+      },
+      "strikes": [
+        {
+          "bonus": 11,
+          "damage": "1d8+6 bludgeoning",
+          "name": "Hammer",
+          "traits": [
+            "analog",
+            "shove"
+          ]
+        },
+        {
+          "bonus": 12,
+          "damage": "1d8+3 fire",
+          "name": "Laser Rifle",
+          "traits": [
+            "expend-2",
+            "reload-1",
+            "tech"
+          ]
+        }
+      ],
+      "traits": [
+        "construct",
+        "robot",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/line-class-soldier-robot",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Hammer",
+            "text_md": "Strike +11 (analog, shove), **Damage** 1d8+6 bludgeoning"
+          },
+          {
+            "name": "Laser Rifle",
+            "text_md": "Strike +12 (expend-2, reload-1, tech), **Damage** 1d8+3 fire"
+          },
+          {
+            "name": "Field Repairs [2]",
+            "text_md": "**Frequency** once per 10 minutes\n\n---\n\n**Effect** The line-class soldier robot salvages an adjacent corpse of a tech creature that was destroyed no more than 1 month ago to regain 18 healing Hit Points."
+          },
+          {
+            "name": "Formation",
+            "text_md": "When a line-class soldier robot is adjacent to at least two other allies, the robot gains a +1 circumstance bonus to AC and saving throws. This bonus increases to +2 for Reflex saves against area effects."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Line-Class Soldier Robot"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 3 (med; construct, robot, tech)\n\n**Perception** +6; **AC** 17; **Fort** +12, **Ref** +9, **Will** +5; **HP** 56\n\n**Speed** walk 30 feet\n\n**Hammer** Strike +11 (analog, shove), **Damage** 1d8+6 bludgeoning\n\n**Laser Rifle** Strike +12 (expend-2, reload-1, tech), **Damage** 1d8+3 fire\n\n**Field Repairs [2]** **Frequency** once per 10 minutes\n\n---\n\n**Effect** The line-class soldier robot salvages an adjacent corpse of a tech creature that was destroyed no more than 1 month ago to regain 18 healing Hit Points.\n\n**Formation** When a line-class soldier robot is adjacent to at least two other allies, the robot gains a +1 circumstance bonus to AC and saving throws. This bonus increases to +2 for Reflex saves against area effects."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 6,
+        "con": 0,
+        "dex": -5,
+        "int": 9,
+        "str": -5,
+        "wis": 8
+      },
+      "ac": 37,
+      "action_counts": {
+        "actions": 10
+      },
+      "condition_immunities": [],
+      "damage_immunities": [
+        "radiation"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 200
+      },
+      "initiative": {
+        "mod": 29,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 15,
+      "perception": 29,
+      "saves": {
+        "fortitude": 26,
+        "reflex": 20,
+        "will": 32
+      },
+      "size": "tiny",
+      "size_cells": 1,
+      "skills": {
+        "computers": 33,
+        "deception": 24,
+        "diplomacy": 21,
+        "intimidation": 25,
+        "medicine": 25,
+        "nature": 21,
+        "piloting": 25,
+        "society": 27,
+        "stealth": 18
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 0
+      },
+      "strikes": [],
+      "traits": [
+        "construct",
+        "spirit",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/malevolent-ai",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Housing Unit",
+            "text_md": "A malevolent AI has no body. Instead, they reside in a computer (which itself might be housed in a hazard, starship, structure, or vehicle) or in a construct creature with the tech trait. While inhabiting a construct creature, they can use any of the creature's abilities that are purely physical, and they can't use any of their own abilities except spells and purely mental abilities. The malevolent AI uses the creature's attack modifier, AC, Fortitude save, Reflex save, Perception, and physical skill modifiers, and their own Will save and mental skill modifiers. The malevolent AI must use their own actions to make the creature act. The malevolent AI takes mental damage whenever the creature they possess would take mental damage, even if they're normally immune to it."
+          },
+          {
+            "name": "Shortwave",
+            "text_md": "A malevolent AI can communicate wirelessly with any creatures within their sphere of influence, as long as they have the shortwave ability or are a creature with the tech trait. They can attempt Computers checks to Hack and Thievery checks to Disable a Device on items with the tech trait within their range."
+          },
+          {
+            "name": "Sphere of Influence",
+            "text_md": "A malevolent AI can sense and access all tech within their network, which usually encompasses a room, a vehicle or starship, an entire facility, or more (as determined by the GM)."
+          },
+          {
+            "name": "Code Injection",
+            "text_md": "30 feet. Creatures and items with the tech trait that enter or begin their turn within the aura must attempt a DC 36 will save. The malevolent AI can choose to exclude targets.\n\n---\n\n**Critical Success** No effect, and the target is temporarily immune to code injection for 1 hour.\n\n**Success** The target is unaffected.\n\n**Failure** The target becomes Glitching 1 while in the aura and for 1 round after leaving the aura.\n\n**Critical Failure** As failure, but Glitching 2 and 2 rounds."
+          },
+          {
+            "name": "Countdown [reaction]",
+            "text_md": "**Trigger** The malevolent AI is reduced to 0 HP\n\n---\n\n**Effect** The AI gains access to the Self-Destruct reaction unless an adjacent creature succeeds at a DC 36 computers, Engineering Lore, or Thievery check to Disable the Countdown."
+          },
+          {
+            "name": "Self-Destruct [reaction]",
+            "text_md": "**Trigger** A creature fails to Disable the Countdown\n\n---\n\n**Effect** The malevolent AI's shell explodes, dealing 8d6 piercing damage and 8d6 fire damage in a 40-foot emanation (DC 36 reflex save)."
+          },
+          {
+            "name": "Shell Computer",
+            "text_md": "The malevolent AI is specifically reinforced in a shell, granting the AI Hardness. This Hardness reduces any damage they take by an amount equal to their Hardness. The shell can be targeted by attacks separately from its host. Once the malevolent AI's shell is reduced to half their Hit Points, or immediately after being damaged by a critical hit, the shell becomes broken, removing the AI's Hardness and reducing their Armor Class to 33."
+          },
+          {
+            "name": "Construct Override [2]",
+            "text_md": "The malevolent AI attempts to possess a construct creature with the tech trait within 30 feet. This has the same effect as a 7th-rank Possession spell (DC 36; applies even if the construct is immune to mental) with an unlimited duration. If the effect ends due to the host body being destroyed or deactivated, the AI is Paralyzed for 1 round."
+          },
+          {
+            "name": "Contingency Backup [3]",
+            "text_md": "The malevolent AI creates a dormant backup on a computer within their sphere of influence. When the AI is destroyed, their soul flees to this backup. The backup auto-restores the AI in 1d20 hours, allowing that computer to become a new shell. To prevent the AI from returning, both their shell and the backup must be destroyed."
+          },
+          {
+            "name": "Ingenious Stratagem [1]",
+            "text_md": "The malevolent AI instantly simulates a situation to assess a probable outcome. They choose a target and roll a 1d20. If they Strike or attempt a skill check against that target in the same round, they must use the die roll from Ingenious Stratagem. They make this substitution only for the first check against the target, not subsequent attempts."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Malevolent AI"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 15 (tiny; construct, spirit, tech)\n\n**Perception** +29; **AC** 37; **Fort** +26, **Ref** +20, **Will** +32; **HP** 200\n\n**Speed** \n\n**Housing Unit** A malevolent AI has no body. Instead, they reside in a computer (which itself might be housed in a hazard, starship, structure, or vehicle) or in a construct creature with the tech trait. While inhabiting a construct creature, they can use any of the creature's abilities that are purely physical, and they can't use any of their own abilities except spells and purely mental abilities. The malevolent AI uses the creature's attack modifier, AC, Fortitude save, Reflex save, Perception, and physical skill modifiers, and their own Will save and mental skill modifiers. The malevolent AI must use their own actions to make the creature act. The malevolent AI takes mental damage whenever the creature they possess would take mental damage, even if they're normally immune to it.\n\n**Shortwave** A malevolent AI can communicate wirelessly with any creatures within their sphere of influence, as long as they have the shortwave ability or are a creature with the tech trait. They can attempt Computers checks to Hack and Thievery checks to Disable a Device on items with the tech trait within their range.\n\n**Sphere of Influence** A malevolent AI can sense and access all tech within their network, which usually encompasses a room, a vehicle or starship, an entire facility, or more (as determined by the GM).\n\n**Code Injection** 30 feet. Creatures and items with the tech trait that enter or begin their turn within the aura must attempt a DC 36 will save. The malevolent AI can choose to exclude targets.\n\n---\n\n**Critical Success** No effect, and the target is temporarily immune to code injection for 1 hour.\n\n**Success** The target is unaffected.\n\n**Failure** The target becomes Glitching 1 while in the aura and for 1 round after leaving the aura.\n\n**Critical Failure** As failure, but Glitching 2 and 2 rounds.\n\n**Countdown [reaction]** **Trigger** The malevolent AI is reduced to 0 HP\n\n---\n\n**Effect** The AI gains access to the Self-Destruct reaction unless an adjacent creature succeeds at a DC 36 computers, Engineering Lore, or Thievery check to Disable the Countdown.\n\n**Self-Destruct [reaction]** **Trigger** A creature fails to Disable the Countdown\n\n---\n\n**Effect** The malevolent AI's shell explodes, dealing 8d6 piercing damage and 8d6 fire damage in a 40-foot emanation (DC 36 reflex save).\n\n**Shell Computer** The malevolent AI is specifically reinforced in a shell, granting the AI Hardness. This Hardness reduces any damage they take by an amount equal to their Hardness. The shell can be targeted by attacks separately from its host. Once the malevolent AI's shell is reduced to half their Hit Points, or immediately after being damaged by a critical hit, the shell becomes broken, removing the AI's Hardness and reducing their Armor Class to 33.\n\n**Construct Override [2]** The malevolent AI attempts to possess a construct creature with the tech trait within 30 feet. This has the same effect as a 7th-rank Possession spell (DC 36; applies even if the construct is immune to mental) with an unlimited duration. If the effect ends due to the host body being destroyed or deactivated, the AI is Paralyzed for 1 round.\n\n**Contingency Backup [3]** The malevolent AI creates a dormant backup on a computer within their sphere of influence. When the AI is destroyed, their soul flees to this backup. The backup auto-restores the AI in 1d20 hours, allowing that computer to become a new shell. To prevent the AI from returning, both their shell and the backup must be destroyed.\n\n**Ingenious Stratagem [1]** The malevolent AI instantly simulates a situation to assess a probable outcome. They choose a target and roll a 1d20. If they Strike or attempt a skill check against that target in the same round, they must use the die roll from Ingenious Stratagem. They make this substitution only for the first check against the target, not subsequent attempts."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 3,
+        "con": 6,
+        "dex": 5,
+        "int": 4,
+        "str": 4,
+        "wis": 6
+      },
+      "ac": 36,
+      "action_counts": {
+        "actions": 4
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "cold 15",
+        "fire 15"
+      ],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 290
+      },
+      "initiative": {
+        "mod": 29,
+        "statistic": "perception"
+      },
+      "languages": [
+        "common",
+        "jotun"
+      ],
+      "level": 15,
+      "perception": 29,
+      "saves": {
+        "fortitude": 27,
+        "reflex": 22,
+        "will": 27
+      },
+      "size": "huge",
+      "size_cells": 3,
+      "skills": {
+        "athletics": 25,
+        "diplomacy": 26,
+        "medicine": 27,
+        "nature": 29,
+        "occultism": 27
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 40
+      },
+      "strikes": [
+        {
+          "bonus": 28,
+          "damage": "3d10+15 bludgeoning",
+          "name": "Fist",
+          "traits": [
+            "agile",
+            "reach-10"
+          ]
+        },
+        {
+          "bonus": 30,
+          "damage": "3d12+18 fire",
+          "name": "Eye Beam",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "cosmic",
+        "giant",
+        "humanoid"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/moon-giant",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Fist",
+            "text_md": "Strike +28 (agile, reach-10), **Damage** 3d10+15 bludgeoning"
+          },
+          {
+            "name": "Eye Beam",
+            "text_md": "Strike +30, **Damage** 3d12+18 fire"
+          },
+          {
+            "name": "Gravitic Control [2]",
+            "text_md": "The moon giant changes gravity in a 20-foot radius burst anywhere within 60 feet. Gravity in the area is treated as one step higher or lower, such as from zero gravity to low gravity, for 1 minute or until they use this ability again, whichever comes first."
+          },
+          {
+            "name": "Lunar Phase",
+            "text_md": "60 feet. The moon giant can choose waxing or waning at the start of each of their turns. When the aura is waxing, a living creature that starts its turn in the aura gains the Quickened condition and can use this extra action to only to Stride or Strike. When the aura is waning, a creature that isn't a moon giant that enters the aura must attempt a DC 33 will save. This is an incapacitation effect. It's then temporarily immune to the effects of the waning aura for 24 hours.\n\n---\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature becomes Stupefied 1 while in the aura.\n\n**Failure** The creature becomes Slowed 1 and Stupefied 2 while in the aura.\n\n**Critical Failure** As failure, and the creature falls Unconscious but can still wake up due to a successful Perception check. If it's still unconscious after 1 hour, it wakes up automatically."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Moon Giant"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 15 (huge; cosmic, giant, humanoid)\n\n**Perception** +29; **AC** 36; **Fort** +27, **Ref** +22, **Will** +27; **HP** 290\n\n**Speed** walk 40 feet\n\n**Fist** Strike +28 (agile, reach-10), **Damage** 3d10+15 bludgeoning\n\n**Eye Beam** Strike +30, **Damage** 3d12+18 fire\n\n**Gravitic Control [2]** The moon giant changes gravity in a 20-foot radius burst anywhere within 60 feet. Gravity in the area is treated as one step higher or lower, such as from zero gravity to low gravity, for 1 minute or until they use this ability again, whichever comes first.\n\n**Lunar Phase** 60 feet. The moon giant can choose waxing or waning at the start of each of their turns. When the aura is waxing, a living creature that starts its turn in the aura gains the Quickened condition and can use this extra action to only to Stride or Strike. When the aura is waning, a creature that isn't a moon giant that enters the aura must attempt a DC 33 will save. This is an incapacitation effect. It's then temporarily immune to the effects of the waning aura for 24 hours.\n\n---\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature becomes Stupefied 1 while in the aura.\n\n**Failure** The creature becomes Slowed 1 and Stupefied 2 while in the aura.\n\n**Critical Failure** As failure, and the creature falls Unconscious but can still wake up due to a successful Perception check. If it's still unconscious after 1 hour, it wakes up automatically."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": -1,
+        "con": 4,
+        "dex": 0,
+        "int": 1,
+        "str": 6,
+        "wis": 3
+      },
+      "ac": 26,
+      "action_counts": {
+        "actions": 7
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 178
+      },
+      "initiative": {
+        "mod": 18,
+        "statistic": "perception"
+      },
+      "languages": [
+        "common",
+        "jotun"
+      ],
+      "level": 9,
+      "perception": 18,
+      "saves": {
+        "fortitude": 21,
+        "reflex": 16,
+        "will": 16
+      },
+      "size": "lg",
+      "size_cells": 2,
+      "skills": {
+        "athletics": 21,
+        "crafting": 16,
+        "intimidation": 19,
+        "piloting": 13
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 21,
+          "damage": "2d10+10 piercing",
+          "name": "Jaw",
+          "traits": []
+        },
+        {
+          "bonus": 21,
+          "damage": "2d6+10 slashing",
+          "name": "Claw",
+          "traits": [
+            "agile",
+            "reach-10"
+          ]
+        }
+      ],
+      "traits": [
+        "cosmic",
+        "giant",
+        "humanoid",
+        "mutant",
+        "troll"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/mutant-troll",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Jaw",
+            "text_md": "Strike +21, **Damage** 2d10+10 piercing"
+          },
+          {
+            "name": "Claw",
+            "text_md": "Strike +21 (agile, reach-10), **Damage** 2d6+10 slashing"
+          },
+          {
+            "name": "Regeneration 20 (deactivated by cold or electricity)",
+            "text_md": "Regeneration 20 (deactivated by cold or electricity)"
+          },
+          {
+            "name": "Mauling Flurry [2]",
+            "text_md": "**Frequency** once per round\n\n---\n\n**Effect** The mutant troll makes two claw Strikes against one target without increasing their multiple attack penalty. If both Strikes deal damage, the troll can attempt a jaw Strike against that target with the normal multiple attack penalty."
+          },
+          {
+            "name": "Mutated Split [3]",
+            "text_md": "**Frequency** once per day\n\n---\n\n**Effect** The mutant troll rips themself apart into two separate Large-sized entities, sharing one fractured sentience between them. While in this form, the mutant troll halves share a communal Hit Point pool and have 4 actions to share between them on their turn. If both halves are included in an area of effect, they must both attempt saving throws, taking the worse result, but only taking damage once."
+          },
+          {
+            "name": "Reforming Merge [1]",
+            "text_md": "**Requirements** The mutant troll halves are adjacent to each other\n\n---\n\n**Effect** The mutant troll halves re-form into a single entity."
+          },
+          {
+            "name": "Splurting Slime [2]",
+            "text_md": "**Requirements** The mutant troll is in its Mutated Split form, and both halves are within 30 feet of each other\n\n---\n\n**Effect** The duplicated beings spray mutated flesh and organs toward each other, absorbing most of the pieces but raining down acidic viscera on any creatures caught in the 10-foot-wide line between them. These creatures take 8d8 acid damage with a DC 27 reflex save. The troll can't use Splurting Slime again for 1d4 rounds.\n\n---\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature takes half damage.\n\n**Failure** The creature takes full damage and is Sickened 1.\n\n**Critical Failure** The creature takes double damage and is Sickened 2."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Mutant Troll"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 9 (lg; cosmic, giant, humanoid, mutant, troll)\n\n**Perception** +18; **AC** 26; **Fort** +21, **Ref** +16, **Will** +16; **HP** 178\n\n**Speed** walk 25 feet\n\n**Jaw** Strike +21, **Damage** 2d10+10 piercing\n\n**Claw** Strike +21 (agile, reach-10), **Damage** 2d6+10 slashing\n\n**Regeneration 20 (deactivated by cold or electricity)** Regeneration 20 (deactivated by cold or electricity)\n\n**Mauling Flurry [2]** **Frequency** once per round\n\n---\n\n**Effect** The mutant troll makes two claw Strikes against one target without increasing their multiple attack penalty. If both Strikes deal damage, the troll can attempt a jaw Strike against that target with the normal multiple attack penalty.\n\n**Mutated Split [3]** **Frequency** once per day\n\n---\n\n**Effect** The mutant troll rips themself apart into two separate Large-sized entities, sharing one fractured sentience between them. While in this form, the mutant troll halves share a communal Hit Point pool and have 4 actions to share between them on their turn. If both halves are included in an area of effect, they must both attempt saving throws, taking the worse result, but only taking damage once.\n\n**Reforming Merge [1]** **Requirements** The mutant troll halves are adjacent to each other\n\n---\n\n**Effect** The mutant troll halves re-form into a single entity.\n\n**Splurting Slime [2]** **Requirements** The mutant troll is in its Mutated Split form, and both halves are within 30 feet of each other\n\n---\n\n**Effect** The duplicated beings spray mutated flesh and organs toward each other, absorbing most of the pieces but raining down acidic viscera on any creatures caught in the 10-foot-wide line between them. These creatures take 8d8 acid damage with a DC 27 reflex save. The troll can't use Splurting Slime again for 1d4 rounds.\n\n---\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature takes half damage.\n\n**Failure** The creature takes full damage and is Sickened 1.\n\n**Critical Failure** The creature takes double damage and is Sickened 2."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 2,
+        "dex": 3,
+        "int": 1,
+        "str": 1,
+        "wis": 0
+      },
+      "ac": 15,
+      "action_counts": {
+        "actions": 3
+      },
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "vitality",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "electricity 5"
+      ],
+      "hp": {
+        "average": 20
+      },
+      "initiative": {
+        "mod": 10,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 1,
+      "perception": 10,
+      "saves": {
+        "fortitude": 7,
+        "reflex": 10,
+        "will": 4
+      },
+      "size": "sm",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 6,
+        "athletics": 4,
+        "computers": 4
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 7,
+          "damage": "1d6+1 bludgeoning",
+          "name": "Body",
+          "traits": []
+        },
+        {
+          "bonus": 9,
+          "damage": "1d6 electricity",
+          "name": "Pulsecaster Pistol",
+          "traits": [
+            "expend-2",
+            "nonlethal",
+            "reload-1",
+            "tech"
+          ]
+        }
+      ],
+      "traits": [
+        "construct",
+        "robot",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/observer-class-security-robot",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Body",
+            "text_md": "Strike +7, **Damage** 1d6+1 bludgeoning"
+          },
+          {
+            "name": "Pulsecaster Pistol",
+            "text_md": "Strike +9 (expend-2, nonlethal, reload-1, tech), **Damage** 1d6 electricity"
+          },
+          {
+            "name": "Exigency [reaction]",
+            "text_md": "**Frequency** once every 10 minutes\n\n**Trigger** A creature targets the security robot with an attack\n\n---\n\n**Effect** The robot overclocks its processing power to attempt to avoid an attack, gaining a +2 circumstance bonus to its AC against the triggering attack."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Observer-Class Security Robot"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 1 (sm; construct, robot, tech)\n\n**Perception** +10; **AC** 15; **Fort** +7, **Ref** +10, **Will** +4; **HP** 20\n\n**Speed** walk 25 feet\n\n**Body** Strike +7, **Damage** 1d6+1 bludgeoning\n\n**Pulsecaster Pistol** Strike +9 (expend-2, nonlethal, reload-1, tech), **Damage** 1d6 electricity\n\n**Exigency [reaction]** **Frequency** once every 10 minutes\n\n**Trigger** A creature targets the security robot with an attack\n\n---\n\n**Effect** The robot overclocks its processing power to attempt to avoid an attack, gaining a +2 circumstance bonus to its AC against the triggering attack."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 9,
+        "dex": 6,
+        "int": -5,
+        "str": 9,
+        "wis": 0
+      },
+      "ac": 32,
+      "action_counts": {
+        "actions": 7
+      },
+      "condition_immunities": [
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "critical-hits",
+        "electricity",
+        "fire",
+        "precision",
+        "visual"
+      ],
+      "damage_resistances": [
+        "cold 10"
+      ],
+      "damage_weaknesses": [
+        "sonic 10"
+      ],
+      "hp": {
+        "average": 600
+      },
+      "initiative": {
+        "mod": 28,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 16,
+      "perception": 28,
+      "saves": {
+        "fortitude": 33,
+        "reflex": 25,
+        "will": 22
+      },
+      "size": "grg",
+      "size_cells": 4,
+      "skills": {
+        "athletics": 35,
+        "piloting": 30
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 50,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 32,
+          "damage": "2d12+13 electricity plus 1d12 fire",
+          "name": "Pseudopod",
+          "traits": [
+            "reach-20"
+          ]
+        },
+        {
+          "bonus": 32,
+          "damage": "2d10+13 electricity plus 1d10 fire",
+          "name": "Plasma Pulse",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "cosmic",
+        "mindless",
+        "ooze"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/plasma-ooze",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Pseudopod",
+            "text_md": "Strike +32 (reach-20), **Damage** 2d12+13 electricity plus 1d12 fire"
+          },
+          {
+            "name": "Plasma Pulse",
+            "text_md": "Strike +32, **Damage** 2d10+13 electricity plus 1d10 fire"
+          },
+          {
+            "name": "Thoughtsense",
+            "text_md": "The plasma ooze can sense all non-mindless creatures within the listed range."
+          },
+          {
+            "name": "Electromagnetic Field",
+            "text_md": "100 feet. When an item with the tech trait is activated inside the aura, it must succeed at a DC 36 reflex save or become Glitching 1 (Glitching 2 on a critical failure).\n\nA tech creature that starts its turn within the aura must attempt a DC 35 will save. If it fails, it becomes Glitching 1 (Glitching 2 on a critical failure).\n\nAn item or creature that succeeds at this save becomes immune to this aura for 1 hour."
+          },
+          {
+            "name": "Magnetic Draw [1]",
+            "text_md": "Large and smaller creatures and all unattended objects within 100 feet must succeed at a DC 36 reflex save or be pulled 15 feet toward the plasma ooze (30 feet on a critical failure)."
+          },
+          {
+            "name": "Plasma Drain [2]",
+            "text_md": "**Frequency** once per day\n\n---\n\n**Effect** each creature and wielded object with the tech trait within 100 feet of the plasma ooze must attempt a DC 36 fortitude save. For each target that fails this save, the ooze regains 15 healing Hit Points and the object loses half of its remaining charges (if battery-powered)."
+          },
+          {
+            "name": "Plasma Slag",
+            "text_md": "A creature damaged by the ooze's pseudopod must succeed at a DC 36 fortitude save or be Slowed 1 (Slowed 2 on a critical failure). A creature with the tech trait uses the outcome one degree of success worse than the result of its roll."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Plasma Ooze"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 16 (grg; cosmic, mindless, ooze)\n\n**Perception** +28; **AC** 32; **Fort** +33, **Ref** +25, **Will** +22; **HP** 600\n\n**Speed** walk 25 feet, fly 50 feet\n\n**Pseudopod** Strike +32 (reach-20), **Damage** 2d12+13 electricity plus 1d12 fire\n\n**Plasma Pulse** Strike +32, **Damage** 2d10+13 electricity plus 1d10 fire\n\n**Thoughtsense** The plasma ooze can sense all non-mindless creatures within the listed range.\n\n**Electromagnetic Field** 100 feet. When an item with the tech trait is activated inside the aura, it must succeed at a DC 36 reflex save or become Glitching 1 (Glitching 2 on a critical failure).\n\nA tech creature that starts its turn within the aura must attempt a DC 35 will save. If it fails, it becomes Glitching 1 (Glitching 2 on a critical failure).\n\nAn item or creature that succeeds at this save becomes immune to this aura for 1 hour.\n\n**Magnetic Draw [1]** Large and smaller creatures and all unattended objects within 100 feet must succeed at a DC 36 reflex save or be pulled 15 feet toward the plasma ooze (30 feet on a critical failure).\n\n**Plasma Drain [2]** **Frequency** once per day\n\n---\n\n**Effect** each creature and wielded object with the tech trait within 100 feet of the plasma ooze must attempt a DC 36 fortitude save. For each target that fails this save, the ooze regains 15 healing Hit Points and the object loses half of its remaining charges (if battery-powered).\n\n**Plasma Slag** A creature damaged by the ooze's pseudopod must succeed at a DC 36 fortitude save or be Slowed 1 (Slowed 2 on a critical failure). A creature with the tech trait uses the outcome one degree of success worse than the result of its roll."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 3,
+        "dex": 5,
+        "int": 1,
+        "str": 2,
+        "wis": 0
+      },
+      "ac": 20,
+      "action_counts": {
+        "actions": 4
+      },
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "vitality",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "electricity 5"
+      ],
+      "hp": {
+        "average": 60
+      },
+      "initiative": {
+        "mod": 11,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 4,
+      "perception": 11,
+      "saves": {
+        "fortitude": 11,
+        "reflex": 13,
+        "will": 8
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 10,
+        "athletics": 8,
+        "computers": 8,
+        "intimidation": 12
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 13,
+          "damage": "1d8+3 fire",
+          "name": "Laser Rifle",
+          "traits": [
+            "expend-2",
+            "reload-1",
+            "tech",
+            "tracking-1"
+          ]
+        },
+        {
+          "bonus": 10,
+          "damage": "2d6+5 bludgeoning",
+          "name": "Fist",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "construct",
+        "robot",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/protection-class-security-robot",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Laser Rifle",
+            "text_md": "Strike +13 (expend-2, reload-1, tech, tracking-1), **Damage** 1d8+3 fire"
+          },
+          {
+            "name": "Fist",
+            "text_md": "Strike +10, **Damage** 2d6+5 bludgeoning"
+          },
+          {
+            "name": "Covering Posture [2]",
+            "text_md": "The protection-class security robot enters a position that grants adjacent allies the benefits of lesser cover until the start of its next turn. A Medium or smaller creature can Take Cover while adjacent to the robot and gains the benefits of standard cover."
+          },
+          {
+            "name": "Nanite Surge [2]",
+            "text_md": "**Frequency** once per day\n\n---\n\n**Effect** The security robot restores 24 healing Hit Points per the robot's level to one technological creature or item."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Protection-Class Security Robot"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 4 (med; construct, robot, tech)\n\n**Perception** +11; **AC** 20; **Fort** +11, **Ref** +13, **Will** +8; **HP** 60\n\n**Speed** walk 25 feet\n\n**Laser Rifle** Strike +13 (expend-2, reload-1, tech, tracking-1), **Damage** 1d8+3 fire\n\n**Fist** Strike +10, **Damage** 2d6+5 bludgeoning\n\n**Covering Posture [2]** The protection-class security robot enters a position that grants adjacent allies the benefits of lesser cover until the start of its next turn. A Medium or smaller creature can Take Cover while adjacent to the robot and gains the benefits of standard cover.\n\n**Nanite Surge [2]** **Frequency** once per day\n\n---\n\n**Effect** The security robot restores 24 healing Hit Points per the robot's level to one technological creature or item."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 3,
+        "dex": 0,
+        "int": -3,
+        "str": 4,
+        "wis": 1
+      },
+      "ac": 18,
+      "action_counts": {
+        "actions": 3
+      },
+      "condition_immunities": [
+        "condition/paralyzed"
+      ],
+      "damage_immunities": [
+        "sleep"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 30
+      },
+      "initiative": {
+        "mod": 8,
+        "statistic": "perception"
+      },
+      "languages": [
+        "draconic"
+      ],
+      "level": 2,
+      "perception": 8,
+      "saves": {
+        "fortitude": 8,
+        "reflex": 5,
+        "will": 3
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 7,
+        "athletics": 8,
+        "stealth": 7
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 20,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 11,
+          "damage": "1d6+4 piercing",
+          "name": "Jaws",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "dragon"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/ravenous-drake",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Jaws",
+            "text_md": "Strike +11, **Damage** 1d6+4 piercing"
+          },
+          {
+            "name": "Suction Vortex [2]",
+            "text_md": "**Requirements** The ravenous drake doesn't have a creature Grabbed in its jaws\n\n---\n\n**Effect** The ravenous drake draws breath into its powerful lungs to drag prey into its maw. Each creature in a 15-foot cone must succeed at a DC 16 fortitude save or be pulled up to 10 feet closer to the drake. If at least one creature ends this forced movement adjacent to the drake, the drake can make a jaws Strike against that creature. If this Strike is a critical success, the creature is also grabbed in the drake's jaws."
+          },
+          {
+            "name": "Swallow Whole [1]",
+            "text_md": "Small, (1d6+2) bludgeoning, Rupture 6\n\n---"
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Ravenous Drake"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 2 (med; dragon)\n\n**Perception** +8; **AC** 18; **Fort** +8, **Ref** +5, **Will** +3; **HP** 30\n\n**Speed** walk 25 feet, climb 20 feet\n\n**Jaws** Strike +11, **Damage** 1d6+4 piercing\n\n**Suction Vortex [2]** **Requirements** The ravenous drake doesn't have a creature Grabbed in its jaws\n\n---\n\n**Effect** The ravenous drake draws breath into its powerful lungs to drag prey into its maw. Each creature in a 15-foot cone must succeed at a DC 16 fortitude save or be pulled up to 10 feet closer to the drake. If at least one creature ends this forced movement adjacent to the drake, the drake can make a jaws Strike against that creature. If this Strike is a critical success, the creature is also grabbed in the drake's jaws.\n\n**Swallow Whole [1]** Small, (1d6+2) bludgeoning, Rupture 6\n\n---"
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 2,
+        "dex": 3,
+        "int": 1,
+        "str": 1,
+        "wis": 0
+      },
+      "ac": 14,
+      "action_counts": {
+        "actions": 4
+      },
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "electricity 1"
+      ],
+      "hp": {
+        "average": 8
+      },
+      "initiative": {
+        "mod": 8,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": -1,
+      "perception": 8,
+      "saves": {
+        "fortitude": 5,
+        "reflex": 8,
+        "will": 2
+      },
+      "size": "sm",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 4,
+        "athletics": 2,
+        "computers": 2
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 4,
+          "damage": "1d4+1 bludgeoning",
+          "name": "Slam",
+          "traits": []
+        },
+        {
+          "bonus": 5,
+          "damage": "1d4+1 fire",
+          "name": "Welding Torch",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "construct",
+        "robot",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/repair-class-security-robot",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Slam",
+            "text_md": "Strike +4, **Damage** 1d4+1 bludgeoning"
+          },
+          {
+            "name": "Welding Torch",
+            "text_md": "Strike +5, **Damage** 1d4+1 fire"
+          },
+          {
+            "name": "Exigency [reaction]",
+            "text_md": "**Frequency** once every 10 minutes\n\n**Trigger** A creature targets the security robot with an attack\n\n---\n\n**Effect** The robot overclocks its processing power to attempt to avoid an attack, gaining a +2 circumstance bonus to its AC against the triggering attack."
+          },
+          {
+            "name": "Fire Suppressor [2]",
+            "text_md": "The robot sprays a torrent of water that functions as Hydraulic Push (1st-rank, DC 16). The robot must refill its tanks after using this ability."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Repair-Class Security Robot"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature -1 (sm; construct, robot, tech)\n\n**Perception** +8; **AC** 14; **Fort** +5, **Ref** +8, **Will** +2; **HP** 8\n\n**Speed** walk 25 feet\n\n**Slam** Strike +4, **Damage** 1d4+1 bludgeoning\n\n**Welding Torch** Strike +5, **Damage** 1d4+1 fire\n\n**Exigency [reaction]** **Frequency** once every 10 minutes\n\n**Trigger** A creature targets the security robot with an attack\n\n---\n\n**Effect** The robot overclocks its processing power to attempt to avoid an attack, gaining a +2 circumstance bonus to its AC against the triggering attack.\n\n**Fire Suppressor [2]** The robot sprays a torrent of water that functions as Hydraulic Push (1st-rank, DC 16). The robot must refill its tanks after using this ability."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": -2,
+        "con": 6,
+        "dex": 4,
+        "int": -5,
+        "str": 4,
+        "wis": 0
+      },
+      "ac": 26,
+      "action_counts": {
+        "actions": 7
+      },
+      "condition_immunities": [
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "precision",
+        "visual"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 240
+      },
+      "initiative": {
+        "mod": 18,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 9,
+      "perception": 18,
+      "saves": {
+        "fortitude": 21,
+        "reflex": 17,
+        "will": 14
+      },
+      "size": "lg",
+      "size_cells": 2,
+      "skills": {
+        "computers": 18,
+        "crafting": 23,
+        "stealth": 20
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 19,
+          "damage": "2d10+10 bludgeoning",
+          "name": "Pseudopod",
+          "traits": [
+            "reach-10"
+          ]
+        },
+        {
+          "bonus": 21,
+          "damage": "2d6+10 electricity",
+          "name": "Arc Rifle",
+          "traits": [
+            "arc",
+            "expend-2",
+            "reload-1",
+            "tech",
+            "tracking-1"
+          ]
+        },
+        {
+          "bonus": 17,
+          "damage": "2d12+10 fire",
+          "name": "Plasma Cannon",
+          "traits": [
+            "tech",
+            "tracking-1"
+          ]
+        }
+      ],
+      "traits": [
+        "mindless",
+        "ooze",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/scavenger-slime",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Pseudopod",
+            "text_md": "Strike +19 (reach-10), **Damage** 2d10+10 bludgeoning"
+          },
+          {
+            "name": "Arc Rifle",
+            "text_md": "Strike +21 (arc, expend-2, reload-1, tech, tracking-1), **Damage** 2d6+10 electricity"
+          },
+          {
+            "name": "Plasma Cannon",
+            "text_md": "Strike +17 (tech, tracking-1), **Damage** 2d12+10 fire"
+          },
+          {
+            "name": "Techsense",
+            "text_md": "An assembly ooze can detect creatures and objects with the tech trait as a precise sense within the listed range."
+          },
+          {
+            "name": "Scavenger Shell",
+            "text_md": "A scavenger slime builds a shell for itself from discarded pieces of technology and a secretion of natural resin. This grants the ooze Hardness. This Hardness reduces any damage it takes by an amount equal to its Hardness but temporarily removes its immunity to critical hits. Once the scavenger slime is reduced to half its Hit Points or immediately after being damaged by a critical hit, the scavenger shell breaks, removing its Hardness and reducing its Armor Class to 22."
+          },
+          {
+            "name": "Kitbash",
+            "text_md": "Scavenger slimes can repair any item with the tech trait without tools."
+          },
+          {
+            "name": "Salvaged Armaments",
+            "text_md": "A scavenger slime can incorporate up to three weapons into its protoplasmic body, gaining proficiency with each. These weapons are treated as integrated weapons and are powered by the scavenger slime's own technomagical nature without needing to reload."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Scavenger Slime"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 9 (lg; mindless, ooze, tech)\n\n**Perception** +18; **AC** 26; **Fort** +21, **Ref** +17, **Will** +14; **HP** 240\n\n**Speed** walk 25 feet\n\n**Pseudopod** Strike +19 (reach-10), **Damage** 2d10+10 bludgeoning\n\n**Arc Rifle** Strike +21 (arc, expend-2, reload-1, tech, tracking-1), **Damage** 2d6+10 electricity\n\n**Plasma Cannon** Strike +17 (tech, tracking-1), **Damage** 2d12+10 fire\n\n**Techsense** An assembly ooze can detect creatures and objects with the tech trait as a precise sense within the listed range.\n\n**Scavenger Shell** A scavenger slime builds a shell for itself from discarded pieces of technology and a secretion of natural resin. This grants the ooze Hardness. This Hardness reduces any damage it takes by an amount equal to its Hardness but temporarily removes its immunity to critical hits. Once the scavenger slime is reduced to half its Hit Points or immediately after being damaged by a critical hit, the scavenger shell breaks, removing its Hardness and reducing its Armor Class to 22.\n\n**Kitbash** Scavenger slimes can repair any item with the tech trait without tools.\n\n**Salvaged Armaments** A scavenger slime can incorporate up to three weapons into its protoplasmic body, gaining proficiency with each. These weapons are treated as integrated weapons and are powered by the scavenger slime's own technomagical nature without needing to reload."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": -3,
+        "con": 1,
+        "dex": 3,
+        "int": -3,
+        "str": 2,
+        "wis": 1
+      },
+      "ac": 14,
+      "action_counts": {
+        "actions": 4
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 8
+      },
+      "initiative": {
+        "mod": 7,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": -1,
+      "perception": 7,
+      "saves": {
+        "fortitude": 5,
+        "reflex": 8,
+        "will": 2
+      },
+      "size": "sm",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 4,
+        "crafting": 4,
+        "stealth": 5,
+        "thievery": 3
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 6,
+          "damage": "1d4+2 slashing",
+          "name": "Tail",
+          "traits": [
+            "agile",
+            "finesse",
+            "razing",
+            "unarmed"
+          ]
+        },
+        {
+          "bonus": 3,
+          "damage": "1d8 piercing",
+          "name": "Frag Grenade",
+          "traits": [
+            "consumable"
+          ]
+        }
+      ],
+      "traits": [
+        "beast"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/scrap-rat",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Tail",
+            "text_md": "Strike +6 (agile, finesse, razing, unarmed), **Damage** 1d4+2 slashing"
+          },
+          {
+            "name": "Frag Grenade",
+            "text_md": "Strike +3 (consumable), **Damage** 1d8 piercing"
+          },
+          {
+            "name": "Dangerous Recycling",
+            "text_md": "Over the course of 1 minute of uninterrupted work, a scrap rat can assemble any level 0 commercial grenade using nothing but junk. It falls apart and becomes unusable junk after 10 minutes."
+          },
+          {
+            "name": "Scoring",
+            "text_md": "When the scrap rat's tail Strike deals damage to an object or creature with the tech trait, the tail also gains the following traits until the beginning of the scrap rat's next turn: deadly d4, hampering, and razing.\n\nEffect: Scoring"
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Scrap Rat"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature -1 (sm; beast)\n\n**Perception** +7; **AC** 14; **Fort** +5, **Ref** +8, **Will** +2; **HP** 8\n\n**Speed** walk 25 feet\n\n**Tail** Strike +6 (agile, finesse, razing, unarmed), **Damage** 1d4+2 slashing\n\n**Frag Grenade** Strike +3 (consumable), **Damage** 1d8 piercing\n\n**Dangerous Recycling** Over the course of 1 minute of uninterrupted work, a scrap rat can assemble any level 0 commercial grenade using nothing but junk. It falls apart and becomes unusable junk after 10 minutes.\n\n**Scoring** When the scrap rat's tail Strike deals damage to an object or creature with the tech trait, the tail also gains the following traits until the beginning of the scrap rat's next turn: deadly d4, hampering, and razing.\n\nEffect: Scoring"
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 4,
+        "dex": 3,
+        "int": -5,
+        "str": 6,
+        "wis": 2
+      },
+      "ac": 25,
+      "action_counts": {
+        "actions": 7
+      },
+      "condition_immunities": [
+        "condition/paralyzed"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "fire",
+        "poison",
+        "sleep"
+      ],
+      "damage_resistances": [
+        "piercing 8",
+        "slashing 8"
+      ],
+      "damage_weaknesses": [
+        "electricity 8"
+      ],
+      "hp": {
+        "average": 173
+      },
+      "initiative": {
+        "mod": 13,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 8,
+      "perception": 13,
+      "saves": {
+        "fortitude": 18,
+        "reflex": 15,
+        "will": 14
+      },
+      "size": "huge",
+      "size_cells": 3,
+      "skills": {
+        "athletics": 19,
+        "piloting": 15,
+        "survival": 15
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 60,
+        "swim": null,
+        "walk": 0
+      },
+      "strikes": [
+        {
+          "bonus": 20,
+          "damage": "2d12+6 piercing plus 1d6 electricity",
+          "name": "Jaws",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "cosmic",
+        "elemental",
+        "metal",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/shipbreaker",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Jaws",
+            "text_md": "Strike +20, **Damage** 2d12+6 piercing plus 1d6 electricity"
+          },
+          {
+            "name": "Electroreception",
+            "text_md": "While in space, the shipbreaker can sense electronic signals from starships in the same star system. While it can't necessarily interpret starship signals, it has a vague sense of the intent or purpose of any given starship signal, such as \"to scan,\" \"to communicate,\" or \"to warn of danger.\""
+          },
+          {
+            "name": "Techsense",
+            "text_md": "A shipbreaker can detect creatures and items with the tech trait as an imprecise sense at the listed range."
+          },
+          {
+            "name": "Plasma Shield [reaction]",
+            "text_md": "**Trigger** A creature hits the shipbreaker with a melee Strike\n\n---\n\n**Effect** The shipbreaker discharges a field of plasma, dealing 2d6 fire damage and 1 persistent plus electricity damage plus the effects of plasmashock to the triggering creature."
+          },
+          {
+            "name": "Atmospheric Breach [2]",
+            "text_md": "The shipbreaker Flies, then Leaps vertically up to 25 feet, plus a cumulative 25 feet for each consecutive round the shipbreaker uses this ability, and makes a jaws Strike against a creature at any point during the jump. In low gravity, the shipbreaker Leaps 100 feet high the first round it jumps, cumulatively multiplied by 4 each consecutive round if trying to reach escape velocity to leave the surface of a planet (which requires 5 consecutive rounds of using Atmospheric Breach in a low-gravity environment)."
+          },
+          {
+            "name": "Plasmashock",
+            "text_md": "A creature damaged by a shipbreaker's Plasma Shield or jaws Strike must attempt a DC 26 fortitude save.\n\n---\n\n**Critical Success** The creature is unaffected and becomes temporarily immune to plasmashock for 1 hour.\n\n**Success** The creature becomes Off-Guard and loses its reactions until the start of its next turn. If the creature has the tech trait or the shipbreaker was attacked by a tech weapon, the creature or weapon becomes glitching 1.\n\n**Failure** The creature is Stunned 1. If the creature has the tech trait or the shipbreaker was attacked by a tech weapon, the creature or weapon becomes glitching 2.\n\n**Critical Failure** As failure, but Stunned 2 and glitching 3."
+          },
+          {
+            "name": "Swallow Whole [1]",
+            "text_md": "Large, (2d10+4) bludgeoning, Rupture 17\n\n---"
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Shipbreaker"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 8 (huge; cosmic, elemental, metal, tech)\n\n**Perception** +13; **AC** 25; **Fort** +18, **Ref** +15, **Will** +14; **HP** 173\n\n**Speed** fly 60 feet\n\n**Jaws** Strike +20, **Damage** 2d12+6 piercing plus 1d6 electricity\n\n**Electroreception** While in space, the shipbreaker can sense electronic signals from starships in the same star system. While it can't necessarily interpret starship signals, it has a vague sense of the intent or purpose of any given starship signal, such as \"to scan,\" \"to communicate,\" or \"to warn of danger.\"\n\n**Techsense** A shipbreaker can detect creatures and items with the tech trait as an imprecise sense at the listed range.\n\n**Plasma Shield [reaction]** **Trigger** A creature hits the shipbreaker with a melee Strike\n\n---\n\n**Effect** The shipbreaker discharges a field of plasma, dealing 2d6 fire damage and 1 persistent plus electricity damage plus the effects of plasmashock to the triggering creature.\n\n**Atmospheric Breach [2]** The shipbreaker Flies, then Leaps vertically up to 25 feet, plus a cumulative 25 feet for each consecutive round the shipbreaker uses this ability, and makes a jaws Strike against a creature at any point during the jump. In low gravity, the shipbreaker Leaps 100 feet high the first round it jumps, cumulatively multiplied by 4 each consecutive round if trying to reach escape velocity to leave the surface of a planet (which requires 5 consecutive rounds of using Atmospheric Breach in a low-gravity environment).\n\n**Plasmashock** A creature damaged by a shipbreaker's Plasma Shield or jaws Strike must attempt a DC 26 fortitude save.\n\n---\n\n**Critical Success** The creature is unaffected and becomes temporarily immune to plasmashock for 1 hour.\n\n**Success** The creature becomes Off-Guard and loses its reactions until the start of its next turn. If the creature has the tech trait or the shipbreaker was attacked by a tech weapon, the creature or weapon becomes glitching 1.\n\n**Failure** The creature is Stunned 1. If the creature has the tech trait or the shipbreaker was attacked by a tech weapon, the creature or weapon becomes glitching 2.\n\n**Critical Failure** As failure, but Stunned 2 and glitching 3.\n\n**Swallow Whole [1]** Large, (2d10+4) bludgeoning, Rupture 17\n\n---"
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 1,
+        "con": 0,
+        "dex": 4,
+        "int": 3,
+        "str": 0,
+        "wis": 0
+      },
+      "ac": 18,
+      "action_counts": {
+        "actions": 4
+      },
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "vitality",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "electricity 3"
+      ],
+      "hp": {
+        "average": 25
+      },
+      "initiative": {
+        "mod": 11,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 2,
+      "perception": 11,
+      "saves": {
+        "fortitude": 5,
+        "reflex": 11,
+        "will": 8
+      },
+      "size": "sm",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 8,
+        "computers": 7,
+        "deception": 7,
+        "stealth": 8,
+        "thievery": 8
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 20,
+        "fly": 20,
+        "swim": null,
+        "walk": 20
+      },
+      "strikes": [
+        {
+          "bonus": 9,
+          "damage": "1d10+2 piercing",
+          "name": "Crossbolter",
+          "traits": [
+            "analog",
+            "expend-1",
+            "reload-1"
+          ]
+        },
+        {
+          "bonus": 9,
+          "damage": "1d8+2 bludgeoning",
+          "name": "Slam",
+          "traits": [
+            "finesse"
+          ]
+        }
+      ],
+      "traits": [
+        "construct",
+        "robot",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/snoop-class-infiltrator-robot",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Crossbolter",
+            "text_md": "Strike +9 (analog, expend-1, reload-1), **Damage** 1d10+2 piercing"
+          },
+          {
+            "name": "Slam",
+            "text_md": "Strike +9 (finesse), **Damage** 1d8+2 bludgeoning"
+          },
+          {
+            "name": "Reactive Camouflage",
+            "text_md": "The robot comes packaged with photosensitive reflectors on its exterior panels. It can Hide even without cover or concealment."
+          },
+          {
+            "name": "Sleeping Gas Bomb [2]",
+            "text_md": "The infiltrator robot fires a bomb within 30 feet that disperses sleeping gas in a 10-foot burst. Each creature in the area must attempt a DC 18 fortitude save.\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature takes a –1 status penalty to Perception checks for 1 round.\n\n**Failure** The creature falls Unconscious. If it's still unconscious after 1 minute, it wakes up automatically.\n\n**Critical Failure** The creature falls unconscious. If it's still unconscious after 1 hour, it wakes up automatically."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Snoop-Class Infiltrator Robot"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 2 (sm; construct, robot, tech)\n\n**Perception** +11; **AC** 18; **Fort** +5, **Ref** +11, **Will** +8; **HP** 25\n\n**Speed** walk 20 feet, fly 20 feet, climb 20 feet\n\n**Crossbolter** Strike +9 (analog, expend-1, reload-1), **Damage** 1d10+2 piercing\n\n**Slam** Strike +9 (finesse), **Damage** 1d8+2 bludgeoning\n\n**Reactive Camouflage** The robot comes packaged with photosensitive reflectors on its exterior panels. It can Hide even without cover or concealment.\n\n**Sleeping Gas Bomb [2]** The infiltrator robot fires a bomb within 30 feet that disperses sleeping gas in a 10-foot burst. Each creature in the area must attempt a DC 18 fortitude save.\n\n**Critical Success** The creature is unaffected.\n\n**Success** The creature takes a –1 status penalty to Perception checks for 1 round.\n\n**Failure** The creature falls Unconscious. If it's still unconscious after 1 minute, it wakes up automatically.\n\n**Critical Failure** The creature falls unconscious. If it's still unconscious after 1 hour, it wakes up automatically."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 2,
+        "con": 1,
+        "dex": 4,
+        "int": -2,
+        "str": 0,
+        "wis": 3
+      },
+      "ac": 18,
+      "action_counts": {
+        "actions": 4
+      },
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 30
+      },
+      "initiative": {
+        "mod": 10,
+        "statistic": "perception"
+      },
+      "languages": [
+        "common"
+      ],
+      "level": 2,
+      "perception": 10,
+      "saves": {
+        "fortitude": 6,
+        "reflex": 10,
+        "will": 8
+      },
+      "size": "tiny",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 8,
+        "crafting": 8,
+        "stealth": 7,
+        "thievery": 5
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 10,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 9,
+          "damage": "1d6 electricity",
+          "name": "Arc Rifle",
+          "traits": [
+            "arc",
+            "expend-2",
+            "reload-1",
+            "tech",
+            "tracking-1"
+          ]
+        },
+        {
+          "bonus": 8,
+          "damage": "1d6 slashing",
+          "name": "Tail",
+          "traits": [
+            "agile",
+            "finesse"
+          ]
+        }
+      ],
+      "traits": [
+        "beast"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/tool-rat",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Arc Rifle",
+            "text_md": "Strike +9 (arc, expend-2, reload-1, tech, tracking-1), **Damage** 1d6 electricity"
+          },
+          {
+            "name": "Tail",
+            "text_md": "Strike +8 (agile, finesse), **Damage** 1d6 slashing"
+          },
+          {
+            "name": "Scoring",
+            "text_md": "When the tool rat's tail Strike deals damage to an object or creature with the tech trait, the tail also gains the following traits until the beginning of the scrap rat's next turn: deadly d4, hampering, and razing.\n\nEffect: Scoring"
+          },
+          {
+            "name": "Upscaled Recycling",
+            "text_md": "Over the course of 1 hour of uninterrupted work, a tool rat can assemble a simple tactical weapon of any type, up to 2nd level, including a single Commercial Battery or a full magazine of projectile ammunition. using nothing but junk. It falls apart and becomes unusable junk after 10 minutes."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Tool Rat"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 2 (tiny; beast)\n\n**Perception** +10; **AC** 18; **Fort** +6, **Ref** +10, **Will** +8; **HP** 30\n\n**Speed** walk 25 feet, climb 10 feet\n\n**Arc Rifle** Strike +9 (arc, expend-2, reload-1, tech, tracking-1), **Damage** 1d6 electricity\n\n**Tail** Strike +8 (agile, finesse), **Damage** 1d6 slashing\n\n**Scoring** When the tool rat's tail Strike deals damage to an object or creature with the tech trait, the tail also gains the following traits until the beginning of the scrap rat's next turn: deadly d4, hampering, and razing.\n\nEffect: Scoring\n\n**Upscaled Recycling** Over the course of 1 hour of uninterrupted work, a tool rat can assemble a simple tactical weapon of any type, up to 2nd level, including a single Commercial Battery or a full magazine of projectile ammunition. using nothing but junk. It falls apart and becomes unusable junk after 10 minutes."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 0,
+        "con": 4,
+        "dex": 5,
+        "int": 0,
+        "str": 8,
+        "wis": 3
+      },
+      "ac": 33,
+      "action_counts": {
+        "actions": 6
+      },
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "vitality",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "electricity 10"
+      ],
+      "hp": {
+        "average": 270
+      },
+      "initiative": {
+        "mod": 25,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 13,
+      "perception": 25,
+      "saves": {
+        "fortitude": 26,
+        "reflex": 23,
+        "will": 20
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 24,
+        "athletics": 27
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 30
+      },
+      "strikes": [
+        {
+          "bonus": 29,
+          "damage": "2d10+16 slashing",
+          "name": "Painglaive",
+          "traits": [
+            "boost-1d4",
+            "powered",
+            "reach",
+            "tech",
+            "tracking-1"
+          ]
+        },
+        {
+          "bonus": 26,
+          "damage": "2d10+8 piercing",
+          "name": "Seeker Rifle",
+          "traits": [
+            "analog",
+            "expend-1",
+            "kickback",
+            "reload-1",
+            "tracking-1",
+            "volley-30"
+          ]
+        }
+      ],
+      "traits": [
+        "construct",
+        "robot",
+        "tech"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/vanguard-class-soldier-robot",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Painglaive",
+            "text_md": "Strike +29 (boost-1d4, powered, reach, tech, tracking-1), **Damage** 2d10+16 slashing"
+          },
+          {
+            "name": "Seeker Rifle",
+            "text_md": "Strike +26 (analog, expend-1, kickback, reload-1, tracking-1, volley-30), **Damage** 2d10+8 piercing"
+          },
+          {
+            "name": "Assault Jump [3]",
+            "text_md": "The vanguard-class soldier robot Leaps to a space it can see within 60 feet. All creatures within 5 feet of where the robot lands must succeed at a DC 33 reflex save or be knocked Prone. The robot then makes a painglaive Strike against one creature within reach. The robot can't use Assault Jump again for 1d4 rounds."
+          },
+          {
+            "name": "Linked Senses (60 feet)",
+            "text_md": "The vanguard-class soldier robot shares senses with other allied vanguard-class soldier robots within 60 feet."
+          },
+          {
+            "name": "Seeker Warhead [2]",
+            "text_md": "**Frequency** once per day\n\n---\n\n**Effect** The vanguard-class soldier robot fires a plasma warhead at an intersection within 200 feet it can see. All creatures in a 15-foot burst take 8d12 fire damage (DC 33 reflex save). On a failure, a creature is also Dazzled and Deafened for 1 minute. The area in which the warhead exploded becomes difficult terrain."
+          },
+          {
+            "name": "X-Ray Vision (60 feet)",
+            "text_md": "The vanguard-class soldier robot can see through most materials and walls within 60 feet. Its sight is blocked by 2 feet of wood or plastic, 1 foot of stone, 2 inches of metal, or any amount of lead or starmetal, and it can see only in black and white."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Vanguard-Class Soldier Robot"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 13 (med; construct, robot, tech)\n\n**Perception** +25; **AC** 33; **Fort** +26, **Ref** +23, **Will** +20; **HP** 270\n\n**Speed** walk 30 feet\n\n**Painglaive** Strike +29 (boost-1d4, powered, reach, tech, tracking-1), **Damage** 2d10+16 slashing\n\n**Seeker Rifle** Strike +26 (analog, expend-1, kickback, reload-1, tracking-1, volley-30), **Damage** 2d10+8 piercing\n\n**Assault Jump [3]** The vanguard-class soldier robot Leaps to a space it can see within 60 feet. All creatures within 5 feet of where the robot lands must succeed at a DC 33 reflex save or be knocked Prone. The robot then makes a painglaive Strike against one creature within reach. The robot can't use Assault Jump again for 1d4 rounds.\n\n**Linked Senses (60 feet)** The vanguard-class soldier robot shares senses with other allied vanguard-class soldier robots within 60 feet.\n\n**Seeker Warhead [2]** **Frequency** once per day\n\n---\n\n**Effect** The vanguard-class soldier robot fires a plasma warhead at an intersection within 200 feet it can see. All creatures in a 15-foot burst take 8d12 fire damage (DC 33 reflex save). On a failure, a creature is also Dazzled and Deafened for 1 minute. The area in which the warhead exploded becomes difficult terrain.\n\n**X-Ray Vision (60 feet)** The vanguard-class soldier robot can see through most materials and walls within 60 feet. Its sight is blocked by 2 feet of wood or plastic, 1 foot of stone, 2 inches of metal, or any amount of lead or starmetal, and it can see only in black and white."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": -5,
+        "con": 6,
+        "dex": 2,
+        "int": -5,
+        "str": 4,
+        "wis": 0
+      },
+      "ac": 22,
+      "action_counts": {
+        "actions": 5
+      },
+      "condition_immunities": [
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "critical-hits",
+        "mental",
+        "precision",
+        "visual",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [],
+      "hp": {
+        "average": 220
+      },
+      "initiative": {
+        "mod": 15,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 7,
+      "perception": 15,
+      "saves": {
+        "fortitude": 17,
+        "reflex": 9,
+        "will": 11
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "athletics": 17
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 20
+      },
+      "strikes": [
+        {
+          "bonus": 18,
+          "damage": "2d6+4 void plus 2d6 bludgeoning",
+          "name": "Pseudopod",
+          "traits": []
+        },
+        {
+          "bonus": 16,
+          "damage": "2d8+4 void",
+          "name": "Void Blast",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "cosmic",
+        "ooze"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/void-ooze",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Pseudopod",
+            "text_md": "Strike +18, **Damage** 2d6+4 void plus 2d6 bludgeoning"
+          },
+          {
+            "name": "Void Blast",
+            "text_md": "Strike +16, **Damage** 2d8+4 void"
+          },
+          {
+            "name": "Vitality Siphon",
+            "text_md": "20 feet. A creature attempting to restore Hit Points with a magical effect to one or more creatures inside the aura must succeed at a DC 25 will save for each target or else the magic heals the void ooze instead. If a creature gains the dying condition while inside the aura, the ooze regains 10 healing Hit Points."
+          },
+          {
+            "name": "Numb Senses",
+            "text_md": "A living creature hit by a void ooze's pseudopod Strike must succeed at a DC 25 fortitude save or become Dazzled and Deafened until the end of the creature's next turn (Blinded and deafened on a critical failure).\n\nThis numbs all of the creature's perceptive senses (such as smell, taste, and touch), applying the dazzled and blinded conditions' effects to other precise senses the creature might have."
+          },
+          {
+            "name": "Shades Linger [1]",
+            "text_md": "The void ooze unleashes a pulse of magical darkness in a 30-foot emanation. Nonmagical light is automatically extinguished for 1 minute. The ooze also attempts to counteract any 3rd-rank or lower magical light effect in this area (counteract rank 3, counteract modifier +17)."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Void Ooze"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 7 (med; cosmic, ooze)\n\n**Perception** +15; **AC** 22; **Fort** +17, **Ref** +9, **Will** +11; **HP** 220\n\n**Speed** walk 20 feet\n\n**Pseudopod** Strike +18, **Damage** 2d6+4 void plus 2d6 bludgeoning\n\n**Void Blast** Strike +16, **Damage** 2d8+4 void\n\n**Vitality Siphon** 20 feet. A creature attempting to restore Hit Points with a magical effect to one or more creatures inside the aura must succeed at a DC 25 will save for each target or else the magic heals the void ooze instead. If a creature gains the dying condition while inside the aura, the ooze regains 10 healing Hit Points.\n\n**Numb Senses** A living creature hit by a void ooze's pseudopod Strike must succeed at a DC 25 fortitude save or become Dazzled and Deafened until the end of the creature's next turn (Blinded and deafened on a critical failure).\n\nThis numbs all of the creature's perceptive senses (such as smell, taste, and touch), applying the dazzled and blinded conditions' effects to other precise senses the creature might have.\n\n**Shades Linger [1]** The void ooze unleashes a pulse of magical darkness in a 30-foot emanation. Nonmagical light is automatically extinguished for 1 minute. The ooze also attempts to counteract any 3rd-rank or lower magical light effect in this area (counteract rank 3, counteract modifier +17)."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": -2,
+        "con": 2,
+        "dex": -2,
+        "int": -5,
+        "str": 3,
+        "wis": 0
+      },
+      "ac": 13,
+      "action_counts": {
+        "actions": 5
+      },
+      "condition_immunities": [
+        "condition/paralyzed"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "poison"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "salt-water 5",
+        "slashing 2"
+      ],
+      "hp": {
+        "average": 26
+      },
+      "initiative": {
+        "mod": 3,
+        "statistic": "perception"
+      },
+      "languages": [],
+      "level": 1,
+      "perception": 3,
+      "saves": {
+        "fortitude": 7,
+        "reflex": 3,
+        "will": 5
+      },
+      "size": "med",
+      "size_cells": 1,
+      "skills": {
+        "athletics": 6
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 8,
+          "damage": "1d6+3 bludgeoning",
+          "name": "Fist",
+          "traits": [
+            "unarmed"
+          ]
+        },
+        {
+          "bonus": 6,
+          "damage": "1d4+3 piercing",
+          "name": "Feeding Tendril",
+          "traits": [
+            "agile"
+          ]
+        }
+      ],
+      "traits": [
+        "undead"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/void-zombie",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Fist",
+            "text_md": "Strike +8 (unarmed), **Damage** 1d6+3 bludgeoning"
+          },
+          {
+            "name": "Feeding Tendril",
+            "text_md": "Strike +6 (agile), **Damage** 1d4+3 piercing"
+          },
+          {
+            "name": "Salt Water Vulnerability",
+            "text_md": "Salt water quickly attacks a larval akata's cells as a strong acid. If the void zombie is fully immersed in salt water, it takes 4d6 acid damage from the water immediately and at the end of each of its turns as long as it remains immersed. Its weakness to salt water applies to this damage. On any round in which the void zombie takes damage due to its salt water weakness, the larval akata withdraws to hide within the host's body and renders the void zombie Slowed 1."
+          },
+          {
+            "name": "Void Healing",
+            "text_md": "Void Healing"
+          },
+          {
+            "name": "Feed on Blood [1]",
+            "text_md": "**Requirements** The void zombie's previous action was a successful feeding tendril Strike against a living creature\n\n---\n\n**Effect** The void zombie drains blood from the required creature using its feeding tendril. The void zombie regains 4 healing Hit Points, and the creature is Drained 1 until it receives healing of any kind or amount."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Void Zombie"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 1 (med; undead)\n\n**Perception** +3; **AC** 13; **Fort** +7, **Ref** +3, **Will** +5; **HP** 26\n\n**Speed** walk 25 feet\n\n**Fist** Strike +8 (unarmed), **Damage** 1d6+3 bludgeoning\n\n**Feeding Tendril** Strike +6 (agile), **Damage** 1d4+3 piercing\n\n**Salt Water Vulnerability** Salt water quickly attacks a larval akata's cells as a strong acid. If the void zombie is fully immersed in salt water, it takes 4d6 acid damage from the water immediately and at the end of each of its turns as long as it remains immersed. Its weakness to salt water applies to this damage. On any round in which the void zombie takes damage due to its salt water weakness, the larval akata withdraws to hide within the host's body and renders the void zombie Slowed 1.\n\n**Void Healing** Void Healing\n\n**Feed on Blood [1]** **Requirements** The void zombie's previous action was a successful feeding tendril Strike against a living creature\n\n---\n\n**Effect** The void zombie drains blood from the required creature using its feeding tendril. The void zombie regains 4 healing Hit Points, and the creature is Drained 1 until it receives healing of any kind or amount."
+    },
+    "type": "monster"
+  },
+  {
+    "data": {
+      "abilities": {
+        "cha": 2,
+        "con": 4,
+        "dex": 2,
+        "int": 0,
+        "str": 5,
+        "wis": 2
+      },
+      "ac": 23,
+      "action_counts": {
+        "actions": 7
+      },
+      "condition_immunities": [],
+      "damage_immunities": [
+        "bleed"
+      ],
+      "damage_resistances": [],
+      "damage_weaknesses": [
+        "sonic 5"
+      ],
+      "hp": {
+        "average": 110
+      },
+      "initiative": {
+        "mod": 14,
+        "statistic": "perception"
+      },
+      "languages": [
+        "jotun"
+      ],
+      "level": 6,
+      "perception": 14,
+      "saves": {
+        "fortitude": 16,
+        "reflex": 13,
+        "will": 11
+      },
+      "size": "lg",
+      "size_cells": 2,
+      "skills": {
+        "athletics": 15,
+        "intimidation": 13,
+        "survival": 11
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 25,
+        "swim": null,
+        "walk": 25
+      },
+      "strikes": [
+        {
+          "bonus": 17,
+          "damage": "2d8+8 piercing",
+          "name": "Jaws",
+          "traits": []
+        },
+        {
+          "bonus": 17,
+          "damage": "2d6+8 slashing",
+          "name": "Claw",
+          "traits": [
+            "agile",
+            "reach-10"
+          ]
+        },
+        {
+          "bonus": 15,
+          "damage": "2d6+8 piercing",
+          "name": "Phasic Spike",
+          "traits": []
+        }
+      ],
+      "traits": [
+        "cosmic",
+        "giant",
+        "humanoid",
+        "troll"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "monster/warp-troll",
+    "localized": {
+      "en": {
+        "actions": [
+          {
+            "name": "Jaws",
+            "text_md": "Strike +17, **Damage** 2d8+8 piercing"
+          },
+          {
+            "name": "Claw",
+            "text_md": "Strike +17 (agile, reach-10), **Damage** 2d6+8 slashing"
+          },
+          {
+            "name": "Phasic Spike",
+            "text_md": "Strike +15, **Damage** 2d6+8 piercing"
+          },
+          {
+            "name": "Regeneration 15 (Deactivated by Sonic)",
+            "text_md": "Regeneration 15 (Deactivated by Sonic)"
+          },
+          {
+            "name": "Defensive Phase [reaction]",
+            "text_md": "**Trigger** An enemy scores a critical hit against the warp troll, or the warp troll critically fails a saving throw against a damaging spell\n\n**Requirements** The warp troll's regeneration hasn't been deactivated\n\n---\n\n**Effect** The warp troll's body phases partially out of reality. They become incorporeal until the end of their next turn, gaining resistance 5 to all damage except force and Strikes with the ghost killer weapon property. This resistance is doubled against non-magical damage. The triggering damage is calculated using this resistance."
+          },
+          {
+            "name": "Fold Reality [2]",
+            "text_md": "The warp troll disappears into a pocket dimension until the start of their next turn. They can reappear in any unoccupied space within 60 feet of their previous location. The warp troll can't Fold Reality again for 1d4 rounds."
+          },
+          {
+            "name": "Spike Shift",
+            "text_md": "A warp troll's phasic spikes shift out of reality until they reach their target, ignoring circumstance bonuses to the target's AC granted by cover."
+          }
+        ]
+      }
+    },
+    "name": {
+      "en": "Warp Troll"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "creatures",
+    "text_md": {
+      "en": "Creature 6 (lg; cosmic, giant, humanoid, troll)\n\n**Perception** +14; **AC** 23; **Fort** +16, **Ref** +13, **Will** +11; **HP** 110\n\n**Speed** walk 25 feet, fly 25 feet\n\n**Jaws** Strike +17, **Damage** 2d8+8 piercing\n\n**Claw** Strike +17 (agile, reach-10), **Damage** 2d6+8 slashing\n\n**Phasic Spike** Strike +15, **Damage** 2d6+8 piercing\n\n**Regeneration 15 (Deactivated by Sonic)** Regeneration 15 (Deactivated by Sonic)\n\n**Defensive Phase [reaction]** **Trigger** An enemy scores a critical hit against the warp troll, or the warp troll critically fails a saving throw against a damaging spell\n\n**Requirements** The warp troll's regeneration hasn't been deactivated\n\n---\n\n**Effect** The warp troll's body phases partially out of reality. They become incorporeal until the end of their next turn, gaining resistance 5 to all damage except force and Strikes with the ghost killer weapon property. This resistance is doubled against non-magical damage. The triggering damage is calculated using this resistance.\n\n**Fold Reality [2]** The warp troll disappears into a pocket dimension until the start of their next turn. They can reappear in any unoccupied space within 60 feet of their previous location. The warp troll can't Fold Reality again for 1d4 rounds.\n\n**Spike Shift** A warp troll's phasic spikes shift out of reality until they reach their target, ignoring circumstance bonuses to the target's AC granted by cover."
+    },
+    "type": "monster"
+  }
+]

@@ -36,6 +36,10 @@ SECTIONS = [
      "Basic, skill, exploration and downtime actions from Starfinder Player Core. Each turn you have three actions "
      "and one reaction."),
 ]
+# Après les sections de la référence de création (YVE-505), pour garder leur ordre.
+CREATURES = [("creatures", "Creatures",
+              "Creatures from Starfinder Alien Core, usable as the stat block of a non-player character (imported by "
+              "scripts/build_sf2e_bestiary.py).")]
 
 SCHEMAS = {
     "condition": {
@@ -120,7 +124,7 @@ def main(root):
         write(OUT / "entities" / f"{typ}.json", [entities[typ][ref] for ref in sorted(entities[typ])])
     write(OUT / "sections.json", [{"edition_id": EDITION, "id": sid, "parent_id": None, "order": order, "depth": 1,
                                    "title": {"en": title}, "body_md": {"en": body}, "page": {"en": None}}
-                                  for order, (sid, title, body) in enumerate(SECTIONS + sections, start=1)])
+                                  for order, (sid, title, body) in enumerate(SECTIONS + sections + CREATURES, start=1)])
     module = json.loads((OUT / "module.json").read_text(encoding="utf-8"))
     module["facets"]["character_creation"] = {"package": [], "data": creation, "routes": ["entities"]}
     # Ordre des facettes imposé (SR-1) : pas de tri des clés ici.

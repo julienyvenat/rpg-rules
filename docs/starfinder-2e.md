@@ -107,7 +107,8 @@ l'accord de Paizo). Dépôt `github.com/foundryvtt/pf2e`, commit épinglé
 - celles de **Starfinder Player Core**, ou de **Pathfinder Player Core** pour
   les états communs aux deux jeux ;
 - les entrées dont ni le nom ni le texte ne citent un terme réservé (liste
-  `RESERVED` du script). Une phrase qui en cite un est retirée, et une entrée
+  `RESERVED` de `rpg_rules/ingest/foundry.py` ; les peuples de Starfinder et la
+  Diaspora, liste `PEOPLES`, sans tenir compte de la casse). Une phrase qui en cite un est retirée, et une entrée
   dont le nom en cite un est écartée.
 
 Ce qui est importé : les **états** (`condition/…`, y compris `glitching`,
@@ -139,12 +140,43 @@ entrée par entrée, en plus de la liste `RESERVED` :
   retiré.
 
 Chaque écart est écrit dans `ingest_report.json` avec sa raison. Restent hors
-import : les sorts, les langues, les crédits de départ et les créatures.
+import : les sorts, les langues et les crédits de départ. Les créatures
+viennent d'*Alien Core* (§2 bis).
+
+### 2 bis. Créatures (YVE-506)
+
+**Source** : *Starfinder Alien Core*, sous licence ORC, dans la même
+transcription (`packs/sf2e/alien-core-bestiary`, même commit). Attribution
+ajoutée à l'édition : « Starfinder Alien Core © 2025 Paizo Inc. Authors: Kate
+Baker, … and Basil Wright » (liste complète dans `edition.json`, formule
+relevée sur la page des licences d'Archives of Nethys, `2e.aonsrd.com/Licenses`).
+
+Beaucoup de créatures d'Alien Core portent le nom d'une organisation, d'un
+peuple, d'un lieu ou d'un personnage de l'univers (Aeon Guard, Corpse Fleet,
+Free Captain, Hellknight, Sihedron Guard, Xenowarden, Driftdead…), donc du
+Reserved Material. L'import ne prend donc que **38 créatures relues une à
+une** (liste `CREATURES` de `scripts/build_sf2e_bestiary.py`), au nom
+descriptif : robots, oozes, morts-vivants, bêtes, drakes, géants… Le texte
+d'ambiance des créatures n'est jamais repris ; le texte de leurs capacités
+passe par le filtre des termes réservés, et une frappe ou une capacité dont le
+nom en cite un est écartée (`bestiary_report.json`). Le test
+`test_no_reserved_material_in_published_data` relit toutes les données publiées. Les autres
+créatures attendent une relecture.
+
+Chaque créature est une entité `monster/<slug>` (schéma
+`entity_types/monster.schema.json`) : niveau, taille, CA, PV, Perception,
+`initiative` (`mod`, la Perception), vitesses en pieds (`speed.walk`…),
+sauvegardes, modificateurs de caractéristique, compétences, attaques
+(`strikes`), immunités, résistances, faiblesses et `localized.actions` (une
+entrée par attaque ou capacité). Elle sert de `stat_block.base` à un PNJ du
+codex (`rules:monster/<slug>`) : la table y lit l'initiative et la vitesse
+pour lancer un combat. Son profil de règles est dans le paquet 1.1.0
+(`monsters`).
 
 ## 3. Ce que le module fournit (SR-12, SR-14)
 
-Édition `sf2e-player-core`, module `data/sf2e/player-core/module.json`,
-paquet de résolution 1.0.0 avec le noyau `d20_degrees`
+Édition `sf2e-player-core`, module `data/sf2e/player-core/module.json`
+(1.2.0), paquet de résolution 1.1.0 (1.0.0 au lot 4) avec le noyau `d20_degrees`
 (`rpg_rules/engine/kernels/degrees.py`) :
 
 | Facette | Starfinder 2e |
@@ -152,11 +184,13 @@ paquet de résolution 1.0.0 avec le noyau `d20_degrees`
 | `resolution` | 1d20 + modificateur, **aucun mode** autre que `normal` (pas d'avantage) ; **quatre degrés de réussite** (`critical_failure`, `failure`, `success`, `critical_success`) ; critique à **±10** de la difficulté ; 20 naturel : un degré de mieux, 1 naturel : un degré de moins ; bonus et malus **typés** (`circumstance`, `item`, `status` : seul le plus fort de chaque type compte, les malus sans type s'additionnent) ; DD simples par rang de maîtrise |
 | `action_economy` | **trois actions** (`action`, `count: 3`) et une **réaction** par tour ; le déplacement coûte une action (`movement.costs_action`) ; repos de 8 heures |
 | `abilities_skills` | six modificateurs de caractéristique (FOR … CHA), trois jets de sauvegarde (Vigueur, Réflexes, Volonté), dix-huit compétences (dont Informatique et Pilotage) |
-| `conditions` | états importés, en `text_only` : la table les affiche, le MJ les arbitre |
+| `conditions` | états importés ; ceux qui changent un test sont appliqués par le moteur (off-guard, frightened, sickened, clumsy, enfeebled, drained, stupefied, prone, immobilized, grabbed, restrained, voir `docs/resolution-contract.md`), les autres sont en `text_only` : la table les affiche, le MJ les arbitre |
 | `currency` | crédits |
-| `reference` | états et actions importés (entités, sections) |
+| `reference` | états, actions, référence de création et créatures importés (entités, sections) |
 | `character_creation` | création au niveau 1 (module 1.1.0, YVE-505) : étapes, primes et pénalités de caractéristique, rangs de maîtrise, Perception, sauvegardes, CA, PV, vitesse, initiative = Perception ; options (ascendances, héritages, historiques, classes et leurs options, dons, armures, armes) citées par identifiant, avec leur nom anglais (`names`). Une option dont l'effet n'est pas calculé liste les statistiques qu'elle touche (`affects`) : un service ne présente pas ces valeurs comme calculées |
-| `zones`, `grid`, `progression` | non fournies (`null`) : la table ne les propose pas pour cette campagne |
+| `grid` | cases de 5 pieds, 0,3 m par pied (1,5 m la case) (module 1.2.0, YVE-506) |
+| `zones` | formes `burst` (explosion), `cone`, `emanation`, `line` ; aucune action de zone encore (module 1.2.0, YVE-506) |
+| `progression` | non fournie (`null`) : la table ne propose pas de montée de niveau pour cette campagne |
 
 Le contrat de résolution ne change que par ajouts compatibles. `Bonus.type`
 est facultatif. L'effet `outcome.d20_test` reçoit `degree` (vocabulaire 11).

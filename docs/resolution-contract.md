@@ -1353,5 +1353,31 @@ Deuxième noyau, pour un système à quatre degrés de réussite et sans avantag
   Une requête rejouée garde le même résultat.
 - **Sauvegardes** : `action.ability` est une sauvegarde du paquet (`saves` : `fortitude`, `reflex`, `will`), pas une
   caractéristique.
-- Les états importés sont `text_only` : une créature qui en porte un est renvoyée au MJ (`condition_not_encoded`). Les
-  autres actions (dégâts, sorts, zones, temps, commerce…) ne sont pas dans `actions` et renvoient `unsupported_action`.
+- Paquet 1.0.0 : les états importés sont `text_only` : une créature qui en porte un est renvoyée au MJ
+  (`condition_not_encoded`). Les autres actions (dégâts, sorts, zones, temps, commerce…) ne sont pas dans `actions` et
+  renvoient `unsupported_action`.
+
+### Paquet `sf2e-player-core` 1.1.0 : créatures et états (YVE-506)
+
+- **Vocabulaire 12** : `effect.d20_modifier` reçoit `type` (bonus typé, `circumstance`, `item` ou `status`), `scope` et
+  `abilities`. `scope: "self"` (défaut) : le modificateur s'applique aux tests de la créature, cumulé avec les bonus de
+  l'action selon leur type. `scope: "against"` : il s'applique à la **défense** de la créature (sa CA) contre un
+  `attack_roll`. Le noyau `d20_degrees` cumule ces modificateurs de défense entre eux, puis rend la cible sous la forme
+  `{kind: "ac", value: <CA effective>, base: <CA d'origine>, modifiers: [{source, value, type, applied}], creature}`.
+  Le noyau `d20` (5e) ne change pas : aucune recette de la 5e ne porte ces paramètres.
+- **États** : `apply_condition`, `remove_condition`, `condition_event`, `describe_conditions` et `expire_conditions`
+  sont dans `actions`. Recettes validées : `off-guard` (-2 de circonstance à la CA), `frightened` et `sickened` (malus
+  de statut égal à la valeur à tous les tests et à la CA), `clumsy` (Dextérité, Réflexes et CA), `enfeebled` (Force),
+  `drained` (Constitution, Vigueur), `stupefied` (Intelligence, Sagesse, Charisme, Volonté), `prone` (off-guard inclus,
+  -2 de circonstance aux attaques), `immobilized` (vitesse 0), `grabbed` et `restrained` (off-guard et immobilized
+  inclus). Un état à valeur est en cumul `strongest` : `level` porte la valeur (frightened 2), la plus forte l'emporte,
+  et `remove_condition` avec `level` la baisse d'autant (une valeur qui tombe à 0 retire l'état). Ce qui n'entre dans
+  aucune brique (baisse de frightened en fin de tour, PV perdus par drained…) est dans `gm_notes`. Les autres états
+  restent `text_only` et renvoient au MJ.
+- **Créatures** : `monsters` porte le profil de règles des créatures de Starfinder Alien Core importées
+  (`entities/monster.json`, `docs/starfinder-2e.md` §2 bis) : CA, sauvegardes (`saving_throws` : `fortitude`,
+  `reflex`, `will`), modificateurs de caractéristique, compétences, Perception, PV, taille en cases et immunités d'états.
+  Une créature du contexte qui porte `stat_block: "monster/<slug>"` est complétée par ce profil, comme en 5e (RM-18).
+  Sans `modifier` déclaré, un test de compétence prend la compétence du profil.
+- **Zones** : `zones` donne les cases de 5 pieds, 0,3 m par pied, et les formes de Starfinder (`burst`, `cone`,
+  `emanation`, `line`). Aucune action de zone n'est encore dans `actions`.
