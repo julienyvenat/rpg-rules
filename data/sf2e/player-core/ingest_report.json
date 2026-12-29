@@ -2510,15 +2510,15 @@
     },
     {
       "path": "packs/sf2e/backgrounds/player-core/brutaris-player.json",
-      "reason": "reserved name"
+      "reason": "name of a sport of the setting"
     },
     {
       "path": "packs/sf2e/backgrounds/player-core/disciple.json",
-      "reason": "reserved name"
+      "reason": "needs a deity (Reserved Material)"
     },
     {
       "path": "packs/sf2e/backgrounds/player-core/raised-by-belief.json",
-      "reason": "reserved name"
+      "reason": "needs a deity (Reserved Material)"
     },
     {
       "path": "packs/sf2e/backgrounds/player-core/spacefarer.json",
@@ -2738,7 +2738,7 @@
     },
     {
       "path": "packs/sf2e/class-features/witchwarper/paradoxes/gap-influenced.json",
-      "reason": "reserved name"
+      "reason": "named after an event of the setting (the Gap)"
     },
     {
       "path": "packs/sf2e/equipment/ancestry-equipment/armored-copi-exoskeleton.json",
@@ -2766,11 +2766,11 @@
     },
     {
       "path": "packs/sf2e/equipment/ancestry-equipment/vesk-scales.json",
-      "reason": "reserved name"
+      "reason": "named after a people of the setting"
     },
     {
       "path": "packs/sf2e/equipment/armors/abadarcorp-travel-suit.json",
-      "reason": "reserved name"
+      "reason": "named after a deity of the setting"
     },
     {
       "path": "packs/sf2e/equipment/armors/archon-armor.json",
@@ -2786,15 +2786,15 @@
     },
     {
       "path": "packs/sf2e/equipment/armors/defrex-hide.json",
-      "reason": "reserved name"
+      "reason": "named after a creature of the setting"
     },
     {
       "path": "packs/sf2e/equipment/armors/hidden-soldier-armor.json",
-      "reason": "reserved name"
+      "reason": "named after an organization of the setting"
     },
     {
       "path": "packs/sf2e/equipment/armors/kyokor-plating.json",
-      "reason": "reserved name"
+      "reason": "named after a creature of the setting"
     },
     {
       "path": "packs/sf2e/equipment/armors/lucidity-shawl.json",
@@ -2810,11 +2810,11 @@
     },
     {
       "path": "packs/sf2e/equipment/armors/shotalashu-armor.json",
-      "reason": "reserved name"
+      "reason": "named after a creature of the setting"
     },
     {
       "path": "packs/sf2e/equipment/armors/skyfire-armor.json",
-      "reason": "reserved name"
+      "reason": "named after an organization of the setting (Skyfire Legion)"
     },
     {
       "path": "packs/sf2e/equipment/armors/veskarium-brigandine.json",
@@ -2822,7 +2822,7 @@
     },
     {
       "path": "packs/sf2e/equipment/armors/veskarium-imperial-plate.json",
-      "reason": "reserved name"
+      "reason": "named after a nation of the setting"
     },
     {
       "path": "packs/sf2e/equipment/grenades/antimagic-grenade-commercial.json",
@@ -2870,7 +2870,7 @@
     },
     {
       "path": "packs/sf2e/equipment/weapons/aucturnite-chakram.json",
-      "reason": "reserved name"
+      "reason": "named after a planet of the setting"
     },
     {
       "path": "packs/sf2e/equipment/weapons/battlement-doshkalani.json",
@@ -2918,7 +2918,7 @@
     },
     {
       "path": "packs/sf2e/equipment/weapons/doshko.json",
-      "reason": "reserved name"
+      "reason": "weapon of a people of the setting"
     },
     {
       "path": "packs/sf2e/equipment/weapons/grapnel-pick.json",
@@ -2962,7 +2962,7 @@
     },
     {
       "path": "packs/sf2e/equipment/weapons/plasma-doshko.json",
-      "reason": "reserved name"
+      "reason": "weapon of a people of the setting"
     },
     {
       "path": "packs/sf2e/equipment/weapons/psyche-pistol.json",
@@ -2986,7 +2986,7 @@
     },
     {
       "path": "packs/sf2e/equipment/weapons/skyfire-sword.json",
-      "reason": "reserved name"
+      "reason": "named after an organization of the setting (Skyfire Legion)"
     },
     {
       "path": "packs/sf2e/equipment/weapons/syringe-skewer.json",
@@ -3046,7 +3046,7 @@
     },
     {
       "path": "packs/sf2e/feats/skill/level-7/religious-talisman.json",
-      "reason": "reserved name"
+      "reason": "needs a deity (Reserved Material)"
     },
     {
       "path": "packs/sf2e/feats/class/mystic/level-1/divine-bond.json",

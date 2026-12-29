@@ -332,12 +332,12 @@ def build(root, edition, report):
         reason = None
         if not from_book(doc):
             reason = f"not ORC {BOOK}"
+        elif ref in EXCLUDED:  # avant le filtre des noms : la raison écrite à la main reste dans le rapport
+            reason = EXCLUDED[ref]
         elif reserved_terms(doc["name"]) or setting.search(doc["name"]):
             reason = "reserved name"
         elif typ in ("armor", "weapon") and setting.search((doc["system"].get("description") or {}).get("value") or ""):
             reason = "item of a people of the setting"
-        elif ref in EXCLUDED:
-            reason = EXCLUDED[ref]
         elif ref in entities[typ]:
             reason = f"duplicate {ref}"
         if reason:
