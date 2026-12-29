@@ -30,7 +30,7 @@ module de règles de la campagne ».
 ## Architecture en modules (lot 1, SR-1)
 
 Un **module** par édition : `data/<système>/<édition>/module.json`, à côté de
-`edition.json`. Le code qui le lit (`rpg_rules/engine/modules.py`) ne connaît
+`edition.json`. Le code qui le lit (`rpg_rules/modules.py`) ne connaît
 aucun système ; tout ce qui est propre à un système est dans le manifeste, le
 paquet de résolution scellé ou le noyau (`kernel.id` du paquet).
 

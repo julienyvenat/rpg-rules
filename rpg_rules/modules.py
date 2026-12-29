@@ -15,7 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from rpg_rules.core.repository import NotFound, language
 
-from .package import content_hash
+from rpg_rules.engine.package import content_hash
 
 # Facettes de SR-1, dans l'ordre du CDC.
 FACETS = {
@@ -99,7 +99,7 @@ def place(target, path, value):
 
 def validate_manifest(value, edition, packages):
     """Manifeste complet et cohérent : toutes les facettes de SR-1, chemins présents dans le dernier paquet, routes connues."""
-    from .kernels import KERNELS
+    from rpg_rules.engine.kernels import KERNELS
     manifest = Manifest.model_validate(value).model_dump()
     if manifest["edition_id"] != edition["id"] or set(manifest["name"]) != {"en", "fr"}:
         raise ValueError(f"Invalid module manifest for {edition['id']}")
@@ -202,7 +202,7 @@ class Modules:
                     continue  # chemin absent d'une version antérieure du paquet : la facette s'en passe
             data.update(spec["data"])
             if facet == "resolution" and package is not None:
-                from .kernels import KERNELS
+                from rpg_rules.engine.kernels import KERNELS
                 data["kernel"] = {"id": package["kernel"]["id"],
                                   **KERNELS[package["kernel"]["id"]].describe(package["kernel"]["params"])}
             if package is not None and "labels" not in spec["package"]:

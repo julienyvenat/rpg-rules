@@ -7,7 +7,7 @@ from time import perf_counter
 import pytest
 
 from rpg_rules.core.database import DEFAULT_DATA
-from rpg_rules.engine.modules import FACETS, load_modules
+from rpg_rules.modules import FACETS, load_modules
 from rpg_rules.engine.package import load_packages
 
 from .test_core_api import client, service_db  # noqa: F401
