@@ -20,8 +20,9 @@ def test_en_then_fr_twice_is_byte_identical(built, tmp_path):
 
 
 def _not_ingested(name: str) -> bool:
-    # Écrits hors de l'ingest : paquets de résolution (scripts/build_*_package.py) et système text-only, à la main.
-    return "/resolution_versions/" in name or name.startswith("text-only/")
+    # Écrits hors de l'ingest : paquets de résolution (scripts/build_*_package.py), système text-only et manifestes de
+    # module (CDC Systèmes de règles multiples, lot 1), à la main.
+    return "/resolution_versions/" in name or name.startswith("text-only/") or name.endswith("/module.json")
 
 
 def test_committed_data_is_up_to_date(built):

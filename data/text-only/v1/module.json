@@ -1,0 +1,21 @@
+{
+  "schema_version": "1",
+  "edition_id": "text-only",
+  "version": "1.0.0",
+  "name": {
+    "en": "Text only (no rules module)",
+    "fr": "Texte seul (aucun module de règles)"
+  },
+  "facets": {
+    "resolution": null,
+    "action_economy": null,
+    "abilities_skills": null,
+    "conditions": null,
+    "zones": null,
+    "grid": null,
+    "progression": null,
+    "currency": null,
+    "character_creation": null,
+    "reference": null
+  }
+}

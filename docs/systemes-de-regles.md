@@ -27,6 +27,70 @@ SR-4 est en place : le modèle de CDC du vault (`Atlas/Sources/Templates/CDC.md`
 (pour les CDC de JDR 4.0) : rien de propre à la 5e n'est figé ; tout vient du
 module de règles de la campagne ».
 
+## Architecture en modules (lot 1, SR-1)
+
+Un **module** par édition : `data/<système>/<édition>/module.json`, à côté de
+`edition.json`. Le code qui le lit (`rpg_rules/modules.py`) ne connaît
+aucun système ; tout ce qui est propre à un système est dans le manifeste, le
+paquet de résolution scellé ou le noyau (`kernel.id` du paquet).
+
+Le manifeste porte `schema_version`, `edition_id`, `version` (semver du
+module), `name` (FR/EN) et `facets`. Il déclare **les dix facettes de SR-1,
+dans cet ordre** :
+
+| Facette | Contenu |
+|---|---|
+| `resolution` | Dés et résolution : dé, modes, degrés de réussite, résultats naturels (décrits par le noyau), cibles des tests, échelle de difficulté, jet de groupe, critiques |
+| `action_economy` | Économie d'action : ce qu'un personnage fait par tour, déplacement, durée du round |
+| `abilities_skills` | Caractéristiques et compétences |
+| `conditions` | États exécutables |
+| `zones` | Formes de zones (libellés lus dans le paquet) |
+| `grid` | Distances et grille : taille de case, conversion en mètres, diagonales, terrain, hauteur |
+| `progression` | XP, niveaux, montée de niveau |
+| `currency` | Monnaie (pièces, valeurs, libellés, abréviations) et prix |
+| `character_creation` | Création de personnage |
+| `reference` | Données de référence : classes, sorts, monstres, objets, tables |
+
+Chaque facette vaut `null` (le module ne la fournit pas) ou un objet avec :
+
+- `package` : chemins pointés dans le paquet de résolution (`zones.default_cell_feet`) ;
+- `data` : données propres au module, libellés `{en, fr}` ;
+- `routes` : routes du service qui la détaillent, parmi celles de `ROUTES`
+  (chemin, méthode, outil MCP équivalent).
+
+Une édition texte seul a un module dont toutes les facettes valent `null` ;
+toute autre édition en fournit au moins une. Le service refuse de démarrer
+sur un manifeste invalide : facette manquante ou en trop, facette vide (écrire
+`null`), chemin absent du dernier paquet, route inconnue, noyau inconnu.
+
+Les données de résolution exécutées par le moteur restent dans le paquet
+scellé (rejouable, RM-4) ; `data` sert à ce que le moteur n'exécute pas
+(libellés, économie d'action affichée). Si le moteur doit un jour s'en servir,
+elles passent dans une nouvelle version du paquet.
+
+Lecture :
+
+- `GET /api/v1/editions/{edition}/module?lang=` : identité (identifiant, nom,
+  version, sha256 du manifeste, système, langues, noyau, texte seul), licence
+  et attribution dans l'enveloppe, facettes fournies et leurs routes ;
+- `GET /api/v1/editions/{edition}/module/{facet}?lang=` : données de la facette
+  dans la langue, version du paquet lu (`catalog`), libellés du paquet cités,
+  routes ; 404 si le module ne la fournit pas ;
+- outil MCP `get_rules_module(edition?, facet?, lang?)`, mêmes réponses.
+
+Les réponses sont gardées en cache par édition, facette, langue et version
+effective du paquet (traductions validées comprises) : aucun surcoût après la
+première lecture.
+
+Ajouter un système : publier son édition (données, licence vérifiée, SR-11),
+son paquet de résolution avec un noyau existant ou un nouveau noyau dans
+`rpg_rules/engine/kernels/` (sa méthode `describe` remplit la facette
+`resolution`), puis son `module.json`. Aucun autre service ne change.
+
+Le module 5e (`data/dnd5e/srd-5.2.1/module.json`, version 1.0.0) fournit les
+dix facettes à partir du paquet existant ; le lot 2 fait lire ces facettes par
+rpg-characters, rpg-table et rpg-gm-agents à la place de leurs valeurs 5e.
+
 ## Détecter une règle propre à la 5e en revue
 
 Chaque revue de PR d'un service autre que rpg-rules vérifie les lignes

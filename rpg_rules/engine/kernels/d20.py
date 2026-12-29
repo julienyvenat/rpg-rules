@@ -21,6 +21,16 @@ class D20Kernel(SpellsMixin, EffectsMixin):
         self.rules = {key: [f"rule:{key}"] for key in package["rules"]}
         self.book = ConditionBook(package)
 
+    @staticmethod
+    def describe(params):
+        """Résolution de ce noyau pour la facette « résolution » d'un module (SR-1) : dé, modes, degrés de réussite
+        et résultats naturels, lus dans les paramètres du paquet."""
+        return {"dice": {"count": params["modes"]["normal"]["count"], "faces": params["faces"]},
+                "modes": {key: {"count": spec["count"], "keep": spec["keep"]} for key, spec in params["modes"].items()},
+                "modes_cancel": params["modes_cancel"], "success": params["success"],
+                "degrees": ["failure", "success"], "natural_results": params["natural_results"],
+                "ability_modifier": params["ability_modifier"]}
+
     def mode(self, advantage, disadvantage):
         if advantage and disadvantage and self.params["modes_cancel"]:
             return "normal"

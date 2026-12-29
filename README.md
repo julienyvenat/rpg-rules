@@ -164,7 +164,9 @@ les preuves serveur des repos et les effets explicitement refusés.
 
 [Systèmes de règles multiples](docs/systemes-de-regles.md) : la règle « rien de
 propre à la 5e n'est figé : tout vient du module de règles », la grille pour
-repérer en revue ce qui l'enfreint, et la relecture des CDC existants (lot 0).
+repérer en revue ce qui l'enfreint, la relecture des CDC existants (lot 0) et
+l'architecture en modules (lot 1) : `GET /api/v1/editions/{edition}/module` et
+`…/module/{facet}`, outil MCP `get_rules_module`.
 
 ## Tests de caractéristique (lot 2 JDR 4.0, FP-8)
 

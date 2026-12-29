@@ -1,0 +1,220 @@
+{
+  "schema_version": "1",
+  "edition_id": "dnd5e-srd-5.2.1",
+  "version": "1.0.0",
+  "name": {
+    "en": "Fifth Edition (SRD 5.2.1)",
+    "fr": "Cinquième édition (SRD 5.2.1)"
+  },
+  "facets": {
+    "resolution": {
+      "package": [
+        "tests",
+        "dc_scale",
+        "group_check",
+        "critical",
+        "damage.critical"
+      ],
+      "routes": [
+        "resolution",
+        "resolve"
+      ]
+    },
+    "action_economy": {
+      "package": [
+        "time.units.round"
+      ],
+      "data": {
+        "per_turn": [
+          {
+            "id": "action",
+            "count": 1,
+            "label": {
+              "en": "Action",
+              "fr": "Action"
+            },
+            "rules": [
+              "playing-the-game/actions"
+            ]
+          },
+          {
+            "id": "bonus_action",
+            "count": 1,
+            "granted_by_feature": true,
+            "label": {
+              "en": "Bonus Action",
+              "fr": "Action bonus"
+            },
+            "rules": [
+              "playing-the-game/actions/bonus-actions"
+            ]
+          },
+          {
+            "id": "reaction",
+            "count": 1,
+            "refresh": "start_of_own_turn",
+            "label": {
+              "en": "Reaction",
+              "fr": "Réaction"
+            },
+            "rules": [
+              "playing-the-game/actions/reactions"
+            ]
+          }
+        ],
+        "movement": {
+          "budget": "speed",
+          "split_around_actions": true,
+          "label": {
+            "en": "Movement",
+            "fr": "Déplacement"
+          },
+          "rules": [
+            "playing-the-game/combat/movement-and-position"
+          ]
+        },
+        "rules": [
+          "playing-the-game/combat/the-order-of-combat"
+        ]
+      },
+      "routes": [
+        "sections"
+      ]
+    },
+    "abilities_skills": {
+      "package": [
+        "abilities"
+      ],
+      "routes": [
+        "check_rules",
+        "character_mechanics"
+      ]
+    },
+    "conditions": {
+      "package": [
+        "encoded_conditions"
+      ],
+      "routes": [
+        "conditions",
+        "resolve"
+      ]
+    },
+    "zones": {
+      "package": [
+        "zones.shapes",
+        "zones.lingering_triggers",
+        "labels.shape/cone",
+        "labels.shape/cube",
+        "labels.shape/cylinder",
+        "labels.shape/emanation",
+        "labels.shape/line",
+        "labels.shape/sphere"
+      ],
+      "routes": [
+        "resolve"
+      ]
+    },
+    "grid": {
+      "package": [
+        "zones.default_cell_feet",
+        "zones.meters_per_foot",
+        "distances",
+        "heights"
+      ],
+      "routes": [
+        "resolve"
+      ]
+    },
+    "progression": {
+      "routes": [
+        "progression_rules",
+        "progression_level",
+        "encounter_xp",
+        "level_up_options",
+        "level_up_check"
+      ]
+    },
+    "currency": {
+      "package": [
+        "trade.coins",
+        "trade.change",
+        "trade.resale"
+      ],
+      "data": {
+        "coin_labels": {
+          "cp": {
+            "name": {
+              "en": "Copper piece",
+              "fr": "Pièce de cuivre"
+            },
+            "abbreviation": {
+              "en": "CP",
+              "fr": "pc"
+            }
+          },
+          "sp": {
+            "name": {
+              "en": "Silver piece",
+              "fr": "Pièce d’argent"
+            },
+            "abbreviation": {
+              "en": "SP",
+              "fr": "pa"
+            }
+          },
+          "ep": {
+            "name": {
+              "en": "Electrum piece",
+              "fr": "Pièce d’électrum"
+            },
+            "abbreviation": {
+              "en": "EP",
+              "fr": "pe"
+            }
+          },
+          "gp": {
+            "name": {
+              "en": "Gold piece",
+              "fr": "Pièce d’or"
+            },
+            "abbreviation": {
+              "en": "GP",
+              "fr": "po"
+            }
+          },
+          "pp": {
+            "name": {
+              "en": "Platinum piece",
+              "fr": "Pièce de platine"
+            },
+            "abbreviation": {
+              "en": "PP",
+              "fr": "pp"
+            }
+          }
+        },
+        "rules": [
+          "equipment/coins"
+        ]
+      },
+      "routes": [
+        "resolve",
+        "entities"
+      ]
+    },
+    "character_creation": {
+      "routes": [
+        "character_mechanics"
+      ]
+    },
+    "reference": {
+      "routes": [
+        "entity_types",
+        "entities",
+        "sections",
+        "monsters",
+        "random_tables"
+      ]
+    }
+  }
+}

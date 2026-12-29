@@ -35,6 +35,8 @@ class Engine:
         self.effective = {}
         self.trade_items = {}
         self.monster_xps: dict[tuple[str, str], int | None] = {}
+        from rpg_rules.modules import Modules  # import différé : le registre des modules lit les paquets du moteur
+        self.modules = Modules(self, data_dir)  # modules de système (CDC Systèmes de règles multiples, SR-1)
 
     def package(self, edition, version=None):
         """Paquet scellé, ou paquet effectif avec les traductions validées par le gardien (lot 7).

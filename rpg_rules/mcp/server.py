@@ -109,6 +109,11 @@ def create_mcp(repo: Repository, data_dir=DEFAULT_DATA, engine: Engine | None = 
     def list_entity_types(edition: str | None = None, lang: str = "en") -> dict[str, Any]:
         return invoke(repo.entity_types, edition or repo.default_edition(), lang)
 
+    @server.tool(description="Lire le module de règles d'une édition (systèmes de règles multiples) : sans facet, son identité, sa licence et les facettes fournies ; avec facet (resolution, action_economy, abilities_skills, conditions, zones, grid, progression, currency, character_creation, reference), ses données et les outils à appeler ensuite. Tout ce qui dépend du système se lit ici, jamais en dur.")
+    def get_rules_module(edition: str | None = None, facet: str | None = None, lang: str = "en") -> dict[str, Any]:
+        edition = edition or repo.default_edition()
+        return invoke(engine.modules.facet, edition, facet, lang) if facet else invoke(engine.modules.describe, edition, lang)
+
     @server.tool(description="Lire le paquet de résolution versionné d'une édition : noyau, actions résolues, échelle des DD, règle du jet de groupe, vocabulaire de briques. À lire avant resolve_action.")
     def get_resolution_catalog(edition: str | None = None, lang: str = "en", version: str | None = None) -> dict[str, Any]:
         return invoke(engine.catalog, edition or repo.default_edition(), lang, version)
