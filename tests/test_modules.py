@@ -1,0 +1,147 @@
+"""Modules de système (CDC Systèmes de règles multiples, lot 1, SR-1) : manifeste, facettes, routes, cache, validation."""
+import asyncio
+import json
+import shutil
+from time import perf_counter
+
+import pytest
+
+from rpg_rules.core.database import DEFAULT_DATA
+from rpg_rules.engine.modules import FACETS, load_modules
+from rpg_rules.engine.package import load_packages
+
+from .test_core_api import client, service_db  # noqa: F401
+
+EDITION = "dnd5e-srd-5.2.1"
+BASE = "/api/v1/editions/" + EDITION
+
+
+def test_module_describes_identity_license_and_all_facets(client):
+    data = client.get(BASE + "/module", params={"lang": "fr"}).json()
+    module = data["data"]
+    assert module["id"] == EDITION and module["system_id"] == "dnd5e" and module["version"] == "1.0.0"
+    assert module["name"] == "Cinquième édition (SRD 5.2.1)" and module["languages"] == ["en", "fr"]
+    assert module["kernel"] == "d20" and module["text_only"] is False and len(module["sha256"]) == 64
+    assert [f["id"] for f in module["facets"]] == list(FACETS) and all(f["provided"] for f in module["facets"])
+    assert module["facets"][1]["name"] == "Économie d’action"
+    # Licence et attribution du module : celles de son édition, dans l'enveloppe habituelle.
+    assert data["license"] == "CC-BY-4.0" and data["attribution"].startswith("Cette œuvre")
+
+
+def test_text_only_module_provides_no_facet(client):
+    module = client.get("/api/v1/editions/text-only/module").json()["data"]
+    assert module["text_only"] is True and module["kernel"] is None
+    assert not any(f["provided"] or f["routes"] for f in module["facets"])
+    response = client.get("/api/v1/editions/text-only/module/resolution")
+    assert response.status_code == 404
+
+
+def test_resolution_facet_comes_from_the_kernel_and_package(client):
+    data = client.get(BASE + "/module/resolution").json()["data"]
+    package = client.get(BASE + "/resolution").json()["data"]
+    assert data["catalog"] == {"version": package["version"], "sha256": package["sha256"]}
+    resolution = data["data"]
+    assert resolution["kernel"]["id"] == "d20" and resolution["kernel"]["dice"] == {"count": 1, "faces": 20}
+    assert resolution["kernel"]["degrees"] == ["failure", "success"]
+    assert resolution["kernel"]["natural_results"] == package["kernel"]["params"]["natural_results"]
+    assert set(resolution["kernel"]["modes"]) == {"normal", "advantage", "disadvantage"}
+    assert resolution["dc_scale"] == package["dc_scale"] and resolution["critical"] == package["critical"]
+    assert resolution["labels"]["very_easy"] == package["labels"]["very_easy"]
+    assert {r["id"] for r in data["routes"]} == {"resolution", "resolve"}
+
+
+def test_action_economy_currency_zones_and_grid_in_french(client):
+    def facet(name):
+        return client.get(BASE + "/module/" + name, params={"lang": "fr"}).json()["data"]["data"]
+
+    economy = facet("action_economy")
+    assert [(slot["id"], slot["label"]) for slot in economy["per_turn"]] == [
+        ("action", "Action"), ("bonus_action", "Action bonus"), ("reaction", "Réaction")]
+    assert economy["time"]["units"]["round"]["seconds"] == 6 and economy["movement"]["budget"] == "speed"
+    currency = facet("currency")
+    assert currency["trade"]["coins"]["gp"] == 100 and currency["coin_labels"]["gp"] == {"name": "Pièce d’or", "abbreviation": "po"}
+    zones = facet("zones")
+    assert set(zones["zones"]["shapes"]) == set(zones["shape_labels"]) and zones["shape_labels"]["cone"] == "Cône"
+    grid = facet("grid")
+    assert grid["zones"] == {"default_cell_feet": 5, "meters_per_foot": 0.3} and "diagonal_method" in grid["distances"]
+    abilities = facet("abilities_skills")
+    assert abilities["abilities"] == ["str", "dex", "con", "int", "wis", "cha"] and abilities["labels"]["str"]
+    assert facet("conditions")["encoded_conditions"]
+
+
+def test_every_route_of_every_facet_answers(client):
+    module = client.get(BASE + "/module").json()["data"]
+    paths = {route["path"]: route for facet in module["facets"] for route in facet["routes"]}
+    assert paths, "le module 5e cite des routes"
+    for path, route in paths.items():
+        if route["method"] != "GET" or "{" in path:
+            continue
+        params = {"xp": 0} if path.endswith("/progression/level") else {}
+        response = client.get(path, params=params)
+        assert response.status_code == 200, (path, response.text[:200])
+
+
+def test_unknown_facet_and_unknown_edition_are_404(client):
+    assert client.get(BASE + "/module/spaceships").status_code == 404
+    assert client.get("/api/v1/editions/nope/module").status_code == 404
+
+
+def test_facets_are_cached(client):
+    modules = client.app.state.engine.modules
+    first = client.get(BASE + "/module/resolution").json()
+    cached = dict(modules.cache)
+    started = perf_counter()
+    for _ in range(50):
+        again = client.get(BASE + "/module/resolution").json()
+    assert again == first and modules.cache.keys() == cached.keys()
+    assert all(modules.cache[key] is value for key, value in cached.items())
+    # Lecture en cache : 50 lectures HTTP restent loin d'un surcoût perceptible, même sur le NAS partagé.
+    assert perf_counter() - started < 5
+
+
+def test_mcp_tool_reads_the_module(client):
+    async def call(arguments):
+        result = await client.app.state.mcp.call_tool("get_rules_module", arguments)
+        assert not result.is_error
+        return result.structured_content
+    economy = asyncio.run(call({"edition": EDITION, "facet": "action_economy", "lang": "fr"}))
+    assert economy["data"]["data"]["per_turn"][2]["label"] == "Réaction"
+    assert asyncio.run(call({}))["data"]["id"] == EDITION
+
+
+@pytest.fixture
+def data_copy(tmp_path):
+    target = tmp_path / "data"
+    shutil.copytree(DEFAULT_DATA, target, ignore=shutil.ignore_patterns("entities", "sections.json", "ingest_report.json"))
+    return target
+
+
+def rewrite(path, change):
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    change(manifest)
+    path.write_text(json.dumps(manifest, ensure_ascii=False), encoding="utf-8")
+
+
+@pytest.mark.parametrize("change, message", [
+    (lambda m: m["facets"].pop("currency"), "must declare exactly the facets"),
+    (lambda m: m["facets"].__setitem__("spaceships", None), "must declare exactly the facets"),
+    (lambda m: m["facets"]["grid"]["package"].append("zones.hexes"), "Unknown package path zones.hexes"),
+    (lambda m: m["facets"]["reference"]["routes"].append("bestiary"), "Unknown route bestiary"),
+    (lambda m: m["facets"].__setitem__("progression", {}), "Empty facet progression"),
+    (lambda m: m.__setitem__("edition_id", "other"), "Invalid module manifest"),
+])
+def test_invalid_manifests_are_refused_at_startup(data_copy, change, message):
+    rewrite(data_copy / "dnd5e" / "srd-5.2.1" / "module.json", change)
+    with pytest.raises(ValueError, match=message):
+        load_modules(data_copy, load_packages(data_copy))
+
+
+def test_text_only_edition_must_not_provide_facets(data_copy):
+    rewrite(data_copy / "text-only" / "v1" / "module.json", lambda m: m["facets"].__setitem__("grid", {"routes": ["sections"]}))
+    with pytest.raises(ValueError, match="text-only edition provides no facet"):
+        load_modules(data_copy, load_packages(data_copy))
+
+
+def test_published_modules_are_valid():
+    modules = load_modules(DEFAULT_DATA, load_packages(DEFAULT_DATA))
+    assert set(modules) == {EDITION, "text-only"}

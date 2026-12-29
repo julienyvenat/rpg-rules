@@ -15,6 +15,7 @@ from .contract import CONTRACT_VERSION, Action, InvalidRoll, ResolveRequest, Rol
 from .distances import Distances
 from .heights import Heights
 from .kernels import KERNELS
+from .modules import Modules
 from .random_tables import RandomTables
 from .overlay import parameters, with_house_rules, with_translations
 from .package import VOCABULARY, canonical, load_packages
@@ -35,6 +36,7 @@ class Engine:
         self.effective = {}
         self.trade_items = {}
         self.monster_xps: dict[tuple[str, str], int | None] = {}
+        self.modules = Modules(self, data_dir)  # modules de système (CDC Systèmes de règles multiples, SR-1)
 
     def package(self, edition, version=None):
         """Paquet scellé, ou paquet effectif avec les traductions validées par le gardien (lot 7).

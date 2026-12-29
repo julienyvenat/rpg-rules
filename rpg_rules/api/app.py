@@ -67,6 +67,7 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
                   license_info={"name": "CC BY 4.0", "url": "https://creativecommons.org/licenses/by/4.0/"})
     app.state.repository = repo
     app.state.mcp = mcp
+    app.state.engine = engine
     app.state.identity = identity
     app.state.translations = translations
 
@@ -204,6 +205,17 @@ def create_app(data_dir: Path = DEFAULT_DATA, db_path: Path = DEFAULT_DB, rebuil
     def character_mechanics(edition:str,lang:Literal['en','fr']='en',
                             version:str|None=Query(None,pattern=r'^\d+\.\d+\.\d+$')):
         return repo.character_mechanics(edition,lang,version)
+
+    @app.get("/api/v1/editions/{edition}/module",
+             description="Module de règles de l'édition (SR-1) : identité, version, licence et facettes fournies, chacune avec ses routes.")
+    def rules_module(edition: str, lang: Literal["en", "fr"] = "en"):
+        return engine.modules.describe(edition, lang)
+
+    @app.get("/api/v1/editions/{edition}/module/{facet}",
+             description="Une facette du module (resolution, action_economy, abilities_skills, conditions, zones, grid, progression, "
+                         "currency, character_creation, reference) : données dans la langue et routes à suivre. 404 si le module ne la fournit pas.")
+    def rules_module_facet(edition: str, facet: str, lang: Literal["en", "fr"] = "en"):
+        return engine.modules.facet(edition, facet, lang)
 
     @app.get("/api/v1/editions/{edition}/resolution",
              description="Paquet de résolution versionné (noyau, actions, échelle des DD, jet de groupe, vocabulaire de briques).")

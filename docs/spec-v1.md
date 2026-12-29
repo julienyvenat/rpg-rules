@@ -53,6 +53,7 @@ Entity       id ("spell/fireball", slug dérivé du nom EN)  type  edition_id  s
 - `GET /editions/{edition}/entity-types`
 - `GET /editions/{edition}/entities?type=&q=&lang=&limit=&offset=&<filtre>=` : filtres déclarés par type (spell : level, school, class, ritual, concentration ; monster : cr_min, cr_max, size, creature_type ; magic_item : rarity, attunement...).
 - `GET /editions/{edition}/entities/{type}/{slug}`
+- `GET /editions/{edition}/module`, `GET /editions/{edition}/module/{facet}` : module de règles de l'édition et ses facettes (voir `docs/systemes-de-regles.md`).
 - `GET /search?q=&lang=&edition=&types=&limit=` : plein texte FTS5 sur titres et textes, dans les deux langues. Le nom FR et le nom EN trouvent tous deux l'entité.
 - `lang` vaut `en` ou `fr` (défaut `en`). Il choisit la langue des champs texte ; une valeur invalide est refusée. Les projections bilingues restent disponibles dans les données et ressources MCP explicitement décrites comme bilingues.
 - Les réponses portent `lang`. Les listes paginées utilisent `items`, `total`, `limit`, `offset` ; les réponses unitaires et collections bornées non paginées conservent `data`.
@@ -67,6 +68,7 @@ SDK officiel `mcp` (Python). Outils :
 - `get_entity(type, slug_or_name, lang?)` : accepte le nom EN ou FR, insensible à la casse et aux accents.
 - `query_entities(type, filters, lang?, limit?)` : mêmes filtres que l'API.
 - `list_entity_types(edition?)` : renvoie les types et les filtres disponibles.
+- `get_rules_module(edition?, facet?, lang?)` : module de règles de l'édition, ou une de ses facettes.
 
 Ressources : `rules://{edition}/sections/{id}` et `rules://{edition}/{type}/{slug}`. Chaque résultat porte l'attribution. Les descriptions des outils sont rédigées pour un agent MJ (quand appeler quel outil).
 
