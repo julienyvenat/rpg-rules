@@ -1,0 +1,27 @@
+{
+  "id": "sf2e-player-core",
+  "languages": [
+    "en"
+  ],
+  "license": "ORC",
+  "license_url": "https://paizo.com/orclicense",
+  "modification_notice": {
+    "en": "Rules text restructured into data (JSON) by rpg-rules: Foundry VTT markup converted to Markdown, sentences naming Reserved Material removed. English only: no open French translation exists.",
+    "fr": "Texte des règles restructuré en données (JSON) par rpg-rules : balisage Foundry VTT converti en Markdown, phrases citant du Reserved Material retirées. En anglais seulement : aucune traduction française libre n'existe."
+  },
+  "sources": {
+    "en": {
+      "attribution": "This work includes Licensed Material from Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight; and from Pathfinder Player Core © 2023, Paizo Inc.; Designers: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. Transcribed by the PF2e/SF2e system for Foundry VTT contributors (github.com/foundryvtt/pf2e). Adapted by rpg-rules (JDR 4.0). This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations including paizo.com/orclicense, azoralaw.com/orclicense, and others. All warranties are disclaimed as set forth therein. Starfinder is a trademark of Paizo Inc.; rpg-rules is not published, endorsed, or specifically approved by Paizo.",
+      "filename": null,
+      "legal_text": "This product is licensed under the ORC License located at the Library of Congress at TX 9-307-067 and available online at various locations including paizo.com/orclicense, azoralaw.com/orclicense, and others. All warranties are disclaimed as set forth therein.\n\nAttribution: this product is based on the following Licensed Material: Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Pathfinder Player Core © 2023, Paizo Inc.; Designers: Logan Bonner, Jason Bulmahn, Stephen Radney-MacFarland, and Mark Seifter. If you use our Licensed Material in your own published works, please credit us as follows: rpg-rules (JDR 4.0).\n\nReserved Material: none in the data of this module; Paizo's Reserved Material (trademarks, proper nouns, settings, characters, artwork, trade dress) is not included.\n\nExpressly Designated Licensed Material: none.\n\nStarfinder is a trademark of Paizo Inc. rpg-rules is not published, endorsed, or specifically approved by Paizo. Full text of the license: https://paizo.com/orclicense",
+      "sha256": null,
+      "url": "https://github.com/foundryvtt/pf2e/tree/cdd522a98af56a92a2218c8e04c24a0fe18d11a3/packs"
+    }
+  },
+  "system_id": "sf2e",
+  "title": {
+    "en": "Starfinder Second Edition (Player Core, ORC)",
+    "fr": "Starfinder seconde édition (Player Core, ORC)"
+  },
+  "version": "2e"
+}

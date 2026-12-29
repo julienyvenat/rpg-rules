@@ -1,6 +1,6 @@
 {
-  "vocabulary_version": "10",
-  "compatible_versions": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"],
+  "vocabulary_version": "11",
+  "compatible_versions": ["1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"],
   "stacking_modes": {
     "longest_duration": {"en": "Not cumulative: keep the longest remaining duration", "fr": "Non cumulable : on garde la durée restante la plus longue"},
     "levels": {"en": "Cumulative by levels up to a declared maximum", "fr": "Cumul par niveaux jusqu’à un maximum déclaré"},
@@ -23,7 +23,7 @@
     "target_sees_attacker": {"default": null, "en": "The target can see the attacker despite Invisibility", "fr": "La cible voit l’attaquant malgré l’invisibilité"}
   },
   "bricks": {
-    "outcome.d20_test": {"type": "outcome", "params": ["creature", "test", "ability", "skill", "target", "kept", "dice", "modifier", "total", "success", "natural", "critical", "automatic", "critical_sources"], "en": "Result of one D20 Test", "fr": "Résultat d’un test d20"},
+    "outcome.d20_test": {"type": "outcome", "params": ["creature", "test", "ability", "skill", "target", "kept", "dice", "modifier", "total", "success", "degree", "natural", "critical", "automatic", "critical_sources"], "en": "Result of one D20 Test", "fr": "Résultat d’un test d20"},
     "outcome.group_check": {"type": "outcome", "params": ["ability", "skill", "target", "members", "successes", "required", "success"], "en": "Result of a group check", "fr": "Résultat d’un jet de groupe"},
     "outcome.zone": {"type": "outcome", "params": ["shape", "size_feet", "width_feet", "feet_per_cell", "coverage_threshold", "in_range", "range_feet", "touched", "unplaced", "cells"], "en": "Creatures touched by an area of effect, and whether its point of origin is within range", "fr": "Créatures touchées par une zone d’effet, et point d’origine à portée ou non"},
     "outcome.zone_trigger": {"type": "outcome", "params": ["spell", "user", "trigger", "creatures", "triggered", "once_per_turn"], "en": "A lingering area acts on a creature that enters it, starts or ends its turn there, or that it moves onto", "fr": "Une zone durable agit sur une créature qui y entre, y commence ou y finit son tour, ou sur laquelle elle se déplace"},

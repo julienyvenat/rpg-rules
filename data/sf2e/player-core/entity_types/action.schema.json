@@ -1,0 +1,56 @@
+{
+  "$id": "rpg-rules:sf2e-player-core:action",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "enum": [
+        "basic",
+        "skill",
+        "exploration",
+        "downtime"
+      ]
+    },
+    "cost": {
+      "enum": [
+        "1",
+        "2",
+        "3",
+        "reaction",
+        "free",
+        null
+      ]
+    },
+    "traits": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "category",
+    "cost",
+    "traits"
+  ],
+  "title": "action",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "category",
+      "name": "category",
+      "op": "eq",
+      "type": "string"
+    },
+    {
+      "field": "cost",
+      "name": "cost",
+      "op": "eq",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Action",
+    "fr": "Action"
+  }
+}

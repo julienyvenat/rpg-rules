@@ -1,0 +1,309 @@
+{
+  "schema_version": "1",
+  "edition_id": "sf2e-player-core",
+  "version": "1.0.0",
+  "name": {
+    "en": "Starfinder Second Edition (Player Core)",
+    "fr": "Starfinder seconde édition (Player Core)"
+  },
+  "facets": {
+    "resolution": {
+      "package": [
+        "tests",
+        "dc_scale"
+      ],
+      "routes": [
+        "resolution",
+        "resolve"
+      ]
+    },
+    "action_economy": {
+      "package": [
+        "time.units.round",
+        "time.units.rest"
+      ],
+      "data": {
+        "per_turn": [
+          {
+            "id": "action",
+            "count": 3,
+            "timing": "own_turn",
+            "label": {
+              "en": "Action",
+              "fr": "Action"
+            },
+            "rules": [
+              "actions"
+            ]
+          },
+          {
+            "id": "reaction",
+            "count": 1,
+            "timing": "any_time",
+            "refresh": "start_of_own_turn",
+            "label": {
+              "en": "Reaction",
+              "fr": "Réaction"
+            },
+            "rules": [
+              "actions"
+            ]
+          }
+        ],
+        "movement": {
+          "budget": "speed",
+          "costs_action": true,
+          "label": {
+            "en": "Stride (1 action)",
+            "fr": "Marcher rapidement (1 action)"
+          },
+          "rules": [
+            "action/stride"
+          ]
+        },
+        "rules": [
+          "rule:round"
+        ],
+        "rests": [
+          {
+            "id": "rest",
+            "unit": "rest",
+            "label": {
+              "en": "Rest (8 hours)",
+              "fr": "Repos (8 heures)"
+            }
+          }
+        ]
+      },
+      "routes": [
+        "sections"
+      ]
+    },
+    "abilities_skills": {
+      "package": [
+        "abilities",
+        "saves"
+      ],
+      "data": {
+        "abbreviations": {
+          "str": {
+            "en": "STR",
+            "fr": "FOR"
+          },
+          "dex": {
+            "en": "DEX",
+            "fr": "DEX"
+          },
+          "con": {
+            "en": "CON",
+            "fr": "CON"
+          },
+          "int": {
+            "en": "INT",
+            "fr": "INT"
+          },
+          "wis": {
+            "en": "WIS",
+            "fr": "SAG"
+          },
+          "cha": {
+            "en": "CHA",
+            "fr": "CHA"
+          }
+        },
+        "skills": [
+          {
+            "id": "acrobatics",
+            "ability": "dex",
+            "label": {
+              "en": "Acrobatics",
+              "fr": "Acrobaties"
+            }
+          },
+          {
+            "id": "arcana",
+            "ability": "int",
+            "label": {
+              "en": "Arcana",
+              "fr": "Arcanes"
+            }
+          },
+          {
+            "id": "athletics",
+            "ability": "str",
+            "label": {
+              "en": "Athletics",
+              "fr": "Athlétisme"
+            }
+          },
+          {
+            "id": "computers",
+            "ability": "int",
+            "label": {
+              "en": "Computers",
+              "fr": "Informatique"
+            }
+          },
+          {
+            "id": "crafting",
+            "ability": "int",
+            "label": {
+              "en": "Crafting",
+              "fr": "Artisanat"
+            }
+          },
+          {
+            "id": "deception",
+            "ability": "cha",
+            "label": {
+              "en": "Deception",
+              "fr": "Duperie"
+            }
+          },
+          {
+            "id": "diplomacy",
+            "ability": "cha",
+            "label": {
+              "en": "Diplomacy",
+              "fr": "Diplomatie"
+            }
+          },
+          {
+            "id": "intimidation",
+            "ability": "cha",
+            "label": {
+              "en": "Intimidation",
+              "fr": "Intimidation"
+            }
+          },
+          {
+            "id": "medicine",
+            "ability": "wis",
+            "label": {
+              "en": "Medicine",
+              "fr": "Médecine"
+            }
+          },
+          {
+            "id": "nature",
+            "ability": "wis",
+            "label": {
+              "en": "Nature",
+              "fr": "Nature"
+            }
+          },
+          {
+            "id": "occultism",
+            "ability": "int",
+            "label": {
+              "en": "Occultism",
+              "fr": "Occultisme"
+            }
+          },
+          {
+            "id": "performance",
+            "ability": "cha",
+            "label": {
+              "en": "Performance",
+              "fr": "Représentation"
+            }
+          },
+          {
+            "id": "piloting",
+            "ability": "dex",
+            "label": {
+              "en": "Piloting",
+              "fr": "Pilotage"
+            }
+          },
+          {
+            "id": "religion",
+            "ability": "wis",
+            "label": {
+              "en": "Religion",
+              "fr": "Religion"
+            }
+          },
+          {
+            "id": "society",
+            "ability": "int",
+            "label": {
+              "en": "Society",
+              "fr": "Société"
+            }
+          },
+          {
+            "id": "stealth",
+            "ability": "dex",
+            "label": {
+              "en": "Stealth",
+              "fr": "Discrétion"
+            }
+          },
+          {
+            "id": "survival",
+            "ability": "wis",
+            "label": {
+              "en": "Survival",
+              "fr": "Survie"
+            }
+          },
+          {
+            "id": "thievery",
+            "ability": "dex",
+            "label": {
+              "en": "Thievery",
+              "fr": "Vol"
+            }
+          }
+        ]
+      },
+      "routes": [
+        "entities"
+      ]
+    },
+    "conditions": {
+      "package": [
+        "encoded_conditions"
+      ],
+      "routes": [
+        "conditions"
+      ]
+    },
+    "zones": null,
+    "grid": null,
+    "progression": null,
+    "currency": {
+      "data": {
+        "trade": {
+          "coins": {
+            "credit": 1
+          },
+          "change": [
+            "credit"
+          ]
+        },
+        "coin_labels": {
+          "credit": {
+            "name": {
+              "en": "Credit",
+              "fr": "Crédit"
+            },
+            "abbreviation": {
+              "en": "c",
+              "fr": "c"
+            }
+          }
+        }
+      }
+    },
+    "character_creation": null,
+    "reference": {
+      "routes": [
+        "entity_types",
+        "entities",
+        "sections"
+      ]
+    }
+  }
+}

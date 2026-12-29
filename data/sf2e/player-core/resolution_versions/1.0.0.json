@@ -1,0 +1,1017 @@
+{
+  "abilities": [
+    "str",
+    "dex",
+    "con",
+    "int",
+    "wis",
+    "cha"
+  ],
+  "actions": [
+    "ability_check",
+    "saving_throw",
+    "attack_roll"
+  ],
+  "bricks": {
+    "executable": [
+      "outcome.d20_test"
+    ]
+  },
+  "conditions": {
+    "condition/blinded": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/broken": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/clumsy": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/concealed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/confused": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/controlled": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/dazzled": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/deafened": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/doomed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/drained": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/dying": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/encumbered": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/enfeebled": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/fascinated": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/fatigued": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/fleeing": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/friendly": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/frightened": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/glitching": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/grabbed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/helpful": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/hidden": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/hostile": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/immobilized": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/indifferent": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/invisible": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/observed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/off-guard": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/paralyzed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/persistent-damage": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/petrified": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/prone": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/quickened": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/restrained": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/sickened": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/slowed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/stunned": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/stupefied": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/suppressed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/unconscious": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/undetected": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/unfriendly": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/unnoticed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/untethered": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/wounded": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    }
+  },
+  "dc_scale": [
+    {
+      "dc": 10,
+      "key": "untrained"
+    },
+    {
+      "dc": 15,
+      "key": "trained"
+    },
+    {
+      "dc": 20,
+      "key": "expert"
+    },
+    {
+      "dc": 30,
+      "key": "master"
+    },
+    {
+      "dc": 40,
+      "key": "legendary"
+    }
+  ],
+  "edition_id": "sf2e-player-core",
+  "encoded_conditions": [],
+  "group_check": {
+    "rule": "none"
+  },
+  "kernel": {
+    "id": "d20_degrees",
+    "params": {
+      "ability_modifier": {
+        "kind": "modifier"
+      },
+      "bonus_types": [
+        "circumstance",
+        "item",
+        "status"
+      ],
+      "critical_margin": 10,
+      "degrees": [
+        "critical_failure",
+        "failure",
+        "success",
+        "critical_success"
+      ],
+      "faces": 20,
+      "natural_results": {
+        "ability_check": {
+          "1": "degree_down",
+          "20": "degree_up"
+        },
+        "attack_roll": {
+          "1": "degree_down",
+          "20": "degree_up"
+        },
+        "saving_throw": {
+          "1": "degree_down",
+          "20": "degree_up"
+        }
+      },
+      "success": "total_at_least_target"
+    }
+  },
+  "labels": {
+    "ability_check": {
+      "en": "Check",
+      "fr": "Test"
+    },
+    "attack_roll": {
+      "en": "Attack roll",
+      "fr": "Jet d'attaque"
+    },
+    "cha": {
+      "en": "Charisma",
+      "fr": "Charisme"
+    },
+    "check": {
+      "en": "Check",
+      "fr": "Test"
+    },
+    "circumstance": {
+      "en": "Circumstance",
+      "fr": "Circonstance"
+    },
+    "con": {
+      "en": "Constitution",
+      "fr": "Constitution"
+    },
+    "critical_failure": {
+      "en": "Critical failure",
+      "fr": "Échec critique"
+    },
+    "critical_success": {
+      "en": "Critical success",
+      "fr": "Succès critique"
+    },
+    "degree_down": {
+      "en": "Natural 1: one degree worse",
+      "fr": "1 naturel : un degré de moins"
+    },
+    "degree_up": {
+      "en": "Natural 20: one degree better",
+      "fr": "20 naturel : un degré de mieux"
+    },
+    "degrees_of_success": {
+      "en": "Degrees of success",
+      "fr": "Degrés de réussite"
+    },
+    "dex": {
+      "en": "Dexterity",
+      "fr": "Dextérité"
+    },
+    "expert": {
+      "en": "Expert",
+      "fr": "Expert"
+    },
+    "failure": {
+      "en": "Failure",
+      "fr": "Échec"
+    },
+    "fortitude": {
+      "en": "Fortitude",
+      "fr": "Vigueur"
+    },
+    "int": {
+      "en": "Intelligence",
+      "fr": "Intelligence"
+    },
+    "item": {
+      "en": "Item",
+      "fr": "Objet"
+    },
+    "legendary": {
+      "en": "Legendary",
+      "fr": "Légendaire"
+    },
+    "master": {
+      "en": "Master",
+      "fr": "Maître"
+    },
+    "modifiers": {
+      "en": "Bonuses and penalties",
+      "fr": "Bonus et malus"
+    },
+    "reflex": {
+      "en": "Reflex",
+      "fr": "Réflexes"
+    },
+    "rest": {
+      "en": "Rest",
+      "fr": "Repos"
+    },
+    "round": {
+      "en": "Round",
+      "fr": "Round"
+    },
+    "saving_throw": {
+      "en": "Saving throw",
+      "fr": "Jet de sauvegarde"
+    },
+    "status": {
+      "en": "Status",
+      "fr": "Statut"
+    },
+    "str": {
+      "en": "Strength",
+      "fr": "Force"
+    },
+    "success": {
+      "en": "Success",
+      "fr": "Succès"
+    },
+    "trained": {
+      "en": "Trained",
+      "fr": "Qualifié"
+    },
+    "untrained": {
+      "en": "Untrained",
+      "fr": "Inexpérimenté"
+    },
+    "will": {
+      "en": "Will",
+      "fr": "Volonté"
+    },
+    "wis": {
+      "en": "Wisdom",
+      "fr": "Sagesse"
+    }
+  },
+  "rules": {
+    "ability_check": {
+      "entity": "action/recall-knowledge"
+    },
+    "attack_roll": {
+      "entity": "action/strike"
+    },
+    "check": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "To attempt a check, roll a d20 and add the relevant modifier. Compare the total to the DC (or to the AC for an attack roll) to find the degree of success.",
+        "fr": "Pour tenter un test, lancez un d20 et ajoutez le modificateur adéquat. Comparez le total au DD (ou à la CA pour un jet d'attaque) pour connaître le degré de réussite."
+      }
+    },
+    "degrees_of_success": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "There are four degrees of success. A total that meets or exceeds the DC is a success; exceeding it by 10 or more is a critical success. A total below the DC is a failure; falling short by 10 or more is a critical failure. A natural 20 improves the degree of success by one step, a natural 1 worsens it by one step.",
+        "fr": "Il y a quatre degrés de réussite. Un total supérieur ou égal au DD est un succès ; le dépasser de 10 ou plus est un succès critique. Un total inférieur au DD est un échec ; lui être inférieur de 10 ou plus est un échec critique. Un 20 naturel améliore le degré de réussite d'un cran, un 1 naturel l'aggrave d'un cran."
+      }
+    },
+    "modifiers": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "Bonuses and penalties are circumstance, item or status. Only the highest bonus and the worst penalty of each type apply; untyped penalties add up. There is no advantage or disadvantage.",
+        "fr": "Les bonus et malus sont de circonstance, d'objet ou de statut. Seuls le meilleur bonus et le pire malus de chaque type s'appliquent ; les malus sans type s'additionnent. Il n'y a ni avantage ni désavantage."
+      }
+    },
+    "rest": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "Resting for 8 hours restores Hit Points equal to your Constitution modifier (minimum 1) times your level, then you make your daily preparations.",
+        "fr": "Se reposer 8 heures rend des Points de vie égaux à votre modificateur de Constitution (minimum 1) multiplié par votre niveau, puis vous faites vos préparatifs quotidiens."
+      }
+    },
+    "round": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "A round lasts about 6 seconds. On your turn you have three actions and one reaction.",
+        "fr": "Un round dure environ 6 secondes. À votre tour, vous disposez de trois actions et d'une réaction."
+      }
+    },
+    "saving_throw": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "A saving throw is a Fortitude, Reflex or Will check against the DC of the effect.",
+        "fr": "Un jet de sauvegarde est un test de Vigueur, de Réflexes ou de Volonté contre le DD de l'effet."
+      }
+    }
+  },
+  "saves": [
+    "fortitude",
+    "reflex",
+    "will"
+  ],
+  "schema_version": "1",
+  "sha256": "eb33ba22c5a65869ec80cbee5fd48f4eabc5c47601995d87625157818ca0469e",
+  "system_id": "sf2e",
+  "tests": {
+    "ability_check": {
+      "target": "dc"
+    },
+    "attack_roll": {
+      "target": "ac"
+    },
+    "saving_throw": {
+      "target": "dc"
+    }
+  },
+  "time": {
+    "indefinite_kinds": [],
+    "instant_kinds": [],
+    "units": {
+      "day": {
+        "rules": [],
+        "seconds": 86400
+      },
+      "hour": {
+        "rules": [],
+        "seconds": 3600
+      },
+      "minute": {
+        "rules": [],
+        "seconds": 60
+      },
+      "rest": {
+        "rules": [
+          "rule:rest"
+        ],
+        "seconds": 28800
+      },
+      "round": {
+        "rules": [
+          "rule:round"
+        ],
+        "seconds": 6
+      }
+    }
+  },
+  "version": "1.0.0",
+  "vocabulary_version": "11"
+}

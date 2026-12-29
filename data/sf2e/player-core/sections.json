@@ -1,0 +1,34 @@
+[
+  {
+    "body_md": {
+      "en": "Conditions from Starfinder Player Core. A condition with a value (such as frightened 2) applies that value; the GM rules on their effects at the table."
+    },
+    "depth": 1,
+    "edition_id": "sf2e-player-core",
+    "id": "conditions",
+    "order": 1,
+    "page": {
+      "en": null
+    },
+    "parent_id": null,
+    "title": {
+      "en": "Conditions"
+    }
+  },
+  {
+    "body_md": {
+      "en": "Basic, skill, exploration and downtime actions from Starfinder Player Core. Each turn you have three actions and one reaction."
+    },
+    "depth": 1,
+    "edition_id": "sf2e-player-core",
+    "id": "actions",
+    "order": 2,
+    "page": {
+      "en": null
+    },
+    "parent_id": null,
+    "title": {
+      "en": "Actions"
+    }
+  }
+]

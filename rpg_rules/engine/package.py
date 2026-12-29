@@ -53,6 +53,8 @@ class Package(BaseModel):
     random_tables: dict | None = None
     # Critiques : dégâts d'un coup critique et effet d'un 1 naturel (paquet 1.11.0, CDC Jets en un clic, lot 0).
     critical: dict | None = None
+    # Jets de sauvegarde distincts des caractéristiques (Vigueur, Réflexes, Volonté : Starfinder 2e, noyau d20_degrees).
+    saves: list[str] | None = None
 
 
 class Text(BaseModel):
