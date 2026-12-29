@@ -111,11 +111,12 @@ compétences de `check-rules` (épinglée par rpg-characters) et la facette
 
 - **rpg-table** (lot 2) : pastilles d'action (`per_turn`), repos (`rests`),
   pièces et prix (`coins`, `change`), libellés des compétences de
-  marchandage ; route `GET /api/v1/sessions/{id}/rules/module` pour l'interface.
+  marchandage ; route `GET /api/v1/sessions/{id}/rules/module` pour l'interface ;
+  conversion mètres / pieds (`grid`) et formes de zones (YVE-506).
   Reste : d20, avantage et critique du plateau de dés libre et des jets cachés,
   initiative `1d20`, liste des compétences de marchandage et de crochetage
-  (`market.py`, `doors.py`), conversion 0,3 m / pied et diagonales de repli,
-  vision dans le noir et niveaux de lumière, formes de zones de repli,
+  (`market.py`, `doors.py`), diagonales de repli,
+  vision dans le noir et niveaux de lumière,
   noms des caractéristiques et compétences des jets de la fiche (à recevoir
   de rpg-characters).
 - **rpg-characters** (lot 2, tâche déléguée) : noms, abréviations des
@@ -143,10 +144,13 @@ dans le module pour jouer en Starfinder :
 | `action_economy` | `per_turn` (`action` × 3, `reaction`), `movement.costs_action` | Pastilles d'action (SR-13) ; le déplacement coûte une action |
 | `abilities_skills` | `saves` | Jets de sauvegarde distincts des caractéristiques |
 | `currency` | `trade.coins`, `coin_labels` | Crédits |
+| `conditions` | `encoded_conditions`, recettes | Pose et retrait d'un état par le moteur (`apply_condition`), avec sa valeur (`level` : frightened 2) |
+| `grid` | `zones.meters_per_foot`, `zones.default_cell_feet` | Conversion des mètres de la carte en pieds (paquet 1.1.0, YVE-506) |
+| `zones` | `zones.shapes`, `labels.shape/…` | Formes de gabarit proposées (`burst`, `cone`, `emanation`, `line`) |
 
-Les facettes `zones`, `grid`, `progression` et `character_creation` valent `null` au lot 4. Un service ne
-propose alors ni gabarits de zone, ni mesure par le moteur, ni montée de niveau pour une campagne Starfinder,
-au lieu de retomber sur la 5e.
+Les facettes `progression` et `character_creation` valent `null`. Un service ne propose alors pas de montée de niveau
+pour une campagne Starfinder, au lieu de retomber sur la 5e. Les PNJ Starfinder reposent sur les créatures du module
+(`monster/<slug>`, `docs/starfinder-2e.md` §2 bis) : leur `initiative.mod` et leur `speed.walk` lancent le combat.
 
 ## Détecter une règle propre à la 5e en revue
 

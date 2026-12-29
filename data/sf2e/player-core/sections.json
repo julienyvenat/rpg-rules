@@ -30,5 +30,21 @@
     "title": {
       "en": "Actions"
     }
+  },
+  {
+    "body_md": {
+      "en": "Creatures from Starfinder Alien Core, usable as the stat block of a non-player character (imported by scripts/build_sf2e_bestiary.py)."
+    },
+    "depth": 1,
+    "edition_id": "sf2e-player-core",
+    "id": "creatures",
+    "order": 3,
+    "page": {
+      "en": null
+    },
+    "parent_id": null,
+    "title": {
+      "en": "Creatures"
+    }
   }
 ]

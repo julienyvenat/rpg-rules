@@ -222,7 +222,10 @@ class ConditionBook:
                     out["auto_fail"].append(record["id"])
                 else:
                     level = (record["level"] or 1) if brick.get("per_level") else 1
-                    out["modifiers"].append({"source": record["id"], "value": brick["value"]*level})
+                    # `type` (bonus typé) et `scope: against` (défense de la cible) : noyau d20_degrees seulement.
+                    out["modifiers"].append({"source": record["id"], "value": brick["value"]*level,
+                                             **({"type": brick["type"]} if "type" in brick else {}),
+                                             **({"scope": "against"} if scope == "against" else {})})
         return {key: unique(value) if key != "modifiers" else value for key, value in out.items()}
 
 
@@ -434,7 +437,8 @@ class ConditionEngine:
             code = "included_by_other_condition" if any(r["id"] == cid for r in ledger.records[target]) else "not_present"
             ledger.notes.append({"code": code, "creature": target, "condition": cid})
         for record in matching:
-            if action.level is not None and self.book.mode(cid) == "levels":
+            # Un état à valeur (frightened 2, mode `strongest`) baisse aussi de `level` : la valeur restante est gardée.
+            if action.level is not None and self.book.mode(cid) in ("levels", "strongest"):
                 ledger.lower(target, record, action.level, "removed")
             else:
                 ledger.end(target, record["instance"], "removed")

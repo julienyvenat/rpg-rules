@@ -1,0 +1,267 @@
+{
+  "$id": "rpg-rules:sf2e-player-core:monster",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "abilities": {
+      "properties": {
+        "cha": {
+          "type": "integer"
+        },
+        "con": {
+          "type": "integer"
+        },
+        "dex": {
+          "type": "integer"
+        },
+        "int": {
+          "type": "integer"
+        },
+        "str": {
+          "type": "integer"
+        },
+        "wis": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "str",
+        "dex",
+        "con",
+        "int",
+        "wis",
+        "cha"
+      ],
+      "type": "object"
+    },
+    "ac": {
+      "type": "integer"
+    },
+    "action_counts": {
+      "properties": {
+        "actions": {
+          "minimum": 0,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "actions"
+      ],
+      "type": "object"
+    },
+    "condition_immunities": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "damage_immunities": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "damage_resistances": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "damage_weaknesses": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "hp": {
+      "properties": {
+        "average": {
+          "minimum": 1,
+          "type": "integer"
+        }
+      },
+      "required": [
+        "average"
+      ],
+      "type": "object"
+    },
+    "initiative": {
+      "properties": {
+        "mod": {
+          "type": "integer"
+        },
+        "statistic": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "mod",
+        "statistic"
+      ],
+      "type": "object"
+    },
+    "languages": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "level": {
+      "type": "integer"
+    },
+    "perception": {
+      "type": "integer"
+    },
+    "saves": {
+      "properties": {
+        "fortitude": {
+          "type": "integer"
+        },
+        "reflex": {
+          "type": "integer"
+        },
+        "will": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "fortitude",
+        "reflex",
+        "will"
+      ],
+      "type": "object"
+    },
+    "size": {
+      "type": "string"
+    },
+    "size_cells": {
+      "minimum": 1,
+      "type": "integer"
+    },
+    "skills": {
+      "additionalProperties": {
+        "type": "integer"
+      },
+      "type": "object"
+    },
+    "speed": {
+      "properties": {
+        "burrow": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "climb": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "fly": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "swim": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "walk": {
+          "minimum": 0,
+          "type": [
+            "integer",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "walk"
+      ],
+      "type": "object"
+    },
+    "strikes": {
+      "items": {
+        "properties": {
+          "bonus": {
+            "type": "integer"
+          },
+          "damage": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "traits": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "name",
+          "bonus",
+          "damage",
+          "traits"
+        ],
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "traits": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "level",
+    "size",
+    "size_cells",
+    "traits",
+    "ac",
+    "hp",
+    "perception",
+    "initiative",
+    "speed",
+    "saves",
+    "abilities",
+    "skills",
+    "languages",
+    "strikes",
+    "condition_immunities",
+    "damage_immunities",
+    "damage_resistances",
+    "damage_weaknesses",
+    "action_counts"
+  ],
+  "title": "monster",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "level",
+      "name": "level",
+      "op": "eq",
+      "type": "integer"
+    },
+    {
+      "field": "size",
+      "name": "size",
+      "op": "eq",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Creature",
+    "fr": "Créature"
+  }
+}

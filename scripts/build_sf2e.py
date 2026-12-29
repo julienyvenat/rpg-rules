@@ -32,6 +32,9 @@ SECTIONS = [
     ("actions", "Actions",
      "Basic, skill, exploration and downtime actions from Starfinder Player Core. Each turn you have three actions "
      "and one reaction."),
+    ("creatures", "Creatures",
+     "Creatures from Starfinder Alien Core, usable as the stat block of a non-player character (imported by "
+     "scripts/build_sf2e_bestiary.py)."),
 ]
 
 SCHEMAS = {

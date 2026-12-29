@@ -1,7 +1,7 @@
 {
   "schema_version": "1",
   "edition_id": "sf2e-player-core",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": {
     "en": "Starfinder Second Edition (Player Core)",
     "fr": "Starfinder seconde édition (Player Core)"
@@ -270,8 +270,23 @@
         "conditions"
       ]
     },
-    "zones": null,
-    "grid": null,
+    "zones": {
+      "package": [
+        "zones.shapes",
+        "labels.shape/burst",
+        "labels.shape/cone",
+        "labels.shape/emanation",
+        "labels.shape/line"
+      ],
+      "routes": []
+    },
+    "grid": {
+      "package": [
+        "zones.default_cell_feet",
+        "zones.meters_per_foot"
+      ],
+      "routes": []
+    },
     "progression": null,
     "currency": {
       "data": {

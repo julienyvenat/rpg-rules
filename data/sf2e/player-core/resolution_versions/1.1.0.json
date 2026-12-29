@@ -1,0 +1,3934 @@
+{
+  "abilities": [
+    "str",
+    "dex",
+    "con",
+    "int",
+    "wis",
+    "cha"
+  ],
+  "actions": [
+    "ability_check",
+    "saving_throw",
+    "attack_roll",
+    "apply_condition",
+    "remove_condition",
+    "condition_event",
+    "describe_conditions",
+    "expire_conditions"
+  ],
+  "bricks": {
+    "executable": [
+      "outcome.d20_test",
+      "effect.apply_condition",
+      "effect.remove_condition",
+      "effect.d20_modifier",
+      "effect.speed",
+      "effect.condition_immunity",
+      "end.duration",
+      "end.rounds",
+      "end.turn_start",
+      "end.turn_end",
+      "end.event"
+    ]
+  },
+  "conditions": {
+    "condition/blinded": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/broken": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/clumsy": {
+      "author": "Ingénieur JDR (encodage manuel, YVE-506)",
+      "effects": [
+        {
+          "abilities": [
+            "dex",
+            "reflex"
+          ],
+          "applies_to": [
+            "ability_check",
+            "saving_throw",
+            "attack_roll"
+          ],
+          "brick": "effect.d20_modifier",
+          "per_level": true,
+          "scope": "self",
+          "type": "status",
+          "value": -1
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.d20_modifier",
+          "per_level": true,
+          "scope": "against",
+          "type": "status",
+          "value": -1
+        }
+      ],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "Dexterity-based rolls and DCs only: AC, Reflex saves, ranged attack rolls, Acrobatics, Stealth, Thievery.",
+        "fr": "Jets et DD fondés sur la Dextérité seulement : CA, Réflexes, attaques à distance, Acrobaties, Discrétion, Vol."
+      },
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        },
+        {
+          "by": "Ingénieur JDR (encodage manuel, YVE-506)",
+          "date": "2026-12-29",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-506) ; à confirmer par le gardien des règles"
+    },
+    "condition/concealed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/confused": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/controlled": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/dazzled": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/deafened": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/doomed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/drained": {
+      "author": "Ingénieur JDR (encodage manuel, YVE-506)",
+      "effects": [
+        {
+          "abilities": [
+            "con",
+            "fortitude"
+          ],
+          "applies_to": [
+            "ability_check",
+            "saving_throw"
+          ],
+          "brick": "effect.d20_modifier",
+          "per_level": true,
+          "scope": "self",
+          "type": "status",
+          "value": -1
+        }
+      ],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "You lose Hit Points equal to your level times the drained value, and your maximum Hit Points are reduced by the same amount. A full night's rest decreases the value by 1.",
+        "fr": "Vous perdez des Points de vie égaux à votre niveau multiplié par la valeur, et vos PV maximum baissent d'autant. Une nuit de repos complète baisse la valeur de 1."
+      },
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        },
+        {
+          "by": "Ingénieur JDR (encodage manuel, YVE-506)",
+          "date": "2026-12-29",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-506) ; à confirmer par le gardien des règles"
+    },
+    "condition/dying": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/encumbered": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/enfeebled": {
+      "author": "Ingénieur JDR (encodage manuel, YVE-506)",
+      "effects": [
+        {
+          "abilities": [
+            "str"
+          ],
+          "applies_to": [
+            "ability_check",
+            "attack_roll"
+          ],
+          "brick": "effect.d20_modifier",
+          "per_level": true,
+          "scope": "self",
+          "type": "status",
+          "value": -1
+        }
+      ],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "Strength-based rolls and DCs: Strength-based melee attack rolls and damage rolls, Athletics.",
+        "fr": "Jets et DD fondés sur la Force : attaques au corps à corps et dégâts fondés sur la Force, Athlétisme."
+      },
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        },
+        {
+          "by": "Ingénieur JDR (encodage manuel, YVE-506)",
+          "date": "2026-12-29",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-506) ; à confirmer par le gardien des règles"
+    },
+    "condition/fascinated": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/fatigued": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/fleeing": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/friendly": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/frightened": {
+      "author": "Ingénieur JDR (encodage manuel, YVE-506)",
+      "effects": [
+        {
+          "applies_to": [
+            "ability_check",
+            "saving_throw",
+            "attack_roll"
+          ],
+          "brick": "effect.d20_modifier",
+          "per_level": true,
+          "scope": "self",
+          "type": "status",
+          "value": -1
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.d20_modifier",
+          "per_level": true,
+          "scope": "against",
+          "type": "status",
+          "value": -1
+        }
+      ],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "Unless specified otherwise, at the end of each of your turns, the value decreases by 1. The penalty also applies to your other DCs (spells, class DC).",
+        "fr": "Sauf mention contraire, la valeur baisse de 1 à la fin de chacun de vos tours. Le malus s'applique aussi à vos autres DD (sorts, DD de classe)."
+      },
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        },
+        {
+          "by": "Ingénieur JDR (encodage manuel, YVE-506)",
+          "date": "2026-12-29",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-506) ; à confirmer par le gardien des règles"
+    },
+    "condition/glitching": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/grabbed": {
+      "author": "Ingénieur JDR (encodage manuel, YVE-506)",
+      "effects": [],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "Manipulate actions require a DC 5 flat check, or they are lost.",
+        "fr": "Une action de manipulation demande un test nu DD 5, sinon elle est perdue."
+      },
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        },
+        {
+          "by": "Ingénieur JDR (encodage manuel, YVE-506)",
+          "date": "2026-12-29",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [
+        {
+          "condition": "condition/off-guard",
+          "ends_with_parent": true
+        },
+        {
+          "condition": "condition/immobilized",
+          "ends_with_parent": true
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-506) ; à confirmer par le gardien des règles"
+    },
+    "condition/helpful": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/hidden": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/hostile": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/immobilized": {
+      "author": "Ingénieur JDR (encodage manuel, YVE-506)",
+      "effects": [
+        {
+          "brick": "effect.speed",
+          "set": 0
+        }
+      ],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "You can't use any action with the move trait. Being moved by another creature requires it to succeed against the effect holding you in place.",
+        "fr": "Vous ne pouvez utiliser aucune action de déplacement. Une créature qui veut vous déplacer doit l'emporter sur l'effet qui vous retient."
+      },
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        },
+        {
+          "by": "Ingénieur JDR (encodage manuel, YVE-506)",
+          "date": "2026-12-29",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-506) ; à confirmer par le gardien des règles"
+    },
+    "condition/indifferent": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/invisible": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/observed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/off-guard": {
+      "author": "Ingénieur JDR (encodage manuel, YVE-506)",
+      "effects": [
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.d20_modifier",
+          "scope": "against",
+          "type": "circumstance",
+          "value": -2
+        }
+      ],
+      "end_triggers": [],
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        },
+        {
+          "by": "Ingénieur JDR (encodage manuel, YVE-506)",
+          "date": "2026-12-29",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-506) ; à confirmer par le gardien des règles"
+    },
+    "condition/paralyzed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/persistent-damage": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/petrified": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/prone": {
+      "author": "Ingénieur JDR (encodage manuel, YVE-506)",
+      "effects": [
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.d20_modifier",
+          "scope": "self",
+          "type": "circumstance",
+          "value": -2
+        }
+      ],
+      "end_triggers": [
+        {
+          "brick": "end.event",
+          "event": "stand_up",
+          "requires_movement": false
+        }
+      ],
+      "gm_notes": {
+        "en": "Your only move actions are Crawl and Stand. Standing up ends the condition.",
+        "fr": "Vos seules actions de déplacement sont Ramper et Se relever. Se relever met fin à l'état."
+      },
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        },
+        {
+          "by": "Ingénieur JDR (encodage manuel, YVE-506)",
+          "date": "2026-12-29",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [
+        {
+          "condition": "condition/off-guard",
+          "ends_with_parent": true
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-506) ; à confirmer par le gardien des règles"
+    },
+    "condition/quickened": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/restrained": {
+      "author": "Ingénieur JDR (encodage manuel, YVE-506)",
+      "effects": [],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "You can't use any attack or manipulate actions except to attempt to Escape or Force Open your bonds.",
+        "fr": "Vous ne pouvez utiliser aucune action d'attaque ou de manipulation, sauf pour vous Échapper ou forcer vos liens."
+      },
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        },
+        {
+          "by": "Ingénieur JDR (encodage manuel, YVE-506)",
+          "date": "2026-12-29",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [
+        {
+          "condition": "condition/off-guard",
+          "ends_with_parent": true
+        },
+        {
+          "condition": "condition/immobilized",
+          "ends_with_parent": true
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-506) ; à confirmer par le gardien des règles"
+    },
+    "condition/sickened": {
+      "author": "Ingénieur JDR (encodage manuel, YVE-506)",
+      "effects": [
+        {
+          "applies_to": [
+            "ability_check",
+            "saving_throw",
+            "attack_roll"
+          ],
+          "brick": "effect.d20_modifier",
+          "per_level": true,
+          "scope": "self",
+          "type": "status",
+          "value": -1
+        },
+        {
+          "applies_to": [
+            "attack_roll"
+          ],
+          "brick": "effect.d20_modifier",
+          "per_level": true,
+          "scope": "against",
+          "type": "status",
+          "value": -1
+        }
+      ],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "You can't willingly ingest anything. You can spend an action retching to attempt a Fortitude save against the DC of the effect: on a success, the value decreases by 1 (by 2 on a critical success). The penalty also applies to your other DCs.",
+        "fr": "Vous ne pouvez rien ingérer volontairement. Vous pouvez dépenser une action à vomir pour tenter un jet de Vigueur contre le DD de l'effet : en cas de succès, la valeur baisse de 1 (de 2 sur un succès critique). Le malus s'applique aussi à vos autres DD."
+      },
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        },
+        {
+          "by": "Ingénieur JDR (encodage manuel, YVE-506)",
+          "date": "2026-12-29",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-506) ; à confirmer par le gardien des règles"
+    },
+    "condition/slowed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/stunned": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    },
+    "condition/stupefied": {
+      "author": "Ingénieur JDR (encodage manuel, YVE-506)",
+      "effects": [
+        {
+          "abilities": [
+            "int",
+            "wis",
+            "cha",
+            "will"
+          ],
+          "applies_to": [
+            "ability_check",
+            "saving_throw",
+            "attack_roll"
+          ],
+          "brick": "effect.d20_modifier",
+          "per_level": true,
+          "scope": "self",
+          "type": "status",
+          "value": -1
+        }
+      ],
+      "end_triggers": [],
+      "gm_notes": {
+        "en": "Intelligence, Wisdom and Charisma-based rolls and DCs, including Will saves, spell attack rolls and spell DCs. Casting a spell requires a DC 5 + value flat check, or the spell is lost.",
+        "fr": "Jets et DD fondés sur l'Intelligence, la Sagesse ou le Charisme, Volonté, attaques et DD de sort compris. Lancer un sort demande un test nu DD 5 + valeur, sinon le sort est perdu."
+      },
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        },
+        {
+          "by": "Ingénieur JDR (encodage manuel, YVE-506)",
+          "date": "2026-12-29",
+          "status": "validated",
+          "version": "1.1.0"
+        }
+      ],
+      "includes": [],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "validated",
+      "validator": "Relecture indépendante (YVE-506) ; à confirmer par le gardien des règles"
+    },
+    "condition/suppressed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/unconscious": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/undetected": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/unfriendly": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/unnoticed": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/untethered": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "longest_duration"
+      },
+      "status": "text_only"
+    },
+    "condition/wounded": {
+      "author": "rpg-rules",
+      "history": [
+        {
+          "by": "rpg-rules",
+          "date": "2026-12-29",
+          "status": "text_only",
+          "version": "1.0.0"
+        }
+      ],
+      "stacking": {
+        "mode": "strongest"
+      },
+      "status": "text_only"
+    }
+  },
+  "dc_scale": [
+    {
+      "dc": 10,
+      "key": "untrained"
+    },
+    {
+      "dc": 15,
+      "key": "trained"
+    },
+    {
+      "dc": 20,
+      "key": "expert"
+    },
+    {
+      "dc": 30,
+      "key": "master"
+    },
+    {
+      "dc": 40,
+      "key": "legendary"
+    }
+  ],
+  "edition_id": "sf2e-player-core",
+  "encoded_conditions": [
+    "condition/clumsy",
+    "condition/drained",
+    "condition/enfeebled",
+    "condition/frightened",
+    "condition/grabbed",
+    "condition/immobilized",
+    "condition/off-guard",
+    "condition/prone",
+    "condition/restrained",
+    "condition/sickened",
+    "condition/stupefied"
+  ],
+  "group_check": {
+    "rule": "none"
+  },
+  "kernel": {
+    "id": "d20_degrees",
+    "params": {
+      "ability_modifier": {
+        "kind": "modifier"
+      },
+      "bonus_types": [
+        "circumstance",
+        "item",
+        "status"
+      ],
+      "critical_margin": 10,
+      "degrees": [
+        "critical_failure",
+        "failure",
+        "success",
+        "critical_success"
+      ],
+      "faces": 20,
+      "natural_results": {
+        "ability_check": {
+          "1": "degree_down",
+          "20": "degree_up"
+        },
+        "attack_roll": {
+          "1": "degree_down",
+          "20": "degree_up"
+        },
+        "saving_throw": {
+          "1": "degree_down",
+          "20": "degree_up"
+        }
+      },
+      "success": "total_at_least_target"
+    }
+  },
+  "labels": {
+    "ability_check": {
+      "en": "Check",
+      "fr": "Test"
+    },
+    "attack_roll": {
+      "en": "Attack roll",
+      "fr": "Jet d'attaque"
+    },
+    "cha": {
+      "en": "Charisma",
+      "fr": "Charisme"
+    },
+    "check": {
+      "en": "Check",
+      "fr": "Test"
+    },
+    "circumstance": {
+      "en": "Circumstance",
+      "fr": "Circonstance"
+    },
+    "con": {
+      "en": "Constitution",
+      "fr": "Constitution"
+    },
+    "critical_failure": {
+      "en": "Critical failure",
+      "fr": "Échec critique"
+    },
+    "critical_success": {
+      "en": "Critical success",
+      "fr": "Succès critique"
+    },
+    "degree_down": {
+      "en": "Natural 1: one degree worse",
+      "fr": "1 naturel : un degré de moins"
+    },
+    "degree_up": {
+      "en": "Natural 20: one degree better",
+      "fr": "20 naturel : un degré de mieux"
+    },
+    "degrees_of_success": {
+      "en": "Degrees of success",
+      "fr": "Degrés de réussite"
+    },
+    "dex": {
+      "en": "Dexterity",
+      "fr": "Dextérité"
+    },
+    "expert": {
+      "en": "Expert",
+      "fr": "Expert"
+    },
+    "failure": {
+      "en": "Failure",
+      "fr": "Échec"
+    },
+    "fortitude": {
+      "en": "Fortitude",
+      "fr": "Vigueur"
+    },
+    "int": {
+      "en": "Intelligence",
+      "fr": "Intelligence"
+    },
+    "item": {
+      "en": "Item",
+      "fr": "Objet"
+    },
+    "legendary": {
+      "en": "Legendary",
+      "fr": "Légendaire"
+    },
+    "master": {
+      "en": "Master",
+      "fr": "Maître"
+    },
+    "modifiers": {
+      "en": "Bonuses and penalties",
+      "fr": "Bonus et malus"
+    },
+    "reflex": {
+      "en": "Reflex",
+      "fr": "Réflexes"
+    },
+    "rest": {
+      "en": "Rest",
+      "fr": "Repos"
+    },
+    "round": {
+      "en": "Round",
+      "fr": "Round"
+    },
+    "saving_throw": {
+      "en": "Saving throw",
+      "fr": "Jet de sauvegarde"
+    },
+    "shape/burst": {
+      "en": "Burst",
+      "fr": "Explosion"
+    },
+    "shape/cone": {
+      "en": "Cone",
+      "fr": "Cône"
+    },
+    "shape/emanation": {
+      "en": "Emanation",
+      "fr": "Émanation"
+    },
+    "shape/line": {
+      "en": "Line",
+      "fr": "Ligne"
+    },
+    "status": {
+      "en": "Status",
+      "fr": "Statut"
+    },
+    "str": {
+      "en": "Strength",
+      "fr": "Force"
+    },
+    "success": {
+      "en": "Success",
+      "fr": "Succès"
+    },
+    "trained": {
+      "en": "Trained",
+      "fr": "Qualifié"
+    },
+    "untrained": {
+      "en": "Untrained",
+      "fr": "Inexpérimenté"
+    },
+    "will": {
+      "en": "Will",
+      "fr": "Volonté"
+    },
+    "wis": {
+      "en": "Wisdom",
+      "fr": "Sagesse"
+    }
+  },
+  "languages": {},
+  "monsters": {
+    "monster/animated-firearm": {
+      "abilities": {
+        "cha": 0,
+        "con": 0,
+        "dex": 4,
+        "int": -5,
+        "str": 0,
+        "wis": 3
+      },
+      "armor_class": 16,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 15,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 1,
+      "name": {
+        "en": "Animated Firearm",
+        "fr": "Animated Firearm"
+      },
+      "perception": 7,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 5,
+        "reflex": 7,
+        "will": 6
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 6,
+        "stealth": 8
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 20,
+        "swim": null,
+        "walk": 5
+      },
+      "usages": []
+    },
+    "monster/animated-tech-armor": {
+      "abilities": {
+        "cha": 0,
+        "con": 4,
+        "dex": 1,
+        "int": -5,
+        "str": 4,
+        "wis": 3
+      },
+      "armor_class": 21,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 41,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 4,
+      "name": {
+        "en": "Animated Tech Armor",
+        "fr": "Animated Tech Armor"
+      },
+      "perception": 10,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 14,
+        "reflex": 8,
+        "will": 6
+      },
+      "size_cells": 1,
+      "skills": {
+        "athletics": 12
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 20
+      },
+      "usages": []
+    },
+    "monster/assembly-ooze": {
+      "abilities": {
+        "cha": 0,
+        "con": 2,
+        "dex": 0,
+        "int": -5,
+        "str": 4,
+        "wis": 0
+      },
+      "armor_class": 11,
+      "condition_immunities": [
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "acid",
+        "bleed",
+        "critical-hits",
+        "precision",
+        "visual"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "electricity 3"
+      ],
+      "hit_points": {
+        "average": 54,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 1,
+      "name": {
+        "en": "Assembly Ooze",
+        "fr": "Assembly Ooze"
+      },
+      "perception": 7,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 12,
+        "reflex": 1,
+        "will": 4
+      },
+      "size_cells": 1,
+      "skills": {
+        "athletics": 8,
+        "stealth": 6
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 15
+      },
+      "usages": []
+    },
+    "monster/biotech-giant": {
+      "abilities": {
+        "cha": 4,
+        "con": 2,
+        "dex": 2,
+        "int": 7,
+        "str": 1,
+        "wis": 4
+      },
+      "armor_class": 30,
+      "condition_immunities": [],
+      "damage_immunities": [
+        "electricity"
+      ],
+      "damage_resistances": [
+        "poison 10"
+      ],
+      "damage_vulnerabilities": [
+        "fire 10"
+      ],
+      "hit_points": {
+        "average": 195,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "common, jotun",
+          "fr": "common, jotun"
+        },
+        "understands": []
+      },
+      "level": 11,
+      "name": {
+        "en": "Biotech Giant",
+        "fr": "Biotech Giant"
+      },
+      "perception": 23,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 21,
+        "reflex": 19,
+        "will": 21
+      },
+      "size_cells": 2,
+      "skills": {
+        "athletics": 18,
+        "computers": 22,
+        "crafting": 22,
+        "medicine": 23,
+        "nature": 21,
+        "society": 18
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 20,
+        "fly": null,
+        "swim": null,
+        "walk": 30
+      },
+      "usages": []
+    },
+    "monster/blight-drake": {
+      "abilities": {
+        "cha": 0,
+        "con": 4,
+        "dex": 2,
+        "int": 0,
+        "str": 6,
+        "wis": 2
+      },
+      "armor_class": 27,
+      "condition_immunities": [],
+      "damage_immunities": [
+        "fire",
+        "poison"
+      ],
+      "damage_resistances": [
+        "acid 10"
+      ],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 165,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "common, draconic",
+          "fr": "common, draconic"
+        },
+        "understands": []
+      },
+      "level": 9,
+      "name": {
+        "en": "Blight Drake",
+        "fr": "Blight Drake"
+      },
+      "perception": 17,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 21,
+        "reflex": 18,
+        "will": 15
+      },
+      "size_cells": 2,
+      "skills": {
+        "acrobatics": 19,
+        "athletics": 20,
+        "intimidation": 14,
+        "stealth": 16,
+        "survival": 16
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 50,
+        "swim": null,
+        "walk": 20
+      },
+      "usages": []
+    },
+    "monster/cloud-ray": {
+      "abilities": {
+        "cha": -1,
+        "con": 3,
+        "dex": 6,
+        "int": -4,
+        "str": 8,
+        "wis": 4
+      },
+      "armor_class": 34,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "electricity 12"
+      ],
+      "damage_vulnerabilities": [
+        "fire 12"
+      ],
+      "hit_points": {
+        "average": 180,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 13,
+      "name": {
+        "en": "Cloud Ray",
+        "fr": "Cloud Ray"
+      },
+      "perception": 21,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 22,
+        "reflex": 26,
+        "will": 19
+      },
+      "size_cells": 4,
+      "skills": {
+        "acrobatics": 25,
+        "athletics": 27,
+        "stealth": 23
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 80,
+        "swim": null,
+        "walk": 5
+      },
+      "usages": []
+    },
+    "monster/cloud-skate": {
+      "abilities": {
+        "cha": -1,
+        "con": 1,
+        "dex": 5,
+        "int": -4,
+        "str": 3,
+        "wis": 2
+      },
+      "armor_class": 24,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "electricity 6"
+      ],
+      "damage_vulnerabilities": [
+        "fire 6"
+      ],
+      "hit_points": {
+        "average": 93,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 6,
+      "name": {
+        "en": "Cloud Skate",
+        "fr": "Cloud Skate"
+      },
+      "perception": 12,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 15,
+        "reflex": 17,
+        "will": 10
+      },
+      "size_cells": 2,
+      "skills": {
+        "acrobatics": 13,
+        "athletics": 15,
+        "stealth": 13
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 75,
+        "swim": null,
+        "walk": 5
+      },
+      "usages": []
+    },
+    "monster/cybernetic-zombie": {
+      "abilities": {
+        "cha": -2,
+        "con": 3,
+        "dex": 4,
+        "int": -5,
+        "str": 2,
+        "wis": 0
+      },
+      "armor_class": 15,
+      "condition_immunities": [
+        "condition/paralyzed",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "death-effects",
+        "disease",
+        "mental",
+        "poison"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "electricity 10",
+        "slashing 10"
+      ],
+      "hit_points": {
+        "average": 40,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": -1,
+      "name": {
+        "en": "Cybernetic Zombie",
+        "fr": "Cybernetic Zombie"
+      },
+      "perception": 3,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 5,
+        "reflex": 6,
+        "will": 2
+      },
+      "size_cells": 1,
+      "skills": {
+        "athletics": 5
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 20
+      },
+      "usages": []
+    },
+    "monster/demolition-class-assassin-robot": {
+      "abilities": {
+        "cha": 1,
+        "con": 4,
+        "dex": 3,
+        "int": 2,
+        "str": 5,
+        "wis": -3
+      },
+      "armor_class": 21,
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "void",
+        "vitality"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "electricity 6"
+      ],
+      "hit_points": {
+        "average": 95,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 5,
+      "name": {
+        "en": "Demolition-Class Assassin Robot",
+        "fr": "Demolition-Class Assassin Robot"
+      },
+      "perception": 15,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 15,
+        "reflex": 12,
+        "will": 7
+      },
+      "size_cells": 1,
+      "skills": {
+        "athletics": 13,
+        "deception": 13,
+        "stealth": 12,
+        "survival": 12
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 40
+      },
+      "usages": []
+    },
+    "monster/dust-manta": {
+      "abilities": {
+        "cha": 0,
+        "con": 3,
+        "dex": 5,
+        "int": -1,
+        "str": 4,
+        "wis": 4
+      },
+      "armor_class": 23,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 90,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 6,
+      "name": {
+        "en": "Dust Manta",
+        "fr": "Dust Manta"
+      },
+      "perception": 14,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 13,
+        "reflex": 17,
+        "will": 11
+      },
+      "size_cells": 2,
+      "skills": {
+        "acrobatics": 15,
+        "athletics": 13,
+        "stealth": 18,
+        "survival": 13
+      },
+      "speed": {
+        "burrow": 40,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 15
+      },
+      "usages": []
+    },
+    "monster/dust-worm": {
+      "abilities": {
+        "cha": -1,
+        "con": 5,
+        "dex": 4,
+        "int": -2,
+        "str": 6,
+        "wis": 2
+      },
+      "armor_class": 26,
+      "condition_immunities": [
+        "condition/paralyzed"
+      ],
+      "damage_immunities": [
+        "radiation",
+        "sleep"
+      ],
+      "damage_resistances": [
+        "cold 10",
+        "fire 5"
+      ],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 137,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 8,
+      "name": {
+        "en": "Dust Worm",
+        "fr": "Dust Worm"
+      },
+      "perception": 16,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 20,
+        "reflex": 15,
+        "will": 13
+      },
+      "size_cells": 2,
+      "skills": {
+        "athletics": 18,
+        "stealth": 13,
+        "survival": 16
+      },
+      "speed": {
+        "burrow": 30,
+        "climb": null,
+        "fly": null,
+        "swim": 40,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/electrovore": {
+      "abilities": {
+        "cha": -1,
+        "con": 1,
+        "dex": 4,
+        "int": -3,
+        "str": 2,
+        "wis": 1
+      },
+      "armor_class": 17,
+      "condition_immunities": [],
+      "damage_immunities": [
+        "electricity"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 30,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 2,
+      "name": {
+        "en": "Electrovore",
+        "fr": "Electrovore"
+      },
+      "perception": 7,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 7,
+        "reflex": 10,
+        "will": 5
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 8,
+        "athletics": 6,
+        "stealth": 8,
+        "survival": 5
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 20,
+        "swim": null,
+        "walk": 20
+      },
+      "usages": []
+    },
+    "monster/elimination-class-assassin-robot": {
+      "abilities": {
+        "cha": 1,
+        "con": 4,
+        "dex": 6,
+        "int": 1,
+        "str": 3,
+        "wis": -3
+      },
+      "armor_class": 27,
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "void",
+        "vitality"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "electricity 10"
+      ],
+      "hit_points": {
+        "average": 190,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 9,
+      "name": {
+        "en": "Elimination-Class Assassin Robot",
+        "fr": "Elimination-Class Assassin Robot"
+      },
+      "perception": 21,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 18,
+        "reflex": 21,
+        "will": 15
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 18,
+        "deception": 20,
+        "stealth": 20,
+        "survival": 18
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 40,
+        "fly": null,
+        "swim": null,
+        "walk": 40
+      },
+      "usages": []
+    },
+    "monster/ferrofluid-ooze": {
+      "abilities": {
+        "cha": 0,
+        "con": 1,
+        "dex": 2,
+        "int": -5,
+        "str": 4,
+        "wis": 0
+      },
+      "armor_class": 13,
+      "condition_immunities": [
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "critical-hits",
+        "precision",
+        "visual"
+      ],
+      "damage_resistances": [
+        "electricity 3",
+        "physical 3"
+      ],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 60,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 2,
+      "name": {
+        "en": "Ferrofluid Ooze",
+        "fr": "Ferrofluid Ooze"
+      },
+      "perception": 8,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 11,
+        "reflex": 2,
+        "will": 4
+      },
+      "size_cells": 1,
+      "skills": {
+        "athletics": 9,
+        "stealth": 7
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 20,
+        "fly": null,
+        "swim": null,
+        "walk": 20
+      },
+      "usages": []
+    },
+    "monster/flayer-leech": {
+      "abilities": {
+        "cha": 1,
+        "con": 2,
+        "dex": 5,
+        "int": -3,
+        "str": 3,
+        "wis": 0
+      },
+      "armor_class": 21,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 55,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 4,
+      "name": {
+        "en": "Flayer Leech",
+        "fr": "Flayer Leech"
+      },
+      "perception": 11,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 14,
+        "reflex": 11,
+        "will": 8
+      },
+      "size_cells": 1,
+      "skills": {
+        "athletics": 10,
+        "stealth": 14
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/glass-serpent": {
+      "abilities": {
+        "cha": 0,
+        "con": 2,
+        "dex": 4,
+        "int": -4,
+        "str": 5,
+        "wis": 1
+      },
+      "armor_class": 21,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 72,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 5,
+      "name": {
+        "en": "Glass Serpent",
+        "fr": "Glass Serpent"
+      },
+      "perception": 14,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 11,
+        "reflex": 11,
+        "will": 8
+      },
+      "size_cells": 3,
+      "skills": {
+        "acrobatics": 11,
+        "athletics": 14,
+        "stealth": 13
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 30,
+        "fly": null,
+        "swim": 30,
+        "walk": 45
+      },
+      "usages": []
+    },
+    "monster/hardlight-havoc": {
+      "abilities": {
+        "cha": 0,
+        "con": 3,
+        "dex": 2,
+        "int": 2,
+        "str": 5,
+        "wis": 1
+      },
+      "armor_class": 21,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "physical 4"
+      ],
+      "damage_vulnerabilities": [
+        "electricity 4",
+        "force 4"
+      ],
+      "hit_points": {
+        "average": 76,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "common",
+          "fr": "common"
+        },
+        "understands": []
+      },
+      "level": 5,
+      "name": {
+        "en": "Hardlight Havoc",
+        "fr": "Hardlight Havoc"
+      },
+      "perception": 12,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 14,
+        "reflex": 11,
+        "will": 8
+      },
+      "size_cells": 2,
+      "skills": {
+        "athletics": 14,
+        "intimidation": 13,
+        "society": 11
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/hardlight-mascot": {
+      "abilities": {
+        "cha": 4,
+        "con": 2,
+        "dex": 3,
+        "int": -1,
+        "str": 2,
+        "wis": 0
+      },
+      "armor_class": 18,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "physical 3"
+      ],
+      "damage_vulnerabilities": [
+        "electricity 3",
+        "force 3"
+      ],
+      "hit_points": {
+        "average": 45,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "common",
+          "fr": "common"
+        },
+        "understands": []
+      },
+      "level": 3,
+      "name": {
+        "en": "Hardlight Mascot",
+        "fr": "Hardlight Mascot"
+      },
+      "perception": 9,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 7,
+        "reflex": 10,
+        "will": 11
+      },
+      "size_cells": 1,
+      "skills": {
+        "athletics": 10,
+        "performance": 11,
+        "society": 6,
+        "stealth": 8
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/hardlight-scamp": {
+      "abilities": {
+        "cha": 4,
+        "con": 0,
+        "dex": 4,
+        "int": -1,
+        "str": 0,
+        "wis": 2
+      },
+      "armor_class": 15,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "physical 2"
+      ],
+      "damage_vulnerabilities": [
+        "electricity 2",
+        "force 2"
+      ],
+      "hit_points": {
+        "average": 16,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "common",
+          "fr": "common"
+        },
+        "understands": []
+      },
+      "level": 1,
+      "name": {
+        "en": "Hardlight Scamp",
+        "fr": "Hardlight Scamp"
+      },
+      "perception": 3,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 2,
+        "reflex": 7,
+        "will": 5
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 7,
+        "performance": 7,
+        "society": 3,
+        "stealth": 7
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 30,
+        "swim": null,
+        "walk": 20
+      },
+      "usages": []
+    },
+    "monster/irradiated-undead-charger": {
+      "abilities": {
+        "cha": 0,
+        "con": 4,
+        "dex": 2,
+        "int": -5,
+        "str": 4,
+        "wis": 2
+      },
+      "armor_class": 25,
+      "condition_immunities": [
+        "condition/paralyzed",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "mental",
+        "poison",
+        "radiation"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 165,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 8,
+      "name": {
+        "en": "Irradiated Undead Charger",
+        "fr": "Irradiated Undead Charger"
+      },
+      "perception": 15,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 21,
+        "reflex": 13,
+        "will": 15
+      },
+      "size_cells": 2,
+      "skills": {
+        "athletics": 18
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 30
+      },
+      "usages": []
+    },
+    "monster/line-class-soldier-robot": {
+      "abilities": {
+        "cha": 0,
+        "con": 2,
+        "dex": 4,
+        "int": -1,
+        "str": 3,
+        "wis": 1
+      },
+      "armor_class": 17,
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "vitality",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "electricity 5"
+      ],
+      "hit_points": {
+        "average": 56,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 3,
+      "name": {
+        "en": "Line-Class Soldier Robot",
+        "fr": "Line-Class Soldier Robot"
+      },
+      "perception": 6,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 12,
+        "reflex": 9,
+        "will": 5
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 10,
+        "athletics": 9
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 30
+      },
+      "usages": []
+    },
+    "monster/malevolent-ai": {
+      "abilities": {
+        "cha": 6,
+        "con": 0,
+        "dex": -5,
+        "int": 9,
+        "str": -5,
+        "wis": 8
+      },
+      "armor_class": 37,
+      "condition_immunities": [],
+      "damage_immunities": [
+        "radiation"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 200,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 15,
+      "name": {
+        "en": "Malevolent AI",
+        "fr": "Malevolent AI"
+      },
+      "perception": 29,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 26,
+        "reflex": 20,
+        "will": 32
+      },
+      "size_cells": 1,
+      "skills": {
+        "computers": 33,
+        "deception": 24,
+        "diplomacy": 21,
+        "intimidation": 25,
+        "medicine": 25,
+        "nature": 21,
+        "piloting": 25,
+        "society": 27,
+        "stealth": 18
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 0
+      },
+      "usages": []
+    },
+    "monster/moon-giant": {
+      "abilities": {
+        "cha": 3,
+        "con": 6,
+        "dex": 5,
+        "int": 4,
+        "str": 4,
+        "wis": 6
+      },
+      "armor_class": 36,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [
+        "cold 15",
+        "fire 15"
+      ],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 290,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "common, jotun",
+          "fr": "common, jotun"
+        },
+        "understands": []
+      },
+      "level": 15,
+      "name": {
+        "en": "Moon Giant",
+        "fr": "Moon Giant"
+      },
+      "perception": 29,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 27,
+        "reflex": 22,
+        "will": 27
+      },
+      "size_cells": 3,
+      "skills": {
+        "athletics": 25,
+        "diplomacy": 26,
+        "medicine": 27,
+        "nature": 29,
+        "occultism": 27
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 40
+      },
+      "usages": []
+    },
+    "monster/mutant-troll": {
+      "abilities": {
+        "cha": -1,
+        "con": 4,
+        "dex": 0,
+        "int": 1,
+        "str": 6,
+        "wis": 3
+      },
+      "armor_class": 26,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 178,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "common, jotun",
+          "fr": "common, jotun"
+        },
+        "understands": []
+      },
+      "level": 9,
+      "name": {
+        "en": "Mutant Troll",
+        "fr": "Mutant Troll"
+      },
+      "perception": 18,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 21,
+        "reflex": 16,
+        "will": 16
+      },
+      "size_cells": 2,
+      "skills": {
+        "athletics": 21,
+        "crafting": 16,
+        "intimidation": 19,
+        "piloting": 13
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/observer-class-security-robot": {
+      "abilities": {
+        "cha": 0,
+        "con": 2,
+        "dex": 3,
+        "int": 1,
+        "str": 1,
+        "wis": 0
+      },
+      "armor_class": 15,
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "vitality",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "electricity 5"
+      ],
+      "hit_points": {
+        "average": 20,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 1,
+      "name": {
+        "en": "Observer-Class Security Robot",
+        "fr": "Observer-Class Security Robot"
+      },
+      "perception": 10,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 7,
+        "reflex": 10,
+        "will": 4
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 6,
+        "athletics": 4,
+        "computers": 4
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/plasma-ooze": {
+      "abilities": {
+        "cha": 0,
+        "con": 9,
+        "dex": 6,
+        "int": -5,
+        "str": 9,
+        "wis": 0
+      },
+      "armor_class": 32,
+      "condition_immunities": [
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "critical-hits",
+        "electricity",
+        "fire",
+        "precision",
+        "visual"
+      ],
+      "damage_resistances": [
+        "cold 10"
+      ],
+      "damage_vulnerabilities": [
+        "sonic 10"
+      ],
+      "hit_points": {
+        "average": 600,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 16,
+      "name": {
+        "en": "Plasma Ooze",
+        "fr": "Plasma Ooze"
+      },
+      "perception": 28,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 33,
+        "reflex": 25,
+        "will": 22
+      },
+      "size_cells": 4,
+      "skills": {
+        "athletics": 35,
+        "piloting": 30
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 50,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/protection-class-security-robot": {
+      "abilities": {
+        "cha": 0,
+        "con": 3,
+        "dex": 5,
+        "int": 1,
+        "str": 2,
+        "wis": 0
+      },
+      "armor_class": 20,
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "vitality",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "electricity 5"
+      ],
+      "hit_points": {
+        "average": 60,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 4,
+      "name": {
+        "en": "Protection-Class Security Robot",
+        "fr": "Protection-Class Security Robot"
+      },
+      "perception": 11,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 11,
+        "reflex": 13,
+        "will": 8
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 10,
+        "athletics": 8,
+        "computers": 8,
+        "intimidation": 12
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/ravenous-drake": {
+      "abilities": {
+        "cha": 0,
+        "con": 3,
+        "dex": 0,
+        "int": -3,
+        "str": 4,
+        "wis": 1
+      },
+      "armor_class": 18,
+      "condition_immunities": [
+        "condition/paralyzed"
+      ],
+      "damage_immunities": [
+        "sleep"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 30,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "draconic",
+          "fr": "draconic"
+        },
+        "understands": []
+      },
+      "level": 2,
+      "name": {
+        "en": "Ravenous Drake",
+        "fr": "Ravenous Drake"
+      },
+      "perception": 8,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 8,
+        "reflex": 5,
+        "will": 3
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 7,
+        "athletics": 8,
+        "stealth": 7
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 20,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/repair-class-security-robot": {
+      "abilities": {
+        "cha": 0,
+        "con": 2,
+        "dex": 3,
+        "int": 1,
+        "str": 1,
+        "wis": 0
+      },
+      "armor_class": 14,
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "electricity 1"
+      ],
+      "hit_points": {
+        "average": 8,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": -1,
+      "name": {
+        "en": "Repair-Class Security Robot",
+        "fr": "Repair-Class Security Robot"
+      },
+      "perception": 8,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 5,
+        "reflex": 8,
+        "will": 2
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 4,
+        "athletics": 2,
+        "computers": 2
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/scavenger-slime": {
+      "abilities": {
+        "cha": -2,
+        "con": 6,
+        "dex": 4,
+        "int": -5,
+        "str": 4,
+        "wis": 0
+      },
+      "armor_class": 26,
+      "condition_immunities": [
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "precision",
+        "visual"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 240,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 9,
+      "name": {
+        "en": "Scavenger Slime",
+        "fr": "Scavenger Slime"
+      },
+      "perception": 18,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 21,
+        "reflex": 17,
+        "will": 14
+      },
+      "size_cells": 2,
+      "skills": {
+        "computers": 18,
+        "crafting": 23,
+        "stealth": 20
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/scrap-rat": {
+      "abilities": {
+        "cha": -3,
+        "con": 1,
+        "dex": 3,
+        "int": -3,
+        "str": 2,
+        "wis": 1
+      },
+      "armor_class": 14,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 8,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": -1,
+      "name": {
+        "en": "Scrap Rat",
+        "fr": "Scrap Rat"
+      },
+      "perception": 7,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 5,
+        "reflex": 8,
+        "will": 2
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 4,
+        "crafting": 4,
+        "stealth": 5,
+        "thievery": 3
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/shipbreaker": {
+      "abilities": {
+        "cha": 0,
+        "con": 4,
+        "dex": 3,
+        "int": -5,
+        "str": 6,
+        "wis": 2
+      },
+      "armor_class": 25,
+      "condition_immunities": [
+        "condition/paralyzed"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "fire",
+        "poison",
+        "sleep"
+      ],
+      "damage_resistances": [
+        "piercing 8",
+        "slashing 8"
+      ],
+      "damage_vulnerabilities": [
+        "electricity 8"
+      ],
+      "hit_points": {
+        "average": 173,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 8,
+      "name": {
+        "en": "Shipbreaker",
+        "fr": "Shipbreaker"
+      },
+      "perception": 13,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 18,
+        "reflex": 15,
+        "will": 14
+      },
+      "size_cells": 3,
+      "skills": {
+        "athletics": 19,
+        "piloting": 15,
+        "survival": 15
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 60,
+        "swim": null,
+        "walk": 0
+      },
+      "usages": []
+    },
+    "monster/snoop-class-infiltrator-robot": {
+      "abilities": {
+        "cha": 1,
+        "con": 0,
+        "dex": 4,
+        "int": 3,
+        "str": 0,
+        "wis": 0
+      },
+      "armor_class": 18,
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "vitality",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "electricity 3"
+      ],
+      "hit_points": {
+        "average": 25,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 2,
+      "name": {
+        "en": "Snoop-Class Infiltrator Robot",
+        "fr": "Snoop-Class Infiltrator Robot"
+      },
+      "perception": 11,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 5,
+        "reflex": 11,
+        "will": 8
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 8,
+        "computers": 7,
+        "deception": 7,
+        "stealth": 8,
+        "thievery": 8
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 20,
+        "fly": 20,
+        "swim": null,
+        "walk": 20
+      },
+      "usages": []
+    },
+    "monster/tool-rat": {
+      "abilities": {
+        "cha": 2,
+        "con": 1,
+        "dex": 4,
+        "int": -2,
+        "str": 0,
+        "wis": 3
+      },
+      "armor_class": 18,
+      "condition_immunities": [],
+      "damage_immunities": [],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 30,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "common",
+          "fr": "common"
+        },
+        "understands": []
+      },
+      "level": 2,
+      "name": {
+        "en": "Tool Rat",
+        "fr": "Tool Rat"
+      },
+      "perception": 10,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 6,
+        "reflex": 10,
+        "will": 8
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 8,
+        "crafting": 8,
+        "stealth": 7,
+        "thievery": 5
+      },
+      "speed": {
+        "burrow": null,
+        "climb": 10,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/vanguard-class-soldier-robot": {
+      "abilities": {
+        "cha": 0,
+        "con": 4,
+        "dex": 5,
+        "int": 0,
+        "str": 8,
+        "wis": 3
+      },
+      "armor_class": 33,
+      "condition_immunities": [
+        "condition/doomed",
+        "condition/drained",
+        "condition/fatigued",
+        "condition/paralyzed",
+        "condition/sickened",
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "healing",
+        "mental",
+        "nonlethal-attacks",
+        "poison",
+        "spirit",
+        "vitality",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "electricity 10"
+      ],
+      "hit_points": {
+        "average": 270,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 13,
+      "name": {
+        "en": "Vanguard-Class Soldier Robot",
+        "fr": "Vanguard-Class Soldier Robot"
+      },
+      "perception": 25,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 26,
+        "reflex": 23,
+        "will": 20
+      },
+      "size_cells": 1,
+      "skills": {
+        "acrobatics": 24,
+        "athletics": 27
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 30
+      },
+      "usages": []
+    },
+    "monster/void-ooze": {
+      "abilities": {
+        "cha": -5,
+        "con": 6,
+        "dex": 2,
+        "int": -5,
+        "str": 4,
+        "wis": 0
+      },
+      "armor_class": 22,
+      "condition_immunities": [
+        "condition/unconscious"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "critical-hits",
+        "mental",
+        "precision",
+        "visual",
+        "void"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [],
+      "hit_points": {
+        "average": 220,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 7,
+      "name": {
+        "en": "Void Ooze",
+        "fr": "Void Ooze"
+      },
+      "perception": 15,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 17,
+        "reflex": 9,
+        "will": 11
+      },
+      "size_cells": 1,
+      "skills": {
+        "athletics": 17
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 20
+      },
+      "usages": []
+    },
+    "monster/void-zombie": {
+      "abilities": {
+        "cha": -2,
+        "con": 2,
+        "dex": -2,
+        "int": -5,
+        "str": 3,
+        "wis": 0
+      },
+      "armor_class": 13,
+      "condition_immunities": [
+        "condition/paralyzed"
+      ],
+      "damage_immunities": [
+        "bleed",
+        "death-effects",
+        "disease",
+        "poison"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "salt-water 5",
+        "slashing 2"
+      ],
+      "hit_points": {
+        "average": 26,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "",
+          "fr": ""
+        },
+        "understands": []
+      },
+      "level": 1,
+      "name": {
+        "en": "Void Zombie",
+        "fr": "Void Zombie"
+      },
+      "perception": 3,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 7,
+        "reflex": 3,
+        "will": 5
+      },
+      "size_cells": 1,
+      "skills": {
+        "athletics": 6
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": null,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    },
+    "monster/warp-troll": {
+      "abilities": {
+        "cha": 2,
+        "con": 4,
+        "dex": 2,
+        "int": 0,
+        "str": 5,
+        "wis": 2
+      },
+      "armor_class": 23,
+      "condition_immunities": [],
+      "damage_immunities": [
+        "bleed"
+      ],
+      "damage_resistances": [],
+      "damage_vulnerabilities": [
+        "sonic 5"
+      ],
+      "hit_points": {
+        "average": 110,
+        "formula": null
+      },
+      "languages": {
+        "additional": 0,
+        "all": false,
+        "notes": [],
+        "speaks": [],
+        "telepathy_feet": null,
+        "text": {
+          "en": "jotun",
+          "fr": "jotun"
+        },
+        "understands": []
+      },
+      "level": 6,
+      "name": {
+        "en": "Warp Troll",
+        "fr": "Warp Troll"
+      },
+      "perception": 14,
+      "proficiency_bonus": null,
+      "recipes": [],
+      "saving_throws": {
+        "fortitude": 16,
+        "reflex": 13,
+        "will": 11
+      },
+      "size_cells": 2,
+      "skills": {
+        "athletics": 15,
+        "intimidation": 13,
+        "survival": 11
+      },
+      "speed": {
+        "burrow": null,
+        "climb": null,
+        "fly": 25,
+        "swim": null,
+        "walk": 25
+      },
+      "usages": []
+    }
+  },
+  "recipes": {},
+  "rules": {
+    "ability_check": {
+      "entity": "action/recall-knowledge"
+    },
+    "attack_roll": {
+      "entity": "action/strike"
+    },
+    "check": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "To attempt a check, roll a d20 and add the relevant modifier. Compare the total to the DC (or to the AC for an attack roll) to find the degree of success.",
+        "fr": "Pour tenter un test, lancez un d20 et ajoutez le modificateur adéquat. Comparez le total au DD (ou à la CA pour un jet d'attaque) pour connaître le degré de réussite."
+      }
+    },
+    "degrees_of_success": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "There are four degrees of success. A total that meets or exceeds the DC is a success; exceeding it by 10 or more is a critical success. A total below the DC is a failure; falling short by 10 or more is a critical failure. A natural 20 improves the degree of success by one step, a natural 1 worsens it by one step.",
+        "fr": "Il y a quatre degrés de réussite. Un total supérieur ou égal au DD est un succès ; le dépasser de 10 ou plus est un succès critique. Un total inférieur au DD est un échec ; lui être inférieur de 10 ou plus est un échec critique. Un 20 naturel améliore le degré de réussite d'un cran, un 1 naturel l'aggrave d'un cran."
+      }
+    },
+    "modifiers": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "Bonuses and penalties are circumstance, item or status. Only the highest bonus and the worst penalty of each type apply; untyped penalties add up. There is no advantage or disadvantage.",
+        "fr": "Les bonus et malus sont de circonstance, d'objet ou de statut. Seuls le meilleur bonus et le pire malus de chaque type s'appliquent ; les malus sans type s'additionnent. Il n'y a ni avantage ni désavantage."
+      }
+    },
+    "rest": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "Resting for 8 hours restores Hit Points equal to your Constitution modifier (minimum 1) times your level, then you make your daily preparations.",
+        "fr": "Se reposer 8 heures rend des Points de vie égaux à votre modificateur de Constitution (minimum 1) multiplié par votre niveau, puis vous faites vos préparatifs quotidiens."
+      }
+    },
+    "round": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "A round lasts about 6 seconds. On your turn you have three actions and one reaction.",
+        "fr": "Un round dure environ 6 secondes. À votre tour, vous disposez de trois actions et d'une réaction."
+      }
+    },
+    "saving_throw": {
+      "attribution": "Starfinder Player Core © 2025 Paizo Inc., Authors: Jessica Catalan, Thurston Hillman, Jenny Jarzabski, Mike Kimmel, and Dustin Knight. Licensed under the ORC License.",
+      "note": {
+        "en": "Summary of the Licensed Material written by rpg-rules.",
+        "fr": "Résumé du Licensed Material rédigé et traduit par rpg-rules."
+      },
+      "source": "Starfinder Player Core (ORC License), adapted by rpg-rules",
+      "text": {
+        "en": "A saving throw is a Fortitude, Reflex or Will check against the DC of the effect.",
+        "fr": "Un jet de sauvegarde est un test de Vigueur, de Réflexes ou de Volonté contre le DD de l'effet."
+      }
+    }
+  },
+  "saves": [
+    "fortitude",
+    "reflex",
+    "will"
+  ],
+  "schema_version": "1",
+  "sha256": "70d3108b1665887b14168f14e6a5c2cc58e7a92d5a927b857a780ba577d7a9d3",
+  "system_id": "sf2e",
+  "tests": {
+    "ability_check": {
+      "target": "dc"
+    },
+    "attack_roll": {
+      "target": "ac"
+    },
+    "saving_throw": {
+      "target": "dc"
+    }
+  },
+  "time": {
+    "indefinite_kinds": [],
+    "instant_kinds": [],
+    "units": {
+      "day": {
+        "rules": [],
+        "seconds": 86400
+      },
+      "hour": {
+        "rules": [],
+        "seconds": 3600
+      },
+      "minute": {
+        "rules": [],
+        "seconds": 60
+      },
+      "rest": {
+        "rules": [
+          "rule:rest"
+        ],
+        "seconds": 28800
+      },
+      "round": {
+        "rules": [
+          "rule:round"
+        ],
+        "seconds": 6
+      }
+    }
+  },
+  "version": "1.1.0",
+  "vocabulary_version": "12",
+  "zones": {
+    "coverage_threshold": 0.4,
+    "default_cell_feet": 5,
+    "lingering_triggers": [],
+    "max_template_cells": 10000,
+    "meters_per_foot": 0.3,
+    "position": "top_left_cell",
+    "range_measure": "euclidean_from_user_space",
+    "samples_per_axis": 10,
+    "shapes": {
+      "burst": {
+        "geometry": "radius"
+      },
+      "cone": {
+        "geometry": "cone",
+        "width_ratio": 1
+      },
+      "emanation": {
+        "geometry": "emanation"
+      },
+      "line": {
+        "default_width_feet": 5,
+        "geometry": "line"
+      }
+    }
+  }
+}
