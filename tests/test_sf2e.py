@@ -31,7 +31,8 @@ def test_module_identity_license_and_english_only(client):
     assert module["system_id"] == "sf2e" and module["kernel"] == "d20_degrees" and module["languages"] == ["en"]
     assert module["name"] == "Starfinder seconde édition (Player Core)"
     provided = {facet["id"] for facet in module["facets"] if facet["provided"]}
-    assert provided == {"resolution", "action_economy", "abilities_skills", "conditions", "currency", "reference"}
+    assert provided == {"resolution", "action_economy", "abilities_skills", "conditions", "currency", "character_creation",
+                        "reference"}
     # Licence et attribution ORC dans l'enveloppe, même en français (texte anglais seulement, SR-11, SR-15).
     assert body["license"] == "ORC"
     assert "TX 9-307-067" in body["attribution"] and "Starfinder Player Core © 2025 Paizo Inc." in body["attribution"]
@@ -168,3 +169,49 @@ def test_web_pages_show_the_orc_notice(client):
             assert "TX 9-307-067" in page.text and "ORC" in page.text, (path, lang)
             assert ("Texte des règles en anglais seulement" in page.text) is (lang == "fr"), (path, lang)
     assert "anglais seulement" not in client.get("/dnd5e-srd-5.2.1", params={"lang": "fr"}).text
+
+
+ABILITIES = ("str", "dex", "con", "int", "wis", "cha")
+CREATION_TYPES = {"ancestry": 2, "heritage": 7, "background": 35, "class": 6, "feature": 68, "feat": 77, "armor": 13,
+                  "weapon": 73}
+
+
+def test_character_creation_facet_refers_to_imported_entries(client):
+    """YVE-505 : la facette de création ne cite que des entrées importées, chacune avec son nom anglais."""
+    facet = client.get(f"/api/v1/editions/{SF}/module/character_creation", params={"lang": "fr"}).json()["data"]["data"]
+    assert facet["level"] == 1 and [s["id"] for s in facet["steps"]][:4] == ["ancestry", "heritage", "background", "class"]
+    assert [r["bonus"] for r in facet["ranks"]] == [0, 2, 4, 6, 8] and facet["statistics"]["initiative"]["statistic"] == "perception"
+    assert set(facet["ancestries"]) == {"ancestry/android", "ancestry/human"}
+    assert set(facet["classes"]) == {f"class/{c}" for c in ("envoy", "mystic", "operative", "solarian", "soldier", "witchwarper")}
+    soldier = facet["classes"]["class/soldier"]
+    assert soldier["hp"] == 10 and soldier["key_attributes"] == ["con"] and soldier["perception"] == 1
+    assert soldier["saves"] == {"fortitude": 2, "reflex": 1, "will": 2} and soldier["options"]["fightingStyle"]["options"]
+    human = facet["ancestries"]["ancestry/human"]
+    assert (human["hp"], human["speed"], human["flaws"]) == (8, 25, []) and human["boosts"] == [list(ABILITIES)] * 2
+    refs = set()
+    for group in ("ancestries", "heritages", "backgrounds", "classes", "features", "feats", "armor", "weapons"):
+        for ref, value in facet[group].items():
+            refs |= {ref, *value.get("grants", []), *value.get("feats", []), *value.get("heritages", []),
+                     *value.get("features", [])}
+            refs |= {o for option in value.get("options", {}).values() for o in option["options"]}
+            assert set(value.get("affects", [])) <= {"perception", "speed", "hp", "ac", "saves", "skills", "*"}, ref
+    assert refs <= set(facet["names"])
+    for ref in sorted(refs):
+        entity = client.get(f"/api/v1/editions/{SF}/entities/{ref}").json()["data"]
+        assert entity["name"] == facet["names"][ref], ref
+
+
+def test_creation_reference_is_filtered_and_clean(client):
+    """Référence de création : anglais seul, sans balisage Foundry ni terme réservé (relecture entrée par entrée)."""
+    from rpg_rules.ingest.foundry import reserved_terms
+
+    for typ, count in CREATION_TYPES.items():
+        items = client.get(f"/api/v1/editions/{SF}/entities", params={"type": typ, "limit": 200}).json()["items"]
+        assert len(items) == count, typ
+        for item in items:
+            entity = client.get(f"/api/v1/editions/{SF}/entities/{item['id']}").json()["data"]
+            leftover = re.search(r"\[\[/|@[A-Za-z]+\[|\]\]\{|</?[a-z]+[ >/]", entity["text_md"])
+            assert leftover is None, (item["id"], leftover and leftover.group(0))
+            assert not reserved_terms(entity["name"] + "\n" + entity["text_md"]), item["id"]
+    for ref in ("ancestry/vesk", "ancestry/ysoki", "background/disciple", "armor/skyfire-armor", "weapon/doshko"):
+        assert client.get(f"/api/v1/editions/{SF}/entities/{ref}").status_code == 404, ref

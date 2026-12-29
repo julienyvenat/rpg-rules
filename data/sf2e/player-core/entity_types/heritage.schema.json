@@ -1,0 +1,34 @@
+{
+  "$id": "rpg-rules:sf2e-player-core:heritage",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ancestry": {
+      "type": "string"
+    },
+    "traits": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "ancestry",
+    "traits"
+  ],
+  "title": "heritage",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "ancestry",
+      "name": "ancestry",
+      "op": "eq",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Heritage",
+    "fr": "Héritage"
+  }
+}

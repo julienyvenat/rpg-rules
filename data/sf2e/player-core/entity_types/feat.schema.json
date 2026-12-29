@@ -1,0 +1,45 @@
+{
+  "$id": "rpg-rules:sf2e-player-core:feat",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "type": "string"
+    },
+    "level": {
+      "type": "integer"
+    },
+    "prerequisites": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "traits": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "level",
+    "category",
+    "prerequisites",
+    "traits"
+  ],
+  "title": "feat",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "category",
+      "name": "category",
+      "op": "eq",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Feat",
+    "fr": "Don"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$id": "rpg-rules:sf2e-player-core:armor",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "ac_bonus": {
+      "type": "integer"
+    },
+    "category": {
+      "type": "string"
+    },
+    "check_penalty": {
+      "type": "integer"
+    },
+    "dex_cap": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "price": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "speed_penalty": {
+      "type": "integer"
+    },
+    "strength": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "traits": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "category",
+    "ac_bonus",
+    "dex_cap",
+    "strength",
+    "speed_penalty",
+    "check_penalty",
+    "price",
+    "traits"
+  ],
+  "title": "armor",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "category",
+      "name": "category",
+      "op": "eq",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Armor",
+    "fr": "Armure"
+  }
+}

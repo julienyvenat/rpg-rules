@@ -1,7 +1,15 @@
 {
   "counts": {
     "action": 104,
-    "condition": 45
+    "ancestry": 2,
+    "armor": 13,
+    "background": 35,
+    "class": 6,
+    "condition": 45,
+    "feat": 77,
+    "feature": 68,
+    "heritage": 7,
+    "weapon": 73
   },
   "files": [
     {
@@ -297,6 +305,26 @@
       "sha256": "caa9563423af178c54fdb4d9831c545e5d4cc5e41a50366342a4c5496d38dc40"
     },
     {
+      "path": "packs/pf2e/backgrounds/artist.json",
+      "sha256": "efb25c82dbb57fd787acaeddc1dfb59392edcbdf7d11b08389ee974ea4eb29f8"
+    },
+    {
+      "path": "packs/pf2e/backgrounds/cook.json",
+      "sha256": "7c4d74f8bf1bcedc6037bcd4483d5b953b294e3f826d5e81179a97d0378c2f5f"
+    },
+    {
+      "path": "packs/pf2e/backgrounds/laborer.json",
+      "sha256": "93df06f30765b5d8649d8023b02fd96471f5323291396094264a0cafd0c27b54"
+    },
+    {
+      "path": "packs/pf2e/backgrounds/miner.json",
+      "sha256": "ceb0b197141558657cb5e62566b6bdfcd0c9f7c04abfb08a6c3a3ab2b023ddd3"
+    },
+    {
+      "path": "packs/pf2e/backgrounds/teacher.json",
+      "sha256": "f880a3ab40a266c93f0b2af5708e910168b1eb195021ada6307582a10de17747"
+    },
+    {
       "path": "packs/pf2e/conditions/blinded.json",
       "sha256": "68b3f7dd973c35ab21c7acce1bf60e8188b658991a181aba78b2af7bc8d39b12"
     },
@@ -465,6 +493,98 @@
       "sha256": "faa450fc9db05c5fca6cefa67862f3651186d7941bef498d18d9270163f046fb"
     },
     {
+      "path": "packs/pf2e/feats/ancestry/human/level-1/cooperative-nature.json",
+      "sha256": "3f797a6e7d27a6f2ca14ee6c70a92e16d264c739c122b0e6a6abf567035886ea"
+    },
+    {
+      "path": "packs/pf2e/feats/ancestry/human/level-1/general-training.json",
+      "sha256": "8bb1e3c095ea37a092df78183537b299cd5a337054cf669251096f67c9fd6ac6"
+    },
+    {
+      "path": "packs/pf2e/feats/ancestry/human/level-1/natural-ambition.json",
+      "sha256": "4c8131cf784e6419879669c08bab1c6c1c0ce09789e9d267794a249e70e5d61f"
+    },
+    {
+      "path": "packs/pf2e/feats/ancestry/human/level-1/natural-skill.json",
+      "sha256": "6722486bc42bd1b2bd4eedfd3770f1d90e7d33da623b49068a359a9795b0d2ee"
+    },
+    {
+      "path": "packs/pf2e/feats/general/level-1/incredible-initiative.json",
+      "sha256": "2b339fc1dea74431507fc01c91420c951f4c37e9f7b46ad0b728bdd84049f97b"
+    },
+    {
+      "path": "packs/pf2e/feats/general/level-1/shield-block.json",
+      "sha256": "6f2d53eae7c3d33afe62e4745019e79af9de34cf984d7af96c4599f05a9f8a9e"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/additional-lore.json",
+      "sha256": "c6e95982241828a8f7895df8f3d03f086820ddaab94dc3501d88770d53c9b023"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/assurance.json",
+      "sha256": "ba7d9914296c3eb58d2d2d2b8db4a7036755e26c6a85d5819df1dddd84c852b1"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/charming-liar.json",
+      "sha256": "6576c2e6063770aa0d56147d43b336e2c0843fb6c4688a2593e4004a1fd2f1e2"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/dubious-knowledge.json",
+      "sha256": "ffe03c13562cf7c136692050101789d4674f225ae6a33ed8b27f420675252377"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/experienced-professional.json",
+      "sha256": "b36e0d12bae7fda8bfd1afbff2787fbc3eac63d09ddc90bbc2fb302f9a57755b"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/experienced-smuggler.json",
+      "sha256": "3434e3d937f542a45da873028c83bace5b9c390eb0d232a97191c928e0a1e484"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/experienced-tracker.json",
+      "sha256": "07e884a32cbc7787ad5f9a9b0652c525696166b7ef1fe8d9e7811f66869b8724"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/group-coercion.json",
+      "sha256": "e5aec78573e7e6ba77ab758a5927e4c0cb5e2acc9ed4a42f92c90e66f9c105d5"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/group-impression.json",
+      "sha256": "79d4577d925d192e2534eb31e08cb1c34b2f8ebb951135be1c64b9c94882c9d0"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/hefty-hauler.json",
+      "sha256": "580754c4ac34177e175a5d121d2fd2fd995fc267003c4a2ba13789ce499a527f"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/impressive-performance.json",
+      "sha256": "debdc097516df901def309696eaf125e77e6c2cc59d53e7a835155dd64d9d885"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/lie-to-me.json",
+      "sha256": "d4f3ca3689baf1ea83829d6fe5a8eaf56fc45f03aae430428bbc47d6d5c780c4"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/multilingual.json",
+      "sha256": "81836117ee763247dbfb3957da8201642c69393bc98a881751a2e3291b346f03"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/quick-jump.json",
+      "sha256": "aead8e8f2290e0f09f663f683efeb2cfa4a95dee322d6623a181fb1be419ea34"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/schooled-in-secrets.json",
+      "sha256": "b29e0b3e6e8ba37b95f2a6ce51203b846da877e5cd1afc4cf356d71106ea4e66"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/streetwise.json",
+      "sha256": "ed05b157c0efffc6153a1672a6c44fa59e7fcb50fc03ac221bd5ebebdcd3b20c"
+    },
+    {
+      "path": "packs/pf2e/feats/skill/level-1/train-animal.json",
+      "sha256": "986f01589a2ebaa1ae472bb741cd4a35a29f1427eb9ebb56232bcb774eba791c"
+    },
+    {
       "path": "packs/sf2e/actions/basic/area-fire.json",
       "sha256": "e2b1c66638fc8df9fea811d59d4c31306293fc2b2435787ddcc89919fb2e1001"
     },
@@ -487,6 +607,86 @@
     {
       "path": "packs/sf2e/actions/basic/switch-hands.json",
       "sha256": "5a00282e0b20e5831b05241d1ac1553a8b0176d02711bc905d82f84c538a279b"
+    },
+    {
+      "path": "packs/sf2e/actions/class/envoy/coordinated-ambush.json",
+      "sha256": "9d103136364a66e5c83fe6a8a3feecf2b11330e9f140ccc7032915be57535141"
+    },
+    {
+      "path": "packs/sf2e/actions/class/envoy/dance-partner.json",
+      "sha256": "c2eadc43411459cb6292f6c7fa80428c44e935633b90d6ae53698f5243ed0f0d"
+    },
+    {
+      "path": "packs/sf2e/actions/class/envoy/digital-assessment.json",
+      "sha256": "93d2bdb791c7b29dc9954fc0cb4fbc1ec8f2467691ea4f76219b5b1583c48006"
+    },
+    {
+      "path": "packs/sf2e/actions/class/envoy/get-em.json",
+      "sha256": "2bc6113cf0e90c46832d68276bcc281849d3734be9eeb065da27db3b98176562"
+    },
+    {
+      "path": "packs/sf2e/actions/class/envoy/into-position.json",
+      "sha256": "fca3d5aefc2130b19b03fcd21729d9dd49a0ed3c7f7a9ea1704fceb2b9a57ee7"
+    },
+    {
+      "path": "packs/sf2e/actions/class/envoy/keep-on-keeping-on.json",
+      "sha256": "ca5d710ecf8f1fa599442f3ae5995a5ff1c17f2b88861868788db8f7e4ca0143"
+    },
+    {
+      "path": "packs/sf2e/actions/class/envoy/ready-arms.json",
+      "sha256": "3c5f77e45bb50ab20cb782520a2ed312fe9648b834493d5e20d126c5c4ec22b9"
+    },
+    {
+      "path": "packs/sf2e/actions/class/mystic/transfer-vitality.json",
+      "sha256": "324c7cda4f9d81617f1883ca8828d46600f7626505e1d6f56de6228d0a3447e8"
+    },
+    {
+      "path": "packs/sf2e/actions/class/mystic/umbral-stride.json",
+      "sha256": "9c3365b70e004606b3ade140fc86b2518139128dacbe7456c32ae033e3a5b576"
+    },
+    {
+      "path": "packs/sf2e/actions/class/operative/aim.json",
+      "sha256": "b4fc53906f1f8baca9bd2e7535bc57ed596d56fdc1429446c178853e441be5ef"
+    },
+    {
+      "path": "packs/sf2e/actions/class/operative/ghost-tap.json",
+      "sha256": "554a153447787ce0aea158621f3cbbbded16f3da6b765ea032250864e52a885b"
+    },
+    {
+      "path": "packs/sf2e/actions/class/operative/overwhelming-strike.json",
+      "sha256": "3c4cb0c6d83b7c46c9c8e7112764d7ddce20f2610e3d3a56aaf9e9e2a694b596"
+    },
+    {
+      "path": "packs/sf2e/actions/class/operative/reactive-step.json",
+      "sha256": "b78a3af3ca08b273dd6a571d482dd3bfa788084d73633a12cc362df6955f0a7d"
+    },
+    {
+      "path": "packs/sf2e/actions/class/operative/sabotage.json",
+      "sha256": "ed42828fb3eef6f6f807b14bb631a76ef0a942b6b09badad09017c49e75a0db6"
+    },
+    {
+      "path": "packs/sf2e/actions/class/solarian/attune.json",
+      "sha256": "635c8ee42715c548cd491517d76b961dda2837052a8f23f48d3f5664c1d85c60"
+    },
+    {
+      "path": "packs/sf2e/actions/class/solarian/nimbus-surge.json",
+      "sha256": "7775b22a58dc4926a70223c5f934d2b6bbec699c7740ca06073e4ebcb553c358"
+    },
+    {
+      "path": "packs/sf2e/actions/class/solarian/re-forge-solar-weapon.json",
+      "sha256": "f7106c03dab6fa79d9d28253d9b81777af16a577de7f9ca8b32556c8f7ae9e93"
+    },
+    {
+      "path": "packs/sf2e/actions/class/soldier/oppressive-presence.json",
+      "sha256": "6db046f62bd851f16128fe9a875a3ed15c4b632816a5b59ce1eed65772d20438"
+    },
+    {
+      "path": "packs/sf2e/actions/class/witchwarper/quantum-pulse.json",
+      "sha256": "5e8c9a334cae7eb4baa474afb5d353e0668d751699f70c0405c0d30c907e4752"
+    },
+    {
+      "path": "packs/sf2e/actions/class/witchwarper/warp-reality.json",
+      "sha256": "eacee5741ee8921142ba2aaeec41670fea3d4f098c6b6ff3067eafdb27626b6c"
     },
     {
       "path": "packs/sf2e/actions/downtime/craft.json",
@@ -597,6 +797,366 @@
       "sha256": "ee9d68ca6090e14bb549326fda2e4b1ccb09c15430eb35d0bb06eacb4374efba"
     },
     {
+      "path": "packs/sf2e/ancestries/android.json",
+      "sha256": "6fc9584d3142e3813ff6daf59c53a2670b66629a285a93473688ea638240cf92"
+    },
+    {
+      "path": "packs/sf2e/ancestries/human.json",
+      "sha256": "66163377c5ba0acd339ff61d0d78897a0cd2286eecee9c3bad167e2ba70135eb"
+    },
+    {
+      "path": "packs/sf2e/ancestry-features/shared/limited-telepathy.json",
+      "sha256": "29b0db7a4a83e1bdec2b9c3d6f261273c4bad285f8fea9fd1ce0808ae5681a01"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/athlete.json",
+      "sha256": "e3d3287968cb0c3c5a5283959e8926e211818668afd36143776b5c60d5dee332"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/bounty-hunter.json",
+      "sha256": "783a3f64da4e40cb107724916094049520174aa7c2bf3f9f521b085c3a21c435"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/brutaris-player.json",
+      "sha256": "e15d857ac675c1b85adfdb9dc71c8af6e2bebfb58b1ba573cafcf0eb529b64de"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/city-slicker.json",
+      "sha256": "13ea8fbc52decedd0e2b0ae50dc426d53028d3399f36ca1da17c028c82cdf3d6"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/cleaner.json",
+      "sha256": "c06a14b4bcb6af118a6fc52d4815f45bb6379ff7dbdc0b9c29715b916da1aa17"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/comedian.json",
+      "sha256": "41845639ea24be6d125d8a538e0bce1fcebdfaa64addfa2ed377224238039de5"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/corporate-agent.json",
+      "sha256": "a306124d9f164bc732961d0d7f6f689b6f43d4eac3a85aec815ca5581523283e"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/cyberborn.json",
+      "sha256": "f32c2a8e63cee886ef55eaf2edf2e39fa67c01e74a6619bf34e777a301aff34d"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/detective.json",
+      "sha256": "95da74265a66758e0d1a8aca1ba7364ae74df40733a010adaf5f95b48abf3564"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/diplomat.json",
+      "sha256": "428a6a969744fbafa9c81363fa6c7e605c355dcc368bf902a9d14bfd47b2f647"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/disciple.json",
+      "sha256": "f50096757f5fd391379e0e6beceb774ade0a3775d5d9eef84cd7465fd3548aff"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/doctor.json",
+      "sha256": "f7701f529e083e618d0cad3db121853cf826ea2dd0ca1cda0a6e8f0949a78d9c"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/dream-prophet.json",
+      "sha256": "01828fe99082a71643ea6f0e2a0ebb687da57af0d5a2d3dbd87c9933e9561b73"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/electrician.json",
+      "sha256": "5afd2dbb53d194317d1562a86f570c66cb724fdc96a2b70f8bf7219a9f748ce5"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/emissary.json",
+      "sha256": "901f28cd38c4760d067998f271ff9cf8176a1ce2523780391062b798794b2eb3"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/gambler.json",
+      "sha256": "7a0621db236bba4610bca24555a0650eec24a4f1c92b075fc2c2b52c758bfdba"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/gene-splicer.json",
+      "sha256": "aca1f0d301ecdd33ea7d5e579c83939309de248a826e2c3af7107af624427a9f"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/grifter.json",
+      "sha256": "a444e698ec2e3b7d42e16569cd20ac2de1c991f212accfda90b20f81423b9808"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/hacker.json",
+      "sha256": "ac1a28b09db51eb65ce250558b6eee5010d960846c02d29eb2403cf7a22a7039"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/icon.json",
+      "sha256": "60721021c09e3d155df729ddfeaaa41aecbed658edffba093f9166cd2dee517f"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/outlaw.json",
+      "sha256": "332e740eecb2e0cb825a723a616848e7be4a864aabf8baf2839d8b360b0a3be8"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/prisoner.json",
+      "sha256": "1bc8ab528be31f895889e569aad608ad2b4e192deb606d75e01178383054fe21"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/raised-by-belief.json",
+      "sha256": "b6d1365c0b93dfdf0e0cd674ee28bd8b75dfa33c2559f04f5585462154a791d3"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/recluse.json",
+      "sha256": "53b5527d2130ab593294e4c6ef8beec2e886bc0d1402832014590a2c92feaa44"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/scientist.json",
+      "sha256": "50236d75d30a73f2843e05409a17431160385c2d18e2c3db08d7063b3d42124c"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/smuggler.json",
+      "sha256": "5dd6804aa1802d9c3a2effd400f761e17212be3bf8af3dc250ff8d187d466da1"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/socialite.json",
+      "sha256": "8d34a9a02cac6beb03fb5a0f7521bf7809efbae913f4b2c73ee85be9f7df2351"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/space-pirate.json",
+      "sha256": "c365e0622430c98d61b383a02ea71e7639cc951112a17e6cd61d88312c249208"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/street-rat.json",
+      "sha256": "6493cf0b714a8eb43c54ceb783462b2e9f1c99dfcb127a33920b82403382cdec"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/tech-support.json",
+      "sha256": "a496d4e96cc28855d5ac329654db4561ae356832933f63ea1966cbc2a0e96477"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/timelost.json",
+      "sha256": "3ae43bbe6213fbc1fe036ffa581f0abcbe944c101678cb41de4a8d6604d9f41a"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/trooper.json",
+      "sha256": "62c940c7d5325baec4d5888c6a65f9c97d3a59f7fc4f2dc6751286697e5a855f"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/vidgamer.json",
+      "sha256": "dfc95e043dac9a9f3ce42e28865d85ee9c8f5c33eb699d6451aabda9b7b4acc7"
+    },
+    {
+      "path": "packs/sf2e/class-features/envoy/envoy-directives.json",
+      "sha256": "250cf91f025db18b249f342817a41eae242ed0cb8a90fa7c1fb891d0e62b2c3a"
+    },
+    {
+      "path": "packs/sf2e/class-features/envoy/leadership-style.json",
+      "sha256": "614f0af0973ada366f69f688ffc1a3306ef7773daeca185af95ae3a0fdb6dc8a"
+    },
+    {
+      "path": "packs/sf2e/class-features/envoy/leadership-styles/from-the-front.json",
+      "sha256": "efaba9080ec321e7b9115953a88672b05c8b7ea35bf71a1b9192dd9f86b12bac"
+    },
+    {
+      "path": "packs/sf2e/class-features/envoy/leadership-styles/from-the-shadows.json",
+      "sha256": "f569852a1b52994f7d18d3c53b8130bfacfb4322728eff599fad1b6d243a9a00"
+    },
+    {
+      "path": "packs/sf2e/class-features/envoy/leadership-styles/guns-blazing.json",
+      "sha256": "adef61da0078f940ad34a4ee7cdfc8445755cb8398974d3b2bcdf36ba6153651"
+    },
+    {
+      "path": "packs/sf2e/class-features/envoy/leadership-styles/in-the-spotlight.json",
+      "sha256": "534bb940352221447ace522e78642f874d22ea19adfa11ae22574a6d31ae3432"
+    },
+    {
+      "path": "packs/sf2e/class-features/envoy/leadership-styles/infosphere-director.json",
+      "sha256": "bd201605c695f6b014752a2de696199cdb90b310700b49dadae8c8e33a2541fc"
+    },
+    {
+      "path": "packs/sf2e/class-features/envoy/leadership-styles/through-desperate-times.json",
+      "sha256": "13eb91504e37d07afbec70b8d1f4e0a84b5c0870316cf400f5c46ae2513c7131"
+    },
+    {
+      "path": "packs/sf2e/class-features/mystic/connection.json",
+      "sha256": "7e23abf5bed6cf68acd95fa7e8a7610e4b2fed707a722ef1214b3f916fb54f9c"
+    },
+    {
+      "path": "packs/sf2e/class-features/mystic/connections/akashic.json",
+      "sha256": "34eb7b596e24c26dcd06207684a3908fb6d469ee53747f95e98be022032bada6"
+    },
+    {
+      "path": "packs/sf2e/class-features/mystic/connections/elemental.json",
+      "sha256": "c8013a62783ea427216946d02261c535cd2dc05d682edf293071ec56452fd968"
+    },
+    {
+      "path": "packs/sf2e/class-features/mystic/connections/healing.json",
+      "sha256": "c6323f38b5c309238f8a4148615c4444caa3a9d4668605e1bd1a28ff636f6356"
+    },
+    {
+      "path": "packs/sf2e/class-features/mystic/connections/rhythm.json",
+      "sha256": "a17e2762b9b750af5552f1b29e72b930905ff985d985772ae069e9a9d93a534a"
+    },
+    {
+      "path": "packs/sf2e/class-features/mystic/connections/shadow.json",
+      "sha256": "f66b4684e2999f8ec759f9454761af5ea09845e83061c3f758704f8b884006b8"
+    },
+    {
+      "path": "packs/sf2e/class-features/mystic/initial-epiphany.json",
+      "sha256": "522808869c715f4c6b047fb7a13a73990e4314ba3834a9302fa3a1bda48d8043"
+    },
+    {
+      "path": "packs/sf2e/class-features/mystic/mystic-bond.json",
+      "sha256": "1aa7c6ed5e907ca5193cb43aa8a846db801bafde48a07e99c70ca432850664a2"
+    },
+    {
+      "path": "packs/sf2e/class-features/mystic/mystic-spellcasting.json",
+      "sha256": "3a932ea924dee0f934186b32e7ab668e9e022a8b32809a1a978c387ed39db365"
+    },
+    {
+      "path": "packs/sf2e/class-features/mystic/vitality-network.json",
+      "sha256": "fc6a4aeecaad1290c7c247eaa3f2108cd326b408c7def722bca615f63f76e009"
+    },
+    {
+      "path": "packs/sf2e/class-features/operative/operatives-specialization.json",
+      "sha256": "142550d8a99a62775b4c4f70e2d2fa5bc412441113512173328eb7e730054744"
+    },
+    {
+      "path": "packs/sf2e/class-features/operative/sharpshooter.json",
+      "sha256": "a0dc5c3eb5845b96414c1412e6c167ae1f26853da729065069c704352b94fa9e"
+    },
+    {
+      "path": "packs/sf2e/class-features/operative/specializations/ghost.json",
+      "sha256": "3bc2a5e0198ed0dccb8e7c7651f6afd157748d53fb2faea6b2e1daa4aa519cee"
+    },
+    {
+      "path": "packs/sf2e/class-features/operative/specializations/infiltrator.json",
+      "sha256": "24a218de5e07367aae589eef823375dc294c0512bc5a264b76c12d4343e9b737"
+    },
+    {
+      "path": "packs/sf2e/class-features/operative/specializations/skirmisher.json",
+      "sha256": "fbe8a1b7a184d4ceeda6d4976b24418a2de8e36179861693b9b6f4ac36a3b59b"
+    },
+    {
+      "path": "packs/sf2e/class-features/operative/specializations/sniper.json",
+      "sha256": "39092d069daffd02972bb8a1a7ce640f6b5ce5366883f2a309510bae9dbac4ce"
+    },
+    {
+      "path": "packs/sf2e/class-features/operative/specializations/striker.json",
+      "sha256": "42abc87f636f81f3f68c0bba35b66be16e61e938fd8936e944f8d8f3f4033161"
+    },
+    {
+      "path": "packs/sf2e/class-features/shared/spell-repertoire.json",
+      "sha256": "d557af0433d6b7ad4de6cd24297303efd31aa103b56e166f2bdc40fd37cdde43"
+    },
+    {
+      "path": "packs/sf2e/class-features/solarian/solar-manifestations.json",
+      "sha256": "ea1e83112b3ac03be395af942ee2c7d0e8376812fbe76714c47d5d71dd68d53a"
+    },
+    {
+      "path": "packs/sf2e/class-features/solarian/stellar-attunement.json",
+      "sha256": "e18d7c29f0a7231b2f35271a60d2d87f6def903c5b11fc5e9e909333f6499a1a"
+    },
+    {
+      "path": "packs/sf2e/class-features/soldier/fighting-styles/action-hero.json",
+      "sha256": "6d2573867a35a3077a4b2fd2e62b19d79f9e1cbf39b18b960c1f458b8c833325"
+    },
+    {
+      "path": "packs/sf2e/class-features/soldier/fighting-styles/armor-storm.json",
+      "sha256": "96bcfc5b60ea97ad38f1fea76d993591cf38fff7fc2db1c3c82fae18f20d7649"
+    },
+    {
+      "path": "packs/sf2e/class-features/soldier/fighting-styles/bombard.json",
+      "sha256": "ec759db82a1db7e17295f5f81aafa2845c47cfa49c33a1b9a96beeff8d74d85f"
+    },
+    {
+      "path": "packs/sf2e/class-features/soldier/fighting-styles/close-quarters.json",
+      "sha256": "0cb7eb815c70be76727b4664876140f73ab5d69652d399d023c1c4329a185811"
+    },
+    {
+      "path": "packs/sf2e/class-features/soldier/fighting-styles/erudite-warrior.json",
+      "sha256": "2f269d30b8fb1e8b8674f1015664ef43ba733a76cc4d2ae4ccf419ff102c146a"
+    },
+    {
+      "path": "packs/sf2e/class-features/soldier/primary-target.json",
+      "sha256": "6c480416b4838a3d2f48e8414f7ec50b92e31d78dda801fd7c2e827b3dd0e28e"
+    },
+    {
+      "path": "packs/sf2e/class-features/soldier/soldier-fighting-style.json",
+      "sha256": "63376ed576827c224e0ecd86671ed5f16f0c68143c262fb7d172d7e39a02d3de"
+    },
+    {
+      "path": "packs/sf2e/class-features/soldier/suppressing-fire.json",
+      "sha256": "3c0ffc5f1d793daa578d76afafc9b9a9b42ebd80cc00f38232fca3742e5d438c"
+    },
+    {
+      "path": "packs/sf2e/class-features/soldier/walking-armory.json",
+      "sha256": "9f4f5f6d145e318dd5ad9fb51b189597480344e5dabc06c3af908f34edf9b484"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/anchor.json",
+      "sha256": "bcc4c5ab9a76168df95a86f8fe99aad9823f21586a1106ea48e38b398a79e7fd"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/anchors/core-memories.json",
+      "sha256": "eb140348a59f090d51bf90899a900dcad42d47be069218f4a74457132c036906"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/anchors/focal-point.json",
+      "sha256": "930e1c425f8ae5791aa5180f9eb63f6af417d491f787a3a4d7eefe7b514b0568"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/anchors/tangible-object.json",
+      "sha256": "fdc7027b6ee70fca134fa158a0ced9a329c8f6b775ab9dbbad3e69f924e6dd3e"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/paradox.json",
+      "sha256": "806ab6bfdf434f89804307be8136ec2e8c0787baf2bf0dc1951045d50459dea4"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/paradoxes/analyst.json",
+      "sha256": "b4f88cc2db0ec929f02300c44c2aa69edca65128a8d2227b71eafea63a4360aa"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/paradoxes/anomaly.json",
+      "sha256": "ab525251ae4cca155f5973177827a988175cade79c222be9affcd1d6d9683f54"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/paradoxes/gap-influenced.json",
+      "sha256": "d6ab131701b5c7a66b2e7469132b51d0fef1f39b6fd292ae63f6c35d89157d3c"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/paradoxes/precog.json",
+      "sha256": "28e2de6f49744d3f092dfefe76446c8669f56a0462157018a3777a9de119466a"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/quantum-field.json",
+      "sha256": "b809f40df3ebb30353763067c99fc94abc339da7175aebf7502b82e252202233"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/witchwarper-spellcasting.json",
+      "sha256": "1b695b83bbf0ffc85e39c5716384ff8caf19cfe178c68ab05459deed2ed63157"
+    },
+    {
+      "path": "packs/sf2e/classes/envoy.json",
+      "sha256": "596a733e96a93b2f221841e3d8b769ea696eab7528c08c31a49d49e5dffb3e97"
+    },
+    {
+      "path": "packs/sf2e/classes/mystic.json",
+      "sha256": "5a98c39ad7340f5be64f6d9ff86b8add7848fa060e851d5dd81445fb0c12d1e5"
+    },
+    {
+      "path": "packs/sf2e/classes/operative.json",
+      "sha256": "9b2eb371ae8562a4eaaf29f1e1dbb8262925db5050cb87bc53252ccc090b4dcb"
+    },
+    {
+      "path": "packs/sf2e/classes/solarian.json",
+      "sha256": "23e1fe6a71a4cb9611a081a24d81ea1bb9568e39a5fb60cd00c508564112e1bf"
+    },
+    {
+      "path": "packs/sf2e/classes/soldier.json",
+      "sha256": "29bb82a288af107d6a852d5234afa5c0cec7c14d2f33e87ad3aae20836735a8f"
+    },
+    {
+      "path": "packs/sf2e/classes/witchwarper.json",
+      "sha256": "cf7d8337e642aa2fd7f9b0541bffd890643031c1991b96290cd16dd280e0458a"
+    },
+    {
       "path": "packs/sf2e/conditions/glitching.json",
       "sha256": "fc3df8e81358a5ff3690f943897cff35ceb0f5eda3731a7a6bea1c97359ca3b6"
     },
@@ -607,6 +1167,894 @@
     {
       "path": "packs/sf2e/conditions/untethered.json",
       "sha256": "b92dae0c830bdf521fe3cd9eda6dcbbac27161c87357bc7ce084ad7c8fb1409c"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/armored-copi-exoskeleton.json",
+      "sha256": "b4822c61f47e2670a2e2b98550b098da1f2f4c429ab8b638d6f2458c64a8d492"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/barathu-shell.json",
+      "sha256": "e4dee3681befbcf3941d924d633bd9610b25cfc95f6b994c22e670ae9f24b02d"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/chitinous-plates.json",
+      "sha256": "252b38d57a7c9728269e05095012c16942085f33ec21ad247ba3dbabd59506a7"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/gnarefuroid-carapace.json",
+      "sha256": "2a05264faf53be58633fcd7fd34323371ae1fb7bf2687fb4de591e5c8e4d9dcb"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/hellforged-plates.json",
+      "sha256": "6b8489eeadd3d78225b01b61fdcffa6eb2b18a12830cda41f6f972b52c2962d4"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/hellforged-plates.json",
+      "sha256": "6b8489eeadd3d78225b01b61fdcffa6eb2b18a12830cda41f6f972b52c2962d4"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/urog-shell.json",
+      "sha256": "2b443515c73f00884ea7f986f44cb38ea056d948c81509f5773ab382176c0d48"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/vesk-scales.json",
+      "sha256": "780b7332329ee04596d4dfd9781a98634222464f713cb01d45a2aecdfe00d3ed"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/abadarcorp-travel-suit.json",
+      "sha256": "ea4bca78a8c7f894d975a30f6020dd8a0b5f67f663d21815a8a928c0b1a83107"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/aegis-series.json",
+      "sha256": "7aa1403e299bde2ea19a17f39ff84bb72cd6f88defa1bfa308d4049734acf789"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/archon-armor.json",
+      "sha256": "c45bbc316616b812494458034b3bb063030fadc587b63a8724291e4113999473"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/armored-coat.json",
+      "sha256": "f604fedb63856754f49bfba0830e2b76d0accb8cf33d959068b5fa4d5a536ecf"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/bonecowl-armor.json",
+      "sha256": "9d184b1af13361757e6abf621d2807dc96688081efd5ef8aff9bc36d72096d24"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/carapace-armor.json",
+      "sha256": "59974c1be27b3f85b662bd75e1fc89bdd79a49942e65bd2af28c813dd2ea195f"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/carbon-skin.json",
+      "sha256": "63ac7324ec569a911f91f2a1f51e44bfc17cbbd52779cbf4df0f0c8417f4e569"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/defiance-series.json",
+      "sha256": "63c3b1fe7cbb68813f7f432d386d402709d92bc63f84fe4597d79245366a8657"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/defrex-hide.json",
+      "sha256": "592150815d66abd8cb39fe0670e4f9293c55369492fa991df941349e3d95cea8"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/estex-suit.json",
+      "sha256": "e5f1683527874700dcd86960804f26353b7f06cbf322b23a7be488ccab0dd320"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/freebooter-armor.json",
+      "sha256": "4cbbb80ee28430ca66df30d6d56f0588f1b0c0b7f85db8b38b55d8e21a171959"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/hardlight-series.json",
+      "sha256": "30dfff9114d74858f50154f4fd3178e6a16f9b431ffb71fd2f9294b88c6713ea"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/hidden-soldier-armor.json",
+      "sha256": "535846cab01d0b92605fa522707a95ba0b8b5148a63e327e8ce0f7bdb6fd01f2"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/kyokor-plating.json",
+      "sha256": "32c560a215ef2740099bddac60b72869834c8112fb8222ae7a6cb342ca99b4fe"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/lucidity-shawl.json",
+      "sha256": "00c1c4249ae2ac5ac9de48c63998e9b46fe6eb07f127381749cb00fd4adfbcfa"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/mageplate.json",
+      "sha256": "d64f3d0d1b94933e132353e60a34b85ea0e4b81b5261dccedbc7fbb47c6b9091"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/microcord-armor.json",
+      "sha256": "d484ea532cd76f75ec6090cce57f3cffe572de2aafe40602f4cca79b0e050ed9"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/nanosuit.json",
+      "sha256": "6bd4e25484a2444d9c29846b826d609a5f0d44edca67771e578fc928e60fbad8"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/quilted-armor.json",
+      "sha256": "1f5e4fabfeb98abe258e58c4dbcce6ba9a6376c4ecd05449563785987004cd90"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/second-skin.json",
+      "sha256": "50f126336144d242c77fea1715d5061ef135db76c7d963159f9957954e0a68f2"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/shotalashu-armor.json",
+      "sha256": "8a2598e1eb8a2b205653a807983365bdeed927c1ec45712df8af6f5a77bada44"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/skyfire-armor.json",
+      "sha256": "d195cd2f0eb1a479b2df6cfa891294a390dcd4993cc0eb2a34de1ec9a378f969"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/swarmsuit.json",
+      "sha256": "550f786256e8dc255375d4aab2a7ea632e9df9614695f4cba8fc441d271e1aad"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/tempweave.json",
+      "sha256": "71bc43e6850b129cf084701bea67e9b19c99706e72cfe8053c04c20cebc48d3d"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/thinplate.json",
+      "sha256": "23c13b9d235d2a714cc80631d8f66096b80087bb51d9c8f54a031c984fe06332"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/veskarium-brigandine.json",
+      "sha256": "32221d0d6413b217f7dc5acf14b0815adbd45b26fc68c5f03c48d126e7df88b8"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/veskarium-imperial-plate.json",
+      "sha256": "dfd21663663626f5e22922d7fa81fc64ae8d6cc4693af334286462298aca33fa"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/antimagic-grenade-commercial.json",
+      "sha256": "54abbf601e55193b03adf079d9394736e2782f6c42f9831409e1085837abc9df"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/aural-grenade-commercial.json",
+      "sha256": "41016b1eea44c52ad7217d4de76d0db1d060ec4f44ecdcb46c0cc89a02bce8ac"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/corrosive-grenade-commercial.json",
+      "sha256": "7ef0c284d6508d12cacbf318908ab9850602ca00d8885010b172c2c1c04ebef9"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/electromag-grenade-commercial.json",
+      "sha256": "37016e6092653a8897cb0446c464ead4d48d236ffb4d0f09700e6b6ee30532fd"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/flash-grenade-commercial.json",
+      "sha256": "e365a2340c424d3e1861d36da050f42fffd1229a98a6930198cf99dc3e3473f6"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/frag-grenade-commercial.json",
+      "sha256": "0bba5125b8dca43351061072f17894165ecdec91a86c7568acfda76742342658"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/frost-grenade-commercial.json",
+      "sha256": "4a16881cf814bb7dd383c8ff3712d6bfe49a5fa7b4b83c2d984899469ebad0f5"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/glitterbomb-commercial.json",
+      "sha256": "569b5780cdba837401c2671f20063eb198bcfd9bf1765f3f2374c9868c5f8f9d"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/grenade-launcher-commercial.json",
+      "sha256": "b184fd81d36b1e84a4ac27d91ded3468d07db12997783b83d2f4ce4ab7aa7128"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/hardening-foam-grenade-commercial.json",
+      "sha256": "13da4b980b9770d41bb46fe66901bcbe251d789f4a47e6ab421c5350585dfba3"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/hologrenade-commercial.json",
+      "sha256": "dc7e6a255e1367fbe0500cdb8f6008591394a732bc209acc042f51ce59db1d6c"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/incendiary-grenade-commercial.json",
+      "sha256": "7d36360c5d2c30fb173e27b7d41d098f6fd97e369358b6cfa652acb26886a35c"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/miasmatic-grenade-commercial.json",
+      "sha256": "265731c1ad37baf223a5cf2b3da50ef8ee21c72e2a5b3a3b097895581fbed6ae"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/smoke-grenade-commercial.json",
+      "sha256": "5395c09c9fba4249c9cab3a71353a36033355d754ad3e28e8ef1aaffa881ee50"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/stickybomb-grenade-commercial.json",
+      "sha256": "75ba7bd13846033c34eb446d41690ad1c119895909dec1a3f3950a3123465cc7"
+    },
+    {
+      "path": "packs/sf2e/equipment/magic-items/hardlight-handwraps-commercial.json",
+      "sha256": "6b9ac8bca431c865c6f22c3c80c7c617a742842f398e0497550adb3d440eda90"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/acid-dart-rifle.json",
+      "sha256": "89c70bf1b7fc9a85200d66b50a1eb159d26c5b04dfece4d0610fad8549bc60cb"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/aeon-rifle.json",
+      "sha256": "8007384a1ee7bfce72018002de55ceb0aefe486e98d2cacfbb687dbb374a03fd"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/aeon-storm.json",
+      "sha256": "c56fb205cc94e0d0d25576a055a23836234c5cd43c019d576884880fe15154dd"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/arc-emitter.json",
+      "sha256": "692ec5f412bbb508b5d685ce8120d031766996073941852022329b86f9f04cb1"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/arc-pistol.json",
+      "sha256": "6c3dd87b21db7552e87fcc320fdfa32a690ffd4444f9935e37744ce1daf7a784"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/arc-rifle.json",
+      "sha256": "857f65bedc44e26c55cdf0517162451eb6a177a5f25b73c44b4b2b89ecbdce10"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/artillery-laser.json",
+      "sha256": "530f97f04011571d5e8f883dfb33dc3f006607ea189dea9546b68363e2dfcb8d"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/assassin-rifle.json",
+      "sha256": "46fa37c45fff7fae2f3252582a1730d9861d9cd4aa16075b899693c82dedaa13"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/atomic-spear.json",
+      "sha256": "5deb2110551944db0c25de5c6b303899e30261397c8206d54d6b6f9549859681"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/aucturnite-chakram.json",
+      "sha256": "e297d1e0c0e5581756f8056eb01835e5c7a4473b55fc25ce03aa6ebe26792acb"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/autotarget-rifle.json",
+      "sha256": "9d12b7d1384722f5b0a02b9b3654f227cc8d23d43600d1fab67934edbc9fac50"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/baton.json",
+      "sha256": "109e9b449720f564a305f475f5fdf0c9ce2297ebaf8537cc370fcc6e9fdba928"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/battle-ribbon.json",
+      "sha256": "20c607ce50123caafdca028544fd687dea9b878eb3e385a993622805b29e062f"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/battleglove.json",
+      "sha256": "4213c2310e1506eb89ea1d834ffba93202471186dda7e12757dd731bc30af3c1"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/battlement-doshkalani.json",
+      "sha256": "e1bee4fa2ea9e1e55a34e6e3302ac2545eee3afdd0d2f34dcd68ea67180a7a85"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/battlement-mediblocker.json",
+      "sha256": "2cf002b3fea3cb12617cba4a03eb9c45db3439227908bd84c5b892d88fa35b5b"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/battlement-spliced-geneshield.json",
+      "sha256": "1dc9760cbc212bda173d364f07e8ec677bbf54029bedb82b5862f63377a79919"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/biotic-equalizer.json",
+      "sha256": "b654fb79075d9dab3d3c6fe70506b83d5f9f847a76d7a5acab843412fe79b5cb"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/blockthrower.json",
+      "sha256": "dc9edcc18e5ff1a24659a87f3f346e3a73d0e69cc964a793687aa2c179332dfa"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/bone-scepter.json",
+      "sha256": "d3d94782a9fdaed8f6978cca0e064ade23f8d53aa1cdb16c2b5c01b44926108d"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/boom-pistol.json",
+      "sha256": "bd13e5aa50db232b534cfe0a26694e49e9ec6cfab728f0aa5deb131d5c7e74e9"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/breaching-gun.json",
+      "sha256": "a259197f99a9f3ebfea2676f98d682825fc90a14956bae0e7f41075fb4048e77"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/card-slinger.json",
+      "sha256": "8e26324928c2808823c3490d2e384b10329a7ce6b5c2a8ef9949b092b94bcff3"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/chordpocalypse.json",
+      "sha256": "9749799087a6571a572999302e23e9262624f78e5eed59d2c372b4fe635448b4"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/coil-rifle.json",
+      "sha256": "65a97c303dfe967250e9f41097dfdedc1d333eda39cff06e2bf3ac2306e30f02"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/crimson-claw.json",
+      "sha256": "0c84f044a94ccfd000a97f7b230d2ee1f762c218fb6d2d86010173d8ee165890"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/crossbolter.json",
+      "sha256": "7459861e85c9de99d143deb4cd307a1df5cc5d43a61d5d7f2ae6e9ff0e68ca38"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/cryo-carbine.json",
+      "sha256": "d130277a32cbb4e7e8345ab8a920e07d94c7181f68ad92ab60db4fba8c689e15"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/cryopike.json",
+      "sha256": "15dd93ffc7c0f1ebdd509041b530bf53496b1ed362d3c2058911118a6140d3f2"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/degeneration-derringer.json",
+      "sha256": "e2ca9a14644b0e19d3c82cee513213950c951e523d676fa6b96b15d8f6e97f8c"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/dirge-pistol.json",
+      "sha256": "3a63d6c679c0d58ecaa8023ef771af4ab9684ef6d2a8de6c26ec396decb028ed"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/disintegration-lash.json",
+      "sha256": "b0a5ef553bd81001237ddbb7cd0bc8ad021eb52cb85c570e355027f73e021db1"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/dogslicer.json",
+      "sha256": "ed9b29f470a5f34a4b723c446d5302e02c13cbcdb4374a6ddc86dce891477d6a"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/doshko.json",
+      "sha256": "c7c91fac4f48ca0a29b5c48288dfae49f460987fc20a7032b459c7de443f9f8b"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/dueling-sword.json",
+      "sha256": "caac0efe1c3a124c769e4e767e2adf21dd96b24f7b15900d94546792229f628f"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/fangblade.json",
+      "sha256": "fb0e38324e32c5bf0d04452a8ba5388426438b9855286a6fdc75905654480b69"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/flamethrower.json",
+      "sha256": "097f80422d03c87677ebad2c717cc68851688b3828d3ecc75e815dfa966815a0"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/force-needle.json",
+      "sha256": "759c8f9d535c46f85e38043daa97edb8cf52266b553c38daee5f49407a3d21c7"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/grapnel-pick.json",
+      "sha256": "e7f796f02be7a68adf27f15bfebaa1a925038f0580809dd9dbd8d748552c99d3"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/grindblade.json",
+      "sha256": "c16eb4b663fecc03b0b6fb89419ed8910b7c915df9da835179557498cd557f13"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/gyrojet-pistol.json",
+      "sha256": "3f459cda41eafa33e250b7275ecf5c8e79b2e02451fa531c941d86ae45086717"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/hammer.json",
+      "sha256": "d5c0852ff82b3d99c80c2431c71d1161332435390555cbe56e5aa91efe7ac26d"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/horsechopper.json",
+      "sha256": "05c945c996526cccd4cad2b2f4acb318e2d3ab8ee9b693a99933daa49c886f03"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/injection-rifle.json",
+      "sha256": "e884876bc4d2fde2799213a380e7468d64e9da7791388e252e98cfa884eb257b"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/ivory-chompers.json",
+      "sha256": "a96c334e8148c7b03f9164b418c2e19da59b5d5bc8d9b28e8b6917b8953706fd"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/knife.json",
+      "sha256": "92308147f335239943326687f2512d66817e57f4c8d6b902cf446945fe639933"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/laser-pistol.json",
+      "sha256": "34ed53d5086c76cb6579eb2ae173db8240e46a584bae054d022d621fba3edf7c"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/laser-rifle.json",
+      "sha256": "a688249641415ce7394243cce8947b890e134e64e0285a2ce293aeac4038bf3c"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/laserdisc.json",
+      "sha256": "a758416c6c3feb15f589796305d56842b3fc5811c1f0e42b7853834e2f1326f8"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/liquidator.json",
+      "sha256": "11a3350297896b9d4f10249233463f2717ca6aa661919b840712c9eca3379210"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/machine-gun.json",
+      "sha256": "3e6cb1d3b0678bf6c47a9723a51ce1a8bbcb2315ed3eeece7562a82da025e672"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/magnetar-rifle.json",
+      "sha256": "2412d96f122e3bcc89f9f539b8afddf07eca0ca977dfe2186b0f7fd092bf1d45"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/mass-distributed-hammer.json",
+      "sha256": "d4fc99c0602c5c53303d8331cd81699aba7c58668536f4d5d3104b1a037e6c43"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/monowhip.json",
+      "sha256": "ffe1dfd7c5c3cd8d44316bacfd0c9ddb87978b87e4ec090925c09856aad4f49d"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/nano-edge-rapier.json",
+      "sha256": "9bd647130c9fa6696e7135c56fc3bd464664aa0ab7672499f3f2ba440489dd8e"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/neural-lash.json",
+      "sha256": "3eeff3f73ec8a323b2506297b81b813fae23719dc8966e6c24238dc455f6e5bb"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/numbing-beam-pistol.json",
+      "sha256": "71500b15702a643f6a0e446523d8b76b2460f4a17791ed254a1f2da1e5fd4b32"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/numbing-beam-rifle.json",
+      "sha256": "1e0a4e620120e3319142551af1aab70239bf866b527a5bd6e2c693404a50595d"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/painglaive.json",
+      "sha256": "8ea5923910d083a7db71fd3308cf924751ec17b88d22cc330f600a653a27f3fb"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/phase-cutlass.json",
+      "sha256": "4f62286a1083c7a57d93807f4c5ee8b320579f7e9bc9dc37ad8efeee634a491c"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/plasma-cannon.json",
+      "sha256": "ebe9f9f9a68ff6042d9e55eec22424cf0c46f72d3682c1ab3ced81116b1beeb9"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/plasma-caster.json",
+      "sha256": "83dd6c041911f6cdbc93909c895bd2c56bab5f33002926030ef04a1000e5180e"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/plasma-doshko.json",
+      "sha256": "c0d39f27a40905592d40edf78a26d5bcda730bebff6cd2728920e89303b75943"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/plasma-sword.json",
+      "sha256": "3b19e6d5dd0b74696c8d0187403de36d6849bbe73a8c4ed0161b171df33dadb0"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/polyglove.json",
+      "sha256": "1743f2ad739438fc51718e96f68eb32756b016baf06511eb79089dda84fd47bf"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/psyche-pistol.json",
+      "sha256": "284e35b5e137cf4144934d363048e963ba889ffae540f5ac10d4c8cb6f360812"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/pulse-gauntlet.json",
+      "sha256": "d4eca47ae28b76d1b357f94bb711b3b675c13fa81dd54ecb862d30943061b81c"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/pulsecaster-pistol.json",
+      "sha256": "db4396e7486c65558ad41e6d9d9fa245c1b909270ddab2de8cf06a815b13b383"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/puzzleblade.json",
+      "sha256": "bb960931e561e2d2bbb76eccd5859dd51dfd8433f32be9e1f33824d310cc4db8"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/reaction-breacher.json",
+      "sha256": "42e19ce7becd34c8435e0ab1ea8182740bff5b1361eb29a226159cd449ff1244"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/replica-zo-microphone.json",
+      "sha256": "ad2c09e1b675f340a44b5bce0dc0ac34f824ca0db14d7f7e5db5312be0e6619e"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/rotating-pistol.json",
+      "sha256": "90f47b44e22956e2b193b96546a879580b3195a82ceadd8c5ca23921959f9491"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/rotolaser.json",
+      "sha256": "1ad195f47e6bed3972113d3367475b0f44f533d1a72800cecde104408ef3b0ff"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/scattergun.json",
+      "sha256": "ad40c8fcecffe6f340ab513051ea5d8bb45f4412104a8d33073b755df7671b95"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/screamer.json",
+      "sha256": "7dea7ab3c125148292d03c2eef8f06dc346a4197794864dc3871a38914944dc1"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/seeker-rifle.json",
+      "sha256": "0c24c547643885b769cf312f41c22d2421395b24e5bfc60af3faf1750a4f219e"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/semi-auto-pistol.json",
+      "sha256": "1dd31f224bb7d4178ed4bd412397035d38ce4eca2635ab8490a8ee164223e0a1"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/shirren-eye-rifle.json",
+      "sha256": "a7c26a504849c5067f0dd72fadbba132a06634872f8a82a9765ef449efbd64e1"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/shobhad-longrifle.json",
+      "sha256": "d3aca31fca7f3df8d64e4f8deab729df1dcb415bfa18e081d9bfc7d644413ab7"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/shock-pad.json",
+      "sha256": "4ca1a807642bb923670e4c769dcb7b606a9475ca00fdb9930b6babc673ab8290"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/shock-truncheon.json",
+      "sha256": "f51854e087afc4483821413509d82d0f5a0618e40d7c28b3256a11f1112c51b4"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/shooting-starknife.json",
+      "sha256": "1a53726a0ffb4a0d30bcc4672ce4492240cd3b156b16b573976e329ea249796f"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/shuriken-drone.json",
+      "sha256": "dfda1ae09be53372e64a3fd3480989f422acd3c08a2bc9470f46db0b3f90970d"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/singing-coil.json",
+      "sha256": "f5761a04ea7e90227a43d9528b0aa6a5ab5b831e1934e7b8874b85951f4c6c9d"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/singing-spear.json",
+      "sha256": "471a976f64dccf615c59f51b4707b8c4c6b84e8ae3b2dde20218f1d23c2be46b"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/skyfire-sword.json",
+      "sha256": "3abea8fd3f0e412876645d14de44850388137bcf4212f8801968590ef4595ac5"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/sonic-rifle.json",
+      "sha256": "317909ab328f289f52ff7d599372f66444b809e98ad8bddc2e699176d055cff3"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/starfall-pistol.json",
+      "sha256": "4eadc820466c055cc16cba6cc331be3737ce354795de9e9d85d4a55ba46d731f"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/stellar-cannon.json",
+      "sha256": "49c5061e3629e6f53374981652f3c0daf03604f5470a5e186e109624a788f1c9"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/streetsweeper.json",
+      "sha256": "2c1bebf54f364eb39489de7d90140d9c41bdeaad8b09b8d310db8d327ce71ca8"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/syringe-skewer.json",
+      "sha256": "70e02324ab11de2ccf201f8d67b53d76157156e6377cf600fac3777cb83d7286"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/tailblade.json",
+      "sha256": "5d7f3356ed5f8d7371c24a5a14cdcdae640f7e6fdd05381239c1169947af0e2e"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/talon.json",
+      "sha256": "3a7c660ef842a9d975690762c6581148a0642acd7f500122f66758fd63544d0d"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/thermal-dynafan.json",
+      "sha256": "2665b9e173c459137eb131836c006310e73ceb6f0d914f2b7dc433c82de1b49d"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/vertebralis-thorn.json",
+      "sha256": "f9ea0b3d7a566cb2c40c906013db52b5158f1f7663dff6f4ab8431d1f2ca162a"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/voltaic-rifle.json",
+      "sha256": "bbc7ed0ded997c88470401d3450d1cd0fe1eb2e7d2344c41af9fb799e2abcb09"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/waspslicer.json",
+      "sha256": "c1c4019b261190a008ffc923f290e3d8be2575f380c55b3bc71a605dc5436f57"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/zero-cannon.json",
+      "sha256": "88e30246bca7bc8bc02e0a2a4a6f6af58a6fbe3881d89d19d72fdf5c80a8e7d6"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/zero-knife.json",
+      "sha256": "9cde8954d0f7993ce2a8dd4a4e0ccc6d94258960e176983ecb722921d9c9ebeb"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/zero-pistol.json",
+      "sha256": "b285d0c26932fd62a7473d003182d8b592ff4ffcd6cbddfdcfdef5217ae77de9"
+    },
+    {
+      "path": "packs/sf2e/feats/ancestry/android/level-1/android-lore.json",
+      "sha256": "59470114e7ae97e674da6de94c0a4e0672a1f89d539bd9681ad6ae716a5d9e1a"
+    },
+    {
+      "path": "packs/sf2e/feats/ancestry/android/level-1/emotionless.json",
+      "sha256": "d56f09655b740303ea182e6319773fb27994e55dafd37dccf32c73fa656afd0c"
+    },
+    {
+      "path": "packs/sf2e/feats/ancestry/android/level-1/memory-recovery.json",
+      "sha256": "5fe595232f612081c4d175d82739c21962ef451a2f54ded7142c482b68b14e48"
+    },
+    {
+      "path": "packs/sf2e/feats/ancestry/android/level-1/quickened-processor.json",
+      "sha256": "464ebb2231444f766ef39c3863749740035b6fa84d1f58e22663b0756bfbe971"
+    },
+    {
+      "path": "packs/sf2e/feats/ancestry/human/level-1/adapted-augmentations.json",
+      "sha256": "433457d528a7f1afae7049e193fbcff39b699ac0a568444ac3554b3710ea3b91"
+    },
+    {
+      "path": "packs/sf2e/feats/class/envoy/level-1/go-to-ground.json",
+      "sha256": "0745979159eaafa5e38d3e81300a86d4f5ba555d958d679d668389f4ee541fe8"
+    },
+    {
+      "path": "packs/sf2e/feats/class/envoy/level-1/pardon-me.json",
+      "sha256": "70e52739d499b7f848b1aef68189700b6421dfa3ec2ea5143389db2317a48c44"
+    },
+    {
+      "path": "packs/sf2e/feats/class/envoy/level-1/quip.json",
+      "sha256": "bbe17b8c8722632d51d5185a954b0042b5edc8fd0a915ade6398fb86bcb6ab05"
+    },
+    {
+      "path": "packs/sf2e/feats/class/envoy/level-1/size-up.json",
+      "sha256": "c4a44f82a74532960b610f6a2eed0cd1e4f79d04884c1cee42b92fc96fde050c"
+    },
+    {
+      "path": "packs/sf2e/feats/class/envoy/level-1/take-em-alive.json",
+      "sha256": "cfb69702416f49f8bfb4155bd2ce1b01ca09d28aabb00b24cff7b472bab664e4"
+    },
+    {
+      "path": "packs/sf2e/feats/class/envoy/level-1/watch-out.json",
+      "sha256": "cd767e3854d04edeee90325695eb42bb455877b6a5e16dc2ea8437f00d7f25f0"
+    },
+    {
+      "path": "packs/sf2e/feats/class/operative/level-1/elusive-target.json",
+      "sha256": "1dd9f91c28b51b3ad80cec7b3f6cf7994ccb5ed07459993d39a21d42b64e6a24"
+    },
+    {
+      "path": "packs/sf2e/feats/class/operative/level-1/instinctive-aim.json",
+      "sha256": "1649fb4e51c046aa6151b68b351acc77a9e87ce3fb48727943643a4dc87e58fd"
+    },
+    {
+      "path": "packs/sf2e/feats/class/operative/level-1/keep-them-in-your-sights.json",
+      "sha256": "1430ea4afd6f060154416f64e1f23a2eab82c236fb8692c0b500f61e20400c01"
+    },
+    {
+      "path": "packs/sf2e/feats/class/operative/level-1/mobile-aim.json",
+      "sha256": "6e44871431acb53a662d109dcac1c53052f95f45ee0519b5aeea063d2143392b"
+    },
+    {
+      "path": "packs/sf2e/feats/class/operative/level-1/scope-sight.json",
+      "sha256": "04346e6989942ae3b938709683c789697024e2e1cfc4f8e256538dad540a2675"
+    },
+    {
+      "path": "packs/sf2e/feats/class/operative/level-1/tactical-advance.json",
+      "sha256": "6c54724d418f2f8efc01a6bae808831c2c50cc8503845f1341b8c6f891236995"
+    },
+    {
+      "path": "packs/sf2e/feats/class/operative/level-1/weakening-shot.json",
+      "sha256": "33b70e43463afd616ad74e753856e47799407aa47af7964f46e58c9078028b7d"
+    },
+    {
+      "path": "packs/sf2e/feats/class/shared/level-1/reach-spell.json",
+      "sha256": "52280def47dc5775b3692418a34b5adb5e35f2b8097c11e0484dd79be413d0e9"
+    },
+    {
+      "path": "packs/sf2e/feats/class/shared/level-1/widen-spell.json",
+      "sha256": "269809d9bd497ed1e47214b1e5dd8711265e2c9bf2364d4b9cd6948dc604211c"
+    },
+    {
+      "path": "packs/sf2e/feats/class/solarian/level-1/binaric-assault.json",
+      "sha256": "1b5eb1828a1d0cc13482c02b4fc4d739606ce076143472ce10799e5875f221f3"
+    },
+    {
+      "path": "packs/sf2e/feats/class/solarian/level-1/hampering-flare.json",
+      "sha256": "d080a1c20a833a29b550d48c5db280820a3efffac0e715c9f0094efb5885764d"
+    },
+    {
+      "path": "packs/sf2e/feats/class/solarian/level-1/meditative-analysis.json",
+      "sha256": "26b699325f6b2ed4b84ce4676873c57ece6a4793e702cf18f2ced6c4090ea1ae"
+    },
+    {
+      "path": "packs/sf2e/feats/class/solarian/level-1/solar-shield.json",
+      "sha256": "8391172a248f23d506f476b8ed89430a3e7a996991f4d7ba68c97dedee06b5e9"
+    },
+    {
+      "path": "packs/sf2e/feats/class/solarian/level-1/stellar-rush.json",
+      "sha256": "3d0646e7a243f84dde547a47c5b194d6b394aada2decea8093497c7026be7127"
+    },
+    {
+      "path": "packs/sf2e/feats/class/solarian/level-1/twin-weapons.json",
+      "sha256": "40bae8bc910633c5265a21400b343862d840a6f8a4d7e466bec1f62b8e1b4284"
+    },
+    {
+      "path": "packs/sf2e/feats/class/soldier/level-1/burst-of-strength.json",
+      "sha256": "487485a240947b6a02dc54c633c735f16e8193e9e14fce559b53ebc5a71438e7"
+    },
+    {
+      "path": "packs/sf2e/feats/class/soldier/level-1/pin-down.json",
+      "sha256": "c44deae44f237835cd095caeabbad18d2d2b553a5592468487c0f9fcea549ab9"
+    },
+    {
+      "path": "packs/sf2e/feats/class/soldier/level-1/quick-swap.json",
+      "sha256": "b7f485b6c743b8fa67e9ad871958e0a81c69fb584faf5410b4a0fa7488488dd5"
+    },
+    {
+      "path": "packs/sf2e/feats/class/soldier/level-1/ready-reload.json",
+      "sha256": "c05c66167c1b943ff53c906ffe9e2fd50f11b4098af145d3b6eef735e44092eb"
+    },
+    {
+      "path": "packs/sf2e/feats/class/soldier/level-1/whirling-swipe.json",
+      "sha256": "cd56a43ceeef8b3b0f07b371eaa4745862d1dc2e6a7569f1866a935fb637f769"
+    },
+    {
+      "path": "packs/sf2e/feats/class/witchwarper/level-1/anchoring-strike.json",
+      "sha256": "be9636fd7b73af63993c84f930f0bab93b1481c6e31bd509fdc38dd120b3ae43"
+    },
+    {
+      "path": "packs/sf2e/feats/class/witchwarper/level-1/debris-zone.json",
+      "sha256": "f27e3d50fef3009896ceace52c2abbed6c7ae15147335222768bb9d183036c55"
+    },
+    {
+      "path": "packs/sf2e/feats/class/witchwarper/level-1/otherworldly-spell.json",
+      "sha256": "1f0be23f13f112a8888c1ee86b7497c83569b39b7106e028bdd72e7306419dd2"
+    },
+    {
+      "path": "packs/sf2e/feats/class/witchwarper/level-1/soothing-anchor.json",
+      "sha256": "dc792e7c61952d189f2733dbb9af500b804af51d86d82b67763b365308657e69"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/battle-medicine.json",
+      "sha256": "0b42af75c2208dea58720b7a6dbf4a568c13c548662b30cbe78d582120cf611b"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/deadlift.json",
+      "sha256": "3ae86e8bb1711d79b6b901bbe5a265386e6ff17c729b3fb220d76af784b489fb"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/digital-diversion.json",
+      "sha256": "9cf681c2cd491abb6f2e239704e2e779d7708cadefd08f4cc96b725aee8d9a5d"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/electrical-engineer.json",
+      "sha256": "0bfd28cdc428af6b42577566ff7457c4c7b5c47b18438eb2e6e374ebb1ba550d"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/face-in-the-crowd.json",
+      "sha256": "587d3d775a3ec5291dca92c0d894c3b86efb48d377cbb65ff5936117c4763a14"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/favored-disguise.json",
+      "sha256": "ea114924b51d0eb8a7d7d055b9ecfa8850c9bd6cc219f59bd683cf7fd5b88bc2"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/hologram-skeptic.json",
+      "sha256": "ba7a3b36fe2d99eee6214574aa560f0a470c9a981bbdf99eb1443f34fa2137d4"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/intimidating-shot.json",
+      "sha256": "7e48da31ce85f38d6736615057c2a5c7a260af1422d991326450c27e1b8ff48b"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/just-kidding.json",
+      "sha256": "05fc5759c562336a51efd374f68dc71e94d4d3bca8dbd5202c339b60700aa4ef"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/management-material.json",
+      "sha256": "34960912584c1d2121cf52cfc67c74283c78b14db2146f715173cfed96f1aebb"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/phreaker.json",
+      "sha256": "a6cd5520301696937af49d57a79dd223f6c52a8c7ce36dd1b32b16f094767d40"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/plant-rumor.json",
+      "sha256": "007792c5709549b370a77a56b4ee2c7803323e9f06a706bc4bc68e86ee610e09"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/quick-install.json",
+      "sha256": "ae7ca8608ec9828a996f621455684b6cd3d45eb211941d593d03bde970ec361b"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/seasoned.json",
+      "sha256": "c791c9fc191a072b25f936fbf612421a023c695bb32f73b36be73ca4e0d34846"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/serum-crafting.json",
+      "sha256": "9853606098af4034957540a54621a0c57fd321d10a7e2c200b53b00436fc3c3a"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/specialty-crafting.json",
+      "sha256": "a1b8264089f7241ca7f423b41f8833e1445c7268d28627196de227eda451e488"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/terrain-expertise.json",
+      "sha256": "862507dbf8dd60b78613c9fd417abde1632e948dff0f134bbbf77aa6f8838297"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/urban-survivalist.json",
+      "sha256": "1deab1020ace748709637208ab139b7a746e075aa06f5f3800a445dce2928097"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/without-a-trace.json",
+      "sha256": "ba090b5bc6540b85c9b4cbdb02035c88a1d7cbe3f9febc652ef9de87c2b36b50"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-7/religious-talisman.json",
+      "sha256": "176606c3048ca5c774f995b5b3cadeff8a348675f86710b8dbe697091653b8b2"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/artificial-scion-android.json",
+      "sha256": "e64a96780cc5f0b9aa24ae5bef459d48a6ee7adc027ddffee207151f3ce7638e"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/biotech-android.json",
+      "sha256": "29385fd828bb0cc201e2f2fa61c1f84a6f5523d17976534352d7d57974a0928e"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/electronica-android.json",
+      "sha256": "1e98488a6357505080b17e8a42264bb1ee2cda9f78d7e02585443b6cb5a274be"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/mod-fanatic-android.json",
+      "sha256": "85c30d39edb542569f20f7eb3710de17272ba066ce9fd5f48d9afd0db070dc06"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/networked-android.json",
+      "sha256": "d0b1d1dfba452d36dec2311e3213031f5a0f4f068cc1c57a1014a4015060f8e0"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/renewed-android.json",
+      "sha256": "3493200baba9a177cf7c4393c45aa8e2079b64b73148cfc46ef5e1a41142e75f"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/replicant-android.json",
+      "sha256": "a3c5f4b20f8b5e6e96f8dd609fda5aedd14b86ab8139532c03d528dea260349a"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/voidcore-android.json",
+      "sha256": "3287bcfd95a8a17f7cae67cec1d27521b5d3f098883bc5988fdb959709fa8004"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/cataclyst-human.json",
+      "sha256": "95f4a55bf24013e0ade53c2717238480238d6566e8c9d2f0d9c25891c20aaaa7"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/damai-human.json",
+      "sha256": "97ad01630ab2408c5a4b232bc6ea2ff3d76c1d47de2db6196a979e6dc18e868e"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/golarion-survivor-human.json",
+      "sha256": "d694681ad6b0a0b5c43d722afb17ba0df23dd750c2b35b58665dfa47b6c0e929"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/hylki-human.json",
+      "sha256": "da34eec4a6a0ff3b18df68845e34ad1e64f256e695dd804fdd1c0cc9171a3975"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/pioneer-human.json",
+      "sha256": "c920a3a58f17d5a3911ec041caf4c24ab3da8baa4529f354dfbe36d5be39ed5e"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/skilled-human.json",
+      "sha256": "e02b120474f5f24029e042485d0de79e865946f167ca6f3dec8d037995129eb3"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/urbanite-human.json",
+      "sha256": "eae4a58518d37dd7d9eaab8d006d8450959eb098c21ac66ed3e70dbb29db38d8"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/versatile-human.json",
+      "sha256": "8cffa79747bad918f3769ade2e53edfc576569b65e462118bcc3d32b1fc62715"
     }
   ],
   "removed_sentences": [
@@ -625,16 +2073,972 @@
     {
       "path": "packs/sf2e/actions/downtime/craft.json",
       "sentence": "Many starships and Pact Worlds settlements have UPB printing kiosks you can use for this."
+    },
+    {
+      "path": "packs/sf2e/ancestries/android.json",
+      "sentence": "Androids in the Pact Worlds were originally designed as servants, but today androids and other robotic beings stand as equals to organic ancestries under the Pact."
+    },
+    {
+      "path": "packs/sf2e/ancestries/android.json",
+      "sentence": "Some androids have formed their own independent communities, while most integrate seamlessly into Pact Worlds societies."
+    },
+    {
+      "path": "packs/sf2e/ancestries/human.json",
+      "sentence": "*Humans are known for their ability to adapt and thrive in the most challenging situations, including the mysterious loss of their home world, Golarion."
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/dream-prophet.json",
+      "sentence": "You might find meaning in the Liavaran Dreamers' songs, recognize potential for universal change in the Newborn's birth, or embrace some other cosmic mystery."
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/street-rat.json",
+      "sentence": "You grew up scraping by in a massive cityscape like those on Verces or Castrovel, or on a crowded space station like Absalom Station."
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/street-rat.json",
+      "sentence": "You might have even managed to eke out a living in the claustrophobic vents of Aballon's megaplex settlements."
+    },
+    {
+      "path": "packs/sf2e/class-features/mystic/mystic-bond.json",
+      "sentence": "This ability doesn't work across planes (including when in transit in the Drift), and some special magical or technological effects might interfere with your ability to detect your allies."
+    },
+    {
+      "path": "packs/sf2e/class-features/soldier/fighting-styles/close-quarters.json",
+      "sentence": "You might be a veteran Veskarium trooper who knows their way around a doshko or a devotee of Zon-Shelyn dealing holy wrath with a painglaive."
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/quilted-armor.json",
+      "sentence": "On Akiton, some suits of quilted armor are actually constructed of heirloom blankets and garments repurposed for protection."
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/tempweave.json",
+      "sentence": "Tempweave suits are reinforced hooded garments woven with thermal fabric and venting wires, popularly worn for trips to humid climates like the jungles of Castrovel or Pulonis."
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/aeon-rifle.json",
+      "sentence": "A mainstay of the Azlanti Star Empire, this sleek laser rifle includes a slot for *aeon stones* to enhance and focus the intensity of its beams."
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/laser-pistol.json",
+      "sentence": "This compact pistol is the most popular sidearm in the Pact Worlds thanks to its reliability, durability, and affordability."
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/laser-rifle.json",
+      "sentence": "The universal standard Pact Worlds model is highly modifiable and designed to function with a variety of accessories and upgrades, with wielders adapting the laser rifle to their preferences and even kit-bashing it into a nearly unrecognizable weapon."
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/seeker-rifle.json",
+      "sentence": "This single-shot sniper rifle is one of the most popular weapons in the Vast thanks to its stability and reliability with minimal upkeep."
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/shooting-starknife.json",
+      "sentence": "This traditional star-shaped blade design of lost Golarion is often forged from reinforced carbon steel and treated with chemicals that create an iridescent sheen."
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/talon.json",
+      "sentence": "When powered, it spews a highly corrosive acid inspired by the armor-melting talons evolved by several species of the Swarm."
+    },
+    {
+      "path": "packs/sf2e/heritages/human/versatile-human.json",
+      "sentence": "Humans were the most common ancestry on Golarion before that world disappeared, and they've since spread to the stars thanks to their versatility."
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-1/specialty-crafting.json",
+      "sentence": "For example, if you were making an Abadarcorp travel suit and had specialty in textiles, the GM might give you half your bonus because the item requires both armorsmithing and textiles to craft."
     }
   ],
   "skipped": [
     {
       "path": "packs/pf2e/actions/ancestry/shared/change-shape.json",
-      "reason": "not ORC Starfinder Player Core"
+      "reason": "not ORC Pathfinder Player Core"
     },
     {
       "path": "packs/sf2e/actions/skill/piloting/punch-it.json",
       "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/ancestries/barathu.json",
+      "reason": "ancestry named after a people of the setting (possible proper noun)"
+    },
+    {
+      "path": "packs/sf2e/ancestries/kasatha.json",
+      "reason": "ancestry named after a people of the setting (possible proper noun)"
+    },
+    {
+      "path": "packs/sf2e/ancestries/lashunta.json",
+      "reason": "ancestry named after a people of the setting (possible proper noun)"
+    },
+    {
+      "path": "packs/sf2e/ancestries/pahtra.json",
+      "reason": "ancestry named after a people of the setting (possible proper noun)"
+    },
+    {
+      "path": "packs/sf2e/ancestries/shirren.json",
+      "reason": "ancestry named after a people of the setting (possible proper noun)"
+    },
+    {
+      "path": "packs/sf2e/ancestries/skittermander.json",
+      "reason": "ancestry named after a people of the setting (possible proper noun)"
+    },
+    {
+      "path": "packs/sf2e/ancestries/vesk.json",
+      "reason": "ancestry named after a people of the setting (possible proper noun)"
+    },
+    {
+      "path": "packs/sf2e/ancestries/ysoki.json",
+      "reason": "ancestry named after a people of the setting (possible proper noun)"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/acolyte-grave-world.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/chevalier.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/clansworn.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/consultant.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/eoxian-local.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/grave-medic.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/green-activist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/hellforged-squire.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/saw-the-afterlight.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/scalawag.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/society-scout.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/tomb-born.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/adventure-paths/guilt-of-the-grave-world/willing-host.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/akashic-recorder.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/ancient-elebrian.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/anomaly-hunter.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/antediluvian-seeker.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/arena-veteran.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/bartender.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/bouncer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/busker.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/chatty.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/cloud-chemist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/code-carrier.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/courier.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/crystal-prospector.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/crèche-born.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/daegox-convict.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/defector.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/dreamer-disciple.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/escaped-experiment.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/escort.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/fashionista.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/final-survivor.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/fixer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/ghosted.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/gun-for-hire.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/hacktivist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/haunted.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/hitchhiker.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/hustler.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/joro-clone.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/junker.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/lost-aucturnite.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/magic-officer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/magic-scholar.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/masked.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/phisher.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/pickpocket.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/pilgrim.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/quantum-clone.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/rebel.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/recruit.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/runetouched.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/sacrifice.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/salvager.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/scaletouched.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/scam-mage.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/shipwrecked.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/shrouded.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/skyrigger.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/space-trooper.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/space-trucker.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/starship-dweller.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/stowaway.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/street-psychic.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/street-vendor.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/taxi-driver.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/tech-delver.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/tech-jaded.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/tech-priest.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/tech-troll.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/technophile.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/tourist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/unleashed.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/xenobiologist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/galaxy-guide/xenoseeker.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/brutaris-player.json",
+      "reason": "name of a sport of the setting"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/disciple.json",
+      "reason": "needs a deity (Reserved Material)"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/raised-by-belief.json",
+      "reason": "needs a deity (Reserved Material)"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/player-core/spacefarer.json",
+      "reason": "reserved Lore skill"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/advocate.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/cult-escapee.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/defiant-victor.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/esoteric-erudite.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/hero-in-the-making.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/passionate-naturalist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/political-activist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/religious-scholar.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/showboater.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/simulation-programmer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/spike-larcenist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/starfinder-hopeful.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/starfinder-snoop.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/substation-custodian.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/urban-explorer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/beyond-the-blood-door/vault-diviner.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/absalom-local.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/acquistive.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/akitonian-explorer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/dataphile.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/exo-guardian.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/first-ones-scholar.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/forum-aspirant.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/guidances-favored.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/lodge-administrator.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/lorespire-archivist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/magitech-specialist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/manifold-recruiter.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/robot-adversary.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/starfinder-trapsmith.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/invasions-edge/wayfinder.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/playtest/alien-hunter.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/playtest/party-crasher.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/playtest/planetary-preservationist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/playtest/shimmerstone-savior.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/playtest/war-hardened-hero.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/starfinder-society/playtest/wheel-winner.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/akitonian-activist.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/animator.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/arms-dealer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/coder.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/combat-engineer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/documentarian.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/field-quartermaster.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/gearhead.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/getaway-driver.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/infosphere-troll.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/junkyard-picker.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/living-rocket.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/maker.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/nanomechanical-organical.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/off-the-grid-owner.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/backgrounds/tech-core/open-sourcer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/class-features/witchwarper/paradoxes/gap-influenced.json",
+      "reason": "named after an event of the setting (the Gap)"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/armored-copi-exoskeleton.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/barathu-shell.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/chitinous-plates.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/gnarefuroid-carapace.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/hellforged-plates.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/urog-shell.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/vesk-scales.json",
+      "reason": "named after a people of the setting"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/abadarcorp-travel-suit.json",
+      "reason": "reserved name"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/archon-armor.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/bonecowl-armor.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/carapace-armor.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/defrex-hide.json",
+      "reason": "named after a creature of the setting"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/hidden-soldier-armor.json",
+      "reason": "named after an organization of the setting"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/kyokor-plating.json",
+      "reason": "named after a creature of the setting"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/lucidity-shawl.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/mageplate.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/nanosuit.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/shotalashu-armor.json",
+      "reason": "named after a creature of the setting"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/skyfire-armor.json",
+      "reason": "named after an organization of the setting (Skyfire Legion)"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/veskarium-brigandine.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/armors/veskarium-imperial-plate.json",
+      "reason": "reserved name"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/antimagic-grenade-commercial.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/aural-grenade-commercial.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/corrosive-grenade-commercial.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/frost-grenade-commercial.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/glitterbomb-commercial.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/hardening-foam-grenade-commercial.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/hologrenade-commercial.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/miasmatic-grenade-commercial.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/grenades/stickybomb-grenade-commercial.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/aeon-storm.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/atomic-spear.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/aucturnite-chakram.json",
+      "reason": "named after a planet of the setting"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/battlement-doshkalani.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/battlement-mediblocker.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/battlement-spliced-geneshield.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/biotic-equalizer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/blockthrower.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/chordpocalypse.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/crimson-claw.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/cryo-carbine.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/degeneration-derringer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/dirge-pistol.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/dogslicer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/doshko.json",
+      "reason": "weapon of a people of the setting"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/grapnel-pick.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/horsechopper.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/injection-rifle.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/ivory-chompers.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/laserdisc.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/liquidator.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/mass-distributed-hammer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/monowhip.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/numbing-beam-pistol.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/numbing-beam-rifle.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/plasma-doshko.json",
+      "reason": "weapon of a people of the setting"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/psyche-pistol.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/replica-zo-microphone.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/shobhad-longrifle.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/skyfire-sword.json",
+      "reason": "named after an organization of the setting (Skyfire Legion)"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/syringe-skewer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/vertebralis-thorn.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/voltaic-rifle.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/weapons/waspslicer.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/biotech-android.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/electronica-android.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/equipment/ancestry-equipment/hellforged-plates.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/replicant-android.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/heritages/android/voidcore-android.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/cataclyst-human.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/damai-human.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/golarion-survivor-human.json",
+      "reason": "reserved name"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/hylki-human.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/heritages/human/pioneer-human.json",
+      "reason": "not ORC Starfinder Player Core"
+    },
+    {
+      "path": "packs/sf2e/feats/skill/level-7/religious-talisman.json",
+      "reason": "needs a deity (Reserved Material)"
+    },
+    {
+      "path": "packs/sf2e/feats/class/mystic/level-1/divine-bond.json",
+      "reason": "prerequisite not structured"
+    },
+    {
+      "path": "packs/sf2e/feats/class/mystic/level-1/xenodruid-bond.json",
+      "reason": "prerequisite not structured"
+    },
+    {
+      "path": "packs/pf2e/feats/ancestry/human/level-1/adapted-cantrip.json",
+      "reason": "prerequisite not structured"
     }
   ],
   "source": {

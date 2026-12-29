@@ -1,0 +1,62 @@
+{
+  "$id": "rpg-rules:sf2e-player-core:weapon",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "additionalProperties": false,
+  "properties": {
+    "category": {
+      "type": "string"
+    },
+    "damage": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "group": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "price": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "range": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "traits": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    }
+  },
+  "required": [
+    "category",
+    "group",
+    "damage",
+    "range",
+    "price",
+    "traits"
+  ],
+  "title": "weapon",
+  "type": "object",
+  "x-filters": [
+    {
+      "field": "category",
+      "name": "category",
+      "op": "eq",
+      "type": "string"
+    }
+  ],
+  "x-label": {
+    "en": "Weapon",
+    "fr": "Arme"
+  }
+}

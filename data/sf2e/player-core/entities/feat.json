@@ -1,0 +1,2242 @@
+[
+  {
+    "data": {
+      "category": "ancestry",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "human"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/adapted-augmentations",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Adapted Augmentations"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You embrace ultimate adaptation by integrating cutting-edge augmentations into your body. Choose one common augmentation with an item level of 1 or less. You begin with this augmentation already installed in your body (you don't need to pay the credits to purchase this starting augmentation). This augmentation doesn't count toward your implant limit."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/additional-lore",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Additional Lore"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Your knowledge has expanded to encompass a new field. Choose a Lore skill subcategory. You become trained in it. At 3rd, 7th, and 15th levels, you gain an additional skill increase you can apply only to the chosen Lore subcategory.\n\n---\n\n**Special** You can select this feat more than once. Each time you must select a new subcategory of Lore and you gain the additional skill increases to that subcategory for the listed levels."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "flourish",
+        "fortune",
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/anchoring-strike",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Anchoring Strike"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Requirements** Your quantum field is active.\n\n---\n\nBattle can be disorienting, but for you, the intense mental effort of striking your targets lends you additional clarity and focus. Make a Strike. The Strike gains the following success and critical success effects.\n\n---\n\n**Critical Success** The Strike gains the anchoring trait. You can reroll the damage dice rolled for this strike, but you must use the second result, even if it's worse.\n\n**Success** The Strike gains the anchoring trait."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "ancestry",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "android"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/android-lore",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Android Lore"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You have a keen interest in the origins of your people. You gain the trained proficiency rank in Crafting and Thievery. If you would automatically become trained in one of those skills (from your background or class, for example), you instead become trained in a skill of your choice.\n\nYou also gain the Additional Lore general feat for Android Lore."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in at least one skill"
+      ],
+      "traits": [
+        "fortune",
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/assurance",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Assurance"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Even in the worst circumstances, you can perform basic tasks. Choose a skill you're trained in. You can forgo rolling a skill check for that skill to instead receive a result of 10 + your proficiency bonus (do not apply any other bonuses, penalties, or modifiers).\n\n---\n\n**Special** You can select this feat multiple times. Each time, choose a different skill and gain the benefits for that skill."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Medicine"
+      ],
+      "traits": [
+        "general",
+        "healing",
+        "manipulate",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/battle-medicine",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Battle Medicine"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Requirements** You're holding or wearing a medkit.\n\n---\n\nYou can patch up wounds, even in combat. Attempt a Medicine check with the same DC as for Treat Wounds and restore the corresponding amount of HP; this doesn't remove the wounded condition. As with Treat Wounds, you can attempt checks against higher DCs if you have the minimum proficiency rank. The target is then immune to your Battle Medicine for 1 day. This does not make them immune to, or otherwise count as, Treat Wounds."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "attuned",
+        "flourish",
+        "solarian"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/binaric-assault",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Binaric Assault"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You coordinate your attacks with both your solar flare and solar weapon. Make two Strikes at the same target, one with your solar weapon and one with your solar flare, each using your current multiple attack penalty. You can make these Strikes in whichever order you desire. After the first time a Strike hits, resolve the damage and effects, then swap your current attunement. If both attacks fail to hit, you become unattuned. Binaric Assault counts as two attacks when calculating your multiple attack penalty."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "fortune",
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/burst-of-strength",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Burst of Strength"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Frequency** once per hour\n\n**Trigger** You fail an Athletics check to Disarm, Grapple, Reposition, Shove, or Trip.\n\n---\n\nYou draw on your inner reserves and rally yourself to try again. Reroll the triggering check, but you must use the new result, even if it's worse."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Deception"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/charming-liar",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Charming Liar"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Your charm allows you to win over those you lie to. When you get a critical success using the Lie action, the target's attitude toward you improves by one step, as though you'd succeeded at using Diplomacy to Make an Impression. This works only once per conversation, and if you critically succeed against multiple targets using the same result, you choose one creature's attitude to improve. You must be lying to impart seemingly important information, inflate your status, or ingratiate yourself, which trivial or irrelevant lies can't achieve."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "ancestry",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "human"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/cooperative-nature",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Cooperative Nature"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "The short human life span lends perspective and has taught you from a young age to set aside differences and work with others to achieve greatness. You gain a +4 circumstance bonus on checks to Aid."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Athletics"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/deadlift",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Deadlift"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Requirements** You aren't Fatigued.\n\n---\n\nFor 1 minute, you can carry 4 more Bulk than normal before becoming encumbered. The amount you can carry increases to 6 at expert, 8 at master, and 10 at legendary. When the benefits of this feat end, you become Fatigued for 10 minutes."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "anchoring",
+        "witchwarper",
+        "zone"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/debris-zone",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Debris Zone"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Whether it's covered in debris, partially flooded, or otherwise troublesome to traverse, the area of your quantum field becomes difficult terrain."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Computers"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/digital-diversion",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Digital Diversion"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Requirements** You are holding or wearing a hacking toolkit and have a free hand.\n\n---\n\nWhether it's a sudden comm unit ping or a warning alarm on an equipment display, you can Create a Diversion by using Computers instead of Deception on an adjacent target carrying, wearing, or wielding a tech item.\n\nCreate A Diversion\n\nCreate A Diversion\n\nCreate A Diversion"
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in a skill with the Recall Knowledge action"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/dubious-knowledge",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Dubious Knowledge"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You're a treasure trove of information, but not all of it comes from reputable sources. When you fail (but don't critically fail) a Recall Knowledge check using any skill, you learn the correct answer and an erroneous answer, but you don't have any way to differentiate which is which. This can occur as knowing something is significant, but not whether it's good or bad."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Crafting"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/electrical-engineer",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Electrical Engineer"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You can fuel battery-powered devices by drawing electricity from different sources. Doing so takes 1 minute of work and an adjacent source of power appropriate to the device. If the source of power is a technological creature or hazard, it must have been destroyed within the last 10 minutes and provides charges equal to twice its level. If the source is a facility capable of charging a battery, the battery-powered device operates as if the battery were always fully charged. If you're a master in Crafting, you can connect a device to a power source as a 3-action activity. If you're legendary, it takes 1 action."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/elusive-target",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Elusive Target"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Trigger** A Strike targeting you fails.\n\n---\n\nYou move out of the way as you elude your attackers. You Step."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "ancestry",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "android"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/emotionless",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Emotionless"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Your inhibited or malfunctioning emotional processors make it difficult for you to feel strong emotions. You gain a +1 circumstance bonus to saving throws against emotion effects. If you roll a success on a saving throw against an emotion effect, you get a critical success instead."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Lore"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/experienced-professional",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Experienced Professional"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You carefully safeguard your professional endeavors to prevent disaster. When you use Lore to Earn Income, if you roll a critical failure, you instead get a failure. If you're an expert in Lore, you gain twice as much income from a failed check to Earn Income, unless it was originally a critical failure."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "Trained in Stealth"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/experienced-smuggler",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Experienced Smuggler"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You often smuggle things past the authorities. When the GM rolls your Stealth check to see if a passive observer notices a small item you've concealed, the GM uses the number rolled or 10—whichever is higher—as the result of your die roll, adding it to your Stealth modifier to determine your Stealth check result. If you're a master in Stealth, the GM uses the number rolled or 15, and if you're legendary in Stealth, you automatically succeed at hiding a small concealed item from passive observers. This provides no benefits when a creature attempts a Perception check while actively searching you for hidden items.\n\n---\n\n**PFS Note** This feat allows you to Earn Income with Underworld Lore with tasks of your level -1 (instead of the normal level -2)."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Survival"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/experienced-tracker",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Experienced Tracker"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Tracking is second nature to you, and when necessary you can follow a trail without pause. You can Track while moving at full Speed by taking a –5 penalty to your Survival check. If you're a master in Survival, you don't take the –5 penalty. If you're legendary in Survival, you no longer need to roll a new Survival check every hour when tracking, though you still need to roll whenever there are significant changes in the trail."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Deception"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/face-in-the-crowd",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Face in the Crowd"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You know how to get lost in a crowd. You can use cover from crowds to Hide and Sneak, gaining a +2 circumstance bonus to your Stealth checks when in a crowd of at least 10 creatures and a +4 circumstance bonus to your Stealth checks when in a crowd of at least 100 creatures. Hidden creatures don't count as members of a crowd. If you're a master in Deception you only need 5 creatures to get these bonuses.\n\nEffect: Face in the Crowd"
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Deception"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/favored-disguise",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Favored Disguise"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You create a favored disguise that you can call upon at a moment's notice. When you Impersonate, you can decide that the disguise becomes your favored disguise. If you have a holoskin or can Change Shape, you can always adopt your favored disguise when Impersonating. You still roll Deception for the Impersonate check but count any critical failure results as failures instead. You can have one favored disguise and gain an additional favored disguise you can employ at expert, master, and legendary proficiency in Deception."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "ancestry",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "human"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/general-training",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "General Training"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Your adaptability manifests in your mastery of a range of useful abilities. You gain a 1st-level general feat. You must meet the feat's prerequisites, but if you select this feat during character creation, you can select the feat later in the process in order to determine which prerequisites you meet.\n\n---\n\n**Special** You can select this feat multiple times, choosing a different feat each time."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "directive",
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/go-to-ground",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Go to Ground!"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You succinctly direct your allies to find cover by any means necessary. You and all allies within 60 feet count any form of lesser cover as standard cover until the start of your next turn.\n\n**Lead by Example** If you used two actions, Take Cover. Any allies within 60 feet can Take Cover as a reaction."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Intimidation"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/group-coercion",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Group Coercion"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You can strong-arm people effectively, even when you don't have them isolated. When you Coerce, you can compare your Intimidation check result to the Will DCs of up to five targets instead of one.\n\nIt's possible to get a different degree of success for each target. The number of targets you can Coerce in a single action increases to 10 if you're an expert, 25 if you're a master, and 50 if you're legendary."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Diplomacy"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/group-impression",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Group Impression"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "When you Make an Impression, you can compare your Diplomacy check result to the Will DCs of up to 10 targets you conversed with, with no penalty. The number of targets increases to 20 if you're an expert, 50 if you're a master, and 100 if you're legendary."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "attuned",
+        "cycle",
+        "flourish",
+        "solarian"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/hampering-flare",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Hampering Flare"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You focus on your flare, setting up a blast of energy to disorient your foes. Make a ranged Strike with your solar flare. If this attack hits, the target is Off-Guard until the start of your next turn or until it Takes Cover, whichever comes first."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Athletics"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/hefty-hauler",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Hefty Hauler"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You can carry more than your frame implies. Increase your maximum and encumbered Bulk limits by 2."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Computers"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/hologram-skeptic",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Hologram Skeptic"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You easily spot the tiny glitches and imperfections in holograms. Even if you aren't Searching, you always attempt a check to disbelieve holograms and effects with the illusion and tech traits that normally require you to Search or Interact with them."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Performance"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/impressive-performance",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Impressive Performance"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Your performances inspire admiration and win you fans. You can Make An Impression using Performance instead of Diplomacy. If you spend at least 10 minutes performing in front of an audience, you can Make an Impression targeting up to 10 members of the audience who were there for the whole performance, without taking the normal penalty. The number of targets increases to 20 for a 1-hour performance and 50 for a 2-hour performance."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "general",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "general"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/incredible-initiative",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Incredible Initiative"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You react more quickly than others can. You gain a +2 circumstance bonus to initiative rolls."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/instinctive-aim",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Instinctive Aim"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You draw your gun and take careful aim with the same motion. You Interact to draw a ranged weapon or Switch Hands and then Aim with that ranged weapon."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Intimidation"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/intimidating-shot",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Intimidating Shot"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You attempt to Demoralize a foe with your ranged weapon by firing it into the air, using ammo equal to the weapon's expend and the weapon's maximum range rather than the usual range of 30 feet. This check doesn't take a –4 circumstance penalty if the target doesn't share a language with you."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Performance"
+      ],
+      "traits": [
+        "auditory",
+        "emotion",
+        "fortune",
+        "general",
+        "linguistic",
+        "mental",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/just-kidding",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Just Kidding"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Trigger** An ally critically fails to Coerce, Make an Impression, or Request.\n\n---\n\nYou attempt to play off a social misstep as a joke. Attempt a Performance check against the same DC as your ally's check. If you succeed, your ally treats their critical failure as a failure."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/keep-them-in-your-sights",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Keep Them in Your Sights"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You always keep a target marked and in your sights, even if they move. When you Aim, the benefits apply if your mark is within your weapon's first or second range increment, rather than only within the first."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Deception"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/lie-to-me",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Lie to Me"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You can use Deception to weave traps to trip up anyone trying to deceive you. If you can engage in conversation with someone trying to Lie to you, use your Deception DC if it is higher than your Perception DC to determine whether they succeed. This doesn't apply if you don't have a back-and-forth dialogue, such as when someone attempts to Lie during a long speech."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Society"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/management-material",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Management Material"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Anyone who speaks with you about a job, workplace, or office skill set assumes you're a professional in that setting unless you intentionally present yourself differently. You can use Society to Make an Impression on a professional or to Impersonate a type of professional or a specific individual professional. If you use the normally required skills in those situations, you receive a +1 circumstance bonus to the check instead."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "cycle",
+        "solarian"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/meditative-analysis",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Meditative Analysis"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You briefly meditate on the nature of your foe and their role in the wider cosmos. Attempt a check to Recall Knowledge about a creature. On a success, you gain a +1 circumstance bonus to your next Strike with a solar weapon against the target this round. If your Strike hits, you can choose which attunement benefit you gain for that strike. The subject of your check is temporarily immune to Meditative Analysis for 1 day.\n\nEffect: Meditative Analysis"
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "ancestry",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "android"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/memory-recovery",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Memory Recovery"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You retain instincts and fragmentary memories from the androids who previously occupied your body or from ancient programming embedded in your system. During your daily preparations, you can tap into these archived memories to become trained in one skill of your choice. This proficiency lasts until you prepare again. Since this proficiency is temporary, you can't use it as a prerequisite for a skill increase or a permanent character option like a feat."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "operative",
+        "traversal"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/mobile-aim",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Mobile Aim"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You're rarely still, and you've learned to reliably hit your targets even while moving. You Stride and then Aim with a gun you're wielding."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Society"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/multilingual",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Multilingual"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You easily pick up new languages. You learn two new languages, chosen from common languages, uncommon languages, and any others you have access to. You learn an additional language if you are or become a master in Society and again if you are or become legendary.\n\n---\n\n**Special** You can select this feat multiple times. Each time, you learn additional languages."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "ancestry",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "human"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/natural-ambition",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Natural Ambition"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You were raised to be ambitious and always reach for the stars, leading you to progress quickly in your chosen field. You gain a 1st-level class feat for your class. You must meet the prerequisites, but you can select the feat later in the character creation process in order to determine which prerequisites you meet."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "ancestry",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "human"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/natural-skill",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Natural Skill"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Your ingenuity allows you to learn a wide variety of skills. You gain the trained proficiency rank in two skills of your choice."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "concentrate",
+        "manipulate",
+        "spellshape",
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/otherworldly-spell",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Otherworldly Spell"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Your spell has an odd appearance or cosmetic effect. If the next action you use is to Cast a Spell, creatures with the ability to Cast that Spell don't automatically know what the spell is. In addition, creatures that witness your spellcasting take a –2 circumstance penalty to checks to identify the spell with Recall Knowledge and checks to counteract the spell and its effects."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [
+        "trained in Deception"
+      ],
+      "traits": [
+        "envoy",
+        "mental"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/pardon-me",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Pardon Me"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You distract your foes with a clever comment as you maneuver around them. You can use deception instead of Acrobatics to Tumble Through using the target's Will DC instead of Reflex DC. When you successfully Tumble Through using Deception, the foe whose space you passed through is Suppressed until the end of its next turn."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Computers"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/phreaker",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Phreaker"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You've learned how to hack using alternative methods. You can use Computers to Disable a Device or Hack a system using any computer, comm unit, or terminal instead of a hacking toolkit. If you're an expert in Computers and the equipment you use is at least 3rd level, you gain a +1 item bonus to Disable a Device or Hack.\n\n---\n\n**Special** If you have the Combat Hack or Digital Diversion skill feat, you can use this feat to Combat Hack or Create a Diversion without a hacking toolkit."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/pin-down",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Pin Down"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Trigger** A creature you're observing succeeds at their saving throw against your Area Fire or Auto-Fire attack.\n\n---\n\nYou focus your weapons fire on a resilient target in order to suppress them with the sheer ferocity of your assault. The required target must succeed at a will save against your class DC or become Suppressed until the start of your next turn."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Society"
+      ],
+      "traits": [
+        "auditory",
+        "general",
+        "linguistic",
+        "mental",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/plant-rumor",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Plant Rumor"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Trigger** You perceive a creature attempting a check using Deception, Diplomacy, or Intimidation against another creature's Will DC.\n\n---\n\nYou intercede in a conversation to subtly damage another's reputation and make their argument less compelling. The creature targeted by the triggering check gains a +2 circumstance bonus to its Will DC for that check.\n\nEffect: Plant Rumor"
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Crafting"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/quick-install",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Quick Install"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You take only 1 minute to Install an Upgrade. If you're legendary in Crafting, you can Install an Upgrade as a 3-action activity."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Athletics"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/quick-jump",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Quick Jump"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You can use High Jump and Long Jump as a single action instead of 2 actions. If you do, you don't perform the initial Stride (nor do you fail if you don't Stride 10 feet)."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/quick-swap",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Quick Swap"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Trigger** You're wielding a two-handed weapon, and an enemy creature moves adjacent to you.\n\n---\n\nYou can switch weapons in stressful situations so that you quickly set yourself up to punish incoming foes. You stow your current weapon and draw another two-handed weapon. If you have multiple sets of arms, you can instead Switch Hands."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "ancestry",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "android"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/quickened-processor",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Quickened Processor"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You can quickly identify your surroundings, and you can use that information to your advantage while in the midst of danger or while in the process of piloting vehicles in hazardous situations. You gain a +1 circumstance bonus to Perception checks for initiative rolls and a +2 circumstance bonus to Piloting checks for initiative rolls."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [
+        "trained in Intimidation"
+      ],
+      "traits": [
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/quip",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Quip"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Trigger** A creature within 30 feet is damaged by an ally's Strike.\n\n---\n\nYou follow up on your ally's success by hurling a cunning, well-timed taunt at a foe they wounded. Attempt to Demoralize the triggering creature."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "concentrate",
+        "mystic",
+        "spellshape",
+        "technomancer",
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/reach-spell",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Reach Spell"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You can extend the range of your spells. If the next action you use is to Cast a Spell that has a range, increase that spell's range by 30 feet. As is standard for increasing spell ranges, if the spell normally has a range of touch, you extend its range to 30 feet."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/ready-reload",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Ready Reload"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Requirements** You're wielding a two-handed ranged weapon with a reload of 2 or more, and your last action was an attack that expended ammo from the weapon.\n\n---\n\nYou know that reloading a weapon can be a delicate process, but you've mastered how to do so in the middle of combat, starting while still in the act of firing your weapon. You Interact to reload your weapon twice. Unlike most Interact actions, you don't need a free hand to reload your ranged weapon in this way."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Occultism"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/schooled-in-secrets",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Schooled in Secrets"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You notice the signs and symbols that members of mystery cults and other secret societies use to declare their affiliation to fellow members. You can use Occultism in place of Diplomacy to Gather Information about such groups and in place of Deception to Impersonate a member of these groups.\n\nIf you belong to a secret cult, lodge, sect, or similar organization, you automatically recognize members of your group unless they are specifically attempting to conceal their presence from you. They also recognize your standing unless you are specifically concealing it."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/scope-sight",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Scope Sight"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Viewing your marks through a scope is as instinctive as opening your eyes. Whenever you Aim, you can Interact to Activate a sight weapon upgrade."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Alcohol Lore, Cooking Lore, or Crafting"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/seasoned",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Seasoned"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You've mastered the preparation of many types of food and drink. You gain a +1 circumstance bonus to checks to Craft food and drink, including serums if you have Serum Crafting. If you are a master in one of the prerequisite skills, this bonus increases to +2."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Crafting"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/serum-crafting",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Serum Crafting"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You can Craft serums and medical items with the consumable trait, though some have other requirements. When you select this feat, you gain formulas for four common serums of 2nd level or lower."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "general",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "general"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/shield-block",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Shield Block"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Trigger** While you have your shield raised, you would take physical damage (bludgeoning, piercing, or slashing) from an attack.\n\n---\n\nYou snap your shield in place to ward off a blow. Your shield prevents you from taking an amount of damage up to the shield's Hardness. You and the shield each take any remaining damage, possibly breaking or destroying the shield."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "concentrate",
+        "envoy",
+        "exploration"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/size-up",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Size Up"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Frequency** once per hour\n\n---\n\nYou spend 1 minute observing a specific individual, 10 minutes researching a specific individual on the infosphere, or 1 hour networking and gathering information. This subject is your asset. If you assess your asset via observation, you don't need to know their identity, but if you assess your asset via research or networking, you must know their identity, which requires at least two relevant pieces of information about them. Examples of relevant information could include their name, their place of origin, their current residence, the name of their parent or significant other, their employer, or their organizational affiliation. The GM determines what constitutes relevant information for this purpose, based on the asset you've selected.\n\nYou gain a +1 circumstance bonus to Deception, Diplomacy, Intimidation, and Perception checks against or in relation to your asset, and a +1 circumstance bonus to attempts to Recall Knowledge about your asset.\n\nYou gain the benefits of the 2-action Get 'Em! when using 1-action Get 'Em! on an asset.\n\nYou can maintain a number of assets equal to your Charisma modifier. If you Size Up other assets after that, your new asset replaces a previous one.\n\nEffect: Size Up"
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "manifestation",
+        "solarian"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/solar-shield",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Solar Shield"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You've developed a new solar manifestation—a small shield of stellar energy that orbits you. This energy shield has the attuned and solarian traits and doesn't require a hand to use. You can Raise a Shield, giving you a +1 circumstance bonus to AC until the start of your next turn. You gain the Shield Block general feat.\n\nEffect: Solar Shield\n\nWhile the shield is raised, you can use the Shield Block reaction with your shield. The shield has Hit Points equal to 5 plus twice your level and Hardness equal to half your level, rounded up. Your shield can't be broken, but if it's destroyed, you can't manifest a new shield for 10 minutes. If your shield vanishes due to you losing attunement, when you Attune to reform it, the shield returns with however many Hit Points it previously had. The shield regains all its lost Hit Points during your daily preparations and whenever you rest for at least 10 minutes, even if it's been destroyed.\n\n**Graviton-Attuned** If your shield is destroyed, it releases a shock wave. Adjacent enemies must succeed at a fortitude save against your class DC or be Suppressed for 1 round (2 rounds on a critical failure).\n\n**Photon-Attuned** If your shield is destroyed, it releases a flash of light. Adjacent enemies must succeed at a fortitude save against your class DC or be Dazzled for 1 round (Blinded for 1 round on a critical failure)."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/soothing-anchor",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Soothing Anchor"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Frequency** once every 10 minutes\n\n**Requirements** Your last action was to Sustain your quantum field or had the anchoring trait.\n\n---\n\nYou concentrate more deeply on your anchor to soothe yourself. You gain temporary Hit Points equal to your character level that last for 1 round."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Crafting"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/specialty-crafting",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Specialty Crafting"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Your training focused on Crafting one particular kind of item. Select one of the specialties listed below; you gain a +1 circumstance bonus to Crafting checks to Craft items of that type. If you are a master in Crafting, this bonus increases to +2. If it's unclear whether the specialty applies, the GM decides. Some specialties might apply only partially.\n\n| Specialty | Applicable Items |\n|---|---|\n| Armorsmithing | Armor, shields and upgrades |\n| Artistry | Fine art, including jewelry and solarian crystals |\n| Automotives | Vehicles, including spaceships |\n| Chemicals | Alcohol, ammunition, explosives, and fuel |\n| Computer | Comm units, datapads, and virtual items |\n| Engineering | Tech gadgets and accessories |\n| Gunsmithing | Firearms and firearm upgrades |\n| Life Science | Biotechnology and some pharmaceuticals |\n| Robotics | Drones, mechs, and robots |\n| Textiles | Clothing, leather, and polymer armor |"
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "attuned",
+        "cycle",
+        "move",
+        "solarian",
+        "traversal"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/stellar-rush",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Stellar Rush"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You rush forward with a blast of stellar energy, getting into the thick of combat with ease. Stride twice. You gain a +10-foot circumstance bonus to your Speed during these moves.\n\n**Graviton-Attuned** When you finish your Strides, enemies within 15 feet of you must attempt a fortitude save against your class DC. On a failure, they're pulled directly toward you, ending in an adjacent square if possible. You select the order these enemies are moved.\n\n**Photon-Attuned** When you finish your Strides, you create a photon field in a 15-foot burst centered on you. Until the start of your next turn, creatures outside the photon field are Concealed to creatures inside the field."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Society"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/streetwise",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Streetwise"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You know about life on the streets and feel the pulse of your local settlement. You can use your Society modifier instead of your Diplomacy modifier to Gather Information. In any settlement you frequent regularly, you can use the Recall Knowledge action with Society to know the same sorts of information that you could discover with Diplomacy to Gather Information. The DC is usually significantly higher, but you know the information without spending time gathering it. If you fail to recall the information, you can still subsequently attempt to Gather Information normally."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "flourish",
+        "move",
+        "operative",
+        "traversal"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/tactical-advance",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Tactical Advance"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Requirements** You aren't Encumbered.\n\n---\n\nYou dodge, roll, and weave out of danger, leaving no openings for attack as you move across the battlefield. Stride up to your Speed. This movement doesn't trigger reactions."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "directive",
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/take-em-alive",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Take 'Em Alive!"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You urge your allies to take down your enemies without incurring any loss of life. Until the beginning of your next turn, you and your allies can add the nonlethal trait to your attacks with weapons (without taking the normal penalty), and to your spells that deal damage and don't have the death or void trait.\n\n**Lead by Example** If you used two actions, Strike a target with a nonlethal attack. On a success, you gain a status bonus to damage equal to your Charisma modifier. On a critical success, an ally within 30 feet can Strike the target as a reaction using a nonlethal attack.\n\nEffect: Take 'Em Alive"
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Survival"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/terrain-expertise",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Terrain Expertise"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "Your experience in navigating a certain type of terrain makes you supremely confident while doing so. You gain a +1 circumstance bonus to Survival checks in one of the following types of terrain, chosen when you select this feat: aquatic, arctic, desert, forest, mountain, plains, sky, space, swamp, or underground.\n\n---\n\n**Special** You can select this feat more than once, choosing a different type of terrain each time."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Nature"
+      ],
+      "traits": [
+        "downtime",
+        "general",
+        "manipulate",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/train-animal",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Train Animal"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You spend time teaching an animal to do a certain action. You can either select a basic action the animal already knows how to do (typically those listed in the Command an Animal action) or attempt to teach the animal a new basic action. The GM determines the DC of any check required and the amount of time the training takes (usually at least a week). It's usually impossible to teach an animal a trick that uses critical thinking. If you're expert, master, or legendary in Nature, you might be able to train more unusual creatures, at the GM's discretion.\n\n---\n\n**Success** The animal learns the action. If it was an action the animal already knew, you can Command the Animal to take that action without attempting a Nature check. If it was a new basic action, add that action to the actions the animal can take when Commanded, but you must still roll.\n\n**Failure** The animal doesn't learn the trick."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "manifestation",
+        "solarian"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/twin-weapons",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Twin Weapons"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You have a second solar weapon. When you take this feat or Re-Forge Solar Weapon, choose its traits separately from your first weapon. You can select a different damage type, traits, and weapon group for this second solar weapon. Add the agile and twin traits to the list of weapon traits you can apply to your solar weapons.\n\nEffect: Solar Weapon (Twin Weapons)"
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Survival"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/urban-survivalist",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Urban Survivalist"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You can use Survival in place of Society to Subsist in cities, space stations, and other settlements. You can also use survival instead of Perception to notice hazards in these environments; if you find a hazard in this way, you can also use Survival instead of Thievery to Disable the Device."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "concentrate",
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/watch-out",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Watch Out"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Trigger** A creature targets an ally within 60 feet with an attack, and you can see both the attacker and your ally.\n\n---\n\nYou signal a warning to your ally, granting them a +2 circumstance bonus to AC against the triggering attack.\n\nEffect: Watch Out"
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/weakening-shot",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Weakening Shot"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Requirements** You're wielding a gun.\n\n---\n\nYou target a creature's limbs or load-bearing appendages to weaken them. You Aim and then make a ranged Strike against your mark. If the Strike hits, the creature becomes your choice of Clumsy 1 or Enfeebled 1 until the end of your next turn (Clumsy 2 or Enfeebled 2 on a critical hit)."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/whirling-swipe",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Whirling Swipe"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "**Requirements** You're wielding a two-handed melee weapon.\n\n---\n\nYou swipe your weapon in a wide swing to create a deadly arc. Your weapon gains the area (burst 5 feet) and unwieldy traits until the end of the turn. If your weapon has reach, the burst radius becomes the reach of your weapon. Area Fire with the required weapon, centering the burst on a corner of a square you occupy. You're excluded from the burst. If you're using a weapon with the backswing or sweep trait, you gain a +1 circumstance bonus to the save DC of the attack. If you have the primary target class feature, the primary target Strike you make is a melee Strike, rather than a ranged Strike."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "class",
+      "level": 1,
+      "prerequisites": [],
+      "traits": [
+        "concentrate",
+        "mystic",
+        "spellshape",
+        "technomancer",
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/widen-spell",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Widen Spell"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You manipulate the energy of your spell, causing it to affect a wider area. If the next action you use is to Cast a Spell that has an area of a burst, cone, or line and doesn't have a duration, increase the area of that spell. Add 5 feet to the radius of a burst that normally has a radius of at least 10 feet (a burst with a smaller radius isn't affected). Add 5 feet to the length of a cone or line that's normally 15 feet long or smaller, and add 10 feet to the length of a larger cone or line."
+    },
+    "type": "feat"
+  },
+  {
+    "data": {
+      "category": "skill",
+      "level": 1,
+      "prerequisites": [
+        "trained in Deception, Stealth, or Underworld Lore"
+      ],
+      "traits": [
+        "general",
+        "skill"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feat/without-a-trace",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Without a Trace"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "feats",
+    "text_md": {
+      "en": "You're an expert at destroying or removing incriminating evidence from a crime scene. When using the Cover Tracks exploration activity, an yone tracking you must succeed at a Perception check against your Deception, Stealth, or Underworld Lore DC (whichever is highest). If you spent 10 minutes cleaning up a crime scene, anyone investigating the scene must succeed at a Perception check against your Deception, Stealth, or Underworld Lore DC (whichever is highest) to uncover any Hidden evidence."
+    },
+    "type": "feat"
+  }
+]

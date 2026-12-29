@@ -1,0 +1,1802 @@
+[
+  {
+    "data": {
+      "class": "class/soldier",
+      "option_of": "feature/soldier-fighting-style",
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/action-hero",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Action Hero"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You believe that anything can be solved by shooting your way out. Somehow, your bravado and over-the-top actions have a way of working out for you, despite logic often suggesting otherwise. To you, there's no problem that a barrage of bullets or laser blasts can't fix. You've become a specialist at dealing out devastation with automatic weapons, whether you're fighting on the front line, operating a turret in a speeding vehicle, or blasting through a crowd of enemies.\n\nWhen you successfully make a ranged Strike with an automatic weapon, you Suppress the target until the start of your next turn. In addition, when you Auto-Fire, the size of the cone is equal to the weapon's full range increment, rather than half. When using the Auto-Fire action, you can designate a target anywhere in the cone to be your primary target, rather than the creature closest to you."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "concentrate",
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/aim",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Aim"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "**Requirements** You're wielding a ranged weapon that doesn't have the area trait.\n\n---\n\nYou take careful aim at a single creature that you're aware of, designating it as your mark until your next turn. Your ranged Strikes against your mark using the required ranged weapon deal an additional 1d4 precision damage and reduce the circumstance bonus to AC your mark gains from cover by 1. These benefits only apply if your mark is within your weapon's first range increment. You can only have one mark at a time.\n\nAs your operative level increases, so does your ability to Aim. Increase the number of dice for the precision damage by one at 5th, 11th, and 17th levels. At 11th level, you reduce the circumstance bonus to AC your mark gains from cover by 2 rather than 1. At 17th level, you reduce the circumstance bonus to AC your mark gains from cover by 4 rather than 2."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/mystic",
+      "option_of": "feature/connection",
+      "traits": [
+        "mystic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/akashic",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Akashic"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You maintain a permanent psychic link to the Akashic Record, the supernatural repository of all knowledge in the multiverse. This connection allows you to access knowledge that otherwise would remain beyond the grasp of regular mortal minds.\n\n**Tradition** occult\n\n**Connection Skill** Occultism\n\n**Connection Spells** cantrip: Scan Environment; 1st: Akashic Download; 2nd: Instant Virus; 3rd: Hypercognition; 4th: Clairvoyance; 5th: Wave of Warning; 6th: Truesight; 7th: Death Sentence; 8th: Akashic Revival; 9th: Foresight\n\n**Epiphany Spells** initial: Akashic Fount; advanced: Akashic Assistant; greater: Data Drain\n\n**Harmony** When you Transfer Vitality, the target receives a psychic download from the Akashic Record and can immediately attempt to Recall Knowledge as a reaction. This doesn't trigger any special abilities, reactions, or free actions that trigger when a creature uses Recall Knowledge.\n\n**Perfect Harmony** You create an extradimensional memory palace that functions as Planar Palace. Creating a door to the demiplane takes 1 minute. The memory palace keeps the same layout each time you access it, adjustable during daily preparations. Each phantasmal minion in your memory palace functions as an akashic assistant (like those created by the *akashic assistant* epiphany spell)."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/witchwarper",
+      "option_of": "feature/paradox",
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/analyst",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Analyst"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "There's a hidden code that powers the Universe and realms beyond, and by focusing your intellect, you can tap into it and see the equations.\n\n**Tradition** arcane\n\n**Paradox Skill** Computers\n\n**Paradox Spells** cantrip: Analyze Target; 1st: Sure Strike; 2nd: Sift the Sphere; 3rd: Hypercognition; 4th: Translocate; 5th: Subjective Reality; 6th: Truesight; 7th: Retrocognition; 8th: Disappearance; 9th: Foresight\n\n**Warp Spells** initial: Warp Probability; advanced: Alternate Outcome; greater: Quantum Analysis\n\n**Quantum Field** When you Seek or Recall Knowledge, you can apply the result against two related creatures, hazards, unattended objects, and effects in your quantum field. Whenever you Sustain your quantum field, you can Seek or Recall Knowledge against a target in your quantum field as a free action."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/witchwarper",
+      "option_of": null,
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/anchor",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Anchor"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Whatever paradox altered the course of your existence, something helps keep you anchored to reality. This might be a physical object you carry, memories of your home, or loved ones. At 1st level, select an anchor.\n\nCore Memories\n\nFocal Point\n\nTangible Object"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/witchwarper",
+      "option_of": "feature/paradox",
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/anomaly",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Anomaly"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Your existence is an anomaly that defies the normal parameters of your current reality. You might have encountered something that disrupted your core existence, or you crossed the veil from an alternate reality or twisted timeline.\n\n**Tradition** arcane\n\n**Paradox Skill** Deception\n\n**Paradox Spells** cantrip: Stumble; 1st: Shifting Surge; 2nd: Dispel Magic; 3rd: Void Whispers; 4th: Eldritch Wrath; 5th: Wall of Stone; 6th: Slice Reality; 7th: Death Sentence; 8th: Void Vessel; 9th: Call Cosmos\n\n**Warp Spells** initial: Warp Terrain; advanced: Warp World; greater: Parallel Forms\n\n**Quantum Field** Movements blur as images of alternate iterations of your enemies flicker around them. When an enemy in your quantum field attempts an action with the concentrate trait, the action is disrupted unless they succeed at a DC 5 flat check. The first time a creature fails this check, it becomes temporarily immune for 24 hours."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/soldier",
+      "option_of": "feature/soldier-fighting-style",
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/armor-storm",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Armor Storm"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Your armor feels like a part of you and stands up to heavy fire in the thick of battle. Your armor absorbs greater damage from attacks made by enemies you've suppressed. In a fight, you likely body block or stand in front and try to keep the enemy's ire, trusting your armor to keep you alive.\n\nYou can choose to not count as being in the area of a ranged weapon you've made an attack with. You gain resistance equal to half your level (minimum 1) to all damage against attacks made by Suppressed targets.\n\nYou don't need a free hand to Disarm, Grapple, Reposition, Shove, or Trip. You gain a +1 status bonus on Athletics checks to Disarm, Grapple, Reposition, Shove, and Trip suppressed foes. When you successfully Disarm, Grapple, Reposition, Shove, or Trip a creature, it becomes suppressed until the start of your next turn."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "concentrate",
+        "solarian"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/attune",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Attune"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "**Frequency** once per round\n\n---\n\nYou steady your body and mind and attune yourself to the stellar aspect of your choice. You become attuned to photon or graviton. You can also manifest any of your solar manifestations if they're currently dormant and if you have the free hands to use them.\n\n---\n\n**Special** In addition to the above usage, you can also Attune as a free action when you roll initiative.\n\nEffect: Solar Weapon"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/soldier",
+      "option_of": "feature/soldier-fighting-style",
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/bombard",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Bombard"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "There's nothing like a big gun (or maybe several) to get you through tough times. You've come to terms with the fact that a stray bullet from one of your barrages might sometimes hit an ally, but you try to minimize such instances of \"friendly fire.\" You've trained to avoid harming allies with your barrages and learned to expertly position your attacks around them.\n\nWhen you attack with an area weapon, you can select a number of allies within the area equal to half your Constitution modifier. The selected allies are unaffected by the attack. In addition, enemies who succeed (but not critically succeed) on their save against an area attack you make are still Suppressed until the start of your next turn."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/soldier",
+      "option_of": "feature/soldier-fighting-style",
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/close-quarters",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Close Quarters"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "While you have the necessary training to employ heavy weapons, you believe it's important to keep a backup for when foes get too close. Blows with heavy close combat weapons hinder your foes just as effectively as when you fire a rotolaser or a missile launcher.\n\nAs long as you're wielding a two-handed melee weapon, you meet the requirements for soldier feats that require an area weapon. When you're using a soldier feat, any two-handed melee weapon you're wielding gains area (burst 5 feet), and you're unaffected by your attacks with that weapon. You can make a melee Strike with a two-handed melee weapon instead of a ranged Strike with primary target or any soldier feat. In addition, you gain the Whirling Swipe feat."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/mystic",
+      "option_of": null,
+      "traits": [
+        "mystic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/connection",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Connection"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "All mystics have a supernatural connection with a cosmic force that grants magical powers. The exact nature of your connection can vary widely—you might worship a god or pantheon, embody a metaphysical concept, become a conduit for nature's wrath, or something else. Even mystics who share the same connection might interpret the source of their powers differently. At 1st level, choose your connection. Your chosen connection determines the type of spells you cast and the spell tradition you choose spells from, your additional trained skill, the epiphanies you learn, and a harmony that usually grants creatures a special benefit when you heal them with your vitality network.\n\nAkashic\n\nElemental\n\nHealing\n\nRhythm\n\nShadow"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "directive",
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/coordinated-ambush",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Coordinated Ambush!"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "With perfect timing, you call on hidden allies to take down an unsuspecting target. Designate an enemy creature within 60 feet and an ally within 60 feet. If the ally is Hidden, Undetected, or Unnoticed to the target at the start of their turn, they treat the target as Off-Guard until the end of their turn instead of when they become visible to the target.\n\n**Lead by Example** If you used two actions, Hide or Sneak. Until the start of your next turn, you can Strike the enemy target as a reaction the first time the ally you targeted attacks your designated enemy."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/witchwarper",
+      "option_of": "feature/anchor",
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/core-memories",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Core Memories"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "No matter where you travel, precious memories keep you tethered to reality. Whatever the nature and number of your memories, you can focus on them to remind yourself which of the infinite possible realities impacts you the most: your own.\n\n**Anchor Benefit** During your daily preparations, choose a skill you're trained in. You gain Assurance in that skill. If you're expert in that skill, and the skill has the Recall Knowledge action, you gain Automatic Knowledge in that skill.\n\n**Anchoring Effect** Reduce your Stupefied condition by 1. You can only benefit from this once per round."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "directive",
+        "envoy",
+        "traversal"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/dance-partner",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Dance Partner!"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Every good performer needs an accompanying act. Nominate yourself and an ally within 10 feet. Stride or Step, then your ally can Stride or Step as a reaction as long as they end the same distance or closer to you than they started.\n\n**Lead by Example** If you used two actions, enemies are Off-Guard to your Strikes if within reach of your selected ally, and vice-versa, until the start of your next turn. Your ally becomes Concealed against ranged Strikes made by creatures within 10 feet until the start of your next turn or the ally moves, whichever comes first."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "directive",
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/digital-assessment",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Digital Assessment!"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "A quick check of your records and local infospheres lets you quickly disseminate information to your allies. Choose a creature within 100 feet and Recall Knowledge about the target. When you succeed at identifying your target with Recall Knowledge, you note a resistance or immunity in the creature's defenses in addition to any other benefits.\n\n**Lead by Example** If you used two actions, you Strike the target. You and your allies gain a +1 circumstance bonus to AC against attacks made by the target until the start of your next turn. If the target has the tech trait, it must attempt a fortitude save against your class DC. On a failure, the target becomes Glitching 1. The target is then immune to Digital Assessment for 1 hour.\n\nEffect: Digital Assessment!"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/mystic",
+      "option_of": "feature/connection",
+      "traits": [
+        "mystic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/elemental",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Elemental"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You channel the raw power of the primordial elements that converge to create the Universe and everything in it. You might have a strong affinity with one or more elements, or maybe you visited one of the elemental planes and were touched by the journey. You gain the Shield Block general feat.\n\n**Tradition** primal\n\n**Connection Skill** Nature\n\n**Connection Spells** cantrip: Recharge Weapon; 1st: Shifting Surge; 2nd: Resist Energy; 3rd: Levitate; 4th: Wall of Fire*; 5th: Elemental Form; 6th: Promession; 7th: Absolute Zero*; 8th: Earthquake; 9th: Falling Stars\n\n*Replace the elemental trait and damage type with the trait and damage type of your active *elemental weapon* or *elemental barrier* epiphany spells.\n\n**Epiphany Spells** initial: Elemental Weapon; advanced: Elemental Barrier; greater: Elemental Nova\n\n**Harmony** When you Transfer Vitality, choose an elemental trait: air, earth, fire, metal, water, or wood. If one or more of your elemental epiphanies are active, you must select the elemental trait you chose as part of casting those spells. Until the end of their next turn, the target's next Strike deals damage based on the chosen trait (your choice), rather than its typical damage type: electricity or sonic for air, bludgeoning or piercing for earth, acid or slashing for metal, fire for fire, bludgeoning or cold for water, or piercing or poison for wood.\n\n**Perfect Harmony** During your daily preparations, choose an elemental trait (as listed in harmony). You gain resistance equal to half your level to both damage types associated with the element you selected. If you chose fire, you additionally gain resistance to cold. Whenever you heal a bonded ally with Transfer Vitality, the target gains these resistances until the beginning of your next turn."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/envoy",
+      "option_of": null,
+      "traits": [
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/envoy-directives",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Envoy Directives"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Envoys encourage their allies with directives. A directive is an order that benefits allies who follow it. Envoy directives include a way for the envoy to lead by example by spending more actions for increased effects. Directives have the auditory or visual trait depending on how you inspire your allies.\n\nYou begin with one envoy directive. You can learn more directives through the envoy class, envoy class feats, and your leadership style. You can issue one directive a round. Unless otherwise stated, an envoy's directive and the benefits it grants last until the beginning of your next turn.\n\nYou gain the Get 'Em! envoy directive."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/soldier",
+      "option_of": "feature/soldier-fighting-style",
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/erudite-warrior",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Erudite Warrior"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You realize that not every situation should be solved with a gun. You're an intellectual as well as a warrior, solving problems logically and learning about the galaxy. You keep your mind sharp with formal education or self-guided study. When logic breaks down, you're always ready to fall back on your combat training.\n\nChoose either Diplomacy or Society. You become trained in the chosen skill and one Lore skill of your choice. When you gain Armor Expertise, you gain expert proficiency in Diplomacy or Society (whichever you selected) and the Lore skill you selected. This increases to master proficiency when you gain Armor Mastery, and to legendary proficiency when you gain Legendary Armor. You also gain the Oppressive Presence action."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/witchwarper",
+      "option_of": "feature/anchor",
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/focal-point",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Focal Point"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You're intensely focused on a specific subject, to the point that other things fade into the background—even paradoxes and alternate realities. Your focal point might be a field of study, an abstract concept, a hobby, or even your favorite media.\n\n**Anchor Benefit** Your single-minded focus helps you concentrate. If a reaction would disrupt your spellcasting action, attempt a DC 15 flat check. If you succeed, your action isn't disrupted.\n\n**Anchoring Effect** Reduce your Clumsy condition by 1, and ignore the effects of the Suppressed condition until the start of your next turn. You can only benefit from this once per round."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/envoy",
+      "option_of": "feature/leadership-style",
+      "traits": [
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/from-the-front",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "From the Front"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You're most comfortable leading your allies from the front lines of battle while you fight alongside them. You might raise a shield to help weather the storm of incoming gunfire or simply lead with a pointed finger and a shout of encouragement as you run into the center of the enemy formation.\n\n**Leadership Skill** Athletics\n\n**Leadership Perk** You're trained in medium armor. When you gain light armor expertise, you also gain expert proficiency in medium armor, and when you gain light armor mastery, you also gain master proficiency in medium armor.\n\n**Leadership Directive** Into Position!"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/envoy",
+      "option_of": "feature/leadership-style",
+      "traits": [
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/from-the-shadows",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "From the Shadows"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You prefer to direct your allies in subtle ways, without drawing much attention from foes. You might sneak in behind your bodyguards or support your team from a safe distance.\n\n**Leadership Skill** Stealth\n\n**Leadership Perk** You gain Assurance (Stealth) as a bonus feat.\n\n**Leadership Directive** Coordinated Ambush!"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "directive",
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/get-em",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Get 'Em!"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You single out an enemy for you and your allies to focus your attacks on. Select an enemy within 60 feet that you can see. You and your allies gain a +1 status bonus to attacks against that target until the beginning of your next turn.\n\n**Lead by Example** If you used two actions, Strike the target. You gain a status bonus to the damage roll equal to your Charisma modifier. Regardless of whether the Strike hits, you and your allies gain a +1 status bonus to damage on subsequent Strikes made against the enemy until the start of your next turn. Increase the damage by 1 at 5th, 10th, 15th, and 20th levels.\n\nEffect: Get 'Em!"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/operative",
+      "option_of": "feature/operatives-specialization",
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/ghost",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Ghost"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You specialize in slipping into a location, completing an objective, and extricating yourself without being discovered. You might use stealth tactics, cover identities, disguises, or spy tech. Whether you're an assassin getting close to your target, a spy gathering sensitive intelligence, a grifter out to dupe your mark, or a thief casing the joint for your next job, you're good at blending in and avoiding notice. You're trained in Deception. You gain a skill feat for Deception.\n\n**Exploit:** You're adept at taking your foe by surprise. You can Aim at targets you're Undetected by as a free action.\n\n**Enhanced Exploit:** You avoid detection even after engaging your enemy. You gain the Ghost Tap action."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/ghost-tap",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Ghost Tap"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "**Requirements** Your last action this round was a successful Strike against a target you were Hidden from or Undetected by.\n\n---\n\nYou throw an object, activate a hidden flare, or take some other action while your target is still disoriented from your attack. Attempt a deception check against the Will DC of the target of your last Strike; on a success, you're hidden from the target or undetected on a critical success."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/envoy",
+      "option_of": "feature/leadership-style",
+      "traits": [
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/guns-blazing",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Guns Blazing"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You lead your team by making an impression with firepower. Your bombastic personality has a barrage of gunfire to back it up, and you always shoot first.\n\n**Leadership Skill** Acrobatics\n\n**Leadership Perk** You gain Incredible Initiative as a bonus feat.\n\n**Leadership Directive** Ready Arms!"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/mystic",
+      "option_of": "feature/connection",
+      "traits": [
+        "mystic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/healing",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Healing"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You're connected to the fount of vitality and void energy that flows through all living things on every planet. You weave these energies into spells that heal your allies and harm your enemies.\n\n**Tradition** divine\n\n**Connection Skill** Medicine\n\n**Connection Spells**\n\n- cantrip: Stabilize;\n- 1st: Heal;\n- 2nd: False Vitality;\n- 3rd: Entropy Strike;\n- 4th: Genetic Regeneration;\n- 5th: Breath of Life;\n- 6th: Vampiric Exsanguination;\n- 7th: Execute;\n- 8th: Moment of Renewal;\n- 9th: Massacre\n\n**Epiphany Spells**\n\n- initial: Infusion;\n- advanced: Vitality Nova;\n- greater: Vital Rebirth\n\n**Harmony** When you Transfer Vitality, attempt to counteract one affliction affecting the target, or attempt to counteract one effect of your choice imposing one of the following conditions on the target: Blinded, Clumsy, Dazzled, Deafened, Enfeebled, Sickened.\n\n**Perfect Harmony** Add Doomed, Drained, Paralyzed, and Stunned to the list of conditions you can counteract with your harmony. In addition, if you didn't counteract the effect, but you would've if its counteract rank were 2 lower, instead suppress the effect until the beginning of your next turn. The effect's duration doesn't elapse while it's suppressed."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/envoy",
+      "option_of": "feature/leadership-style",
+      "traits": [
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/in-the-spotlight",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "In the Spotlight"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Whether through conversation, clever lies, dazzling performances, or threats, you rely on charm and cunning to influence others. You crave being in the spotlight.\n\n**Leadership Skill** Performance\n\n**Leadership Perk** You gain Impressive Performance as a bonus feat.\n\n**Leadership Directive** Dance Partner!"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/operative",
+      "option_of": "feature/operatives-specialization",
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/infiltrator",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Infiltrator"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You specialize in bypassing security systems, hazards, traps, and other defenses. From hacking a computer system or cutting power to a building, to bypassing a biometric lock and cracking a secure vault, you're skilled at accessing locations without alerting security or tripping safeguards. You're trained in Computers. You gain a skill feat for Computers.\n\n**Exploit:** Your tinkering causes technological items and creatures to experience glitches and malfunctions. You gain the Sabotage action.\n\n**Enhanced Exploit:** You can Sabotage as a free action whenever you critically hit a tech creature with a melee or ranged attack, targeting the triggering creature. You can Sabotage as a reaction whenever a tech creature or a creature using a tech weapon critically fails a melee attack roll against you, targeting the triggering creature or weapon."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/envoy",
+      "option_of": "feature/leadership-style",
+      "traits": [
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/infosphere-director",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Infosphere Director"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You control the flow of information, playing a critical role during a battle or while planning your next mission. You might give commands through a comm unit or datapad or using telepathic communication.\n\n**Leadership Skill** Computers\n\n**Leadership Perk** You gain Digital Diversion as a bonus feat.\n\n**Leadership Directive** Digital Assessment!"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/mystic",
+      "option_of": null,
+      "traits": [
+        "mystic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/initial-epiphany",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Initial Epiphany"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You discover the basic truth of your connection. You learn your chosen connection's initial epiphany spell. Epiphany spells are a type of focus spell. It costs 1 Focus Point to cast a focus spell, and you start with a focus pool of 1 Focus Point. You refill your focus pool during your daily preparations, and you can regain 1 Focus Point by spending 10 minutes using the Refocus activity to spend time with your bonded allies or otherwise ponder the nature of your connection.\n\nFocus spells are automatically heightened to half your level rounded up, much like cantrips. Focus spells don't require spell slots, and you can't cast them using spell slots. Taking feats can give you more focus spells and increase the size of your focus pool, though your focus pool can never hold more than 3 Focus Points."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "directive",
+        "envoy",
+        "traversal"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/into-position",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Into Position!"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You call on allies to get out of a threat's area or close on a threat. Select an enemy within 60 feet. Allies within the target's reach can Step as a reaction. Allies within 30 feet of you and not adjacent to the target can Stride as a reaction but must end closer to the target.\n\n**Lead by Example** If you used two actions, Strike the target to focus their attention on you. The target takes a –1 circumstance penalty on attacks made against other creatures until the start of your next turn.\n\nEffect: Into Position! (Lead by Example)"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "directive",
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/keep-on-keeping-on",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Keep on Keeping On!"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You push your allies to continue fighting despite their injuries. Select an ally within 30 feet. Until the start of your next turn, that ally increases the next healing they receive by an amount equal to your Charisma modifier plus half your level.\n\nEffect: Keep on Keeping On!\n\n**Lead by Example** If you used two actions, you Battle Medicine the target, and the target only becomes immune to Battle Medicine for the next 10 minutes instead of 1 day."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/envoy",
+      "option_of": null,
+      "traits": [
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/leadership-style",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Leadership Style"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Whether it comes naturally, or you trained for it, you've developed a personal style of leading others. At 1st level, select a leadership style. You become trained in the indicated leadership skill, you gain the indicated leadership perk, and know the associated leadership directive.\n\nFrom the Front\n\nFrom the Shadows\n\nGuns Blazing\n\nIn the Spotlight\n\nInfosphere Director\n\nThrough Desperate Times"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "barathu",
+        "contemplative",
+        "entu-colony",
+        "formian",
+        "hardor",
+        "human",
+        "khizar",
+        "lashunta",
+        "mecenaic",
+        "orocoran",
+        "ratfolk",
+        "shirren"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/limited-telepathy",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Limited Telepathy"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You can communicate mentally with creatures within 30 feet. You can communicate only with creatures that share a language with you. This doesn't give you any access to their thoughts, and it communicates no more information than normal speech would."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/mystic",
+      "option_of": null,
+      "traits": [
+        "mystic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/mystic-bond",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Mystic Bond"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You form a bond between yourself and others, most typically your closest companions. Forming bonds is different for every mystic but always involves using a 10-minute activity related to the mystic's connection that requires you to be adjacent to the creature with whom you wish to bond. You can maintain a bond with up to 10 other willing creatures, and the bond lasts until you or the bonded creature are no longer willing to be part of the bond. You are always considered part of your own bond and don't count toward the 10-creature limit.\n\nYou always know the general distance and direction toward other bonded creatures, their Hit Point totals, and if they're conscious, Unconscious, Dying, or dead."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/mystic",
+      "option_of": null,
+      "traits": [
+        "mystic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/mystic-spellcasting",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Mystic Spellcasting"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You are a spellcaster and can cast spells using the Cast a Spell activity. As a mystic, when you cast spells, you might intone a prayer or hum a song inspired by your epiphanies, you might gesture or dance in patterns that follow the flow of your connection's network, and you might accompany your spellcasting with wisps of energy flowing between you and your bonded allies.\n\nEach day, you can cast up to three 1st-rank spells. You must know spells to cast them, and you learn them via the spell repertoire class feature. The number of spells you can cast each day is called your spell slots.\n\nAs you increase in level as a mystic, your number of spells per day increases, as does the highest rank of spells you can cast, as shown on the Mystic Spells per Day table.\n\nSome of your spells require you to attempt a spell attack to see how effective they are or have your enemies roll against your spell DC (typically by attempting a saving throw). Since your key attribute is Wisdom, your spell attack modifiers and spell DCs use your Wisdom modifier.\n\n#### Heightening Spells\n\nWhen you get spell slots of 2nd rank and higher, you can fill those slots with stronger versions of lower-rank spells. This increases the spell's rank to match the spell slot. You must have a spell in your spell repertoire at the rank you want to cast in order to heighten it to that rank. Many spells have specific improvements when they're heightened to certain ranks. The signature spells class feature lets you heighten certain spells freely.\n\n#### Cantrips\n\nSome of your spells are cantrips. A cantrip is a special type of spell that doesn't use spell slots. You can cast a cantrip at will, any number of times per day. A cantrip is automatically heightened to half your level rounded up—this is usually equal to the highest rank of mystic spell slot you have. For example, as a 1st-level mystic, your cantrips are 1st-rank spells, and as a 5th-level mystic, your cantrips are 3rd-rank spells."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "attuned",
+        "solarian"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/nimbus-surge",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Nimbus Surge"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "**Trigger** A creature within your reach uses a manipulate action or a move action, makes a ranged attack, or leaves a square during a move action it's using.\n\n---\n\nYour nimbus surges with energy, forcing an opening in your foe's defenses. Make a melee Strike against the triggering creature. This Strike doesn't count toward your multiple attack penalty, and your multiple attack penalty doesn't apply to this Strike.\n\n**Graviton-Attuned** If the Strike is a critical success, the target must succeed at a fortitude save against your class DC or become Enfeebled 1 until the end of its turn.\n\n**Photon-Attuned** If the Strike is a critical success, the target must succeed at a fortitude save against your class DC or become Clumsy 1 until the start of its turn."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/operative",
+      "option_of": null,
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/operatives-specialization",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Operative's Specialization"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "As an operative, you have a particular set of skills based on your tactical style. These different specializations help define your character and the approach you take to most situations. Choose an operative's specialization. This specialization grants you training in one skill, a skill feat for that skill, and an exploit. At 9th level, you gain the enhanced exploit granted by your specialization. The specializations presented in this book are as follows.\n\nGhost\n\nInfiltrator\n\nSkirmisher\n\nSniper\n\nStriker"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": []
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/oppressive-presence",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Oppressive Presence"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "**Frequency** once per round\n\n---\n\nYou unnerve foes with a look, or similarly unsettle them with subtle mannerisms or veiled threats. One enemy creature of your choice within 60 feet becomes Suppressed until the start of your next turn. If the creature targets you with a Strike or other offensive action, it loses the suppressed condition from this effect."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/overwhelming-strike",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Overwhelming Strike"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "**Trigger** Your Strike hits a creature you've designated as your mark and deals damage.\n\n---\n\nThe target becomes your choice of Enfeebled 1, Off-Guard, or Suppressed until the end of your next turn. That creature becomes immune to Overwhelming Strike until the end of your next turn."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/witchwarper",
+      "option_of": null,
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/paradox",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Paradox"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Your existence is contrary to the status quo of the universe, causing quantum ripples that empower your spellcasting talent and open doorways to other worlds. Perhaps you're from an alternate reality or a different timeline, or perhaps you experienced an unnatural phenomenon that altered your path, discovered a time-glitching alien device, or wrote a treatise on quantum magical theory. Whatever your story, you've become a living paradox.\n\nAt 1st level, choose your paradox. Your chosen paradox determines the tradition of your spells, additional trained skills, additional spells you learn, and the effects of your quantum field. You also gain Focus Points and special focus spells called warp spells based on your paradox.\n\nAnalyst\n\nAnomaly\n\nGap Influenced\n\nPrecog"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/witchwarper",
+      "option_of": "feature/paradox",
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/precog",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Precog"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Some event has unstuck you in time. You might come from the distant past or a far-flung future. Perhaps you've traveled from some forsaken timeline to stop a cataclysmic event. Whatever the reason, you're now gifted with the ability to see and manipulate time in a way that few others comprehend.\n\n**Tradition** occult\n\n**Paradox Skill** Piloting\n\n**Paradox Spells** cantrip: Injury Echo; 1st: Fleet Step; 2nd: Temporal Bullets; 3rd: Time's Edge; 4th: Weight of Ages; 5th: Chrono Push; 6th: Phantasmal Calamity; 7th: True Target; 8th: Moment of Renewal; 9th: Foresight\n\n**Warp Spells** initial: Warp Time; advanced: Accelerate; greater: Time Loop\n\n**Quantum Field** You have a modicum of control of the temporal flow that surrounds you. An enemy creature that uses a move action inside your quantum field takes a –5-foot status penalty to its Speed during that action. You and your allies gain a +5-foot status bonus to Speed during move actions that are used inside your quantum field."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/soldier",
+      "option_of": null,
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/primary-target",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Primary Target"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You can focus fire on a single target when unleashing the full devastation of your powerful area weaponry. Before you make an area attack with a weapon (such as from the Area Fire or Auto-Fire actions), you can make a ranged Strike as a free action with the same weapon against a single creature in the area, who's selected as your primary target. If your attack is a burst, you must select the creature closest to the center of the attack. If your attack is a cone or line, you must select the creature closest to you. If two or more creatures are equidistant, you can choose which one is your primary target. On a hit, if your primary target rolls a success against your Area Fire or Auto-Fire action, they get a failure instead. This Strike doesn't count toward your multiple attack penalty."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/witchwarper",
+      "option_of": null,
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/quantum-field",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Quantum Field"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You can draw on paradoxical forces to create a reality-warping quantum field. It might manifest as a haze in the air that shows shimmers of alternate realities, appear as walls of glowing magical equations, or any other display you choose. The effects of your quantum field are determined by your paradox. You can further enhance and manipulate your quantum field through your witchwarper feat selections and by casting warp spells. You can activate or extend the duration of your quantum field by using reality-warping magic.\n\nYou have the Warp Reality action, which lets you activate your quantum field. This action gains the arcane or occult trait based on the tradition of your selected paradox. You also have Quantum Pulse, which lets you establish your quantum field quickly at the start of combat."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/quantum-pulse",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Quantum Pulse"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "**Trigger** You roll initiative.\n\n---\n\nYou're always ready to let loose with your paradoxical abilities, and when imperiled, you instinctively release a pulse of quantum energy. As combat begins, you Warp Reality."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "concentrate",
+        "exploration",
+        "solarian"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/re-forge-solar-weapon",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Re-Forge Solar Weapon"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You spend 10 minutes focusing on the composition of your solar weapon. You can change your solar weapon's damage type (typically choosing between bludgeoning, piercing, or slashing), selected traits, and weapon group. Your weapon maintains your selections until the next time you Re-Forge Solar Weapon.\n\nEffect: Solar Weapon"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "move",
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/reactive-step",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Reactive Step"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "**Trigger** A creature within your reach leaves a square during a move action it's using.\n\n---\n\nYou're able to move deftly around your foes, getting out of tricky situations or managing to put yourself into a place where you hold the advantage. You Step up to twice directly toward the triggering creature."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "directive",
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/ready-arms",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Ready Arms!"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "With quick commands, you get your allies to ready their equipment. You and all allies within 30 feet can Interact to draw, Switch Hands, or swap weapons as a free action.\n\n**Lead by Example** If you used two actions, you can Strike, Area Fire, or Auto-Fire with a weapon you drew or swapped to (including by changing active set of hands). If your Strike hits or if a target failed its save against your Area Fire or Auto-Fire, one ally can make a Strike against the same target as a reaction."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/mystic",
+      "option_of": "feature/connection",
+      "traits": [
+        "mystic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/rhythm",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Rhythm"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You feel the song that moves the stars, channeling this cosmic beat through the power of audible rhythm and universal vibrations known by many as the Song of the Spheres. You might simply have a melody or tune in your mind that you feel compelled to share, beginning with the allies tied to your bond.\n\n**Tradition** primal\n\n**Connection Skill** Performance\n\n**Connection Spells** cantrip: Summon Instrument; 1st: Motivating Ringtone; 2nd: Noise Blast; 3rd: Hypnotize; 4th: Battle Sonata; 5th: Synaptic Pulse; 6th: Vibrant Pattern; 7th: Howl; 8th: Uncontrollable Dance; 9th: Unfathomable Song\n\n**Epiphany Spells** initial: Anthem; advanced: Shuffle; greater: Remix\n\n**Harmony** When you Transfer Vitality, you can extend the duration of any active epiphany from the rhythm connection by 1 round.\n\n**Perfect Harmony** The first time each round you Transfer Vitality, the target who regained Hit Points can Stride as a free action. This has the traversal trait."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "concentrate",
+        "manipulate",
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/sabotage",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Sabotage"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You disrupt enemy tech to cover your tracks or gain a tactical advantage. Select a single tech creature or tech item within 15 feet that you can detect. If your target is a tech creature, attempt a computers check against the creature's Fortitude DC. If your target is a tech item, attempt a Computers check against the item's DC or the Reflex DC of the creature possessing the item if the item is being carried, held, or worn.\n\nIf you're an expert in Computers, you can Sabotage a tech creature or tech item within 30 feet. If you're a master, this range increases to 45 feet. If you're legendary, this range increases to 60 feet.\n\n---\n\n**Critical Success** The target becomes Glitching 1 for 1 minute.\n\n**Success** The target becomes glitching 1 for 2 rounds.\n\n**Failure** Your attempt fails and requires more persistent analysis. The target is immune to your Sabotage until the end of your next turn.\n\n**Critical Failure** Your attempt backfires. The target is immune to your Sabotage for 10 minutes."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/mystic",
+      "option_of": "feature/connection",
+      "traits": [
+        "mystic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/shadow",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Shadow"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You know every shadow is a portal to the Netherworld, and like an artist molding clay, you sculpt that realm's shadowy substance into dreadful and wondrous shapes at your whim.\n\n**Tradition** divine\n\n**Connection Skill** Stealth\n\n**Connection Spells** cantrip: Figment; 1st: Grim Tendrils; 2nd: Invisibility; 3rd: Slow; 4th: Flicker; 5th: Shadow Blast; 6th: Mislead; 7th: Eclipse Burst; 8th: Disappearance; 9th: Phantasmagoria\n\n**Epiphany Spells** initial: Shadow Snap; advanced: Cloying Shadows; greater: Shadow Prison\n\n**Harmony** When you Transfer Vitality, the target's shadow darkens and swells, reducing bright light within a 10-foot emanation of the target to dim light. This is a form of magical darkness and can overcome non-magical light sources or attempt to counteract magical light. The target becomes Concealed while in this dim light and can use the concealed condition to Hide. This lasts until the end of your next turn.\n\n**Perfect Harmony** You gain the Umbral Stride action. When you Transfer Vitality, the target can use this action once before the end of their next turn."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/operative",
+      "option_of": null,
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/sharpshooter",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Sharpshooter"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You can spot a target's weak points, letting you deal additional precision damage with most types of ranged weapons. You gain the Aim action."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/operative",
+      "option_of": "feature/operatives-specialization",
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/skirmisher",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Skirmisher"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You specialize in close-quarters missions that require you to operate in crowded or tight spaces, such as inside buildings or vehicles, down narrow alleys, or in busy downtown streets. Whether you're a mugger, bodyguard, assassin, or urban mercenary, you favor pistols and can use them efficiently in tight spaces. You're trained in Acrobatics. You gain a skill feat for Acrobatics.\n\n**Exploit:** You're trained to fight in close combat using pistols. Your ranged Strikes with one-handed ranged weapons don't trigger reactions that are triggered by a ranged attack.\n\n**Enhanced Exploit:** Your point-blank shots are particularly deadly. When you make a successful Strike against an adjacent enemy with a one-handed ranged weapon, you calculate the damage as if the lowest-rolled weapon damage die for the attack had the maximum result instead. At 17th level, the two lowest-rolled damage dice increase to the maximum result."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/operative",
+      "option_of": "feature/operatives-specialization",
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/sniper",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Sniper"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You specialize in targeting foes from far away and attacking while unseen. Whether you're peeking around a corner, perching on a distant rooftop, or aiming from the back line of a squad formation, you favor sniper rifles and prefer to line up the perfect shot rather than rush into combat. You're trained in Stealth. You gain a skill feat for Stealth.\n\n**Exploit:** You ignore the unwieldy and volley trait of guns you wield belonging to the sniper group. You gain one of the following operative feats as a bonus feat: Keep Them in Your Sights or Scope Sight.\n\n**Enhanced Exploit:** Your first failed ranged Strike against your mark using a sniper weapon doesn't count toward your multiple attack penatly. You can Reload your sniper weapon as a free action once per turn."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/solarian",
+      "option_of": null,
+      "traits": [
+        "solarian"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/solar-manifestations",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Solar Manifestations"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Your deep understanding of the stellar forces of the universe manifests in a variety of tangible ways. You can create and maintain three different manifestations: a solar flare, solar nimbus, and solar weapon. Your manifestations temporarily vanish if you become unattuned.\n\n### Solar Flare\n\nA small mote of solar power hovers nearby or appears embedded on some part of your body, such as the palm of your hand or on your face. This mote can unleash a directed blast of energy at short range. Your solar flare is a martial ranged weapon in the brawling weapon group with the attuned and solarian traits. It doesn't take up a hand and doesn't need to be held to be wielded. Your solar flare can't be targeted by other creatures or removed from your person, except for when you become unattuned. Your attunement determines the damage type and range increment of your solar flare. You add your Strength modifier to damage rolls with your solar flare. You can improve the damage of your solar flare with solarian crystals.\n\n**Graviton-Attuned** 1d8 bludgeoning, range increment 15 feet. On a critical success, you can attempt to Trip the target as a free action, ignoring range and multiple attack penalty, even if you don't have a free hand.\n\n**Photon-Attuned** 1d6 fire, range increment 30 feet. On a critical success, the target additionally takes 1d6 persistent fire damage.\n\n### Solar Nimbus\n\nA layer of stellar energy surrounds you, overlaying your body or worn armor. It appears as a layer of glowing light or solid darkness, depending on your current state of attunement. The general appearance and shape of the nimbus is your choice and could appear as a lattice of energy surrounding you or imposing spiked energy armor layered atop your existing equipment. This design has no impact on its function and doesn't provide any additional bonuses.\n\nYou gain the Nimbus Surge reaction.\n\n### Solar Weapon\n\nThrough sheer will, you call forth a tangible weapon forged from the essence of stars. This weapon is an extension of yourself, and you can change its form with meditation. When manifesting your weapon, it appears in a free hand of your choice. If it has the free-hand trait, it can manifest in any hand. Your solar weapon is a martial melee weapon. It deals 1d8 of your choice of bludgeoning, piercing, or slashing damage with the attuned and solarian traits.\n\nAt first level, choose up to two of the following traits for your weapon. Alternatively, you can select the reach or two-hand 1d10 trait for your weapon instead of selecting two of the following traits.\n\n- Disarm\n- Free-Hand\n- Grapple\n- Nonlethal\n- Parry\n- Shove\n- Sweep\n- Trip\n- Versatile (B/P/S only)\n- Reach (counts as two traits)\n- Two-Hand 1d10 (counts as two traits)\n\nYou can select one of the following weapon groups for your weapon to be a part of.\n\n- Axe\n- Brawling\n- Club\n- Flail\n- Hammer\n- Knife\n- Pick\n- Polearm\n- Spear\n- Sword\n\nYour solar weapon gains additional benefits based on your current attunement.\n\n**Graviton-Attuned** When you successfully Strike a creature using your solar weapon, that creature's space and all squares adjacent to it are difficult terrain for that creature until the end of its next turn.\n\n**Photon-Attuned** When you successfully Strike a creature with your solar weapon, you deal an additional amount of fire damage equal to half your level (rounded up). Your solar weapon casts bright light in a 5-foot radius (and dim light for the next 5 feet).\n\nEffect: Solar Weapon\n\nRe-Forge Solar Weapon"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/soldier",
+      "option_of": null,
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/soldier-fighting-style",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Soldier Fighting Style"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "As a soldier, you train using a specific style of fighting. Your style determines how you approach combat and often changes how you take advantage of your ability to suppress targets. Choose a soldier fighting style.\n\nAction Hero\n\nArmor Storm\n\nBombard\n\nClose Quarters\n\nErudite Warrior"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/mystic",
+      "option_of": null,
+      "traits": [
+        "mystic",
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/spell-repertoire",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Spell Repertoire"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "**Mystic** The collection of spells you can cast is called your spell repertoire. At 1st level, you learn two 1st-rank spells of your choice and four cantrips of your choice as well as an additional spell and cantrip from your chosen connection. You choose these from the common spells from the tradition corresponding to your chosen connection or from other spells from that tradition to which you have access. You can cast any spell in your spell repertoire by using a spell slot of an appropriate spell rank.\n\nYou add to this spell repertoire as you increase in level. Each time you get a spell slot, you add a spell of the same rank to your spell repertoire. When you gain access to a new rank of spells, your first new spell is always the spell granted by your chosen connection, but you can choose the other spells. At 2nd level, you select another 1st-rank spell; at 3rd level, you gain a new spell from your chosen connection and two other 2nd-rank spells, and so on. When you add spells, you might select a higher-rank version of a spell you already know so that you can cast a heightened version of that spell.\n\nThough you gain them at the same rate, your spell slots and the spells in your spell repertoire are separate. If a feat or other ability adds a spell to your spell repertoire, it wouldn't give you another spell slot, and vice versa.\n\n#### Swapping Spells in Your Repertoire\n\nAs you gain new spells in your spell repertoire, you might want to replace some of the spells you previously learned. Each time you gain a level and learn new spells, you can swap out one of your old spells for a different spell of the same rank. This spell can be a cantrip, but you can't swap out epiphany spells or connection spells. You can also swap out spells by retraining during downtime.\n\n---\n\n**Witchwarper** The collection of spells you can cast is called your spell repertoire. At 1st level, you learn two 1st-rank spells of your choice and four cantrips of your choice as well as an additional spell and cantrip from your paradox. You choose these from the common spells from the tradition corresponding to your paradox. You can cast any spell in your spell repertoire by using a spell slot of an appropriate spell rank.\n\nYou add to this spell repertoire as you increase in level. Each time you get a spell slot, you add a spell to your spell repertoire of the same rank. At 2nd level, select another 1st-rank spell; at 3rd level, you gain a new spell from your paradox and two other 2nd-rank spells, and so on. When you add spells, you might add a higher-rank version of a spell you already have, so you can cast a heightened version of that spell.\n\nThough you gain them at the same rate, your spell slots and the spells in your spell repertoire are separate. If a feat or other ability adds a spell to your spell repertoire, it wouldn't give you another spell slot, and vice versa.\n\n#### Swapping Spells in Your Repertoire\n\nAs you gain new spells in your repertoire, you might want to replace some of the spells you previously learned. Each time you gain a level and learn new spells, you can swap out one of your old spells for a different spell of the same rank. This spell can be a cantrip, but you can't swap out spells gained from your paradox. You can also swap out spells by retraining during downtime."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/solarian",
+      "option_of": null,
+      "traits": [
+        "solarian"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/stellar-attunement",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Stellar Attunement"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "As a solarian, your existence cycles between the aspects of stars. You begin with two aspects: photon (the power of stars to emit heat, light, and plasma) and graviton (the power of stars to attract and imprison objects through gravity). At any time, you're considered graviton-attuned, photon-attuned, or unattuned. Many of your abilities have additional effects based on your current attunement, and some abilities swap your current state of attunement to another state.\n\nYou gain the Attune action."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/operative",
+      "option_of": "feature/operatives-specialization",
+      "traits": [
+        "operative"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/striker",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Striker"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You specialize in hand-to-hand combat and prefer to fight with your fists or lightweight melee weapons, rather than guns. Whether you're a daredevil who lives for the thrill, a martial artist who likes to show off, or an assassin who kills with a personal touch, you take the fight to your foes and use your body as a weapon. You're trained in Athletics. You gain a skill feat for Athletics.\n\n**Exploit:** You have expert proficiency with one-handed melee weapons and unarmed attacks with the agile or finesse traits instead of with martial guns. Whenever you increase your proficiency with martial guns, you instead increase your proficiency with one-handed agile and finesse melee weapons, agile and finesse unarmed attacks, and simple guns.\n\nIn addition, when you Aim, you can Aim with and apply the benefits to a one-handed melee weapon or unarmed attack with the agile or finesse trait rather than with a ranged weapon. Treat any one-handed melee weapon or unarmed attack with the agile or finesse trait as a gun for purposes of meeting the requirements of operative feats. Instead of making a ranged Strike with an operative feat, you can make a Strike with an one-handed melee weapon or unarmed attack with the agile or finesse trait.\n\nYou gain the Reactive Step reaction.\n\n**Enhanced Exploit:** You find yourself able to overwhelm foes that you study. You gain the Overwhelming Strike free action."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/soldier",
+      "option_of": null,
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/suppressing-fire",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Suppressing Fire"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You have a knack for using powerful weapons to harry your foes and hinder their movement, preventing them from operating at their peak. When you make an attack with the area trait (such as Area Fire or Auto-Fire), you use it in a manner that suppresses your targets. Enemies in the affected area who fail their save against your attack become Suppressed until the start of your next turn. A suppressed target takes a –1 circumstance penalty on attack rolls and takes a –10-foot status penalty to its Speeds. Some soldier abilities and class feats interact further with the suppressed condition."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/witchwarper",
+      "option_of": "feature/anchor",
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/tangible-object",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Tangible Object"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "A small object, usually something you wear or can hold with one appendage, gives you comfort. It might be a trinket or article of clothing with sentimental value, a gadget to fidget with, or perhaps it just has a texture you find pleasing.\n\n**Anchor Benefit** The presence or weight of your chosen object helps ground you in this reality. You gain a +1 circumstance bonus to both Perception checks and Will saves against illusions and holograms.\n\n**Anchoring Effect** Reduce your Frightened condition by 1. If you aren't frightened, you instead gain a +1 circumstance bonus to Will saves against fear effects and a +2 circumstance bonus to your Will DC against attempts to Demoralize you until the start of your next turn. You can only benefit from this once per round.\n\nEffect: Tangible Object (Anchoring Effect)"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/envoy",
+      "option_of": "feature/leadership-style",
+      "traits": [
+        "envoy"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/through-desperate-times",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Through Desperate Times"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You step up to lead during difficult times. You might have experienced a traumatic event, perhaps escaping a pirate ship during a mutiny, or you fought in some notorious battle. Your allies trust your instincts, knowing you'll keep them safe.\n\n**Leadership Skill** Medicine\n\n**Leadership Perk** You gain Battle Medicine as a bonus feat.\n\n**Leadership Directive** Keep on Keeping On!"
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "concentrate",
+        "healing",
+        "mystic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/transfer-vitality",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Transfer Vitality"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "You can transfer up to 10 Hit Points (minimum 1) from your vitality network into yourself or a bonded creature you can sense within 60 feet. This works on creatures with void healing as though this action had the void trait. The amount you can transfer increases by 10 at 5th, 10th, 15th and 20th level."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "divine",
+        "shadow",
+        "teleportation"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/umbral-stride",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Umbral Stride"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "**Frequency** once per round\n\n**Requirements** You're in dim light or darkness.\n\n---\n\nYou can move between shadows as though you were taking a normal step. You teleport up to 30 feet. The destination must be in dim light or darkness and must be within your line of sight and line of effect."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/mystic",
+      "option_of": null,
+      "traits": [
+        "mystic"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/vitality-network",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Vitality Network"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Your soul supports a network of energy that connects and heals those in your bond. Your vitality network has a maximum capacity equal to 6 + 4 Hit Points per level. You gain the Transfer Vitality action that you can use to take Hit Points out of your network and into yourself or your allies as healing.\n\nLife-and-death situations help strengthen your bonds with your allies. At the start of each turn in combat, when you regain actions, your vitality network regains 4 Hit Points; if you're master in spell DC, it regains 6 Hit Points instead; if you're legendary, it regains 8 Hit Points. When you Refocus, your vitality network regains all its Hit Points."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/soldier",
+      "option_of": null,
+      "traits": [
+        "soldier"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/walking-armory",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Walking Armory"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Your endurance training empowers you to carry a load of heavy equipment. When determining your Strength for using armor, you can instead choose to use your Constitution modifier. If you already meet the Strength requirement for the armor you're wearing, reduce that armor's Bulk by 1 (to a minimum of 1).\n\nIn addition, increase the amount of Bulk you can carry before becoming encumbered by half your Constitution modifier rounded up. Increase your maximum carried Bulk by your Constitution modifier."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": null,
+      "option_of": null,
+      "traits": [
+        "concentrate",
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/warp-reality",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Warp Reality"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "**Requirements** Your quantum field isn't active.\n\n---\n\nYour quantum field activates and lasts as long as you Sustain it (up to 10 minutes) or until the end of your next turn. Your quantum field is a 20-foot burst centered on a point you choose within 100 feet. While your quantum field is active, you can use actions that have the anchoring trait. Your quantum field's other specific effects are determined by your paradox. Choose whether any given creature in the area is affected by your quantum field when you Warp Reality, each time you Sustain it, and when a creature enters your quantum field. Each time you Sustain a quantum field with the Sustain action (instead of an anchoring action), you can move it to a new position within 100 feet.\n\nYour quantum field automatically deactivates if you're knocked out, if you Dismiss it, or if you move more than 100 feet away from it."
+    },
+    "type": "feature"
+  },
+  {
+    "data": {
+      "class": "class/witchwarper",
+      "option_of": null,
+      "traits": [
+        "witchwarper"
+      ]
+    },
+    "edition_id": "sf2e-player-core",
+    "id": "feature/witchwarper-spellcasting",
+    "localized": {
+      "en": {}
+    },
+    "name": {
+      "en": "Witchwarper Spellcasting"
+    },
+    "page": {
+      "en": null
+    },
+    "refs": [],
+    "section_id": "features",
+    "text_md": {
+      "en": "Your paradox grants you magical power. You can cast spells using the Cast a Spell activity. As a witchwarper, when you cast spells, you might describe your revelations about other realities aloud, accompanied by elegant gestures while arcane equations or occult symbols blaze around you.\n\nEach day, you can cast up to three 1st-rank spells. You must know spells to cast them, and you learn them via the spell repertoire class feature. The number of spells you can cast each day is called your spell slots.\n\nAs you increase in level as a witchwarper, your number of spells per day increases, as does the highest rank of spells you can cast.\n\nSome of your spells require you to attempt a spell attack to see how effective they are or have your enemies roll against your spell DC (typically by attempting a saving throw). Your spell attack modifiers and spell DCs use your Charisma or Intelligence modifier, depending on which you chose for your key attribute.\n\n#### Heightening Spells\n\nWhen you get spell slots of 2nd rank and higher, you can fill those slots with stronger versions of lower-rank spells. This increases the spell's rank, heightening it to match the spell slot. You must have a spell in your spell repertoire at the rank you want to cast in order to heighten it to that rank. Many spells have specific improvements when they're heightened to certain ranks.\n\n#### Cantrips\n\nSome of your spells are cantrips. A cantrip is a special type of spell that doesn't use spell slots. You can cast a cantrip at will, any number of times per day. A cantrip is always automatically heightened to half your level rounded up—this is usually equal to the highest rank of witchwarper spell slot you have. For example, as a 1st-level witchwarper, your cantrips are 1st-rank spells, and as a 5th-level witchwarper, your cantrips are 3rd-rank spells.\n\n#### Warp Spells\n\nYou can create powerful magical phenomena known as warp spells. Warp spells are a type of focus spell. It costs 1 Focus Point to cast a warp spell, and you start with a focus pool of 1 Focus Point. You refill your focus pool during your daily preparations, and you can regain 1 Focus Point by spending 10 minutes using the Refocus activity to contemplate infinite worlds or conduct quantum magical research.\n\nFocus spells are automatically heightened to half your level rounded up, much like cantrips. Focus spells don't require spell slots, and you can't cast them using spell slots. Taking feats can give you more focus spells and increase the size of your focus pool, though your focus pool can never hold more than 3 Focus Points.\n\nWarp spells have the anchoring trait, unlike other focus spells. This trait means you can only use warp spells while your quantum field is active, and you automatically Sustain your quantum field when you cast warp spells.\n\nYou learn warp spells based on your paradox."
+    },
+    "type": "feature"
+  }
+]
