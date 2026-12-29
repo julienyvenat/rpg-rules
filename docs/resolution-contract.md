@@ -1344,8 +1344,13 @@ Deuxième noyau, pour un système à quatre degrés de réussite et sans avantag
   meilleur bonus et le pire malus s'appliquent ; les bonus et malus sans type s'additionnent. `modifier_breakdown`
   marque chaque ligne `applied: true|false`. Le noyau `d20` ignore `type`.
 - **Modificateur** : celui que déclare la fiche (`rollers[].modifier`). Sans lui, le noyau prend la sauvegarde de la
-  fiche (`saving_throws`), ou le modificateur de caractéristique (`abilities`, déjà un modificateur) pour un test sans
-  compétence. Sinon, il renvoie au MJ (`insufficient_context`).
+  fiche (`saving_throws`), ou la caractéristique pour un test sans compétence. Sinon, il renvoie au MJ
+  (`insufficient_context`). Attention : avec ce noyau, `creatures[].abilities` porte des **modificateurs**
+  (`ability_modifier.kind: "modifier"` du paquet), pas des valeurs de 3 à 20 comme en 5e. Une table qui envoie une
+  valeur de 5e à une créature Starfinder fausse le total.
+- **Empreinte des requêtes** : `Bonus.type` fait partie de la requête normalisée (`type: null` par défaut). Le
+  `request_digest` d'une requête 5e qui porte des bonus change donc avec ce lot, comme lors de l'ajout de `roll_mode`.
+  Une requête rejouée garde le même résultat.
 - **Sauvegardes** : `action.ability` est une sauvegarde du paquet (`saves` : `fortitude`, `reflex`, `will`), pas une
   caractéristique.
 - Les états importés sont `text_only` : une créature qui en porte un est renvoyée au MJ (`condition_not_encoded`). Les

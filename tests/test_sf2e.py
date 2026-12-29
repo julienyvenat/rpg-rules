@@ -1,5 +1,7 @@
 """Module Starfinder 2e (CDC Systèmes de règles multiples, lot 4, SR-10 à SR-15) : licence ORC, import en anglais,
 trois actions, quatre degrés de réussite, aucun avantage."""
+import re
+
 import pytest
 
 from rpg_rules.ingest.foundry import drop_reserved, to_markdown
@@ -128,12 +130,30 @@ def test_imported_conditions_actions_and_skills(client):
     assert skills["saves"] == ["fortitude", "reflex", "will"] and skills["labels"]["will"] == "Volonté"
 
 
+def test_no_foundry_markup_left_in_imported_data(client):
+    for typ in ("condition", "action"):
+        items = client.get(f"/api/v1/editions/{SF}/entities", params={"type": typ, "limit": 200}).json()["items"]
+        assert len(items) == {"condition": 45, "action": 104}[typ]
+        for item in items:
+            entity = client.get(f"/api/v1/editions/{SF}/entities/{item['id']}").json()["data"]
+            leftover = re.search(r"\[\[/|@[A-Za-z]+\[|\]\]\{|</?[a-z]+[ >/]", entity["text_md"])
+            assert leftover is None, (item["id"], leftover and leftover.group(0))
+    stunt = client.get(f"/api/v1/editions/{SF}/entities/action/stunt").json()["data"]["text_md"]
+    assert "| Stunt | Penalty | Benefit |\n|---|---|---|\n| Back Off | –1 |" in stunt
+
+
 def test_foundry_markup_and_reserved_material():
     html = ("<p>You become @UUID[Compendium.sf2e.conditions.Item.Stunned]{Stunned 1} and attempt a "
             "@Check[fortitude|dc:20]. Deal @Damage[2d6[fire]] damage.</p><hr /><p><strong>Success</strong> Fine.</p>"
             "<ul><li>One</li><li>Two</li></ul>")
     assert to_markdown(html) == ("You become Stunned 1 and attempt a DC 20 fortitude. Deal 2d6 fire damage.\n\n---\n\n"
                                  "**Success** Fine.\n\n- One\n- Two")
+    assert to_markdown("<p>Attempt an [[/act climb]]{Athletics} check, or [[/act trip]]. Regain [[/r 4d8[healing] #Treat Wounds]] "
+                       "or [[/r (2d6+1)[fire]]]{2d6+1 fire}.</p>") == (
+        "Attempt an Athletics check, or Trip. Regain 4d8 or 2d6+1 fire.")
+    assert to_markdown("<table><tr><th><p>Task</p></th><th>DC</th></tr><tr><td>Climb</td><td>15</td></tr></table>"
+                       "<ul><li><p><strong>Trained</strong> rope</p></li></ul>") == (
+        "| Task | DC |\n|---|---|\n| Climb | 15 |\n\n- **Trained** rope")
     text, removed = drop_reserved("Rules stay. Visit the Pact Worlds today. Drift is a stunt name.\n\nOther block.")
     assert text == "Rules stay. Drift is a stunt name.\n\nOther block." and removed == ["Visit the Pact Worlds today."]
 
@@ -146,3 +166,5 @@ def test_web_pages_show_the_orc_notice(client):
             page = client.get(path, params={"lang": lang})
             assert page.status_code == 200, (path, lang)
             assert "TX 9-307-067" in page.text and "ORC" in page.text, (path, lang)
+            assert ("Texte des règles en anglais seulement" in page.text) is (lang == "fr"), (path, lang)
+    assert "anglais seulement" not in client.get("/dnd5e-srd-5.2.1", params={"lang": "fr"}).text

@@ -88,8 +88,9 @@ licence ne peut être ni modifiée ni révoquée (IV, V.b).
 
 La traduction française officielle est celle de Black Book Éditions. Elle
 n'est pas publiée sous licence ouverte, et aucune traduction libre n'existe.
-Le texte des règles importées est donc **en anglais seulement** : l'édition
-déclare `languages: ["en"]` et l'interface le signale. Les libellés du module
+Le texte des règles importées est donc **en anglais seulement**. L'édition et
+son module déclarent `languages: ["en"]`, et chaque page web de l'édition
+l'indique en français. Une réponse demandée en français rend le texte anglais. Les libellés du module
 (degrés de réussite, actions, caractéristiques, compétences) et le texte des
 règles de résolution embarquées dans le paquet sont traduits par rpg-rules
 (traduction de Licensed Material, permise par II.a), dans les deux langues.

@@ -14,7 +14,7 @@ from html.parser import HTMLParser
 # Noms propres de l'univers de Starfinder et de Golarion (Reserved Material de Paizo), recherchés comme mots entiers.
 RESERVED = (
     "Absalom", "Akiton", "Aballon", "Apostae", "Azlant", "Bretheda", "Castrovel", "Desna", "Diaspora", "Drift Engine",
-    "Drift beacon", "the Drift", "Embri", "Eox", "Golarion", "Hylax", "Ibra", "Idari", "Liavara", "Lost Omens",
+    "Drift beacon", "the Drift", "The Drift", "Embri", "Eox", "Golarion", "Hylax", "Ibra", "Idari", "Liavara", "Lost Omens",
     "Near Space", "Pact Worlds", "Pharasma", "Starfinder Society", "Starstone", "Talavet", "Triaxus", "Triune", "Verces",
     "Weydan", "Yaraesa",
 )
@@ -53,61 +53,113 @@ def _inline(match):
 
 
 INLINE_RE = re.compile(r"@(?P<kind>UUID|Check|Damage|Template|Localize|Embed)\[(?P<body>(?:[^\[\]]|\[[^\[\]]*\])*)\](?:\{(?P<label>[^}]*)\})?")
-ROLL_RE = re.compile(r"\[\[/(?:r|br|gmr)\s+(?P<expr>[^\]#]+?)(?:\s*#[^\]]*)?\]\](?:\{(?P<label>[^}]*)\})?")
+# Jets et actions en ligne : `[[/r 4d8[healing] #Soins]]`, `[[/act climb]]{Athletics}` (un niveau de crochets dans l'expression).
+ROLL_RE = re.compile(r"\[\[/(?P<cmd>r|br|gmr|act)\s+(?P<expr>(?:[^\[\]]|\[[^\[\]]*\])+?)\]\](?:\{(?P<label>[^}]*)\})?")
+
+
+def _roll(match):
+    if match.group("label"):
+        return match.group("label")
+    expr = match.group("expr").split("#", 1)[0].strip()
+    if match.group("cmd") == "act":
+        return expr.split()[0].replace("-", " ").title()
+    return re.sub(r"\[[^\]]*\]", "", expr).strip()
 
 
 def resolve_inline(text):
     text = INLINE_RE.sub(lambda m: "" if m.group("kind") in ("Localize", "Embed") else _inline(m), text)
-    text = ROLL_RE.sub(lambda m: m.group("label") or re.sub(r"\[[^\]]*\]", "", m.group("expr")).strip(), text)
-    return text
+    return ROLL_RE.sub(_roll, text)
 
 
 class _Markdown(HTMLParser):
-    """HTML des descriptions Foundry vers Markdown : paragraphes, gras, italique, listes, titres, séparateurs."""
+    """HTML des descriptions Foundry vers Markdown : paragraphes, gras, italique, listes, tableaux, titres, séparateurs."""
 
-    BLOCKS = {"p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6", "tr", "blockquote"}
+    BLOCKS = {"p", "div", "li", "h1", "h2", "h3", "h4", "h5", "h6", "blockquote"}
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.blocks: list[str] = []
         self.current: list[str] = []
-        self.lists: list[str] = []
+        self.items = 0  # profondeur de <li> ouverts : un <p> dans un élément de liste n'ouvre pas de bloc
+        self.table: list[list[str]] | None = None
+        self.cell: list[str] | None = None
 
     def flush(self):
         text = re.sub(r"[ \t]+", " ", "".join(self.current)).strip()
-        if text:
+        if text and text != "-":
             self.blocks.append(text)
         self.current = []
 
+    def write(self, value):
+        (self.cell if self.cell is not None else self.current).append(value)
+
     def handle_starttag(self, tag, attrs):
-        if tag in self.BLOCKS:
+        if tag == "table":
+            self.flush()
+            self.table = []
+        elif self.table is not None:
+            if tag == "tr":
+                self.table.append([])
+            elif tag in ("td", "th"):
+                self.cell = []
+            elif tag in ("strong", "b"):
+                self.write("**")
+            elif tag in ("em", "i"):
+                self.write("*")
+            elif tag == "br" or tag in self.BLOCKS:
+                self.write(" ")
+        elif tag in self.BLOCKS:
+            if tag in ("p", "div") and self.items:
+                self.write(" ")
+                return
             self.flush()
             if tag == "li":
+                self.items += 1
                 self.current.append("- ")
             elif tag[0] == "h" and tag[1:].isdigit():
                 self.current.append("#" * min(int(tag[1:]) + 1, 6) + " ")
         elif tag in ("strong", "b"):
-            self.current.append("**")
+            self.write("**")
         elif tag in ("em", "i"):
-            self.current.append("*")
+            self.write("*")
         elif tag == "hr":
             self.flush()
             self.blocks.append("---")
         elif tag == "br":
-            self.current.append(" ")
-        elif tag in ("td", "th") and self.current:
-            self.current.append(" | ")
+            self.write(" ")
 
     def handle_endtag(self, tag):
-        if tag in self.BLOCKS:
+        if tag == "table" and self.table is not None:
+            rows = [row for row in self.table if any(row)]
+            self.table = None
+            if rows:
+                width = max(len(row) for row in rows)
+                lines = ["| " + " | ".join(row + [""] * (width - len(row))) + " |" for row in rows]
+                lines.insert(1, "|" + "---|" * width)
+                self.blocks.append("\n".join(lines))
+        elif self.table is not None:
+            if tag in ("td", "th") and self.cell is not None:
+                text = re.sub(r"\s+", " ", "".join(self.cell)).strip().replace("|", "\\|")
+                if self.table:
+                    self.table[-1].append(text)
+                self.cell = None
+            elif tag in ("strong", "b"):
+                self.write("**")
+            elif tag in ("em", "i"):
+                self.write("*")
+        elif tag in self.BLOCKS:
+            if tag in ("p", "div") and self.items:
+                return
+            if tag == "li":
+                self.items = max(0, self.items - 1)
             self.flush()
         elif tag in ("strong", "b"):
-            self.current.append("**")
+            self.write("**")
         elif tag in ("em", "i"):
-            self.current.append("*")
+            self.write("*")
 
     def handle_data(self, data):
-        self.current.append(data)
+        self.write(data)
 
     def markdown(self):
         self.flush()

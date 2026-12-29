@@ -33,7 +33,12 @@ def register_web(app, repo):
         citation = metadata["attribution"]
         if isinstance(citation, dict):
             citation = "\n\n".join(citation.values())
-        return {"request": request, "lang": lang, "t": TEXT[lang], "edition": edition,
+        # Édition sans la langue demandée (Starfinder 2e en anglais seulement) : signalé sur chaque page (CDC SR-10).
+        try:
+            english_only = bool(edition) and lang not in repo.edition(edition).languages
+        except NotFound:
+            english_only = False
+        return {"request": request, "lang": lang, "t": TEXT[lang], "edition": edition, "english_only": english_only,
                 "switch_url": request.url.path + "?" + urlencode(params), "citation": citation,
                 "license": ", ".join(metadata["license"]) if isinstance(metadata["license"], list) else metadata["license"],
                 "rule_url": rule_url, **values}

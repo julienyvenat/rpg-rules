@@ -19,6 +19,8 @@ COMMIT = "cdd522a98af56a92a2218c8e04c24a0fe18d11a3"
 EDITION = "sf2e-player-core"
 OUT = Path(__file__).resolve().parent.parent / "data" / "sf2e" / "player-core"
 BOOK = "Starfinder Player Core"
+# Réimpressions dans Starfinder Player Core d'entrées transcrites depuis ce livre (attribution de docs/starfinder-2e.md).
+REPRINTED_FROM = "Pathfinder Player Core"
 # Dossiers d'actions de Starfinder Player Core sans nom d'ascendance ni de classe (laissés à l'import de la référence).
 ACTION_FOLDERS = ("basic", "skill", "exploration", "downtime")
 COSTS = {"reaction": "reaction", "free": "free", "passive": None}
@@ -81,9 +83,9 @@ def main(root):
         publication = system.get("publication") or {}
         relative = str(path.relative_to(root))
         report["files"].append({"path": relative, "sha256": hashlib.sha256(raw).hexdigest()})
-        sf2e = "/sf2e/" in relative
-        if publication.get("license") != "ORC" or (sf2e and publication.get("title") != BOOK):
-            report["skipped"].append({"path": relative, "reason": "not ORC Starfinder Player Core"})
+        expected = BOOK if "/sf2e/" in relative else REPRINTED_FROM
+        if publication.get("license") != "ORC" or publication.get("title") != expected:
+            report["skipped"].append({"path": relative, "reason": f"not ORC {expected}"})
             continue
         if reserved_terms(doc["name"]):
             report["skipped"].append({"path": relative, "reason": "reserved name"})
