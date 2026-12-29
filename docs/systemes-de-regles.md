@@ -107,6 +107,26 @@ un service garde l'identifiant et affiche le libellé du module. La table de
 compétences de `check-rules` (épinglée par rpg-characters) et la facette
 `abilities_skills` donnent les mêmes compétences ; un test le vérifie.
 
+### Ce qui lit déjà le module, ce qui reste (liste de contrôle du lot 4)
+
+- **rpg-table** (lot 2) : pastilles d'action (`per_turn`), repos (`rests`),
+  pièces et prix (`coins`, `change`), libellés des compétences de
+  marchandage ; route `GET /api/v1/sessions/{id}/rules/module` pour l'interface.
+  Reste : d20, avantage et critique du plateau de dés libre et des jets cachés,
+  initiative `1d20`, liste des compétences de marchandage et de crochetage
+  (`market.py`, `doors.py`), conversion 0,3 m / pied et diagonales de repli,
+  vision dans le noir et niveaux de lumière, formes de zones de repli,
+  noms des caractéristiques et compétences des jets de la fiche (à recevoir
+  de rpg-characters).
+- **rpg-characters** (lot 2, tâche déléguée) : noms, abréviations des
+  caractéristiques et compétences, pièces et libellés de résolution de la
+  fiche lus dans le module ; libellé de chaque jet proposé à la table.
+  Reste : modèle de fiche à six caractéristiques, formule du modificateur,
+  bonus de maîtrise, neuf niveaux d'emplacements, dés de vie, branches de
+  classes, étapes de création.
+- **rpg-gm-agents** : consignes 5e de `agents/arbiter.py`,
+  `agents/architect.py`, `agents/random_tables.py`, `table_loot.py`.
+
 ## Détecter une règle propre à la 5e en revue
 
 Chaque revue de PR d'un service autre que rpg-rules vérifie les lignes
