@@ -50,14 +50,23 @@ passer l'identifiant du système (`edition_id`, ex. `dnd5e-srd-5.2.1`) et les
 identifiants qu'il renvoie, des données de test qui imitent une réponse du
 module, et l'aspect visuel (formes et couleurs de la charte, SR-13).
 
-Commande d'appui pour le relecteur, sur le diff de la PR (les correspondances
-sont des pistes à lire, pas des refus automatiques) :
+Commande d'appui pour le relecteur, sur le diff de la PR. Elle affiche chaque
+ligne ajoutée suspecte avec son fichier ; les correspondances sont des pistes
+à lire, pas des refus automatiques :
 
 ```bash
-git diff origin/main...HEAD -- . ':!tests' ':!**/test_*' \
-  | grep '^+' | grep -v '^+++' \
-  | grep -n -i -E '[=<>] ?20\b|- ?10\) ?// ?2|d20|avantage|advantage|critique|critical|nat(ural)? ?(20|1)\b|action bonus|bonus action|réaction|reaction|\b(for|dex|con|int|sag|cha|str|wis)\b|maîtrise|proficiency|1[.,]5 ?m|5 ?ft|diagonal|vision dans le noir|darkvision|pénombre|\b(pc|pa|pe|po|pp|cp|sp|ep|gp|pt)\b|pièces? d.or|gold|srd|niveau 20|level 20|\bxp\b|ability score|caractéristique'
+A=$(mktemp)
+git diff -U0 origin/main...HEAD -- . ':!tests' ':!**/test_*' ':!**/*.test.*' ':!**/*.spec.*' ':!**/__tests__/**' \
+  | awk '/^\+\+\+ /{f=substr($0,7);next} /^\+/{print f": "substr($0,2)}' > "$A"
+{ grep -E '\b(FOR|DEX|CON|INT|SAG|CHA|STR|WIS)\b' "$A"
+  grep -i -E '[=<>!]=? ?(1|20)\b|\(1, ?20\)|d20|\b(max|min)\(.*(roll|d20|dice|die|dé|jet)|- ?10\) ?(//|/) ?2|avantage|advantage|critique|critical|nat(ural)? ?(20|1)\b|action bonus|bonus action|réaction|reaction|maîtrise|proficiency|\b1[.,]5\b|\b5 ?(ft|feet|pieds)\b|diagonal|vision dans le noir|darkvision|pénombre|\b(pc|pa|pe|po|pp|cp|sp|ep|gp)\b|pièces? d.or|gold|srd|\b(dd|dc)\b|niveau 20|level 20|\bxp\b|ability score|caractéristique|strength|dexterity|constitution|intelligence|wisdom|charisma|à terre|prone|aveugl|blinded|empoisonn|poisoned|étourdi|stunned|agripp|grappled|entrav|restrained|paralys|pétrifi|petrified|inconscient|unconscious|charmé|charmed|effrayé|frightened|assourdi|deafened|neutralisé|incapacitated|épuisement|exhaustion|c[ôo]ne|\bcube\b|sph[èe]re|cylind|émanation|emanation|repos (long|court)|(long|short)_?rest|concentration|emplacement|spell_?slot|moitié|half' "$A"; } | sort -u
+rm -f "$A"
 ```
+
+La commande ne voit pas tout : un `max(a, b)` sans mot qui évoque un dé, une
+liste de compétences, des seuils d'XP, la formule du bonus de maîtrise ou des
+poids d'objets passent à travers. La grille ci-dessus, lue par le relecteur,
+reste la référence.
 
 Une correspondance justifiée (valeur lue dans le module, affichage d'un
 libellé reçu) est expliquée dans la PR. Sinon, la revue demande que la
@@ -86,8 +95,8 @@ module) et la ligne sert de liste de contrôle.
 | | FP-3 : 6 caractéristiques, bonus de maîtrise, compétences maîtrisées | Caractéristiques, système de maîtrise (rangs en Starfinder 2e), compétences |
 | | FP-5 : sorts préparés par niveau | Organisation des sorts (niveau ou rang, préparés ou spontanés) et ressources |
 | Jets en un clic (livré, v1.0) | Intro, §4, JU-11, §12 lot 0, §15 : avantage et désavantage proposés | Modificateurs de situation (deux d20 ou bonus et malus chiffrés) |
-| | §5 vrai dé, JU-5 : deux d20 saisis en avantage | Nombre de dés à saisir |
-| | §5 étape 4, JU-12, §13 : 20 naturel double les dés, 1 rate toujours | Déclencheur du critique (20 naturel ou ±10 de la difficulté) et son effet |
+| | §5 vrai dé, JU-5 : deux d20 saisis en avantage ; JU-8 : « 23 sur un d20 » refusé | Nombre de dés à saisir et bornes du dé |
+| | §5 « Avec un vrai dé » étape 4, JU-12, §13 : 20 naturel double les dés, 1 rate toujours | Déclencheur du critique (20 naturel ou ±10 de la difficulté) et son effet |
 | | JU-9, §9, §11 : « touché » ou « raté » | Degrés de réussite (deux en 5e, quatre en Starfinder 2e) |
 | | §5 attaque : avantage car la cible est à terre | Effet de l'état « à terre » |
 | États sur les jetons (livré, v1.0) | §4, ET-0, ET-4, ET-5, §5 vrai dé : avantage / désavantage, « relance ton dé » | Nature du modificateur d'un état (second dé ou valeur chiffrée) |
@@ -105,7 +114,7 @@ module) et la ligne sert de liste de contrôle.
 | | §4 exclus : perception passive | Existence d'une valeur passive |
 | Effets visuels de combat (validé, v1.1) | EV-8 : selon l'école de magie | Classification des sorts (école ou traits) |
 | | EV-3 : coup critique, échec ; états (poison, à terre, étourdi) | Degrés de réussite et liste des états |
-| XP et montée de niveau (validé, v1.0) | §1, §5 étape 2, XP-9, §9 : PV lancés ou moyenne, amélioration de caractéristique ou don, sous-classe | Étapes et options de chaque niveau ; réglage « PV lancés / moyenne » seulement si le module le déclare |
+| XP et montée de niveau (validé, v1.0) | §1, §5 « Montée de niveau » étape 2, XP-9, §9 : PV lancés ou moyenne, amélioration de caractéristique ou don, sous-classe | Étapes et options de chaque niveau ; réglage « PV lancés / moyenne » seulement si le module le déclare |
 | | §4 exclus : progression hors SRD 5.2.1 | Progression du module de la campagne |
 | | XP-2 : barème du SRD | Barème d'XP |
 | | XP-5 : XP partagée entre les personnages | Mode de répartition (divisée en 5e, totale en Starfinder 2e) |
