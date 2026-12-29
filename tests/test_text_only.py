@@ -11,8 +11,10 @@ def test_text_only_edition_is_listed_and_flagged(client):
     assert editions[TEXT_ONLY]["title"].startswith("Texte seul")
     systems = {row["id"] for row in client.get("/api/v1/systems").json()["data"]}
     assert {"dnd5e", TEXT_ONLY} <= systems
-    # Une seule licence pour toute la plateforme : le format de l'enveloppe ne change pas.
-    assert client.get("/api/v1/editions").json()["license"] == "CC-BY-4.0"
+    # Plusieurs licences (CC-BY de la 5e, ORC de Starfinder 2e) : la liste des éditions les donne toutes ; chaque édition
+    # garde la sienne.
+    assert client.get("/api/v1/editions").json()["license"] == ["CC-BY-4.0", "ORC"]
+    assert client.get("/api/v1/editions/" + TEXT_ONLY).json()["license"] == "CC-BY-4.0"
     assert client.get("/api/v1/editions/" + TEXT_ONLY).json()["data"]["text_only"] is True
 
 

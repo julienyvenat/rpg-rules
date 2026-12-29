@@ -112,8 +112,8 @@ class _Markdown(HTMLParser):
     def markdown(self):
         self.flush()
         out = []
-        for block in self.blocks:
-            joined = block.startswith("- ") and out and out[-1].startswith("- ")
+        for previous, block in zip([""] + self.blocks, self.blocks):
+            joined = block.startswith("- ") and previous.startswith("- ")
             out.append(("\n" if joined else "\n\n") + block if out else block)
         return "".join(out).replace("** **", " ").replace("****", "")
 

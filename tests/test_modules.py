@@ -191,4 +191,4 @@ def test_rules_cited_by_module_data_exist(client):
 
 def test_published_modules_are_valid():
     modules = load_modules(DEFAULT_DATA, load_packages(DEFAULT_DATA))
-    assert set(modules) == {EDITION, "text-only"}
+    assert set(modules) == {EDITION, "sf2e-player-core", "text-only"}

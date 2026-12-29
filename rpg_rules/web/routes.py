@@ -35,7 +35,8 @@ def register_web(app, repo):
             citation = "\n\n".join(citation.values())
         return {"request": request, "lang": lang, "t": TEXT[lang], "edition": edition,
                 "switch_url": request.url.path + "?" + urlencode(params), "citation": citation,
-                "license": metadata["license"], "rule_url": rule_url, **values}
+                "license": ", ".join(metadata["license"]) if isinstance(metadata["license"], list) else metadata["license"],
+                "rule_url": rule_url, **values}
 
     def render(request, template, edition=None, **values):
         ctx = context(request, edition, **values)

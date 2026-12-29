@@ -1326,3 +1326,27 @@ Chaque événement porte `element`, la cause de l'action. C'est ce qui permet d'
 
 Ce qu'un joueur a le droit de voir n'est pas décidé ici : rpg-rules ne connaît ni la vision ni les jets cachés. La
 table filtre les événements par écran (EV-11 à EV-13, lots 2 et 3 du CDC).
+
+## Noyau `d20_degrees` (CDC Systèmes de règles multiples, lot 4, Starfinder 2e)
+
+Deuxième noyau, pour un système à quatre degrés de réussite et sans avantage (paquet `sf2e-player-core` 1.0.0, voir
+`docs/starfinder-2e.md`). Les tests `ability_check`, `saving_throw` et `attack_roll` gardent le même contrat :
+
+- **Un seul dé** (`dice: {count: 1, faces: 20, keep: "single"}`), aucun mode autre que `normal`. Une requête qui porte
+  `advantage`, `disadvantage` ou `roll_mode` autre que `normal` (action ou lanceur) est refusée en 422.
+- **Degré de réussite** : `degree` dans l'effet `outcome.d20_test` (vocabulaire 11), parmi les `degrees` du paquet.
+  Le total atteint la difficulté : `success`. Il la dépasse de la `critical_margin` (10) : `critical_success`. Il est en
+  dessous : `failure`. Il est en dessous de la marge ou plus : `critical_failure`. Ensuite, `natural_results` déplace le
+  degré d'un cran : `degree_up` sur un 20 naturel, `degree_down` sur un 1. `success` vaut vrai pour `success` et
+  `critical_success`. `critical` vaut vrai pour `critical_success`. `natural` porte `degree_up`, `degree_down` ou `null`.
+  Sans difficulté connue (jet libre), `degree` et `success` valent `null`.
+- **Bonus typés** : `Bonus.type` est facultatif et vaut `circumstance`, `item` ou `status`. Pour chaque type, seuls le
+  meilleur bonus et le pire malus s'appliquent ; les bonus et malus sans type s'additionnent. `modifier_breakdown`
+  marque chaque ligne `applied: true|false`. Le noyau `d20` ignore `type`.
+- **Modificateur** : celui que déclare la fiche (`rollers[].modifier`). Sans lui, le noyau prend la sauvegarde de la
+  fiche (`saving_throws`), ou le modificateur de caractéristique (`abilities`, déjà un modificateur) pour un test sans
+  compétence. Sinon, il renvoie au MJ (`insufficient_context`).
+- **Sauvegardes** : `action.ability` est une sauvegarde du paquet (`saves` : `fortitude`, `reflex`, `will`), pas une
+  caractéristique.
+- Les états importés sont `text_only` : une créature qui en porte un est renvoyée au MJ (`condition_not_encoded`). Les
+  autres actions (dégâts, sorts, zones, temps, commerce…) ne sont pas dans `actions` et renvoient `unsupported_action`.

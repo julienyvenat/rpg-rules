@@ -127,6 +127,27 @@ compétences de `check-rules` (épinglée par rpg-characters) et la facette
 - **rpg-gm-agents** : consignes 5e de `agents/arbiter.py`,
   `agents/architect.py`, `agents/random_tables.py`, `table_loot.py`.
 
+## Starfinder 2e, deuxième module (lot 4, SR-10 à SR-15)
+
+Licence ORC vérifiée avant le développement, données importées, noyau `d20_degrees` et facettes fournies :
+`docs/starfinder-2e.md`. Le contrat ne change que par ajouts (`Bonus.type`, `degree` dans `outcome.d20_test`,
+`saves` dans le paquet) : voir `docs/resolution-contract.md`, « Noyau `d20_degrees` ». Ce qu'un service doit lire
+dans le module pour jouer en Starfinder :
+
+| Facette | Champ | Ce que le service en fait |
+|---|---|---|
+| `resolution` | `kernel.modes` | Ne propose l'avantage que si le module déclare `advantage` |
+| | `kernel.degrees`, `kernel.critical_margin`, `labels` | Affiche le degré rendu par le moteur (`degree`), jamais « touché / raté » figé |
+| | `kernel.natural_results` | Annonce un 20 ou un 1 avec le libellé du module (`degree_up`, `critical_hit`…) |
+| | `kernel.dice` | Borne de saisie du vrai dé |
+| `action_economy` | `per_turn` (`action` × 3, `reaction`), `movement.costs_action` | Pastilles d'action (SR-13) ; le déplacement coûte une action |
+| `abilities_skills` | `saves` | Jets de sauvegarde distincts des caractéristiques |
+| `currency` | `trade.coins`, `coin_labels` | Crédits |
+
+Les facettes `zones`, `grid`, `progression` et `character_creation` valent `null` au lot 4. Un service ne
+propose alors ni gabarits de zone, ni mesure par le moteur, ni montée de niveau pour une campagne Starfinder,
+au lieu de retomber sur la 5e.
+
 ## Détecter une règle propre à la 5e en revue
 
 Chaque revue de PR d'un service autre que rpg-rules vérifie les lignes

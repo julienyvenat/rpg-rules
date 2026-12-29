@@ -21,8 +21,9 @@ def test_en_then_fr_twice_is_byte_identical(built, tmp_path):
 
 def _not_ingested(name: str) -> bool:
     # Écrits hors de l'ingest : paquets de résolution (scripts/build_*_package.py), système text-only et manifestes de
-    # module (CDC Systèmes de règles multiples, lot 1), à la main.
-    return "/resolution_versions/" in name or name.startswith("text-only/") or name.endswith("/module.json")
+    # module (CDC Systèmes de règles multiples, lot 1), à la main ; Starfinder 2e importé par scripts/build_sf2e.py (lot 4).
+    return ("/resolution_versions/" in name or name.startswith(("text-only/", "sf2e/"))
+            or name.endswith("/module.json"))
 
 
 def test_committed_data_is_up_to_date(built):
