@@ -48,18 +48,18 @@ ajoutées. Est **propre à un système** et doit venir du module :
 Ce qui reste permis hors du module : afficher une valeur reçue du module,
 passer l'identifiant du système (`edition_id`, ex. `dnd5e-srd-5.2.1`) et les
 identifiants qu'il renvoie, des données de test qui imitent une réponse du
-module, et l'aspect visuel (formes et couleurs de la charte, SR-13).
+module, et l'aspect visuel (formes graphiques et couleurs de la charte, SR-13).
 
-Commande d'appui pour le relecteur, sur le diff de la PR. Elle affiche chaque
+Commande d'appui pour le relecteur, à lancer à la racine du dépôt, sur le diff de la PR. Elle affiche chaque
 ligne ajoutée suspecte avec son fichier ; les correspondances sont des pistes
 à lire, pas des refus automatiques :
 
 ```bash
 A=$(mktemp)
-git diff -U0 origin/main...HEAD -- . ':!tests' ':!**/test_*' ':!**/*.test.*' ':!**/*.spec.*' ':!**/__tests__/**' \
+git diff -U0 origin/main...HEAD -- . ':!tests' ':!**/tests/**' ':!test_*' ':!**/test_*' ':!**/*.test.*' ':!**/*.spec.*' ':!**/__tests__/**' \
   | awk '/^\+\+\+ /{f=substr($0,7);next} /^\+/{print f": "substr($0,2)}' > "$A"
-{ grep -E '\b(FOR|DEX|CON|INT|SAG|CHA|STR|WIS)\b' "$A"
-  grep -i -E '[=<>!]=? ?(1|20)\b|\(1, ?20\)|d20|\b(max|min)\(.*(roll|d20|dice|die|dé|jet)|- ?10\) ?(//|/) ?2|avantage|advantage|critique|critical|nat(ural)? ?(20|1)\b|action bonus|bonus action|réaction|reaction|maîtrise|proficiency|\b1[.,]5\b|\b5 ?(ft|feet|pieds)\b|diagonal|vision dans le noir|darkvision|pénombre|\b(pc|pa|pe|po|pp|cp|sp|ep|gp)\b|pièces? d.or|gold|srd|\b(dd|dc)\b|niveau 20|level 20|\bxp\b|ability score|caractéristique|strength|dexterity|constitution|intelligence|wisdom|charisma|à terre|prone|aveugl|blinded|empoisonn|poisoned|étourdi|stunned|agripp|grappled|entrav|restrained|paralys|pétrifi|petrified|inconscient|unconscious|charmé|charmed|effrayé|frightened|assourdi|deafened|neutralisé|incapacitated|épuisement|exhaustion|c[ôo]ne|\bcube\b|sph[èe]re|cylind|émanation|emanation|repos (long|court)|(long|short)_?rest|concentration|emplacement|spell_?slot|moitié|half' "$A"; } | sort -u
+{ LC_ALL=C.UTF-8 grep -E '\b(FOR|DEX|CON|INT|SAG|CHA|STR|WIS)\b' "$A"
+  LC_ALL=C.UTF-8 grep -i -E '[=<>!]=? ?(1|20)\b|\(1, ?20\)|d20|\b(max|min)\(.*(roll|d20|dice|die|dé|jet)|- ?10\) ?(//|/) ?2|avantage|advantage|critique|critical|nat(ural)? ?(20|1)\b|action bonus|bonus action|réaction|reaction|maîtrise|proficiency|\b1[.,]5\b|\b5 ?(ft|feet|pieds)\b|diagonal|vision dans le noir|darkvision|pénombre|\b(pc|pa|pe|po|pp|cp|sp|ep|gp)\b|pièces? d.or|gold|srd|\b(dd|dc)\b|niveau 20|level 20|\bxp\b|ability score|caractéristique|strength|dexterity|constitution|intelligence|wisdom|charisma|à terre|prone|aveugl|blinded|empoisonn|poisoned|étourdi|stunned|agripp|grappled|entrav|restrained|paralys|pétrifi|petrified|inconscient|unconscious|charmé|charmed|effrayé|frightened|assourdi|deafened|neutralisé|incapacitated|épuisement|exhaustion|c[ôo]ne|\bcube\b|sph[èe]re|cylind|émanation|emanation|repos (long|court)|(long|short)_?rest|concentration|emplacement|spell_?slot|moitié|half' "$A"; } | sort -u
 rm -f "$A"
 ```
 
@@ -127,7 +127,7 @@ module) et la ligne sert de liste de contrôle.
 | | TA-4, TA-12 : exemples (objets magiques mineurs, magie sauvage) | Catégories d'objets ; exemples seulement |
 | | §7 : tables depuis le SRD | Licence du module (CC-BY pour la 5e, ORC pour Starfinder 2e) |
 | Moteur de règles exploitable par des routines (livré, v1.0) | Le noyau d20, les états du SRD et la recette « Boule de feu » sont le module 5e lui-même : rien à corriger | — |
-| | RM-3, RM-6 : avantage / désavantage dans le contrat et les briques communes | Bonus et malus chiffrés et typés comme briques communes ; avantage déclaré par le module 5e (lot 1) |
+| | RM-3, RM-6 : avantage / désavantage dans le contrat et les briques communes | Bonus et malus chiffrés et typés comme briques communes ; avantage déclaré par le module 5e (contrat au lot 1, module 5e au lot 2) |
 | | RM-8, RM-21 : repos court ou long, round de 6 s, repos de 1 h et 8 h | Types et durées de repos, durée du round |
 | | RM-12 : effets selon réussite ou échec (moitié des dégâts) | Effets indexés sur les degrés de réussite du module |
 | | RM-14, RM-15, RM-16 : emplacements, « par niveau au-dessus du minimum », composantes V/S/M | Ressources de sort, unité de montée en puissance, composantes |
