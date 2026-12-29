@@ -8,6 +8,7 @@ from time import perf_counter
 import pytest
 
 from rpg_rules.core.database import DEFAULT_DATA
+from rpg_rules.core.checks import LABELS as CHECK_LABELS, SKILL_ABILITIES
 from rpg_rules.modules import FACETS, load_modules
 from rpg_rules.engine.package import load_packages
 
@@ -20,7 +21,7 @@ BASE = "/api/v1/editions/" + EDITION
 def test_module_describes_identity_license_and_all_facets(client):
     data = client.get(BASE + "/module", params={"lang": "fr"}).json()
     module = data["data"]
-    assert module["id"] == EDITION and module["system_id"] == "dnd5e" and module["version"] == "1.0.0"
+    assert module["id"] == EDITION and module["system_id"] == "dnd5e" and module["version"] == "1.1.0"
     assert module["name"] == "Cinquième édition (SRD 5.2.1)" and module["languages"] == ["en", "fr"]
     assert module["kernel"] == "d20" and module["text_only"] is False and len(module["sha256"]) == 64
     assert [f["id"] for f in module["facets"]] == list(FACETS) and all(f["provided"] for f in module["facets"])
@@ -57,7 +58,7 @@ def test_action_economy_currency_zones_and_grid_in_french(client):
 
     economy = facet("action_economy")
     assert [(slot["id"], slot["label"]) for slot in economy["per_turn"]] == [
-        ("action", "Action"), ("bonus_action", "Action bonus"), ("reaction", "Réaction")]
+        ("action", "Action"), ("bonus", "Action bonus"), ("reaction", "Réaction")]
     assert economy["time"]["units"]["round"]["seconds"] == 6 and economy["movement"]["budget"] == "speed"
     currency = facet("currency")
     assert currency["trade"]["coins"]["gp"] == 100 and currency["coin_labels"]["gp"] == {"name": "Pièce d’or", "abbreviation": "po"}
@@ -68,6 +69,31 @@ def test_action_economy_currency_zones_and_grid_in_french(client):
     abilities = facet("abilities_skills")
     assert abilities["abilities"] == ["str", "dex", "con", "int", "wis", "cha"] and abilities["labels"]["str"]
     assert facet("conditions")["encoded_conditions"]
+
+
+def test_module_gives_services_what_they_used_to_copy(client):
+    """Lot 2 (SR-3) : compétences, abréviations, libellés des modes, degrés et résultats naturels, types de repos."""
+    def facet(name, lang="fr"):
+        return client.get(BASE + "/module/" + name, params={"lang": lang}).json()["data"]["data"]
+
+    abilities = facet("abilities_skills")
+    assert abilities["abbreviations"] == {"str": "FOR", "dex": "DEX", "con": "CON", "int": "INT", "wis": "SAG", "cha": "CHA"}
+    assert facet("abilities_skills", "en")["abbreviations"]["wis"] == "WIS"
+    long = {"strength": "str", "dexterity": "dex", "constitution": "con", "intelligence": "int", "wisdom": "wis",
+            "charisma": "cha"}
+    assert {skill["id"]: skill["ability"] for skill in abilities["skills"]} == {
+        key: long[value] for key, value in SKILL_ABILITIES.items()}
+    assert {skill["id"]: skill["label"] for skill in abilities["skills"]} == CHECK_LABELS["fr"]
+    resolution = facet("resolution")
+    kernel = resolution["kernel"]
+    wanted = set(kernel["modes"]) | set(kernel["degrees"]) | {
+        result for faces in kernel["natural_results"].values() for result in faces.values()}
+    assert wanted <= set(resolution["labels"]), wanted - set(resolution["labels"])
+    assert resolution["labels"]["advantage"] == "Avantage" and resolution["labels"]["critical_hit"] == "Coup critique"
+    economy = facet("action_economy")
+    assert [(rest["id"], rest["label"]) for rest in economy["rests"]] == [
+        ("short_rest", "Repos court"), ("long_rest", "Repos long")]
+    assert {rest["id"] for rest in economy["rests"]} <= set(economy["time"]["units"])
 
 
 def test_every_route_of_every_facet_answers(client):
